@@ -1,0 +1,42 @@
+/* Selected work: one stage + iOS-style glass dock. Paired with work-dock.js. */
+.hp-work .hp-project.wd-source{display:none}
+.wd{padding-bottom:88px}
+.wd-wrap{position:relative}
+.wd-stage{position:relative;border-radius:14px;overflow:hidden;isolation:isolate;transform:translateZ(0);background:#fff;box-shadow:0 1px 2px rgba(16,20,24,.04),0 22px 56px rgba(16,20,24,.09)}
+.wd-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.wd-track::-webkit-scrollbar{display:none}
+.wd-track.is-dragging,.is-scrubbing .wd-track{scroll-snap-type:none}
+.wd-track.is-dragging{cursor:grabbing}
+.wd-track.is-dragging .hp-cover{pointer-events:none}
+.wd-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.wd-slide .hp-cover{aspect-ratio:1.75!important;height:100%;border-radius:0;user-select:none;-webkit-user-drag:none}
+
+/* glass dock */
+.wd-dock{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;
+  background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 1px 1px rgba(255,255,255,.6) inset,0 10px 30px rgba(16,20,24,.14);
+  touch-action:none;user-select:none;cursor:grab;max-width:calc(100% - 24px)}
+.is-scrubbing .wd-dock{cursor:grabbing}
+.wd-slot{position:relative;flex:none;height:40px;border:0;padding:0;margin:0;background:none;border-radius:999px;cursor:inherit;font:inherit;color:inherit}
+.wd-slot::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#111214;opacity:var(--w,0);transform:scale(calc(.6 + .4*var(--w,0)))}
+.wd-dot{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#111214;opacity:calc(.55*(1 - var(--w,0)))}
+.wd-name{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;opacity:var(--w,0);transform:scale(calc(.85 + .15*var(--w,0)))}
+.wd-slot:focus-visible{outline:2px solid #9eafff;outline-offset:2px}
+.wd:not(.is-scrubbing):not(.is-scrolling) .wd-slot{transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.wd:not(.is-scrubbing):not(.is-scrolling) .wd-slot::before,
+.wd:not(.is-scrubbing):not(.is-scrolling) .wd-dot,
+.wd:not(.is-scrubbing):not(.is-scrolling) .wd-name{transition:opacity .4s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.wd-measure{position:absolute;visibility:hidden;pointer-events:none;white-space:nowrap;font-size:15px;font-weight:500;letter-spacing:-.01em;padding:0 22px}
+
+/* caption of the current project */
+.wd-captions{display:grid}
+.wd-captions .hp-caption{grid-area:1/1;opacity:0;transform:translateY(6px);visibility:hidden;transition:opacity .35s,transform .35s,visibility 0s .35s}
+.wd-captions .hp-caption.is-active{opacity:1;transform:none;visibility:visible;transition:opacity .35s .08s,transform .35s .08s}
+
+@media (max-width:820px){
+  .wd-slide .hp-cover{aspect-ratio:4/3!important}
+  .wd-track{cursor:auto}
+  .wd-dock{position:relative;left:auto;bottom:auto;transform:none;width:max-content;margin:14px auto 0;background:rgba(255,255,255,.9)}
+  .wd-slot{height:38px}
+}
+@media (prefers-reduced-motion:reduce){.wd *{transition:none!important}}
