@@ -21,6 +21,10 @@
 .wd-slot::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#111214;opacity:var(--w,0);transform:scale(calc(.6 + .4*var(--w,0)))}
 .wd-dot{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#111214;opacity:calc(.55*(1 - var(--w,0)))}
 .wd-name{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;opacity:var(--w,0);transform:scale(calc(.85 + .15*var(--w,0)))}
+.wd-tip{position:absolute;left:50%;bottom:calc(100% + 14px);padding:7px 12px;border-radius:999px;background:#111214;color:#f4f5f2;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;box-shadow:0 8px 20px rgba(16,20,24,.18);opacity:0;transform:translate(-50%,4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.wd-slot:not([aria-selected="true"]):hover .wd-tip,.wd-slot:not([aria-selected="true"]):focus-visible .wd-tip{opacity:1;transform:translate(-50%,0)}
+.is-scrubbing .wd-tip{opacity:0!important}
+@media (hover:none){.wd-tip{display:none}}
 .wd-slot:focus-visible{outline:2px solid #9eafff;outline-offset:2px}
 .wd:not(.is-scrubbing):not(.is-scrolling) .wd-slot{transition:width .45s cubic-bezier(.2,.8,.2,1)}
 .wd:not(.is-scrubbing):not(.is-scrolling) .wd-slot::before,

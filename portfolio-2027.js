@@ -79,7 +79,7 @@
   rail.setAttribute("aria-label", isCasePage ? "Case study navigation" : "Portfolio navigation");
 
   const primaryLinks = [
-    ["homepage.html", "Work"],
+    ["work.html", "Work"],
     ["about.html", "About"],
     ["lab.html", "Gallery"],
   ];
@@ -726,7 +726,7 @@
 // Approved compact navigation, September 2026.
 document.addEventListener('DOMContentLoaded',()=>{
 const shapes={
- 'homepage.html':'<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M8 5V3h8v2M3 10h18M10 10v3h4v-3"/>',
+ 'work.html':'<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M8 5V3h8v2M3 10h18M10 10v3h4v-3"/>',
  'about.html':'<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',
  'lab.html':'<path d="M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3M7 15h10"/><path d="M10 18h.01M14 17h.01"/>',
  'resume':'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/>',

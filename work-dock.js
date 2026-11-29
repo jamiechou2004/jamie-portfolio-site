@@ -35,7 +35,7 @@
     b.type = 'button';
     b.className = 'wd-slot';
     b.setAttribute('role', 'tab');
-    b.innerHTML = '<span class="wd-dot"></span><span class="wd-name"></span>';
+    b.innerHTML = '<span class="wd-dot"></span><span class="wd-name"></span><span class="wd-tip" aria-hidden="true"></span>';
     dock.append(b);
     art.classList.add('wd-source');
     return slide;
@@ -55,6 +55,7 @@
     slots.forEach((b, k) => {
       const name = nameOf(articles[k]);
       b.querySelector('.wd-name').textContent = shortName(name);
+      b.querySelector('.wd-tip').textContent = name;
       b.setAttribute('aria-label', name);
     });
     caps.forEach((c, k) => c.classList.toggle('is-active', k === active));
