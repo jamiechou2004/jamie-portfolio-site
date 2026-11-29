@@ -137,3 +137,25 @@
     cards.forEach((c) => { if (c.classList.contains('is-flipped')) setFlipped(c, false); });
   });
 })();
+
+/* How I work: one active row at a time. Pointer hover / keyboard focus on desktop; the row nearest the middle of the screen on touch. */
+(() => {
+  const rows = [...document.querySelectorAll('.how-list li')];
+  if (!rows.length) return;
+  const set = (row) => rows.forEach((r) => r.classList.toggle('is-on', r === row));
+  if (matchMedia('(hover: hover)').matches) {
+    rows.forEach((r) => {
+      r.addEventListener('mouseenter', () => set(r));
+      r.addEventListener('mouseleave', () => r.classList.remove('is-on'));
+    });
+  } else if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) set(e.target); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    rows.forEach((r) => io.observe(r));
+  }
+  rows.forEach((r) => {
+    r.addEventListener('focus', () => set(r));
+    r.addEventListener('blur', () => r.classList.remove('is-on'));
+  });
+})();

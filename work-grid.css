@@ -1,0 +1,20 @@
+/* Work page preview: every product design project, two per row, no hero. */
+.wk-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(20px,2.6vw,36px);row-gap:clamp(40px,5vw,64px);padding:clamp(40px,6vw,72px) 0 120px}
+.wk-grid .hp-heading{grid-column:1/-1;padding-bottom:0}
+.wk-grid .hp-project{margin:0;min-width:0}
+.wk-grid .hp-cover{aspect-ratio:16/10!important;padding:0!important;border-radius:14px;box-shadow:0 1px 2px rgba(16,20,24,.04),0 18px 48px rgba(16,20,24,.08);transition:transform .35s ease,box-shadow .35s ease}
+.wk-grid a.hp-cover:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(16,20,24,.05),0 26px 60px rgba(16,20,24,.13)}
+.wk-grid .hp-cover video,.wk-grid .hp-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.wk-grid .axel-cover-video,.wk-grid .hp-cover.hp-chance video{object-fit:cover}
+.wk-grid .wk-honda{background:#0d0f12}
+.wk-grid .wk-deloitte{background:#f4f4f2}
+.wk-grid .hp-caption{flex-direction:column;gap:12px;padding-top:20px}
+.wk-grid .hp-caption h3{font-size:clamp(22px,2vw,26px);margin:0 0 6px}
+.wk-grid .hp-caption h3 span{font-size:18px;margin-left:8px}
+.wk-grid .hp-caption p{font-size:15px;line-height:1.55;max-width:none}
+.wk-grid .hp-caption ul{margin:0}
+.wk-grid .portfolio-unavailable h3 span{display:none}
+@media (max-width:820px){
+  .wk-grid{grid-template-columns:1fr;row-gap:44px;padding-top:96px}
+  .wk-grid .hp-cover{aspect-ratio:4/3!important}
+}

@@ -182,23 +182,42 @@
 }
 .xp-close:hover { background: rgba(255,255,255,0.12); color: #fff; }
 
-/* ---------- How I work: four words, the line appears on hover/focus ---------- */
+/* ---------- How I work: the guide appears only on the active row, draws a mark, and the same mark lands in the text ---------- */
 .about-editorial .ab-how .ab-section-heading { margin-bottom: 20px; }
 .how-list { list-style: none; margin: 0; padding: 0; display: grid; }
 .how-list li {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: 24px;
-  padding: 18px 0; border-top: 1px solid #e4e5e1; outline: none; cursor: default;
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.15fr) 200px; align-items: center; gap: 24px;
+  padding: 4px 0; outline: none; cursor: default; min-height: 150px;
 }
-.how-list li:last-child { border-bottom: 1px solid #e4e5e1; }
-.how-word { font-size: clamp(26px, 3vw, 40px); font-weight: 600; letter-spacing: -0.035em; color: #b5b8b2; transition: color 0.25s ease; }
+.how-word { line-height: 1.1; font-size: clamp(26px, 3vw, 40px); font-weight: 600; letter-spacing: -0.035em; color: #b5b8b2; transition: color 0.25s ease; }
 .how-line { font-size: 16px; color: #686d66; opacity: 0; transform: translateX(-6px); transition: opacity 0.25s ease, transform 0.25s ease; }
-.how-list li:hover .how-word, .how-list li:focus-visible .how-word { color: #1d1f22; }
-.how-list li:hover .how-line, .how-list li:focus-visible .how-line { opacity: 1; transform: none; }
+.how-list li.is-on .how-word { color: #1d1f22; }
+.how-list li.is-on .how-line { opacity: 1; transform: none; }
 .how-list li:focus-visible { box-shadow: inset 3px 0 0 #9eafff; padding-left: 12px; }
-@media (hover: none) {
-  .how-word { color: #1d1f22; }
-  .how-line { opacity: 1; transform: none; }
-}
+html[data-language="zh"] .how-line { word-spacing: -0.28em; }
+
+.how-art { width: 200px; height: auto; display: block; justify-self: end; overflow: visible;
+  opacity: 0; transform: translateY(10px) scale(.94); transform-origin: 50% 90%;
+  transition: opacity .2s ease, transform .2s ease; }
+.how-list li.is-on .how-art { opacity: 1; transform: none; transition: opacity .3s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
+
+.how-mark { position: relative; display: inline-block; color: #1d1f22; font-weight: 500; white-space: nowrap; }
+.how-mk { position: absolute; pointer-events: none; overflow: visible; }
+.how-mk-flag { width: 19px; height: 23px; right: -10px; top: -21px; }
+.how-mk-scribble { left: -3px; bottom: -9px; width: calc(100% + 6px); height: 11px; }
+.how-mk-circle { left: -8px; top: -7px; width: calc(100% + 18px); height: calc(100% + 14px); }
+.how-mk-spark { width: 22px; height: 22px; right: -16px; top: -17px; }
+
+/* shared mark motion: .d draws its stroke, .p pops, .drop falls into place, .hop bounces the guide */
+.how-list .d { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0s .25s; }
+.how-list li.is-on .d { stroke-dashoffset: 0; transition: stroke-dashoffset var(--t, .55s) cubic-bezier(.55,.1,.3,1) var(--d, 0s); }
+.how-list .p { opacity: 0; transform: scale(.3); transform-box: fill-box; transform-origin: 0% 50%; transition: opacity .15s, transform 0s .25s; }
+.how-list li.is-on .p { opacity: 1; transform: none; transition: opacity .2s var(--d, 0s), transform .45s cubic-bezier(.34,1.7,.64,1) var(--d, 0s); }
+.how-list .drop { opacity: 0; transform: translateY(-26px); transition: opacity .15s, transform 0s .25s; }
+.how-list li.is-on .drop { opacity: 1; transform: none; transition: opacity .15s var(--d), transform .45s cubic-bezier(.34,1.5,.64,1) var(--d); }
+.how-list .hop { transform-box: fill-box; transform-origin: 50% 100%; }
+.how-list li.is-on .hop { animation: how-hop .5s cubic-bezier(.3,0,.3,1) var(--d, 0s) both; }
+@keyframes how-hop { 0%,100% { transform: none; } 40% { transform: translateY(-10px) scaleY(1.03); } 75% { transform: translateY(0) scaleY(.96); } }
 
 /* ---------- Contact: plain underlined links, no arrows ---------- */
 .about-editorial .ab-close .ab-text-link { gap: 0; }
@@ -212,11 +231,16 @@
   }
   .xp-deck::-webkit-scrollbar { display: none; }
   .xp-card { margin-left: 0 !important; --r: 0deg !important; --y: 0px !important; scroll-snap-align: start; }
-  .how-list li { grid-template-columns: 1fr; gap: 6px; }
+  .how-list li { grid-template-columns: minmax(0, 1fr) 120px; gap: 4px 16px; padding: 8px 0; min-height: 0; }
+  .how-list .how-word { grid-column: 1; }
+  .how-list .how-line { grid-column: 1; grid-row: 2; }
+  .how-art { width: 120px; grid-column: 2; grid-row: 1 / span 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xp-card, .xp-inner, .how-line, .how-word, .xp-hint { transition: none; }
+  .xp-card, .xp-inner, .how-line, .how-word, .xp-hint, .how-art { transition: none; }
+  .how-list .d, .how-list .p, .how-list .drop, .how-list li.is-on .d, .how-list li.is-on .p, .how-list li.is-on .drop { transition: none; }
+  .how-list li.is-on .hop { animation: none; }
 }
 
 /* The badges use a serif for names; the site-wide rounded face is set with !important, so match its weight. */
