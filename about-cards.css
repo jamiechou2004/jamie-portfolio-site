@@ -186,11 +186,12 @@
 .about-editorial .ab-how .ab-section-heading { margin-bottom: 20px; }
 .how-list { list-style: none; margin: 0; padding: 0; display: grid; }
 .how-list li {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: 24px;
-  padding: 18px 0; border-top: 1px solid #e4e5e1; outline: none; cursor: default;
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 200px; align-items: center; gap: 24px;
+  padding: 4px 0; outline: none; cursor: default;
 }
-.how-list li:last-child { border-bottom: 1px solid #e4e5e1; }
-.how-word { font-size: clamp(26px, 3vw, 40px); font-weight: 600; letter-spacing: -0.035em; color: #b5b8b2; transition: color 0.25s ease; }
+.how-art { width: 200px; height: auto; display: block; justify-self: end; transform-origin: 50% 90%; transition: transform 0.45s cubic-bezier(.34,1.56,.64,1); }
+.how-list li:hover .how-art, .how-list li:focus-visible .how-art { transform: translateY(-6px) rotate(-2deg); }
+.how-word { line-height: 1.1; font-size: clamp(26px, 3vw, 40px); font-weight: 600; letter-spacing: -0.035em; color: #b5b8b2; transition: color 0.25s ease; }
 .how-line { font-size: 16px; color: #686d66; opacity: 0; transform: translateX(-6px); transition: opacity 0.25s ease, transform 0.25s ease; }
 .how-list li:hover .how-word, .how-list li:focus-visible .how-word { color: #1d1f22; }
 .how-list li:hover .how-line, .how-list li:focus-visible .how-line { opacity: 1; transform: none; }
@@ -212,11 +213,14 @@
   }
   .xp-deck::-webkit-scrollbar { display: none; }
   .xp-card { margin-left: 0 !important; --r: 0deg !important; --y: 0px !important; scroll-snap-align: start; }
-  .how-list li { grid-template-columns: 1fr; gap: 6px; }
+  .how-list li { grid-template-columns: minmax(0, 1fr) 120px; gap: 4px 16px; padding: 8px 0; }
+  .how-list .how-word { grid-column: 1; }
+  .how-list .how-line { grid-column: 1; grid-row: 2; }
+  .how-art { width: 120px; grid-column: 2; grid-row: 1 / span 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xp-card, .xp-inner, .how-line, .how-word, .xp-hint { transition: none; }
+  .xp-card, .xp-inner, .how-line, .how-word, .xp-hint, .how-art { transition: none; }
 }
 
 /* The badges use a serif for names; the site-wide rounded face is set with !important, so match its weight. */
