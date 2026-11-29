@@ -13,8 +13,11 @@
     <link rel="stylesheet" href="/i18n.css?v=20261019-globe">
     <link rel="stylesheet" href="tiktok.css?v=20261109-val2">
     <link rel="stylesheet" href="tiktok-proto.css?v=20261105-1">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,400..800&display=swap">
+    <link rel="stylesheet" href="tiktok-v2.css?v=20261129-1">
   </head>
-  <body class="portfolio-redesign" data-page-view="tiktok">
+  <body class="case-study-page tiktok-case" data-page-view="tiktok" data-custom-case-hero>
     <div class="cursor-light" aria-hidden="true"></div>
 
     <header class="site-header">
@@ -72,33 +75,34 @@
 
     <main class="tt-page" id="main-content">
 
-      <!-- Cover -->
-      <header class="tk-cover">
-        <div class="tk-wrap">
-          <div class="tk-cover-top"><a class="tk-back" href="homepage.html">Work</a><span>2026 Product Design Challenge</span></div>
-          <p class="tk-pills"><span>TikTok × Local Services</span><span>Design Test · Task 2</span><span>Dining</span></p>
-          <h1>The Video Makes You <em>Hungry</em>.<br>The Page Helps You <em>Decide</em>.</h1>
-          <dl class="tk-cover-meta">
-            <div><dt>Problem → Value</dt><dd>People get hungry on TikTok but leave it to decide, because the place page can’t show what to order, what it costs, or whether the recommendations are real, <b>so answering that over the video keeps the decision, the time spent and the trust inside TikTok.</b></dd></div>
-            <div><dt>Prototype</dt><dd><a href="https://jamiechou2004.github.io/tiktok-test-demo" target="_blank" rel="noopener">jamiechou2004.github.io/tiktok-test-demo</a></dd></div>
-          </dl>
-          <div class="tt-actions">
-            <a class="tt-btn tt-btn-red" href="https://jamiechou2004.github.io/tiktok-test-demo" target="_blank" rel="noopener">Try the prototype</a>
-            <a class="tt-btn tt-btn-ghost" href="https://www.figma.com/design/fK9g5YdtVEbv2SlOFunPKf/Tiktok-design-test?node-id=387-1802" target="_blank" rel="noopener">View full boards in Figma</a>
-          </div>
+      <!-- Hero: same layout as Chance AI / Axel -->
+      <section class="tk2-hero" id="overview" aria-labelledby="case-title">
+        <div class="tk2-top">
+          <span class="tk2-brand"><img src="assets/tiktok-test/web/tt-icon.png" alt="" width="28" height="28">TikTok</span>
+          <span>LOCAL SERVICES / DINING</span>
         </div>
-      </header>
+        <div class="tk2-intro">
+          <div>
+            <h1 id="case-title">The video makes you hungry.<br>The page helps you decide.</h1>
+            <div class="tk2-actions">
+              <a class="tt-btn tt-btn-red" href="https://jamiechou2004.github.io/tiktok-test-demo" target="_blank" rel="noopener">Try the prototype</a>
+              <a class="tt-btn tt-btn-ghost" href="https://www.figma.com/design/fK9g5YdtVEbv2SlOFunPKf/Tiktok-design-test?node-id=387-1802" target="_blank" rel="noopener">View full boards in Figma</a>
+            </div>
+          </div>
+          <div class="tk2-meta"><strong class="tk2-status">2026 Product Design Challenge</strong><strong>Product Designer</strong>Design Test · Task 2<br>TikTok × Local Services</div>
+        </div>
+        <figure class="tk2-stage">
+          <video src="assets/tiktok-test/cover/tiktok-cover.mp4" poster="assets/tiktok-test/cover/poster.jpg" autoplay muted loop playsinline aria-label="A TikTok food video: tapping the place tag opens the redesigned place page over the playing video."></video>
+        </figure>
+      </section>
 
-      <nav class="tk-tabs" aria-label="Case study parts">
-        <a href="#problem">Part 1 · Problem research</a>
-        <a href="#solution">Part 2 · Solution</a>
-        <a href="#validation">Part 3 · Validation</a>
+      <nav class="case-chapter-nav" aria-label="Case study chapters">
+        <a href="#overview">01 Overview</a><a href="#market">02 Market insight</a><a href="#business">03 Business side</a><a href="#users">04 User side</a><a href="#voices">05 Voice of users</a><a href="#objective">06 Design objective</a><a href="#solution">07 Design strategy</a><a href="#entry">08 Entry point</a><a href="#dishes">09 Dish information</a><a href="#getting-there">10 Getting there</a><a href="#trust">11 Trusted recs</a><a href="#flow">12 Scenarios &amp; flow</a><a href="#validation">13 Validation</a><a href="#next">14 What’s next</a>
       </nav>
 
       <!-- ============ PART 1 ============ -->
-      <div id="problem" class="tk-part-anchor"></div>
 
-      <section class="tk-sec">
+      <section id="market" class="tk-sec">
         <div class="tk-wrap">
           <header class="tk-head"><small>00 · Market insight</small><h2>TikTok wins discovery. The decision still happens somewhere else.</h2></header>
           <div class="tk-g4 tk-stats">
@@ -131,7 +135,7 @@
         </div>
       </section>
 
-      <section class="tk-sec">
+      <section id="business" class="tk-sec">
         <div class="tk-wrap">
           <header class="tk-head"><small>01 · Business side</small><h2>Where TikTok Local Services sits today</h2><p>Local Services lives inside the main app, same account, same feed. Every flow starts from scrolling a video.</p></header>
           <div class="tk-biz">
@@ -195,7 +199,7 @@
         </div>
       </section>
 
-      <section class="tk-sec is-grey">
+      <section id="users" class="tk-sec is-grey">
         <div class="tk-wrap">
           <header class="tk-head"><small>02 · User side</small><h2>Users arrive with a very specific expectation</h2><p>That dish, that atmosphere, from that video. The place page does not know what they came for.</p></header>
           <div class="tk-journey">
@@ -245,7 +249,7 @@
         </div>
       </section>
 
-      <section class="tk-sec">
+      <section id="voices" class="tk-sec">
         <div class="tk-wrap">
           <header class="tk-head"><small>03 · Voice of users</small><h2>What they told us</h2><p>Four Atlanta diners who find restaurants on TikTok. Before and after the prototype.</p></header>
           <blockquote class="tk-card is-dark tk-bigquote">
@@ -264,7 +268,7 @@
         </div>
       </section>
 
-      <section class="tk-sec is-grey">
+      <section id="objective" class="tk-sec is-grey">
         <div class="tk-wrap">
           <header class="tk-head"><small>04 · Problem summary</small><h2>Three words</h2></header>
           <div class="tk-g3 tk-three">
@@ -302,8 +306,7 @@
       </section>
 
       <!-- ============ PART 2 ============ -->
-      <div id="solution" class="tk-part-anchor"></div>
-      <section class="tk-sec tk-part-intro">
+      <section id="solution" class="tk-sec tk-part-intro">
         <div class="tk-wrap">
           <p class="tk-part-no">Part 2 · Solution</p>
           <h2 class="tk-part-title">Trust the recs. Know what to order. Know how to get there.</h2>
@@ -337,7 +340,7 @@
         </div>
       </section>
 
-      <section class="tk-sec">
+      <section id="entry" class="tk-sec">
         <div class="tk-wrap">
           <header class="tk-head"><small>02 · Entry point</small><h2>Tap the tag, the sheet comes up, the video keeps playing</h2></header>
           <div class="tk-card is-grey tk-proto" data-proto="entry">
@@ -373,7 +376,7 @@
         </div>
       </section>
 
-      <section class="tk-sec is-grey">
+      <section id="dishes" class="tk-sec is-grey">
         <div class="tk-wrap">
           <header class="tk-head"><small>03 · System 1 · Dish information</small><h2>Enough detail to decide</h2><p>Three screens. Each one answers a question the place page could not.</p></header>
           <div class="tk-card is-raised tk-proto" data-proto="dishes">
@@ -408,7 +411,7 @@
         </div>
       </section>
 
-      <section class="tk-sec">
+      <section id="getting-there" class="tk-sec">
         <div class="tk-wrap">
           <header class="tk-head"><small>04 · System 2 · Getting there</small><h2>Find the place, go anytime</h2><p>Leaving is the last step, not the first. Two parts: a guide to the door, and the exit on every screen.</p></header>
           <div class="tk-g2 tk-sys2">
@@ -442,7 +445,7 @@
         </div>
       </section>
 
-      <section class="tk-sec is-grey">
+      <section id="trust" class="tk-sec is-grey">
         <div class="tk-wrap">
           <header class="tk-head"><small>05 · System 3 · Trusted recommendations</small><h2>Only diners who have been there can recommend</h2><p>The recs count is what people decide by, so it has to be real. A like is the cheapest way to collect it, and a check-in makes sure it comes from a visit.</p></header>
 
@@ -513,7 +516,7 @@
         </div>
       </section>
 
-      <section class="tk-sec">
+      <section id="flow" class="tk-sec">
         <div class="tk-wrap">
           <header class="tk-head"><small>06 · Scenarios</small><h2>Every state the user can land in, and what triggers it</h2></header>
           <div class="tk-g4 tk-scen">
@@ -589,8 +592,7 @@
       </section>
 
       <!-- ============ PART 3 ============ -->
-      <div id="validation" class="tk-part-anchor"></div>
-      <section class="tk-sec tk-part-intro">
+      <section id="validation" class="tk-sec tk-part-intro">
         <div class="tk-wrap">
           <p class="tk-part-no">Part 3 · Validation</p>
           <h2 class="tk-part-title">The whole decision now happens in TikTok.</h2>
@@ -691,7 +693,7 @@
         </div>
       </section>
 
-      <section class="tk-sec is-grey">
+      <section id="next" class="tk-sec is-grey">
         <div class="tk-wrap">
           <header class="tk-head"><small>04 · Measure and what’s next</small><h2>How we’d know it works after launch, and where it goes next</h2></header>
           <div class="tk-g3 tk-measure">
@@ -729,7 +731,7 @@
     <script src="tiktok-proto.js?v=20261105-1"></script>
     <script src="portfolio-2027.js?v=20261128-order"></script>
     <script src="/i18n-zh.js?v=20261128-order"></script>
-    <script src="tiktok-zh.js?v=20261105-tp1"></script>
+    <script src="tiktok-zh.js?v=20261129-v2"></script>
     <script src="/i18n.js?v=20261019-globe"></script>
   </body>
 </html>
