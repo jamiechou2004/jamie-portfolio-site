@@ -748,6 +748,7 @@ for(const link of document.querySelectorAll('a[href]')){
   const label=document.createElement('span');
   for(const attr of link.attributes)if(!['href','target','download','tabindex','role'].includes(attr.name))label.setAttribute(attr.name,attr.value);
   label.innerHTML=link.innerHTML;label.setAttribute('aria-disabled','true');label.classList.add('portfolio-unavailable');label.removeAttribute('title');label.dataset.workInProgress='';label.setAttribute('aria-label',(new URL(link.href,location.href).pathname.endsWith('/honda.html')?'HondaConnect':'Deloitte x SCADpro')+' — Still working on it');link.replaceWith(label);
+  const railLabel=label.querySelector('.portfolio-rail__label');if(railLabel&&!railLabel.querySelector('.np-wip'))railLabel.insertAdjacentHTML('beforeend','<svg class="np-wip" width="20" height="20" style="display:inline-block;margin-left:6px;vertical-align:-3px;flex:none" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="13" y="32" width="5" height="5" rx="1.6" fill="#262728"/><rect x="22" y="32" width="5" height="5" rx="1.6" fill="#262728"/><rect x="7" y="11" width="26" height="24" rx="7" fill="#2a2b2c"/><rect x="14" y="21" width="2.6" height="5" rx="1.3" fill="#fff"/><rect x="23.4" y="21" width="2.6" height="5" rx="1.3" fill="#fff"/><path d="M9 14C9 3 31 3 31 14Z" fill="#ee9a5d"/><rect x="5" y="12.5" width="30" height="4" rx="2" fill="#e3874a"/></svg>');
  }
 }
 });

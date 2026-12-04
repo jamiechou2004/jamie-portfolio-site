@@ -1,0 +1,15 @@
+/* Unfinished case studies: hand-drawn "still building" covers with the guide in a hard hat. */
+.wk-grid .hp-cover:is(.wk-honda,.wk-deloitte){position:relative;display:block;background:#fff!important;overflow:hidden}
+.wip-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wip-pill{position:absolute;left:clamp(14px,2.2vw,24px);top:clamp(14px,2.2vw,24px);display:inline-flex;align-items:center;gap:7px;padding:8px 14px 8px 11px;border-radius:999px;background:#111;color:#fff;font:600 13px/1 var(--ds-font,inherit);letter-spacing:-.01em}
+.wip-pill svg{width:16px;height:16px}
+.wip-bob{animation:wipBob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.wip-tool{animation:wipTool 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}
+.wip-dots circle{animation:wipDot 1.4s ease-in-out infinite}
+.wip-dots circle:nth-child(2){animation-delay:.2s}.wip-dots circle:nth-child(3){animation-delay:.4s}
+.wip-roller{animation:wipRoll 2.4s ease-in-out infinite;transform-box:view-box;transform-origin:306px 258px}
+@keyframes wipBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes wipTool{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+@keyframes wipDot{0%,100%{opacity:.18}40%{opacity:1}}
+@keyframes wipRoll{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+@media (prefers-reduced-motion:reduce){.wip-bob,.wip-tool,.wip-dots circle,.wip-roller{animation:none}}

@@ -807,6 +807,7 @@ window.JAMIE_ZH = {
   "Email Jamie": "给 Jamie 发邮件",
   "Deloitte x SCADpro — Still working on it": "Deloitte x SCADpro — 整理中",
   "Still working on it": "整理中",
+  "Still building": "施工中",
   "TikTok Design Test": "TikTok 设计测试",
   "HondaConnect — Still working on it": "HondaConnect — 整理中",
   "View image": "查看图片",
