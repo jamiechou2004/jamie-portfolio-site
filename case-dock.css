@@ -107,3 +107,82 @@ body[data-case-dock] .ax-story-nav a[aria-current=step],body[data-case-dock] .ax
 body[data-case-mono] main .case-on-dark,body[data-case-mono] main .case-on-dark :not(svg *){color:#fff!important}
 body[data-case-mono] main .case-on-dark :is(p,small,span,li){color:rgba(255,255,255,.72)!important}
 body[data-case-mono] main .case-on-dark :is(strong,b,h1,h2,h3,h4){color:#fff!important}
+
+/* ---- Axel · What I learned: no boxes, no rules, no arrows. Icon, title, one line. ---- */
+body[data-case-dock] #reflection .lx{display:grid;gap:72px!important;border:0!important}
+body[data-case-dock] #reflection .lx-row{display:block!important;border:0!important;padding:0!important}
+body[data-case-dock] #reflection .lx-label{margin:0 0 28px!important;font-size:13px!important;letter-spacing:0!important;text-transform:none!important;font-weight:600!important;color:#111!important}
+body[data-case-dock] #reflection .lx-flow{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:40px!important;margin:0!important;padding:0!important;list-style:none}
+body[data-case-dock] #reflection .lx-arrow{display:none!important}
+body[data-case-dock] #reflection .lx-pill{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:18px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important}
+body[data-case-dock] #reflection .lx-pill .lx-n{display:none!important}
+body[data-case-dock] #reflection .lx-i{order:-1;width:52px!important;height:52px!important;padding:14px;box-sizing:border-box;border-radius:50%;background:#f5f5f7;fill:none;stroke:#111!important;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:0!important;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .2s}
+body[data-case-dock] #reflection .lx-pill:hover .lx-i{transform:translateY(-3px) rotate(-6deg);background:#111;stroke:#fff!important}
+body[data-case-dock] #reflection .lx-t{display:grid!important;gap:8px!important}
+body[data-case-dock] #reflection .lx-t b{font-size:21px!important;line-height:1.25!important;letter-spacing:-.02em!important;font-weight:600!important;max-width:16em}
+body[data-case-dock] #reflection .lx-t small{font-size:15px!important;line-height:1.5!important}
+body[data-case-dock] #reflection .lx-next{border:0!important;padding:0!important;margin:0!important}
+body[data-case-dock] #reflection .lx-steps{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:40px!important;margin:0!important;padding:0!important;list-style:none}
+body[data-case-dock] #reflection .lx-steps li{display:grid!important;gap:8px!important;border:0!important;padding:0!important;background:none!important}
+body[data-case-dock] #reflection .lx-steps .lx-n{font-size:56px!important;line-height:1!important;font-weight:600!important;letter-spacing:-.04em!important;color:#d2d2d7!important;margin-bottom:10px}
+body[data-case-dock] #reflection .lx-steps b{font-size:21px!important;letter-spacing:-.02em!important}
+body[data-case-dock] #reflection .lx-steps small{font-size:15px!important}
+body[data-case-dock] .lx-scope-sec{padding-top:72px!important}
+body[data-case-dock] .lx-scope{display:flex!important;align-items:center!important;gap:56px!important;flex-wrap:wrap;border:0!important;padding:0!important;background:none!important}
+body[data-case-dock] .lx-tile{display:grid!important;grid-template-columns:auto 1fr;column-gap:10px;row-gap:4px;align-items:center;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;flex:none}
+body[data-case-dock] .lx-tile .lx-dot{grid-row:1;width:8px!important;height:8px!important;margin:0!important}
+body[data-case-dock] .lx-tile small{grid-row:1;grid-column:2;font-size:13px!important}
+body[data-case-dock] .lx-tile b{grid-column:1/-1;font-size:21px!important;letter-spacing:-.02em}
+body[data-case-dock] .lx-tile>span:last-child{grid-column:1/-1;font-size:14px!important;color:#6e6e73!important}
+body[data-case-dock] .lx-cta{margin-left:auto!important;border-radius:999px!important}
+@media(max-width:750px){
+  body[data-case-dock] #reflection .lx{gap:56px!important}
+  body[data-case-dock] #reflection :is(.lx-flow,.lx-steps){grid-template-columns:1fr!important;gap:32px!important}
+  body[data-case-dock] #reflection .lx-steps .lx-n{font-size:40px!important}
+  body[data-case-dock] .lx-scope{gap:28px!important}
+  body[data-case-dock] .lx-cta{margin-left:0!important}
+}
+body[data-case-dock] .lx-tile{grid-template-columns:8px auto!important;align-items:center}
+body[data-case-dock] .lx-tile .lx-dot{grid-column:1;grid-row:1}
+
+/* ---- Axel · Handling exceptions: steps as a calm inline segmented pill (not sticky),
+   screens shown whole on white, no grey stages or decision boxes ---- */
+body[data-case-dock] .ax-story-nav{position:static!important;display:flex!important;width:max-content;max-width:100%;margin:8px auto 24px!important;gap:2px!important;padding:5px!important;border-radius:999px!important;background:#f5f5f7!important;box-shadow:none!important;border:0!important;overflow-x:auto}
+body[data-case-dock] .ax-story-nav a{height:40px;padding:0 16px 0 6px!important;gap:10px!important;font-size:14px!important;font-weight:550;color:#111!important;white-space:nowrap}
+body[data-case-dock] .ax-story-nav a span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(17,17,17,.06);font-size:12px!important;font-weight:600;color:#111!important}
+body[data-case-dock] .ax-story-nav a:hover{background:rgba(17,17,17,.05)!important}
+body[data-case-dock] .ax-story-nav a[aria-current=step] span{background:rgba(255,255,255,.16)!important;color:#fff!important}
+
+body[data-case-dock] #exceptions .ax-scene{grid-template-columns:1fr!important;gap:36px!important;padding:96px 0 0!important}
+body[data-case-dock] #exceptions .ax-scene-copy{position:static!important;padding:0!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 64px;align-items:end}
+body[data-case-dock] #exceptions .ax-scene-copy>.ax-kicker{grid-column:1/-1}
+body[data-case-dock] #exceptions .ax-scene-copy>h3{grid-column:1;font-size:clamp(32px,3.4vw,46px)!important}
+body[data-case-dock] #exceptions .ax-scene-copy>:not(.ax-kicker):not(h3){grid-column:2;max-width:none!important;margin-top:0!important}
+body[data-case-dock] #exceptions .ax-story-insight{background:none!important;padding:0!important;margin-top:16px!important;border:0!important;border-radius:0!important}
+body[data-case-dock] #exceptions .ax-story-insight>span{display:none!important}
+body[data-case-dock] #exceptions .ax-story-insight strong{font-size:17px!important}
+body[data-case-dock] #exceptions .ax-scene-visual{background:none!important;padding:0!important;border-radius:0!important}
+body[data-case-dock] #exceptions .ax-image{aspect-ratio:auto!important;border-radius:18px!important;box-shadow:0 0 0 1px rgba(17,17,17,.06),0 24px 60px -28px rgba(17,17,17,.28)!important;background:#fff}
+body[data-case-dock] #exceptions .ax-image img{width:100%!important;max-width:100%!important;transform:none!important}
+body[data-case-dock] #exceptions .ax-story-handoff{width:100%!important}
+body[data-case-dock] #exceptions .ax-clarify-composition{grid-template-columns:1.6fr 1fr!important;padding:0!important;gap:32px!important;align-items:start}
+body[data-case-dock] #exceptions .ax-context-overview{padding-top:0!important}
+body[data-case-dock] #exceptions .ax-context-detail{max-width:none!important}
+body[data-case-dock] #exceptions .ax-story-figure figcaption{display:none}
+body[data-case-dock] #exceptions .ax-outcome-map>div{background:none!important;padding:0!important}
+body[data-case-dock] #exceptions .ax-story-ending{background:none!important;border:0!important;padding:0!important}
+@media(max-width:750px){
+  body[data-case-dock] .ax-story-nav{width:100%;justify-content:flex-start}
+  body[data-case-dock] .ax-story-nav a{padding:0 12px 0 6px!important;font-size:13px!important}
+  body[data-case-dock] #exceptions .ax-scene{padding-top:64px!important;gap:24px!important}
+  body[data-case-dock] #exceptions .ax-scene-copy{grid-template-columns:1fr}
+  body[data-case-dock] #exceptions .ax-scene-copy>:not(.ax-kicker):not(h3){grid-column:1}
+  body[data-case-dock] #exceptions .ax-clarify-composition{grid-template-columns:1fr!important}
+}
+/* Guided setup state study: same calm segmented pill, no grey stage */
+body[data-case-dock] .ax-state-study{background:none!important;padding:0!important}
+body[data-case-dock] .ax-state-controls{display:flex!important;width:max-content;max-width:100%;margin:0 auto 32px!important;gap:2px!important;padding:5px!important;border-radius:999px;background:#f5f5f7;overflow-x:auto}
+body[data-case-dock] .ax-state-controls button{height:40px;padding:0 18px!important;border-radius:999px!important;font-size:14px!important;font-weight:550;color:#111!important;white-space:nowrap}
+body[data-case-dock] .ax-state-controls button[aria-pressed=true]{background:#111!important;color:#fff!important}
+body[data-case-dock] .ax-state-controls button[aria-pressed=true] *{color:#fff!important}
+@media(max-width:750px){body[data-case-dock] .ax-state-controls{display:grid!important;grid-template-columns:repeat(4,1fr);width:100%}body[data-case-dock] .ax-state-controls button{padding:0 4px!important;font-size:12px!important}}
