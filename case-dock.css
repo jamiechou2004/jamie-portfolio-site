@@ -18,33 +18,37 @@ body[data-case-dock] .ax-page{width:min(1120px,calc(100% - 96px));margin-inline:
 .case-back svg{width:20px;height:20px}
 body[data-case-dock] .language-switch{top:18px!important;right:20px!important;left:auto!important;bottom:auto!important;border:0;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 0 0 .5px rgba(20,22,26,.10),0 10px 30px -8px rgba(20,22,26,.22)}
 
-/* Bottom dock */
-.case-dock{position:fixed;left:50%;bottom:22px;z-index:130;display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;transform:translateX(-50%);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+/* Bottom dock: one glass container. Closed = a pill with prev / current / next.
+   Open = the same container grows upward into the section menu; every item is the same pill shape,
+   the current one is the same black pill as the button below it. */
+.case-dock{position:fixed;left:50%;bottom:22px;z-index:130;width:316px;max-width:calc(100vw - 24px);padding:5px;border-radius:28px;transform:translateX(-50%);display:flex;flex-direction:column;transition:width .42s cubic-bezier(.2,.9,.25,1),transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.case-dock.is-open{width:500px}
 .case-dock.is-hidden{transform:translate(-50%,140%);opacity:0;pointer-events:none}
-.case-dock button{font:inherit;border:0;background:none;color:#111;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.case-dock__step{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;transition:background .15s,opacity .15s}
-.case-dock__step:hover{background:rgba(20,22,26,.07)}
+.case-dock button,.case-dock a{font:inherit;border:0;background:none;color:#111;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.case-dock__menu{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.2,.9,.25,1)}
+.case-dock.is-open .case-dock__menu{grid-template-rows:1fr}
+.case-dock__menu>div{overflow:hidden;min-height:0}
+.case-dock__menu ol{list-style:none;margin:0;padding:4px 0 6px;display:grid;grid-template-columns:1fr 1fr;gap:2px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .3s}
+.case-dock.is-open .case-dock__menu ol{opacity:1;transform:none;transition-delay:.12s,.08s}
+.case-dock__row{display:flex;align-items:center;gap:2px}
+.case-dock__step{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;transition:background .15s,opacity .15s}
+.case-dock__step:hover{background:rgba(17,17,17,.06)}
 .case-dock__step:disabled{opacity:.25;cursor:default;background:none}
 .case-dock__step svg{width:18px;height:18px}
-.case-dock__current{position:relative;display:flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 6px;border-radius:999px;background:#111!important;color:#fff!important;min-width:210px;overflow:hidden}
-.case-dock__num{display:grid;place-items:center;min-width:28px;height:28px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12px;font-variant-numeric:tabular-nums;font-weight:600}
-.case-dock__label{flex:1;text-align:left;font-size:14px;font-weight:550;letter-spacing:-.01em;white-space:nowrap}
-.case-dock__chev{width:14px;height:14px;opacity:.7;transition:transform .25s}
+/* shared pill: menu items and the current button */
+.case-pill{position:relative;display:flex;align-items:center;gap:10px;height:40px;padding:0 14px 0 6px;border-radius:999px;color:#111;overflow:hidden;transition:background .15s,color .15s}
+.case-pill__num{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:rgba(17,17,17,.06);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.case-pill__label{flex:1;min-width:0;text-align:left;font-size:14px;font-weight:550;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.case-pill:hover{background:rgba(17,17,17,.06)}
+.case-pill.is-current,.case-dock__current{background:#111!important;color:#fff!important}
+.case-pill.is-current .case-pill__num,.case-dock__current .case-pill__num{background:rgba(255,255,255,.16)}
+.case-dock__current{flex:1}
+.case-dock__chev{width:14px;height:14px;flex:none;opacity:.7;transition:transform .3s}
 .case-dock.is-open .case-dock__chev{transform:rotate(180deg)}
-.case-dock__bar{position:absolute;left:0;bottom:0;height:2px;width:var(--case-progress,0%);background:rgba(255,255,255,.55);transition:width .2s linear}
-.case-dock__label.is-swap{animation:case-dock-swap .32s cubic-bezier(.2,.8,.2,1)}
+.case-dock__bar{position:absolute;left:0;bottom:0;height:2px;width:var(--case-progress,0%);background:rgba(255,255,255,.5);transition:width .2s linear}
+.case-pill__label.is-swap{animation:case-dock-swap .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes case-dock-swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-/* Section sheet that opens above the dock */
-.case-sheet{position:fixed;left:50%;bottom:84px;z-index:129;width:min(520px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;padding:8px;border-radius:26px;transform:translate(-50%,12px) scale(.98);transform-origin:50% 100%;opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
-.case-sheet.is-open{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
-.case-sheet ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.case-sheet a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;color:#111;text-decoration:none;font-size:14px;line-height:1.25;transition:background .15s}
-.case-sheet a:hover{background:rgba(20,22,26,.06)}
-.case-sheet a span{min-width:22px;font-size:11px;font-variant-numeric:tabular-nums;color:rgba(20,22,26,.45)}
-.case-sheet a.is-current{background:#111;color:#fff}
-.case-sheet a.is-current span{color:rgba(255,255,255,.6)}
-.case-dock :focus-visible,.case-sheet :focus-visible,.case-back:focus-visible{outline:2px solid #111;outline-offset:3px}
+.case-dock :focus-visible,.case-back:focus-visible{outline:2px solid #111;outline-offset:2px}
 
 /* Softer, rounder media (Axel) */
 body[data-case-dock] .ax-image,
@@ -58,14 +62,39 @@ body[data-case-dock] .ax-hero-stage .ax-image{border-radius:16px}
   body[data-case-dock] .ax-page{width:calc(100% - 32px)}
   .case-back{top:12px;left:12px;width:40px;height:40px}
   body[data-case-dock] .language-switch{top:12px!important;right:12px!important}
-  .case-dock{bottom:14px}
-  .case-dock__current{min-width:0;max-width:calc(100vw - 130px)}
-  .case-dock__label{overflow:hidden;text-overflow:ellipsis}
-  .case-sheet{bottom:72px}
-  .case-sheet ol{grid-template-columns:1fr}
+  .case-dock{bottom:14px;width:min(316px,calc(100vw - 24px))}
+  .case-dock.is-open{width:calc(100vw - 24px)}
+  .case-dock__menu ol{grid-template-columns:1fr;max-height:60vh;overflow:auto}
   body[data-case-dock] .ax-image,body[data-case-dock] #testing img,body[data-case-dock] #update img{border-radius:14px}
   body[data-case-dock] :is(.ax-hero-stage,.ax-map,.ax-summary-excerpt,.ax-turning,.ax-state-study,.ax-task>.ax-figure,.ax-recovery-pair,.ax-scene-visual){border-radius:20px}
 }
-@media(prefers-reduced-motion:reduce){.case-dock,.case-sheet,.case-dock__label{transition:none!important;animation:none!important}}
-@media print{.case-dock,.case-sheet,.case-back{display:none}}
+@media(prefers-reduced-motion:reduce){.case-dock,.case-dock *{transition:none!important;animation:none!important}}
+@media print{.case-dock,.case-back{display:none}}
 body[data-case-dock] .scroll-progress{display:none}
+
+/* ---- Monochrome type: black for titles and numbers, neutral grey for body. Product UI mocks (.v1x, .v1) keep their own colors. ---- */
+body[data-case-dock] .ax-page{--ds-accent:#111;--ds-text:#111;--ds-secondary:#6e6e73;--ds-muted:#8e8e93;--ds-focus:#111;--ax-panel:#f5f5f7;--ax-blue:#f5f5f7;--ax-card:#fff;--ds-line:#e8e8ed}
+body[data-case-dock] .ax-page :is(*):not(svg *):not(:where(.v1x,.v1x *,.v1,.v1 *)){color:#111!important}
+body[data-case-dock] .ax-page :is(p,li,small,figcaption,dd,cite,s,.ax-note,p span,li span,small span,cite span,[class*=label],[class*=kicker],[class*=note],span.n,.lx-n,.ax-image-hint ~ *):not(:where(.v1x,.v1x *,.v1,.v1 *)){color:#6e6e73!important}
+body[data-case-dock] .ax-page :is(h1,h2,h3,h4,strong,b,dt,blockquote p,.ax-lede):not(:where(.v1x,.v1x *,.v1,.v1 *)){color:#111!important}
+body[data-case-dock] .ax-page svg:not(:where(.v1x svg,.v1 svg)){color:#111}
+body[data-case-dock] .ax-page svg:not(:where(.v1x svg,.v1 svg)) [stroke]:not([stroke=none]):not([stroke="#fff"]):not([stroke=white]){stroke:currentColor}
+body[data-case-dock] .ax-page mark{background:none!important;color:inherit!important;box-shadow:none!important;text-decoration:none!important}
+
+/* ---- Hero: no rule under the title, delivered work without the tinted card ---- */
+body[data-case-dock] .ax-top{border-bottom:0!important;padding-bottom:0}
+body[data-case-dock] .delivery-feature{background:none!important;border:0!important;border-radius:0!important;padding:8px 0!important;box-shadow:none!important}
+
+/* ---- Monochrome diagrams and surfaces (outside the product UI mocks) ---- */
+body[data-case-dock] :is(.v3-bars,.v3-mix,.v3-journey,.v3-map,.v3-ia,.v3-ia-cols,.v3-path,.v3-mood,.v3-mini,.v3-calls,.v3-people){filter:grayscale(1)}
+body[data-case-dock] :is(.ax-hero-stage,.ax-scene-visual){background:#f5f5f7!important}
+body[data-case-dock] :is(.gx-col.is-user,.v3-pane.is-blue,.opp,.v3-step.in,.v3-shot,.v1x-stage,.im-col,.lx-pill,figure.is-new,.ax-story-nav a,.ax-concept-accent,.ax-manager){background:#f5f5f7!important}
+body[data-case-dock] .ax-page figure:has(>.v1){background:#f5f5f7!important}
+body[data-case-dock] :is(.v3-step.out,.im-col.is-proj,.v3-pane){border-color:#e8e8ed!important}
+body[data-case-dock] :is(.v3-ia-root,.as-iter.is-new,.lx-cta,.lx-dot.is-done,.v1x-tip){background:#111!important;border-color:#111!important}
+body[data-case-dock] :is(.v1x-tip,.v1x-tip *,.lx-cta,.lx-cta *,.v3-ia-root,.v3-ia-root *,.as-iter.is-new){color:#fff!important}
+body[data-case-dock] .lx-dot{border-color:#c7c7cc!important}
+body[data-case-dock] .impact em,body[data-case-dock] #impact em{background:#f5f5f7!important}
+body[data-case-dock] :is(.tx-cl,.lx-pill) svg *{stroke:#111!important}
+body[data-case-dock] .lx-arrow svg *{stroke:#c7c7cc!important}
+body[data-case-dock] .ax-page blockquote :is(svg,span[aria-hidden]),body[data-case-dock] .ax-page [class*=quote]{color:#c7c7cc}
