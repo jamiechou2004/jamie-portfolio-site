@@ -17,7 +17,9 @@
   const root = document.createElement('div');
   root.className = 'wd';
   root.innerHTML =
-    '<div class="wd-wrap"><div class="wd-stage"><div class="wd-track"></div></div>' +
+    '<div class="wd-wrap"><div class="wd-stage"><div class="wd-track"></div>' +
+    '<button type="button" class="wd-arrow wd-prev" aria-label="Previous project"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M160 208 80 128l80-80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"20\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>' +
+    '<button type="button" class="wd-arrow wd-next" aria-label="Next project"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"m96 48 80 80-80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"20\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div>' +
     '<div class="wd-dock" role="tablist" aria-label="Choose a project"></div>' +
     '<span class="wd-measure" aria-hidden="true"></span></div>' +
     '<div class="wd-captions"></div>';
@@ -91,6 +93,10 @@
     set(n);
     place(n);
   }
+
+  // Previous / next buttons on the stage edges; they wrap around at the ends.
+  root.querySelector('.wd-prev').addEventListener('click', () => go((active - 1 + N) % N));
+  root.querySelector('.wd-next').addEventListener('click', () => go((active + 1) % N));
 
   // Drag along the dock: one project per (dock width / N) of travel.
   let scrub = null;
