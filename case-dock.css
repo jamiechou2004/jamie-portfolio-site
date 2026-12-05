@@ -1,0 +1,71 @@
+/* Case pages, centered reading shell + bottom-center section dock.
+   Opt-in per page with <body data-case-dock>. Replaces the left table-of-contents rail. */
+body[data-case-dock]{--portfolio-rail-width:0px;padding-left:0!important}
+body[data-case-dock] .portfolio-rail,
+body[data-case-dock] .rail-tip,
+body[data-case-dock] .site-header{display:none!important}
+body[data-case-dock] .skip-link{left:12px}
+
+/* Centered column */
+body[data-case-dock] .ax-page{width:min(1120px,calc(100% - 96px));margin-inline:auto;padding-bottom:120px}
+
+/* Glass material shared by floating controls */
+.case-glass{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 0 0 .5px rgba(20,22,26,.10),0 10px 30px -8px rgba(20,22,26,.22),inset 0 1px 0 rgba(255,255,255,.7)}
+
+/* Top corners: back + language */
+.case-back{position:fixed;top:18px;left:20px;z-index:120;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#111;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.case-back:hover{transform:scale(1.06)}
+.case-back svg{width:20px;height:20px}
+body[data-case-dock] .language-switch{top:18px!important;right:20px!important;left:auto!important;bottom:auto!important;border:0;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 0 0 .5px rgba(20,22,26,.10),0 10px 30px -8px rgba(20,22,26,.22)}
+
+/* Bottom dock */
+.case-dock{position:fixed;left:50%;bottom:22px;z-index:130;display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;transform:translateX(-50%);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.case-dock.is-hidden{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+.case-dock button{font:inherit;border:0;background:none;color:#111;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.case-dock__step{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;transition:background .15s,opacity .15s}
+.case-dock__step:hover{background:rgba(20,22,26,.07)}
+.case-dock__step:disabled{opacity:.25;cursor:default;background:none}
+.case-dock__step svg{width:18px;height:18px}
+.case-dock__current{position:relative;display:flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 6px;border-radius:999px;background:#111!important;color:#fff!important;min-width:210px;overflow:hidden}
+.case-dock__num{display:grid;place-items:center;min-width:28px;height:28px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12px;font-variant-numeric:tabular-nums;font-weight:600}
+.case-dock__label{flex:1;text-align:left;font-size:14px;font-weight:550;letter-spacing:-.01em;white-space:nowrap}
+.case-dock__chev{width:14px;height:14px;opacity:.7;transition:transform .25s}
+.case-dock.is-open .case-dock__chev{transform:rotate(180deg)}
+.case-dock__bar{position:absolute;left:0;bottom:0;height:2px;width:var(--case-progress,0%);background:rgba(255,255,255,.55);transition:width .2s linear}
+.case-dock__label.is-swap{animation:case-dock-swap .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes case-dock-swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Section sheet that opens above the dock */
+.case-sheet{position:fixed;left:50%;bottom:84px;z-index:129;width:min(520px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;padding:8px;border-radius:26px;transform:translate(-50%,12px) scale(.98);transform-origin:50% 100%;opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.case-sheet.is-open{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
+.case-sheet ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.case-sheet a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;color:#111;text-decoration:none;font-size:14px;line-height:1.25;transition:background .15s}
+.case-sheet a:hover{background:rgba(20,22,26,.06)}
+.case-sheet a span{min-width:22px;font-size:11px;font-variant-numeric:tabular-nums;color:rgba(20,22,26,.45)}
+.case-sheet a.is-current{background:#111;color:#fff}
+.case-sheet a.is-current span{color:rgba(255,255,255,.6)}
+.case-dock :focus-visible,.case-sheet :focus-visible,.case-back:focus-visible{outline:2px solid #111;outline-offset:3px}
+
+/* Softer, rounder media (Axel) */
+body[data-case-dock] .ax-image,
+body[data-case-dock] .ax-page figure>img,
+body[data-case-dock] #testing img,
+body[data-case-dock] #update img{border-radius:18px}
+body[data-case-dock] :is(.ax-hero-stage,.ax-map,.ax-summary-excerpt,.ax-turning,.ax-state-study,.ax-task>.ax-figure,.ax-recovery-pair,.ax-scene-visual,.ax-reflection-diagram>div){border-radius:28px}
+body[data-case-dock] .ax-hero-stage .ax-image{border-radius:16px}
+
+@media(max-width:750px){
+  body[data-case-dock] .ax-page{width:calc(100% - 32px)}
+  .case-back{top:12px;left:12px;width:40px;height:40px}
+  body[data-case-dock] .language-switch{top:12px!important;right:12px!important}
+  .case-dock{bottom:14px}
+  .case-dock__current{min-width:0;max-width:calc(100vw - 130px)}
+  .case-dock__label{overflow:hidden;text-overflow:ellipsis}
+  .case-sheet{bottom:72px}
+  .case-sheet ol{grid-template-columns:1fr}
+  body[data-case-dock] .ax-image,body[data-case-dock] #testing img,body[data-case-dock] #update img{border-radius:14px}
+  body[data-case-dock] :is(.ax-hero-stage,.ax-map,.ax-summary-excerpt,.ax-turning,.ax-state-study,.ax-task>.ax-figure,.ax-recovery-pair,.ax-scene-visual){border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){.case-dock,.case-sheet,.case-dock__label{transition:none!important;animation:none!important}}
+@media print{.case-dock,.case-sheet,.case-back{display:none}}
+body[data-case-dock] .scroll-progress{display:none}
