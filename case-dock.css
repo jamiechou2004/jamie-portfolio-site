@@ -7,7 +7,8 @@ body[data-case-dock] .site-header{display:none!important}
 body[data-case-dock] .skip-link{left:12px}
 
 /* Centered column */
-body[data-case-dock] .ax-page{width:min(1120px,calc(100% - 96px));margin-inline:auto;padding-bottom:120px}
+body[data-case-dock] .ax-page{width:min(1120px,calc(100% - 96px));margin-inline:auto}
+body[data-case-dock] main{padding-bottom:120px}
 
 /* Glass material shared by floating controls */
 .case-glass{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 0 0 .5px rgba(20,22,26,.10),0 10px 30px -8px rgba(20,22,26,.22),inset 0 1px 0 rgba(255,255,255,.7)}
@@ -73,13 +74,13 @@ body[data-case-dock] .ax-hero-stage .ax-image{border-radius:16px}
 body[data-case-dock] .scroll-progress{display:none}
 
 /* ---- Monochrome type: black for titles and numbers, neutral grey for body. Product UI mocks (.v1x, .v1) keep their own colors. ---- */
-body[data-case-dock] .ax-page{--ds-accent:#111;--ds-text:#111;--ds-secondary:#6e6e73;--ds-muted:#8e8e93;--ds-focus:#111;--ax-panel:#f5f5f7;--ax-blue:#f5f5f7;--ax-card:#fff;--ds-line:#e8e8ed}
-body[data-case-dock] .ax-page :is(*):not(svg *):not(:where(.v1x,.v1x *,.v1,.v1 *)){color:#111!important}
-body[data-case-dock] .ax-page :is(p,li,small,figcaption,dd,cite,s,.ax-note,p span,li span,small span,cite span,[class*=label],[class*=kicker],[class*=note],span.n,.lx-n,.ax-image-hint ~ *):not(:where(.v1x,.v1x *,.v1,.v1 *)){color:#6e6e73!important}
-body[data-case-dock] .ax-page :is(h1,h2,h3,h4,strong,b,dt,blockquote p,.ax-lede):not(:where(.v1x,.v1x *,.v1,.v1 *)){color:#111!important}
-body[data-case-dock] .ax-page svg:not(:where(.v1x svg,.v1 svg)){color:#111}
-body[data-case-dock] .ax-page svg:not(:where(.v1x svg,.v1 svg)) [stroke]:not([stroke=none]):not([stroke="#fff"]):not([stroke=white]){stroke:currentColor}
-body[data-case-dock] .ax-page mark{background:none!important;color:inherit!important;box-shadow:none!important;text-decoration:none!important}
+body[data-case-mono] main{--ds-accent:#111;--ds-text:#111;--ds-secondary:#6e6e73;--ds-muted:#8e8e93;--ds-focus:#111;--ax-panel:#f5f5f7;--ax-blue:#f5f5f7;--ax-card:#fff;--ds-line:#e8e8ed}
+body[data-case-mono] main :is(*):not(svg *):not(:where(.v1x,.v1x *,.v1,.v1 *,[data-keep-color],[data-keep-color] *,.sw-watch-screen,.sw-watch-screen *,.sw-brand,.sw-brand *)){color:#111!important}
+body[data-case-mono] main :is(p,li,small,figcaption,dd,cite,s,.ax-note,p span,li span,small span,cite span,[class*=label],[class*=kicker],[class*=note],span.n,.lx-n,.ax-image-hint ~ *):not(:where(.v1x,.v1x *,.v1,.v1 *,[data-keep-color],[data-keep-color] *,.sw-watch-screen,.sw-watch-screen *,.sw-brand,.sw-brand *)){color:#6e6e73!important}
+body[data-case-mono] main :is(h1,h2,h3,h4,strong,b,dt,blockquote p,.ax-lede):not(:where(.v1x,.v1x *,.v1,.v1 *,[data-keep-color],[data-keep-color] *,.sw-watch-screen,.sw-watch-screen *,.sw-brand,.sw-brand *)){color:#111!important}
+body[data-case-mono] main svg:not(:where(.v1x svg,.v1 svg,[data-keep-color] svg)){color:#111}
+body[data-case-mono] main svg:not(:where(.v1x svg,.v1 svg,[data-keep-color] svg)) [stroke]:not([stroke=none]):not([stroke="#fff"]):not([stroke=white]){stroke:currentColor}
+body[data-case-mono] main mark{background:none!important;color:inherit!important;box-shadow:none!important;text-decoration:none!important}
 
 /* ---- Hero: no rule under the title, delivered work without the tinted card ---- */
 body[data-case-dock] .ax-top{border-bottom:0!important;padding-bottom:0}
@@ -103,3 +104,6 @@ body[data-case-dock] .ax-story-nav a{border-radius:999px;background:transparent!
 body[data-case-dock] .ax-story-nav a:hover{background:#f5f5f7!important}
 body[data-case-dock] .ax-story-nav a[aria-current=step]{background:#111!important}
 body[data-case-dock] .ax-story-nav a[aria-current=step],body[data-case-dock] .ax-story-nav a[aria-current=step] *{color:#fff!important}
+body[data-case-mono] main .case-on-dark,body[data-case-mono] main .case-on-dark :not(svg *){color:#fff!important}
+body[data-case-mono] main .case-on-dark :is(p,small,span,li){color:rgba(255,255,255,.72)!important}
+body[data-case-mono] main .case-on-dark :is(strong,b,h1,h2,h3,h4){color:#fff!important}

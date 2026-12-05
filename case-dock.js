@@ -6,7 +6,7 @@
   if (!body || !body.hasAttribute("data-case-dock")) return;
   const links = [...document.querySelectorAll(".case-chapter-nav a[href^='#']")];
   const items = links
-    .map((a, i) => ({ id: a.getAttribute("href").slice(1), label: a.textContent.trim(), num: String(i + 1).padStart(2, "0") }))
+    .map((a, i) => ({ id: a.getAttribute("href").slice(1), label: a.textContent.trim().replace(/^\d{1,2}(?!\d)\s*[\/·.:-]?\s*/, ""), num: String(i + 1).padStart(2, "0") }))
     .filter((it) => document.getElementById(it.id));
   if (!items.length) return;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -97,6 +97,29 @@
       current.focus();
     }
   });
+
+
+  // Monochrome pages force dark text; keep text white on anything that sits on a dark fill
+  // (black pills, pressed toggles, dark cards). Re-check after clicks since toggles change state.
+  if (body.hasAttribute("data-case-mono")) {
+    const main = document.querySelector("main");
+    const dark = (c) => {
+      const v = (c.match(/[\d.]+/g) || []).map(Number);
+      if (v.length < 3 || (v.length > 3 && v[3] < 0.5)) return false;
+      return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2] < 110;
+    };
+    const markDark = () => {
+      if (!main) return;
+      main.querySelectorAll(".case-on-dark").forEach((el) => el.classList.remove("case-on-dark"));
+      main.querySelectorAll("*").forEach((el) => {
+        if (el.closest("svg")) return;
+        if (dark(getComputedStyle(el).backgroundColor)) el.classList.add("case-on-dark");
+      });
+    };
+    markDark();
+    addEventListener("load", markDark);
+    document.addEventListener("click", () => setTimeout(markDark, 60));
+  }
 
   let frame = 0;
   const sync = () => {

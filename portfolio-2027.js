@@ -744,6 +744,7 @@ for(const a of document.querySelectorAll('.portfolio-rail__link')){
 }
 // Unavailable work remains visible without offering a navigation action.
 for(const link of document.querySelectorAll('a[href]')){
+ if((link.getAttribute('href')||'').startsWith('#'))continue;
  if(['/deloitte.html','/honda.html'].some(page=>new URL(link.href,location.href).pathname.endsWith(page))){
   const label=document.createElement('span');
   for(const attr of link.attributes)if(!['href','target','download','tabindex','role'].includes(attr.name))label.setAttribute(attr.name,attr.value);
