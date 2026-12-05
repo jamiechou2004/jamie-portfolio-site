@@ -11,6 +11,16 @@
 .wd-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
 .wd-slide .hp-cover{aspect-ratio:1.75!important;height:100%;border-radius:0;user-select:none;-webkit-user-drag:none}
 
+/* previous / next buttons on the stage edges */
+.wd-arrow{position:absolute;top:50%;z-index:3;width:52px;height:52px;margin-top:-26px;padding:0;border-radius:50%;color:#111214;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.75);box-shadow:0 1px 1px rgba(255,255,255,.6) inset,0 10px 30px rgba(16,20,24,.14);transition:transform .2s ease,background .2s ease}
+.wd-arrow:hover{background:rgba(255,255,255,.72)}
+.wd-arrow svg{width:20px;height:20px;display:block}
+.wd-prev{left:20px}
+.wd-next{right:20px}
+.wd-arrow:hover{transform:scale(1.05)}
+.wd-arrow:active{transform:scale(.94)}
+.wd-arrow:focus-visible{outline:2px solid #9eafff;outline-offset:3px}
+
 /* glass dock */
 .wd-dock{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;
   background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
@@ -42,5 +52,9 @@
   .wd-track{cursor:auto}
   .wd-dock{position:relative;left:auto;bottom:auto;transform:none;width:max-content;margin:14px auto 0;background:rgba(255,255,255,.9)}
   .wd-slot{height:38px}
+  .wd-arrow{width:40px;height:40px;margin-top:-20px}
+  .wd-arrow svg{width:16px;height:16px}
+  .wd-prev{left:10px}
+  .wd-next{right:10px}
 }
 @media (prefers-reduced-motion:reduce){.wd *{transition:none!important}}

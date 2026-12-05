@@ -206,7 +206,7 @@ html[data-language="zh"] .how-line { word-spacing: -0.28em; }
 .how-mk-flag { width: 19px; height: 23px; right: -10px; top: -21px; }
 .how-mk-scribble { left: -3px; bottom: -9px; width: calc(100% + 6px); height: 11px; }
 .how-mk-circle { left: -8px; top: -7px; width: calc(100% + 18px); height: calc(100% + 14px); }
-.how-mk-spark { width: 22px; height: 22px; right: -16px; top: -17px; }
+.how-mk-spark { width: 24px; height: 24px; right: -26px; top: -22px; }
 
 /* shared mark motion: .d draws its stroke, .p pops, .drop falls into place, .hop bounces the guide */
 .how-list .d { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0s .25s; }

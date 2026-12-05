@@ -785,3 +785,54 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   document.head.append(script);
 });
+
+// Collapsed rail: one floating name pill for whichever item is hovered or focused.
+// It lives on <body> so the scrollable table of contents can't clip it, and it glides
+// between items instead of blinking, so scanning 01–14 reads like a preview.
+document.addEventListener('DOMContentLoaded', () => {
+  const rail = document.querySelector('.portfolio-rail');
+  if (!rail) return;
+  const tip = document.createElement('div');
+  tip.className = 'rail-tip';
+  tip.setAttribute('aria-hidden', 'true');
+  document.body.append(tip);
+  let showTimer = 0, hideTimer = 0, current = null;
+  const place = (link) => {
+    const r = link.getBoundingClientRect(), rr = rail.getBoundingClientRect();
+    tip.style.setProperty('--tip-x', `${rr.right + 10}px`);
+    tip.style.setProperty('--tip-y', `${r.top + r.height / 2}px`);
+  };
+  const show = (link) => {
+    if (!rail.classList.contains('is-collapsed')) return;
+    const label = link.dataset.label || link.getAttribute('aria-label');
+    if (!label) return;
+    clearTimeout(hideTimer);
+    const visible = tip.classList.contains('is-on');
+    current = link;
+    tip.textContent = label;
+    place(link);
+    tip.classList.toggle('is-glide', visible);
+    clearTimeout(showTimer);
+    if (visible) return;
+    showTimer = setTimeout(() => current === link && tip.classList.add('is-on'), 160);
+  };
+  const hide = () => {
+    clearTimeout(showTimer);
+    hideTimer = setTimeout(() => { current = null; tip.classList.remove('is-on', 'is-glide'); }, 80);
+  };
+  rail.addEventListener('pointerover', (e) => {
+    const link = e.target.closest('.portfolio-rail__link');
+    if (link && e.pointerType !== 'touch') show(link);
+  });
+  rail.addEventListener('pointerout', (e) => {
+    const link = e.target.closest('.portfolio-rail__link');
+    if (link && !link.contains(e.relatedTarget)) hide();
+  });
+  rail.addEventListener('focusin', (e) => {
+    const link = e.target.closest('.portfolio-rail__link');
+    if (link && link.matches(':focus-visible')) { show(link); tip.classList.add('is-on'); }
+  });
+  rail.addEventListener('focusout', hide);
+  rail.querySelector('.portfolio-rail__section--case')?.addEventListener('scroll', () => current && place(current), { passive: true });
+  rail.querySelector('.portfolio-rail__toggle')?.addEventListener('click', () => { current = null; tip.classList.remove('is-on', 'is-glide'); });
+});
