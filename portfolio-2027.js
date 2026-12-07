@@ -29,7 +29,7 @@
           <a href="mailto:Jamiechou2004@outlook.com"><span>Email</span><em aria-hidden="true">&#8599;</em></a>
           <a href="https://www.linkedin.com/in/jamie-zihan-chou/" target="_blank" rel="noreferrer"><span>LinkedIn</span><em aria-hidden="true">&#8599;</em></a>
           <a href="https://github.com/jamiechou2004" target="_blank" rel="noopener noreferrer"><span>GitHub</span><em aria-hidden="true">&#8599;</em></a>
-          <a href="https://drive.google.com/file/d/1mmD8iWq6h50B5IozDPuJcVBEg_1GVpnI/view?usp=sharing" target="_blank" rel="noopener noreferrer"><span>Resume</span><em aria-hidden="true">&#8599;</em></a>
+          <a href="https://drive.google.com/file/d/1iY-L74mCpPvNsb8b0_ToLf7a3uzmFdbj/view?usp=sharing" target="_blank" rel="noopener noreferrer"><span>Resume</span><em aria-hidden="true">&#8599;</em></a>
         </div>
       </section>`;
     body.append(modal);
@@ -146,7 +146,7 @@
     rail.innerHTML = `${railHeader}
       <div class="portfolio-rail__section portfolio-rail__section--primary">
         <nav class="portfolio-rail__nav" aria-label="Primary portfolio pages">${topLinks}
-          <a class="portfolio-rail__link" href="https://drive.google.com/file/d/1mmD8iWq6h50B5IozDPuJcVBEg_1GVpnI/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="View Jamie Zhou resume in Google Drive (opens in a new tab)" data-label="Resume">
+          <a class="portfolio-rail__link" href="https://drive.google.com/file/d/1iY-L74mCpPvNsb8b0_ToLf7a3uzmFdbj/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="View Jamie Zhou resume in Google Drive (opens in a new tab)" data-label="Resume">
             <span class="portfolio-rail__label">Resume</span><span class="portfolio-rail__index" aria-hidden="true">04</span>
           </a>
         </nav>
@@ -472,7 +472,7 @@
     panel.append(contactButton);
 
     const resume = document.createElement("a");
-    resume.href = "https://drive.google.com/file/d/1mmD8iWq6h50B5IozDPuJcVBEg_1GVpnI/view?usp=sharing";
+    resume.href = "https://drive.google.com/file/d/1iY-L74mCpPvNsb8b0_ToLf7a3uzmFdbj/view?usp=sharing";
     resume.textContent = "Resume";
     resume.target = "_blank";
     resume.rel = "noopener noreferrer";
