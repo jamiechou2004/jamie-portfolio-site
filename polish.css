@@ -112,3 +112,48 @@ body a:hover>.pixel-arrow,body a:hover h3>.pixel-arrow,body a:focus-visible>.pix
 @media(max-width:900px){
   body.portfolio-redesign>.site-header{border-bottom:0!important;background:rgba(255,255,255,.82)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
 }
+
+/* ---------- Large and ultra-wide screens (2026-12-11) ----------
+   Above ~1760px the whole site scales up evenly (like browser zoom), so a 2560px
+   window shows the same composition as a ~1800px one instead of a 1180px column
+   floating in white space. Width and height both cap the scale, so short
+   ultra-wide windows don't get oversized type. Below 1760px nothing changes. */
+:root{--zw:1;--zh:1;--z:min(var(--zw),var(--zh))}
+@media (min-width:1760px){:root{--zw:1.1}}
+@media (min-width:2048px){:root{--zw:1.2}}
+@media (min-width:2304px){:root{--zw:1.35}}
+@media (min-width:2560px){:root{--zw:1.45}}
+@media (min-width:2880px){:root{--zw:1.6}}
+@media (min-width:3200px){:root{--zw:1.8}}
+@media (min-width:3800px){:root{--zw:2.1}}
+@media (min-height:950px){:root{--zh:1.1}}
+@media (min-height:1050px){:root{--zh:1.2}}
+@media (min-height:1150px){:root{--zh:1.35}}
+@media (min-height:1250px){:root{--zh:1.45}}
+@media (min-height:1400px){:root{--zh:1.6}}
+@media (min-height:1600px){:root{--zh:1.8}}
+@media (min-height:1900px){:root{--zh:2.1}}
+@media (min-width:1760px){
+  html{zoom:var(--z)}
+  /* viewport units are scaled by zoom too, so full-height pieces divide it back out */
+  .portfolio-rail{height:calc(100dvh / var(--z))!important}
+  .ax-dialog{width:calc(100vw / var(--z) - 48px);height:calc(100dvh / var(--z) - 48px)}
+  .cp-full-dialog{max-height:calc(90vh / var(--z))}
+  .case-dock{max-width:calc(100vw / var(--z) - 24px)}
+  /* script-positioned overlays work in screen pixels: undo the zoom on them */
+  .hf-travel,.ah-travel{zoom:calc(1 / var(--z))}
+}
+
+/* Homepage: the hero lines up with the Selected work column at every width */
+body[data-page-view="home"] .ha-hero.hf{padding-left:max(48px,(100% - 1180px) / 2);padding-right:max(48px,(100% - 1180px) / 2)}
+body[data-page-view="home"] .wd{padding-bottom:56px}
+body[data-page-view="home"] .hp-closing{padding-top:56px}
+
+/* Footer edges line up with each page's content column */
+@media (min-width:821px){
+  body .site-footer{--col:1180px;--gut:48px;padding-left:max(var(--gut),(100% - var(--col)) / 2);padding-right:max(var(--gut),(100% - var(--col)) / 2)}
+  body[data-page-view="lab"] .site-footer,body[data-page-view="honda"] .site-footer{--col:1160px}
+  body[data-page-view="lab-project"] .site-footer{--col:1152px;--gut:44px}
+  body[data-page-view="lab"] .site-footer{--gut:44px}
+  body[data-page-view="about"] .site-footer{padding-left:calc(max(0px,(100% - 1440px) / 2) + clamp(24px,4vw,72px) + 32px);padding-right:calc(max(0px,(100% - 1440px) / 2) + clamp(24px,4vw,72px) + 32px)}
+}

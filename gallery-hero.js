@@ -31,10 +31,10 @@
 
   const squash = () => { if (!reduce.matches) cap.animate([{ transform: 'scale(1)' }, { transform: 'scale(.95,.9)', offset: .25 }, { transform: 'scale(1.015,1.02)', offset: .65 }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.22,.8,.3,1)' }); };
   const morph = (change) => {
-    const from = dock.getBoundingClientRect().width;
+    const from = dock.getBoundingClientRect().width / (document.documentElement.currentCSSZoom||1);
     if (widthAnim) widthAnim.cancel();
     change();
-    const to = dock.getBoundingClientRect().width;
+    const to = dock.getBoundingClientRect().width / (document.documentElement.currentCSSZoom||1);
     if (reduce.matches || Math.abs(from - to) < 1) return;
     widthAnim = dock.animate([{ width: `${from}px` }, { width: `${to}px` }], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
     widthAnim.finished.then(() => { widthAnim = null; }).catch(() => {});

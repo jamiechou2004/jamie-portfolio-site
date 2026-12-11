@@ -161,7 +161,7 @@
     if (!drag) return;
     const dx = e.clientX - drag.x;
     if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; track.classList.add('is-dragging'); }
-    if (drag.moved) track.scrollLeft = drag.left - dx;
+    if (drag.moved) track.scrollLeft = drag.left - dx / (document.documentElement.currentCSSZoom || 1);
   });
   window.addEventListener('pointerup', e => {
     if (!drag) return;
