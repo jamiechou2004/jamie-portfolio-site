@@ -43,6 +43,8 @@ body[data-case-dock] .language-switch{top:18px!important;right:20px!important;le
 a.case-pill:hover{background:rgba(17,17,17,.06)}
 .case-pill.is-current,.case-dock__current{background:#111!important;color:#fff!important}
 .case-pill.is-current .case-pill__num,.case-dock__current .case-pill__num{background:rgba(255,255,255,.16)}
+/* Menu: only the current section is bold */
+a.case-pill:not(.is-current) .case-pill__label,a.case-pill:not(.is-current) .case-pill__num{font-weight:400}
 .case-dock__current{flex:1}
 .case-dock__chev{width:14px;height:14px;flex:none;opacity:.7;transition:transform .3s}
 .case-dock.is-open .case-dock__chev{transform:rotate(180deg)}
