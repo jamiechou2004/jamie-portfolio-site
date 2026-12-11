@@ -223,7 +223,7 @@ body.sw-case .portfolio-rail, body.sw-case .site-header { background: #fff; }
 .sw-gmwin-screen iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; background: #fff; }
 
 /* ---------- 08 Try it ---------- */
-.sw-live { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 72px; align-items: center; }
+.sw-live { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(72px, 9vw, 128px); align-items: center; }
 /* iPhone 17 Pro bezel from Apple's iOS 26 UI kit (450 × 920 artwork around a 402 × 874 screen) */
 .sw-iphone { position: relative; width: 380px; aspect-ratio: 450 / 920; filter: drop-shadow(0 30px 60px rgba(15, 20, 30, .16)); }
 .sw-iphone-bezel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
@@ -246,9 +246,9 @@ body.sw-case .portfolio-rail, body.sw-case .site-header { background: #fff; }
 .sw-browser-screen iframe { width: 1440px; height: 900px; }
 .sw-live[data-mode="gm"] .sw-flows { max-width: none; }
 .sw-live[data-mode="gm"] :is(.sw-flows-label, .sw-flow-grid) { display: none; }
-.sw-flows { display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 520px; }
+.sw-flows { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; }
 .sw-flows-label { align-self: flex-start; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--sw-muted); }
-.sw-flow-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+.sw-flow-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; }
 .sw-flow-grid button { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 18px; border: 0; border-radius: 20px; background: #fff; box-shadow: var(--sw-shadow); font-size: 15px; font-weight: 500; text-align: left; cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .2s ease; }
 .sw-flow-grid button svg { width: 24px; height: 24px; }
 .sw-flow-grid button:hover { transform: translateY(-2px); }
@@ -312,7 +312,7 @@ body.sw-case .portfolio-rail, body.sw-case .site-header { background: #fff; }
   .sw-rules { grid-template-columns: repeat(2, 1fr); }
   .sw-pairs { grid-template-columns: 1fr; max-width: 460px; }
   .sw-live { grid-template-columns: 1fr; justify-items: center; gap: 48px; }
-  .sw-flows { width: 100%; }
+  .sw-flows { width: 100%; max-width: 560px; }
 }
 @media (max-width: 760px) {
   .sw-page { width: calc(100% - 32px); padding-top: 72px; }

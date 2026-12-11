@@ -1,0 +1,114 @@
+/* Site-wide polish pass (2026-12-05).
+   Rules: a shadow that gets cut off by its container is removed, not patched;
+   no divider lines; no gray panels; text black / neutral gray; black pill buttons.
+   Loaded last on every page so it wins without touching the page stylesheets. */
+
+/* ---------- Shared: footer ---------- */
+body .site-footer{border-top:0!important;background:#fff!important}
+body .site-footer nav{gap:0 16px!important}
+
+/* ---------- Homepage / Work: no divider lines ---------- */
+body .hp-work>.hp-heading,
+body .hp-closing{border-top:0!important}
+
+/* Mobile CTA label was clipped to "Ask my guide where to st…" */
+@media(max-width:420px){body .hf-dock .hf-text{font-size:15px;letter-spacing:-.01em}}
+
+/* ---------- Case pages with the bottom dock ---------- */
+/* The old chapter strip leaked into the page on phones (Chance, Deloitte); the dock replaces it */
+body[data-case-dock] .case-chapter-nav{display:none!important}
+
+/* ---------- Chance AI ---------- */
+/* Delivery cards: the section clips overflow, so the card shadows ended in a hard gray band */
+body .chance-page .delivery-summary .cv2-item{box-shadow:none!important}
+body .chance-page .delivery-summary .cv2-toggle{box-shadow:none!important;background:#f2f2f4}
+body .chance-page .delivery-summary .cv2-item.is-open .cv2-toggle{background:#111}
+/* Divider above "Explain the interruption" */
+body .chance-page #interaction .cp-recovery-group{border-top:0!important}
+/* "Find the priority / Plan today's care / Continue in context": images line up at the top */
+body .chance-page .cp-path article{justify-content:flex-end}
+@media(max-width:700px){
+  body .chance-page .cp-path{gap:12px}
+  body .chance-page .cp-path strong{font-size:14px;line-height:1.3}
+  /* Reflection list: items 2–4 were pushed right by an empty icon column */
+  body .chance-page .re-lessons article.cv2-item{display:block!important}
+}
+
+/* ---------- Shopwise ---------- */
+body .sw-page .sw-big{color:#111}
+@media(max-width:760px){
+  /* Swipe rows clip vertically, so phone / watch shadows were cut flat */
+  body .sw-page .sw-trio .sw-phone,
+  body .sw-page .sw-trio .sw-phone img,
+  body .sw-page .sw-watches figure,
+  body .sw-page .sw-watches img{box-shadow:none!important}
+  /* Design-system swatches: one row instead of 5 + 2 + "Aa" */
+  body .sw-page .sw-tokens{gap:8px;flex-wrap:nowrap}
+  body .sw-page .sw-tokens>span,
+  body .sw-page .sw-tokens .sw-aa{width:36px!important;height:36px!important;flex:none;font-size:12px}
+}
+
+/* ---------- TikTok ---------- */
+body.tiktok-case hr.tk-hr{display:none}
+body.tiktok-case .tt-end,
+body.tiktok-case .tk-credit{border-top:0!important}
+body.tiktok-case .tk-rows li{border-top:0!important;padding:9px 0}
+/* "Always on" dark card had ~300px of empty black under its content */
+body.tiktok-case .tk-sys2{align-items:start}
+
+/* ---------- Axel ---------- */
+body .ax-page .ax-hero>.gx{border-top:0!important}
+body .ax-page aside.dd{border-left:0!important}
+body .ax-page .v3-people>div{border-top:0!important}
+body .ax-page .tx-cl{border-left:0!important}
+body .ax-page .v3-bridge{border-top:0!important;border-bottom:0!important}
+/* Research mix labels overlapped ("3 fast fooc3 cafés") */
+body .ax-page .v3-mix-l span{white-space:normal;overflow:visible;line-height:1.3;font-size:11px}
+/* "Step away" screen was zoomed and cut through its text on the left */
+body .ax-page .ax-story-resume .ax-image{aspect-ratio:auto}
+body .ax-page .ax-story-resume img{width:100%;transform:none}
+
+/* ---------- HondaConnect ---------- */
+body .honda-page .honda-ownership,
+body .honda-page .honda-section,
+body .honda-page .honda-end{border-top:0!important;border-bottom:0!important}
+
+/* ---------- Deloitte ---------- */
+body .dt-page{margin-inline:auto}
+body.deloitte-case .case-section{border-top:0!important;border-bottom:0!important}
+body .dt-page .dt-touchpoints article{border-top:0!important;padding-top:0}
+/* Internal sourcing notes that were never meant for visitors */
+body .dt-page .dt-note{display:none}
+/* Footer was a dark band cut off at the column edge with an unreadable button */
+body .dt-page .case-footer{background:none!important;color:#111!important;box-shadow:none!important;clip-path:none!important;padding:80px 0!important}
+body .dt-page .case-footer .eyebrow{color:#6e6e73!important}
+body .dt-page .case-footer h2{color:#111!important}
+body .dt-page .case-return{background:#111!important;color:#fff!important;border:0!important;border-radius:999px!important;min-height:44px;padding:0 22px!important}
+
+/* ---------- About ---------- */
+body .about-editorial .ab-section{border-top:0!important}
+body .about-editorial .eyebrow{color:#6e6e73!important}
+body .about-editorial .ab-close .ab-text-link{margin:16px 8px 0 0!important;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#111;color:#fff!important}
+@media(max-width:900px){
+  /* Card row scrolls sideways: let it run to the screen edge and drop the clipped shadow */
+  body .about-editorial .xp-deck{margin-inline:calc(-1 * clamp(24px,4vw,72px));padding-inline:clamp(24px,4vw,72px)!important;scroll-padding-inline:clamp(24px,4vw,72px)}
+  body .about-editorial .xp-face{box-shadow:none!important}
+}
+
+/* ---------- Gallery + experiment pages ---------- */
+/* Step tiles: shadow was cut flat by the tile area */
+body .lp-crop{box-shadow:none!important}
+@media(max-width:900px){
+  /* Cover art: don't box the art in on phones (hard cut through shadow and the big word) */
+  body .lc-art{overflow:visible}
+  body main.lp{overflow-x:clip}
+}
+
+/* Pixel arrow: 12-unit artwork drawn at 16px left uneven "pixels" (looked broken on phones); hover was blue */
+body .pixel-arrow{width:12px;height:12px}
+body a:hover>.pixel-arrow,body a:hover h3>.pixel-arrow,body a:focus-visible>.pixel-arrow{color:#111!important}
+
+/* Phone top bar: gray strip with a hairline under it → light glass, no line */
+@media(max-width:900px){
+  body.portfolio-redesign>.site-header{border-bottom:0!important;background:rgba(255,255,255,.82)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+}
