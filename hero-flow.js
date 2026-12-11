@@ -52,10 +52,10 @@
   };
   // The capsule (and the sub-pill under it) grows / shrinks smoothly to fit what the guide is saying.
   const morph = (change) => {
-    const from = dock.getBoundingClientRect().width;
+    const from = dock.getBoundingClientRect().width / (document.documentElement.currentCSSZoom||1);
     if (widthAnim) widthAnim.cancel();
     change();
-    const to = dock.getBoundingClientRect().width;
+    const to = dock.getBoundingClientRect().width / (document.documentElement.currentCSSZoom||1);
     if (reduce.matches || Math.abs(from - to) < 1) return;
     widthAnim = dock.animate([{ width: `${from}px` }, { width: `${to}px` }], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
     widthAnim.finished.then(() => { widthAnim = null; }).catch(() => {});

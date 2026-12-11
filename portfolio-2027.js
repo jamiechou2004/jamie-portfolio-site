@@ -278,7 +278,7 @@
     portfolioCursor.dataset.hasLabel = String(Boolean(inProgress || sectionLink || imageLink || cover));
     portfolioCursor.dataset.interactive = String(Boolean(target && !inProgress));
     portfolioCursor.style.width = inProgress ? "200px" : "";
-    portfolioCursor.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0) translate(-50%,-50%)`;
+    portfolioCursor.style.transform = `translate3d(${event.clientX/(document.documentElement.currentCSSZoom||1)}px,${event.clientY/(document.documentElement.currentCSSZoom||1)}px,0) translate(-50%,-50%)`;
     document.documentElement.classList.add('portfolio-cursor-active');
   };
   window.addEventListener('pointermove', updateCursor, {passive:true});
@@ -800,8 +800,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let showTimer = 0, hideTimer = 0, current = null;
   const place = (link) => {
     const r = link.getBoundingClientRect(), rr = rail.getBoundingClientRect();
-    tip.style.setProperty('--tip-x', `${rr.right + 10}px`);
-    tip.style.setProperty('--tip-y', `${r.top + r.height / 2}px`);
+    const z = (document.documentElement.currentCSSZoom||1);
+    tip.style.setProperty('--tip-x', `${rr.right / z + 10}px`);
+    tip.style.setProperty('--tip-y', `${(r.top + r.height / 2) / z}px`);
   };
   const show = (link) => {
     if (!rail.classList.contains('is-collapsed')) return;
