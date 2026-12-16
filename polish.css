@@ -165,3 +165,17 @@ html body :is(.case-on-dark,.sw-watch-screen,.tk-sec.is-dark>.tk-wrap,[data-on-d
 html body :is(a,button,summary,[tabindex],[role=button],[role=tab]):focus:not(:focus-visible){outline:none!important}
 /* Pressed toggles: label stays full white, not the dimmed caption white. */
 html body[data-case-mono] main .case-on-dark:is([aria-pressed=true],[aria-selected=true]) :is(span,small,p){color:#fff!important}
+/* Home: "More in the making" is one quiet line right under the work stage. */
+html body[data-page-view="home"] .hp-work .wd{padding-bottom:0!important}
+html body .hp-closing{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:20px 0 96px!important;min-height:0!important}
+html body .hp-closing h2,html body .hp-closing p{margin:0!important;font-size:16px!important;line-height:1.4!important;letter-spacing:-.01em!important;max-width:none!important}
+html body .hp-closing h2{font-weight:500!important}
+html body .hp-closing p{color:var(--text-muted,#6b6f76)!important}
+html body .hp-closing .hp-closing-mark{order:3;margin:0 0 0 -4px!important;padding:0!important}
+html body .hp-closing .pixel-sprout{width:32px;height:32px}
+html body .hp-closing .pixel-sprout svg{width:20px;height:20px}
+@media(max-width:700px){html body .hp-closing{padding:16px 0 64px!important}html body .hp-closing h2,html body .hp-closing p{font-size:15px!important}}
+/* About "Let's connect" pills stay black with white text in every state. */
+html body .about-editorial .ab-close a.ab-text-link,html body .about-editorial .ab-close a.ab-text-link:is(:hover,:focus-visible,:active,:visited){background:#111!important;color:#fff!important}
+@media(hover:hover) and (pointer:fine){html body .about-editorial .ab-close a.ab-text-link:hover{background:#2b2b2b!important}}
+html body .about-editorial .ab-close a.ab-text-link:active{background:#000!important}
