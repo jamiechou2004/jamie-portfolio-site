@@ -28,6 +28,7 @@ const json = (body, status, headers) => new Response(JSON.stringify(body), { sta
 async function askGemini(env, contents) {
   const models = (env.MODELS || 'gemini-2.5-flash-lite').split(',').map((s) => s.trim()).filter(Boolean);
   let last = 'unavailable';
+  const tried = [];
   for (const model of models) {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
@@ -47,9 +48,10 @@ async function askGemini(env, contents) {
     }
     // Quota used up, model retired or overloaded: try the next model in the list.
     last = res.status === 429 ? 'busy' : 'unavailable';
+    tried.push(`${model}:${res.status}`);
     console.log('gemini', model, res.status, (await res.text()).slice(0, 300));
   }
-  return { error: last };
+  return { error: last, tried };
 }
 
 export default {
@@ -58,7 +60,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: ok ? 204 : 403, headers });
     if (req.method !== 'POST') return json({ error: 'method' }, 405, headers);
     if (!ok) return json({ error: 'origin' }, 403, headers);
-    if (!env.GEMINI_API_KEY) return json({ error: 'unavailable' }, 503, headers);
+    if (!env.GEMINI_API_KEY) return json({ error: 'unavailable', detail: 'no-key' }, 503, headers);
 
     // Rate limits: per visitor, and for the whole site (keeps us inside Gemini's free quota).
     const ip = req.headers.get('CF-Connecting-IP') || 'anon';
@@ -75,7 +77,7 @@ export default {
     if (!contents.length || contents[contents.length - 1].role !== 'user') return json({ error: 'bad' }, 400, headers);
 
     const out = await askGemini(env, contents);
-    if (out.error) return json({ error: out.error }, out.error === 'busy' ? 429 : 503, headers);
+    if (out.error) return json({ error: out.error, detail: out.tried.join(' ') }, out.error === 'busy' ? 429 : 503, headers);
     return json({ text: out.text }, 200, headers);
   },
 };
