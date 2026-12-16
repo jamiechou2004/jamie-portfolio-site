@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/case-dock.css?v=20261216-eyebrow">
-<link rel="stylesheet" href="/chance-preview-v2.css?v=3">
+<link rel="stylesheet" href="/chance-preview-v2.css?v=5">
 </head>
 <body data-case-dock>
 <nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#background">Background</a><a href="#approach">Approach</a><a href="#s31">Response structure</a><a href="#s32">Follow-up</a><a href="#s33">Input &amp; recovery</a><a href="#s34">Response cards</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a></nav>
@@ -179,14 +179,14 @@
     <h3 class="serif cv-h3">Help people start.<br>Leave room for their own question.</h3>
     <div class="cv-two" data-followup>
       <div class="cv-center-col">
-        <button class="cv-phone cv-fu-phone" aria-label="Send the suggested question">
+        <div class="cv-iphone"><button class="cv-screen cv-fu-phone" aria-label="Send the suggested question">
           <img class="cv-fu-draft" src="/assets/chance/v2/s32-draft.webp" alt="Suggested question filled into the composer">
           <img class="cv-fu-answer" src="/assets/chance/v2/s32-answer.webp" alt="Answer continues the same analysis">
           <span class="cv-fu-undo" role="button" tabindex="-1" aria-label="Back to the draft">
             <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
           <span class="cv-tap-hint">Tap to send</span>
-        </button>
+        </button></div>
       </div>
       <div class="cv-info">
         <div class="cv-info-v is-on" data-step="draft">
@@ -209,18 +209,17 @@
     <h3 class="serif cv-h3">Make the request clear.<br>Make interruptions understandable.</h3>
     <div class="cv-two" data-flow>
       <div class="cv-center-col">
-        <div class="cv-phone cv-flow-phone">
+        <div class="cv-iphone"><div class="cv-screen cv-flow-phone">
           <img class="is-on" src="/assets/chance/v2/s33-1.webp" alt="Result and follow-up entry">
           <img src="/assets/chance/v2/s33-2.webp" alt="Camera or library">
           <img src="/assets/chance/v2/s33-3.webp" alt="Focus the composer">
           <img src="/assets/chance/v2/s33-4.webp" alt="Select images">
           <img src="/assets/chance/v2/s33-5.webp" alt="Preview and send">
           <div class="cv-err-screen" aria-hidden="true"><img alt=""></div>
-        </div>
-        <div class="cv-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i></div>
-      </div>
+        </div></div>
+              </div>
       <div class="cv-flow-right">
-        <p class="cv-step-title serif" aria-live="polite">Result + follow-up entry</p>
+        <ol class="cv-steps" aria-label="Input flow steps"><li><button class="cv-step is-on" data-i="0"><i>1</i><span>Result + follow-up entry</span></button></li><li><button class="cv-step" data-i="1"><i>2</i><span>Camera or library</span></button></li><li><button class="cv-step" data-i="2"><i>3</i><span>Focus the composer</span></button></li><li><button class="cv-step" data-i="3"><i>4</i><span>Select images</span></button></li><li><button class="cv-step" data-i="4"><i>5</i><span>Preview and send</span></button></li></ol>
         <div class="cv-panel">
           <p class="cv-k">If something goes wrong</p>
           <button class="cv-err" data-err="invalid"><img src="/assets/chance/v2/err-invalid.webp" alt=""><span><b>Invalid input</b><small>Stop and go back</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
@@ -270,9 +269,8 @@
       </div>
     </div>
     <div class="cv-out-right">
-      <div class="cv-phone cv-out-phone"><img src="/assets/chance/v2/result-long.webp" alt="Full Chance AI result, scrolling"></div>
-      <div class="cv-callout"><i></i><span><small>Understand</small><b class="serif">Know my skin at a glance</b></span></div>
-      <div class="cv-dots cv-out-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+      <div class="cv-iphone"><div class="cv-screen cv-out-phone"><img src="/assets/chance/v2/result-long.webp" alt="Full Chance AI result, scrolling"></div></div>
+      <ol class="cv-steps cv-out-steps" aria-label="What people could do"><li><button class="cv-step is-on" data-i="0"><i>1</i><span><small>Understand</small>Know my skin at a glance</span></button></li><li><button class="cv-step" data-i="1"><i>2</i><span><small>Act</small>Follow today’s routine and check in</span></button></li><li><button class="cv-step" data-i="2"><i>3</i><span><small>Choose</small>Find the right product easily</span></button></li></ol>
     </div>
   </div>
 </section>
@@ -305,8 +303,15 @@
 </section>
 
 <footer class="cv-foot">
-  <p class="cv-k">Next · Consumer app</p>
-  <a class="cv-next serif" href="/shopwise.html">Explore Shopwise <span>↗</span></a>
+  <div class="cv-foot-next">
+    <p>Next / Consumer app</p>
+    <a class="cv-foot-title" href="/shopwise.html">Explore Shopwise</a>
+    <div class="cv-foot-actions">
+      <a class="cv-foot-pill" href="/shopwise.html"><span>View case study</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="cv-foot-link" href="/homepage.html">Back to selected work</a>
+    </div>
+  </div>
+  <a class="cv-foot-top" href="#"><span class="cv-foot-top-icon"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 12.5v-9M4.25 7.25 8 3.5l3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Back to top</span></a>
 </footer>
 </main>
 
@@ -324,6 +329,6 @@
 
 
 <script src="/case-dock.js?v=20261216-parts2" defer></script>
-<script src="/chance-preview-v2.js?v=2" defer></script>
+<script src="/chance-preview-v2.js?v=3" defer></script>
 </body>
 </html>

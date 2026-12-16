@@ -60,33 +60,27 @@
     undo.addEventListener('keydown', e => { if (e.key === 'Enter') show(false); });
   });
 
-  /* 3.3 flow: auto-play steps; interruption rows show the error, undo returns */
+  /* 3.3 flow: auto-play, numbered steps to pick a screen; interruption rows show the error, undo returns */
   $$('[data-flow]').forEach(fl => {
-    const imgs = $$('.cv-flow-phone > img', fl), dots = $$('.cv-dots i', fl);
-    const title = $('.cv-step-title', fl), errBox = $('.cv-err-screen img', fl);
-    const names = ['Result + follow-up entry', 'Camera or library', 'Focus the composer', 'Select images', 'Preview and send'];
+    const imgs = $$('.cv-flow-phone > img', fl), steps = $$('.cv-step', fl), errBox = $('.cv-err-screen img', fl);
     let i = 0, timer = null, err = null;
     const go = n => {
       i = (n + imgs.length) % imgs.length;
       imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
-      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
-      title.textContent = names[i];
+      steps.forEach((d, k) => d.classList.toggle('is-on', k === i));
     };
-    const play = () => { stop(); if (!reduce) timer = setInterval(() => go(i + 1), 1900); };
     const stop = () => clearInterval(timer);
+    const play = () => { stop(); if (!reduce) timer = setInterval(() => go(i + 1), 2200); };
+    const clearErr = () => { if (!err) return; err.classList.remove('is-on'); err = null; fl.classList.remove('is-err'); };
     new IntersectionObserver(([e]) => (e.isIntersecting && !err ? play() : stop()), { threshold: .35 }).observe(fl);
+    steps.forEach(b => b.addEventListener('click', () => { clearErr(); go(+b.dataset.i); play(); }));
     $$('.cv-err', fl).forEach(b => b.addEventListener('click', () => {
-      const same = err === b;
-      $$('.cv-err', fl).forEach(x => x.classList.remove('is-on'));
-      if (same) { err = null; fl.classList.remove('is-err'); title.textContent = names[i]; play(); return; }
+      const same = err === b; clearErr();
+      if (same) { play(); return; }
       err = b; b.classList.add('is-on'); stop();
       errBox.src = $('img', b).src; fl.classList.add('is-err');
-      title.textContent = $('b', b).textContent + ' · stopped';
     }));
-    $('.cv-flow-phone', fl).addEventListener('click', () => {
-      if (!err) return;
-      err.classList.remove('is-on'); err = null; fl.classList.remove('is-err'); title.textContent = names[i]; play();
-    });
+    $('.cv-flow-phone', fl).addEventListener('click', () => { if (err) { clearErr(); play(); } });
   });
 
   /* 3.4 carousel synced with A/B/C rows */
@@ -100,25 +94,19 @@
     rows.forEach(r => r.addEventListener('click', () => to(+r.dataset.i)));
   });
 
-  /* outcome: one phone scrolls through the result, one callout at a time */
+  /* outcome: one phone scrolls through the result; 1/2/3 pick what to look at */
   $$('[data-outcome]').forEach(o => {
-    const img = $('.cv-out-phone img', o), call = $('.cv-callout', o), dots = $$('.cv-out-dots i', o);
-    const steps = [
-      { y: .281, k: 'Understand', t: 'Know my skin at a glance', top: 300 },
-      { y: .576, k: 'Act', t: 'Follow today’s routine and check in', top: 420 },
-      { y: .757, k: 'Choose', t: 'Find the right product easily', top: 300 },
-    ];
+    const img = $('.cv-out-phone img', o), steps = $$('.cv-step', o);
+    const ys = [.281, .576, .757];
     let i = 0, timer = null;
     const go = n => {
-      i = n % steps.length; const s = steps[i];
-      img.style.transform = `translateY(${-s.y * img.offsetHeight}px)`;
-      const sp = $('span', call); sp.style.opacity = 0;
-      setTimeout(() => { $('small', call).textContent = s.k; $('b', call).textContent = s.t; sp.style.opacity = 1; }, 300);
-      call.style.top = s.top + 'px';
-      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+      i = n % ys.length;
+      img.style.transform = `translateY(${-ys[i] * img.offsetHeight}px)`;
+      steps.forEach((d, k) => d.classList.toggle('is-on', k === i));
     };
-    const start = () => { clearInterval(timer); go(i); if (!reduce) timer = setInterval(() => go(i + 1), 2800); };
-    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : clearInterval(timer)), { threshold: .3 }).observe(o);
+    const play = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(i + 1), 3200); };
+    new IntersectionObserver(([e]) => (e.isIntersecting ? (go(i), play()) : clearInterval(timer)), { threshold: .3 }).observe(o);
+    steps.forEach(b => b.addEventListener('click', () => { go(+b.dataset.i); play(); }));
   });
 
   /* reflection: orb morphs into a card */
