@@ -173,17 +173,9 @@ html body[data-case-dock] main .co-ba__after small{color:rgba(255,255,255,.6)!im
 html body[data-case-dock] main .co-path .cp-image{height:220px}
 @media(max-width:750px){html body[data-case-dock] main .co-ba__row{grid-template-columns:1fr;gap:12px}html body[data-case-dock] main .co-ba__row>div{padding:22px}html body[data-case-dock] main .co-path{grid-template-columns:1fr}html body[data-case-dock] main .co-path .cp-image{height:200px}}
 
-/* grouped dock: one line, part progress as segments under the name */
+/* grouped dock: one line, parts as page-control dots (current one stretched) */
 .case-dock[data-grouped] .case-dock__current{padding:0 14px 0 18px}
-.case-dock__segs{position:absolute;left:18px;right:18px;bottom:6px;display:flex;gap:3px;pointer-events:none}
-.case-dock__segs i{flex:1;height:2px;border-radius:1px;background:rgba(255,255,255,.22);overflow:hidden}
-.case-dock__segs b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .2s linear}
-.case-dock[data-grouped] .case-dock__current .case-pill__label{padding-bottom:3px}
-
-/* return-after-jump: round glass icon button beside the dock */
-.case-return{position:fixed;z-index:2147483000;bottom:22px;left:calc(50% - var(--dock-half,172px) - 58px);width:50px;height:50px;border:0;border-radius:50%;display:grid;place-items:center;color:#111;cursor:pointer;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,.9,.25,1.2)}
-.case-return.is-on{opacity:1;transform:none;pointer-events:auto}
-.case-return svg{width:20px;height:20px}
-.case-return:focus-visible{outline:2px solid #111;outline-offset:2px}
-@media(max-width:750px){.case-return{left:auto;right:12px;bottom:80px;width:44px;height:44px}}
-@media(min-width:1760px){.case-return{bottom:22px}}
+.case-dock__dots{display:flex;align-items:center;gap:4px;flex:none}
+.case-dock__dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.28);transition:width .3s cubic-bezier(.2,.9,.25,1),background .2s}
+.case-dock__dots i.is-done{background:rgba(255,255,255,.6)}
+.case-dock__dots i.is-on{width:18px;background:#fff}

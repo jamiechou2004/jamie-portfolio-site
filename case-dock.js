@@ -99,8 +99,8 @@
       <button class="case-dock__step" type="button" data-step="-1" aria-label="Previous section">${chev("M15 5l-7 7 7 7")}</button>
       <button class="case-pill case-dock__current" type="button" aria-expanded="false" aria-controls="case-dock-menu">
         <span class="case-pill__num"></span><span class="case-pill__label"></span>
+        ${grouped ? `<span class="case-dock__dots" aria-hidden="true">${groups.filter((g) => g.id).map(() => "<i></i>").join("")}</span>` : `<i class="case-dock__bar" aria-hidden="true"></i>`}
         <svg class="case-dock__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
-        ${grouped ? `<span class="case-dock__segs" aria-hidden="true">${groups.filter((g) => g.id).map(() => "<i><b></b></i>").join("")}</span>` : `<i class="case-dock__bar" aria-hidden="true"></i>`}
       </button>
       <button class="case-dock__step" type="button" data-step="1" aria-label="Next section">${chev("M9 5l7 7-7 7")}</button>
     </div>`;
@@ -248,15 +248,12 @@
     const max = document.documentElement.scrollHeight - innerHeight;
     dock.style.setProperty("--case-progress", `${max > 0 ? (scrollY / max) * 100 : 0}%`);
     if (grouped) {
-      const parts = groups.filter((g) => g.id).map((g) => document.getElementById(g.id));
-      const segs = dock.querySelectorAll(".case-dock__segs b");
-      const pos = scrollY + line;
-      const docEnd = document.documentElement.scrollHeight;
-      parts.forEach((el, k) => {
-        const a = el.getBoundingClientRect().top + scrollY;
-        const b = k + 1 < parts.length ? parts[k + 1].getBoundingClientRect().top + scrollY : docEnd;
-        const f = scrollY >= max - 2 ? 1 : Math.max(0, Math.min(1, (pos - a) / Math.max(1, b - a)));
-        segs[k].style.transform = `scaleX(${f})`;
+      // page-control dots: one per part, the current part stretches, finished parts stay brighter
+      const g = items[index] && items[index].group;
+      const cur = g ? groups.filter((x) => x.id).indexOf(g) : -1;
+      dock.querySelectorAll(".case-dock__dots i").forEach((d, k) => {
+        d.classList.toggle("is-on", k === cur);
+        d.classList.toggle("is-done", k < cur);
       });
     }
   };
