@@ -1,6 +1,11 @@
 name = "ask-jamie"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
+# Serve at https://ask-jamie.<subdomain>.workers.dev (the site calls this URL).
+workers_dev = true
+
+[observability]
+enabled = true
 
 [vars]
 ALLOWED_ORIGINS = "https://jamiezihanzhou.com,https://www.jamiezihanzhou.com,https://jamiechou2004.github.io"
