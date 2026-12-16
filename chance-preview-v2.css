@@ -307,3 +307,8 @@ main{overflow-x:clip}
 /* wheel legibility over content */
 .cv-wheel::before{content:"";position:absolute;inset:-60px -80px -40px -60px;background:radial-gradient(closest-side,rgba(255,255,255,.96),rgba(255,255,255,.85) 60%,rgba(255,255,255,0));pointer-events:none}
 .cv-drum button{background:rgba(255,255,255,.94)}
+/* hero phone: show the whole screen, rounded on all sides */
+.cv-hero-stage{height:700px}
+.cv-hero-phone{height:auto;border-radius:44px;border-bottom:1px solid var(--line)}
+@media (max-width:960px){.cv-hero-stage{height:620px}}
+@media (max-width:600px){.cv-hero-stage{height:560px}.cv-hero-phone{width:250px;height:auto}}
