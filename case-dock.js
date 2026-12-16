@@ -5,12 +5,84 @@
   const body = document.body;
   if (!body || !body.hasAttribute("data-case-dock")) return;
   const links = [...document.querySelectorAll(".case-chapter-nav a[href^='#']")];
+  const strip = (t) => t.trim().replace(/^\d{1,2}(?!\d)\s*[\/·.:-]?\s*/, "");
+  // Two-level mode: links carry data-group="Big section". Ungrouped links (the hero) stay top level.
+  const grouped = links.some((a) => a.dataset.group);
+  const groups = [];
   const items = links
-    .map((a, i) => ({ id: a.getAttribute("href").slice(1), label: a.textContent.trim().replace(/^\d{1,2}(?!\d)\s*[\/·.:-]?\s*/, ""), num: String(i + 1).padStart(2, "0") }))
+    .map((a, i) => {
+      const it = { id: a.getAttribute("href").slice(1), label: strip(a.textContent), num: String(i + 1).padStart(2, "0") };
+      if (grouped) {
+        const g = a.dataset.group;
+        it.num = "";
+        if (g) {
+          let grp = groups.find((x) => x.name === g);
+          if (!grp) groups.push((grp = { name: g, n: groups.length + 1, kids: [] }));
+          it.group = grp;
+          grp.kids.push(it);
+        }
+      }
+      return it;
+    })
     .filter((it) => document.getElementById(it.id));
   if (!items.length) return;
+  if (grouped) buildGroups();
+
+  // Page side: a big chapter opener before each group, and a clear black-pill tag on each sub-section.
+  function buildGroups() {
+    groups.forEach((grp) => {
+      grp.kids = grp.kids.filter((k) => document.getElementById(k.id));
+      if (!grp.kids.length) return;
+      const solo = grp.kids.length === 1;
+      grp.solo = solo;
+      grp.id = `part-${grp.n}`;
+      if (solo) grp.kids[0].label = grp.name;
+      grp.kids.forEach((k, j) => (k.num = solo ? String(grp.n).padStart(2, "0") : `${grp.n}.${j + 1}`));
+      const first = document.getElementById(grp.kids[0].id);
+      const opener = document.createElement("header");
+      opener.className = "case-part";
+      opener.id = grp.id;
+      opener.innerHTML = `<span class="case-part__num">${String(grp.n).padStart(2, "0")}</span><h2 class="case-part__title">${grp.name}</h2>${
+        solo ? "" : `<ol class="case-part__kids">${grp.kids.map((k) => `<li><a class="case-part__kid" href="#${k.id}"><span>${k.num}</span>${k.label}</a></li>`).join("")}</ol>`
+      }`;
+      first.before(opener);
+      first.classList.add("case-part-first");
+      grp.kids.forEach((k) => {
+        const sec = document.getElementById(k.id);
+        sec.classList.add("case-sub");
+        const kicker = sec.querySelector(".cc-kicker, [class*=kicker], [class*=eyebrow]");
+        if (kicker) kicker.classList.add("case-sub__old");
+        if (solo) return;
+        const tag = document.createElement("div");
+        tag.className = "case-sub__tag";
+        tag.innerHTML = `<span class="case-sub__num">${k.num}</span><span class="case-sub__group">${grp.name}</span><span class="case-sub__name">${k.label}</span>`;
+        const head = kicker || sec.querySelector("h2");
+        if (head) head.before(tag);
+        else sec.prepend(tag);
+      });
+      // the first child starts where the opener starts, so the dock switches at the opener
+      grp.kids[0].anchor = opener;
+    });
+  }
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const chev = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+
+  function pill(it) {
+    return `<li><a class="case-pill" href="#${it.id}" data-dock-id="${it.id}"><span class="case-pill__num">${it.num}</span><span class="case-pill__label">${it.label}</span></a></li>`;
+  }
+  function groupedMenu() {
+    let html = "";
+    items.forEach((it) => {
+      if (!it.group) html += `<ol class="case-dock__top">${pill(it)}</ol>`;
+      else if (it.group.kids[0] === it) {
+        const g = it.group;
+        html += g.solo
+          ? `<ol class="case-dock__top">${pill(it)}</ol>`
+          : `<div class="case-dock__grp"><a class="case-dock__gname" href="#${g.id}"><span>${String(g.n).padStart(2, "0")}</span>${g.name}</a><ol>${g.kids.map(pill).join("")}</ol></div>`;
+      }
+    });
+    return html;
+  }
 
   const back = document.createElement("a");
   back.className = "case-back case-glass";
@@ -22,9 +94,7 @@
   dock.className = "case-dock case-glass";
   dock.setAttribute("aria-label", "Sections");
   dock.innerHTML = `
-    <div class="case-dock__menu" id="case-dock-menu"><div><ol>${items
-      .map((it) => `<li><a class="case-pill" href="#${it.id}" data-dock-id="${it.id}"><span class="case-pill__num">${it.num}</span><span class="case-pill__label">${it.label}</span></a></li>`)
-      .join("")}</ol></div></div>
+    <div class="case-dock__menu" id="case-dock-menu"><div>${grouped ? groupedMenu() : `<ol>${items.map(pill).join("")}</ol>`}</div></div>
     <div class="case-dock__row">
       <button class="case-dock__step" type="button" data-step="-1" aria-label="Previous section">${chev("M15 5l-7 7 7 7")}</button>
       <button class="case-pill case-dock__current" type="button" aria-expanded="false" aria-controls="case-dock-menu">
@@ -35,6 +105,7 @@
       <button class="case-dock__step" type="button" data-step="1" aria-label="Next section">${chev("M9 5l7 7-7 7")}</button>
     </div>`;
 
+  if (grouped) dock.setAttribute("data-grouped", "");
   body.append(back, dock);
 
   const current = dock.querySelector(".case-dock__current");
@@ -43,13 +114,14 @@
   const prev = dock.querySelector('[data-step="-1"]');
   const next = dock.querySelector('[data-step="1"]');
   const menuLinks = [...dock.querySelectorAll("a[data-dock-id]")];
+  const groupLinks = [...dock.querySelectorAll(".case-dock__gname")];
   let index = -1;
 
   const isOpen = () => dock.classList.contains("is-open");
   const setOpen = (open) => {
     dock.classList.toggle("is-open", open);
     current.setAttribute("aria-expanded", String(open));
-    menuLinks.forEach((a) => (a.tabIndex = open ? 0 : -1));
+    [...menuLinks, ...groupLinks].forEach((a) => (a.tabIndex = open ? 0 : -1));
   };
   setOpen(false);
 
@@ -59,6 +131,14 @@
     numEl.textContent = items[i].num;
     // Reuse the menu label so translated text (i18n) carries over.
     labelEl.textContent = menuLinks[i].querySelector(".case-pill__label").textContent;
+    const g = items[i].group;
+    if (g && !g.solo) {
+      const gl = dock.querySelector(`.case-dock__gname[href="#${g.id}"]`);
+      labelEl.insertAdjacentHTML("afterbegin", `<small class="case-dock__ingroup"></small>`);
+      labelEl.firstChild.textContent = gl ? gl.lastChild.textContent : g.name;
+    }
+    current.classList.toggle("has-group", !!(g && !g.solo));
+    numEl.hidden = !items[i].num;
     labelEl.classList.remove("is-swap");
     void labelEl.offsetWidth;
     labelEl.classList.add("is-swap");
@@ -82,6 +162,15 @@
   prev.addEventListener("click", () => go(index - 1));
   next.addEventListener("click", () => go(index + 1));
   dock.addEventListener("click", (e) => {
+    const ga = e.target.closest(".case-dock__gname");
+    if (ga) {
+      e.preventDefault();
+      setOpen(false);
+      const id = ga.getAttribute("href").slice(1);
+      history.pushState(null, "", `#${id}`);
+      document.getElementById(id).scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      return;
+    }
     const a = e.target.closest("a[data-dock-id]");
     if (!a) return;
     e.preventDefault();
@@ -127,7 +216,7 @@
     const line = Math.min(280, innerHeight * 0.35);
     let i = 0;
     items.forEach((it, k) => {
-      if (document.getElementById(it.id).getBoundingClientRect().top <= line) i = k;
+      if ((it.anchor || document.getElementById(it.id)).getBoundingClientRect().top <= line) i = k;
     });
     setIndex(i);
     const max = document.documentElement.scrollHeight - innerHeight;

@@ -991,5 +991,11 @@ window.JAMIE_ZH = {
   "Same block, every day. Until.": "每天搬同一块积木。直到那一天。",
   "Name the feeling. Then write it down.": "说出这种感觉，再把它写下来。",
   "The video makes you hungry. The page helps you decide.": "视频让你饿了，页面帮你做决定。",
+  "Background": "背景",
+  "Approach": "思路",
+  "Design": "设计",
+  "Outcome": "结果",
+  "Response cards": "回答卡片",
+  "What changed after launch.": "上线之后，改变了什么。",
   "Experiments": "实验"
 };

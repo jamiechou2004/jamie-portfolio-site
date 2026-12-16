@@ -107,3 +107,53 @@ body[data-case-dock] .ax-story-nav a[aria-current=step],body[data-case-dock] .ax
 body[data-case-mono] main .case-on-dark,body[data-case-mono] main .case-on-dark :not(svg *){color:#fff!important}
 body[data-case-mono] main .case-on-dark :is(p,small,span,li){color:rgba(255,255,255,.72)!important}
 body[data-case-mono] main .case-on-dark :is(strong,b,h1,h2,h3,h4){color:#fff!important}
+
+/* ---- Two-level structure (nav links with data-group): chapter openers + sub-section tags + grouped dock ---- */
+html body[data-case-dock] .case-sub__old{display:none!important}
+html body[data-case-dock] main .case-part{padding:clamp(120px,14vw,190px) 0 8px;scroll-margin-top:24px}
+html body[data-case-dock] main .case-part__num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#111;color:#fff!important;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums;margin-bottom:22px}
+html body[data-case-dock] main h2.case-part__title{margin:0;font-size:clamp(48px,6.4vw,88px);line-height:1;letter-spacing:-.045em;font-weight:650;color:#111!important}
+html body[data-case-dock] main .case-part__kids{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+html body[data-case-dock] main .case-part__kid{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 6px;border-radius:999px;background:rgba(17,17,17,.05);color:#111!important;font-size:15px;font-weight:550;text-decoration:none;transition:background .15s,color .15s}
+html body[data-case-dock] main .case-part__kid span{display:grid;place-items:center;min-width:32px;height:32px;padding:0 4px;border-radius:999px;background:#fff;color:#111!important;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+html body[data-case-dock] main .case-part__kid:hover{background:#111;color:#fff!important}
+html body[data-case-dock] main .case-part__kid:hover span{background:rgba(255,255,255,.16);color:#fff!important}
+html body[data-case-dock] main .case-part+.case-part-first{padding-top:56px}
+html body[data-case-dock] main .case-sub{scroll-margin-top:24px}
+html body[data-case-dock] main .case-sub__tag{width:max-content;display:flex;align-items:center;gap:8px;height:36px;margin:0 0 22px;padding:0 16px 0 4px;border-radius:999px;background:#111;color:#fff!important;font-size:14px;font-weight:600;letter-spacing:-.005em;line-height:1}
+html body[data-case-dock] main .case-sub__tag .case-sub__num{display:grid;place-items:center;min-width:28px;height:28px;padding:0 3px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff!important;font-size:12px;font-variant-numeric:tabular-nums}
+html body[data-case-dock] main .case-sub__tag .case-sub__group{color:rgba(255,255,255,.55)!important;font-weight:500}
+html body[data-case-dock] main .case-sub__tag .case-sub__group::after{content:"/";margin-left:8px;color:rgba(255,255,255,.3)}
+html body[data-case-dock] main .case-sub__tag .case-sub__name{color:#fff!important}
+/* placeholder sections (preview only) */
+html body[data-case-dock] main .case-todo__note{display:inline-block;margin:0;padding:14px 20px;border-radius:18px;background:#fff8d6;color:#6b5800!important;font-size:15px}
+
+/* dock: group line above the section name */
+.case-dock[data-grouped]{width:344px}
+.case-dock[data-grouped].is-open{width:520px}
+.case-dock__current.has-group .case-pill__label{display:flex;flex-direction:column;justify-content:center;line-height:1.15}
+.case-dock__ingroup{display:block;font-size:11px;font-weight:500;opacity:.6;letter-spacing:0}
+.case-dock__current .case-pill__num[hidden]{display:none}
+.case-dock__current:not(.has-group) .case-pill__num[hidden]+.case-pill__label{padding-left:10px}
+.case-dock[data-grouped] .case-dock__menu>div{max-height:min(70vh,640px);overflow:auto}
+.case-dock[data-grouped] .case-dock__menu ol{grid-template-columns:1fr 1fr;padding:0}
+.case-dock[data-grouped] .case-dock__menu ol.case-dock__top{grid-template-columns:1fr;padding:2px 0}
+.case-dock[data-grouped] .case-dock__menu .case-pill__num:empty{display:none}
+.case-dock[data-grouped] .case-dock__menu a.case-pill:has(.case-pill__num:empty){padding-left:16px}
+.case-dock__grp{padding:6px 0 4px}
+.case-dock .case-dock__gname{display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;font-size:12px;font-weight:650;color:#6e6e73;letter-spacing:.01em}
+.case-dock .case-dock__gname:hover{color:#111}
+.case-dock__gname span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#111;color:#fff;font-size:10.5px;font-variant-numeric:tabular-nums}
+.case-dock[data-grouped].is-open .case-dock__menu ol{opacity:1;transform:none}
+@media(max-width:750px){
+  html body[data-case-dock] main .case-part{padding-top:96px}
+  html body[data-case-dock] main h2.case-part__title{font-size:44px}
+  html body[data-case-dock] main .case-part__kids{margin-top:22px;gap:6px}
+  html body[data-case-dock] main .case-part__kid{height:38px;font-size:13.5px;padding-right:14px}
+  html body[data-case-dock] main .case-part__kid span{min-width:28px;height:28px;font-size:11px}
+  html body[data-case-dock] main .case-part+.case-part-first{padding-top:36px}
+  html body[data-case-dock] main .case-sub__tag{height:32px;font-size:13px}
+  .case-dock[data-grouped]{width:min(344px,calc(100vw - 24px))}
+  .case-dock[data-grouped].is-open{width:calc(100vw - 24px)}
+  .case-dock[data-grouped] .case-dock__menu ol{grid-template-columns:1fr}
+}
