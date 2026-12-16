@@ -25,9 +25,20 @@
     impatient: ['A little space?', '给我一点空间？'],
     grumpy: ['Okay, okay.', '好啦，好啦。'],
     go: ['Let’s go!', '出发！'],
-    pills: [['How I think', '我的思考方式'], ['How I explore', '我的探索方式'], ['What I notice', '我注意到的事']],
-    short: [['Think', '思考'], ['Explore', '探索'], ['Notice', '细节']],
+    pills: [['How I think', '我的思考方式'], ['How I explore', '我的探索方式'], ['What I notice', '我注意到的事'], ['Ask me', '问问我']],
+    short: [['Think', '思考'], ['Explore', '探索'], ['Notice', '细节'], ['Ask', '提问']],
     fold: ['Fold the guide away', '收起小向导'],
+    askHello: ['Ask me anything!', '尽管问我！'],
+    answered: [['Here’s what I know.', '我知道的是这些。'], ['Good question!', '好问题！'], ['Found it.', '找到了。']],
+    oops: ['Hmm, I got stuck.', '呃，我卡住了。'],
+    placeholder: ['Ask about Jamie', '问问 Jamie 的事'],
+    send: ['Send', '发送'],
+    suggest: [['What did he ship at Chance AI?', '他在 Chance AI 做了什么？'], ['Which project should I see first?', '我应该先看哪个项目？'], ['Is he open to new roles?', '他在找工作吗？']],
+    err: {
+      slow: ['That’s a lot of questions at once. Give me a minute, then ask again.', '问得有点快啦，等一分钟再问我吧。'],
+      busy: ['I’m out of breath for now. Try again a bit later, or email Jamie at jamiechou0721@outlook.com.', '我今天有点累了，晚点再来问，或者直接发邮件给 Jamie：jamiechou0721@outlook.com。'],
+      net: ['I couldn’t reach my notes. Check your connection and try again.', '我连不上我的笔记了，检查一下网络再试试。'],
+    },
   };
   const themes = [
     { state: 'Curious', say: ['First, I find the structure.', '先找到结构，再动手。'], num: ['01 / HOW I THINK', '01 / 我的思考方式'], title: ['I untangle things.', '理清复杂的事。'],
@@ -41,6 +52,10 @@
       cta: ['Explore the details', '看看细节'], href: 'chance.html#followup', art: 'illustration-exploration/detail-guide-transparent-v2.png' },
   ];
 
+  const ASK = 3, chat = $('.hf-chat'), log = $('.hf-chat-log'), suggestBox = $('.hf-chat-suggest'), form = $('.hf-chat-form'), input = $('.hf-chat-input'), sendBtn = $('.hf-chat-send');
+  const askPill = $('.hf-pill-ask'), history = [];
+  // Where questions go: set data-ask-endpoint on the hero. ?ask=mock shows canned answers for design previews.
+  const endpoint = new URLSearchParams(location.search).get('ask') === 'mock' ? 'mock' : (root.dataset.askEndpoint || '');
   let step = 'idle', active = -1, current = copy.idle, sayTicket = 0, widthAnim = null, tapAnim = null;
   let taps = 0, lastTap = 0, tapTimer = null;
 
@@ -117,7 +132,9 @@
   };
   const pick = (i, dir = 0) => {
     if (i === active) return;
-    const first = active < 0;
+    if (i === ASK) { openChat(); return; }
+    const first = active < 0 || active === ASK;
+    chat.hidden = true; card.hidden = false;
     active = i; step = 'card'; root.dataset.step = step;
     pills.forEach((p, n) => p.setAttribute('aria-pressed', String(n === i)));
     mood(themes[i].state);
@@ -140,7 +157,7 @@
   };
   const close = async () => {
     active = -1; step = 'idle'; root.dataset.step = step;
-    stage.hidden = true;
+    stage.hidden = true; chat.hidden = true; card.hidden = false;
     pills.forEach((p) => p.setAttribute('aria-pressed', 'false'));
     talk.setAttribute('aria-expanded', 'false');
     mood('Waiting'); fx.resetGaze(actor);
@@ -169,13 +186,92 @@
   card.addEventListener('pointercancel', () => { sx = null; });
   pills.forEach((p, i) => {
     p.addEventListener('click', (e) => { if (e.detail) p.blur(); pick(i, active < 0 ? 0 : i > active ? 1 : -1); });
-    const preview = () => { lookAt(p); if (active < 0) mood(themes[i].state); };
-    const leave = () => { fx.resetGaze(actor); mood(active < 0 ? 'Waiting' : themes[active].state); };
+    const preview = () => { lookAt(p); if (active < 0) mood(themes[i] ? themes[i].state : 'Curious'); };
+    const leave = () => { fx.resetGaze(actor); mood(active < 0 ? 'Waiting' : active === ASK ? 'Curious' : themes[active].state); };
     p.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') preview(); });
     p.addEventListener('pointerleave', leave);
     p.addEventListener('focus', () => { if (p.matches(':focus-visible')) preview(); });
     p.addEventListener('blur', leave);
   });
+  /* ---- "Ask me": a small chat with the guide, answered by Gemini through the site's own proxy ---- */
+  function openChat() {
+    active = ASK; step = 'chat'; root.dataset.step = step;
+    pills.forEach((p, n) => p.setAttribute('aria-pressed', String(n === ASK)));
+    mood('Curious');
+    if (!history.length) say(copy.askHello);
+    card.hidden = true; chat.hidden = false; stage.hidden = false;
+    chat.classList.remove('is-in'); void chat.offsetWidth; chat.classList.add('is-in');
+    input.placeholder = L(copy.placeholder); sendBtn.setAttribute('aria-label', L(copy.send));
+    renderSuggest();
+    if (matchMedia('(hover: hover)').matches) input.focus({ preventScroll: true });
+    status.textContent = L(copy.askHello);
+  }
+  function renderSuggest() {
+    suggestBox.hidden = history.length > 0;
+    suggestBox.replaceChildren(...copy.suggest.map((pair) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'hf-chat-chip'; b.textContent = L(pair);
+      b.addEventListener('click', () => ask(L(pair)));
+      return b;
+    }));
+  }
+  const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeHref = (u) => /^\/[a-z0-9-]+\.html(#[\w-]+)?$/i.test(u) || /^https:\/\/(www\.)?(jamiezihanzhou\.com|linkedin\.com|github\.com)\//i.test(u) || /^mailto:[^\s"]+$/i.test(u);
+  // The model writes plain text with optional [label](/page.html) links. Everything else stays text.
+  const format = (t) => esc(t.replace(/\*\*(.+?)\*\*/g, '$1'))
+    .replace(/\[([^\]]{1,80})\]\(([^)\s]{1,200})\)/g, (m, label, href) => {
+      const raw = href.replace(/&amp;/g, '&');
+      if (!safeHref(raw)) return label;
+      const ext = /^https?:/i.test(raw);
+      return `<a href="${raw.startsWith('/') ? raw.slice(1) : raw}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
+    })
+    .replace(/^\s*[-*]\s+/gm, '• ')
+    .replace(/\n/g, '<br>');
+  const addMsg = (role, html) => {
+    const el = document.createElement('div');
+    el.className = `hf-msg hf-msg-${role}`; el.innerHTML = html;
+    log.append(el); log.hidden = false; log.scrollTop = log.scrollHeight;
+    return el;
+  };
+  const mockAnswer = (q) => new Promise((res) => setTimeout(() => res({ text: zh()
+    ? '他在 Chance AI 重新设计了 Skin Care 的 AI 回答：先说重点，再解释原因，最后给出今天能做的事，还做了带图片的追问。可以看看 [Chance AI 案例](/chance.html)。'
+    : 'At Chance AI he redesigned the Skin Care answers: the care priority first, then why, then what to do today, plus follow-up questions with images. Take a look at the [Chance AI case study](/chance.html).' }), 1100));
+  let busy = false;
+  async function ask(q) {
+    q = (q || '').trim().slice(0, 500);
+    if (!q || busy) return;
+    busy = true; input.value = ''; sendBtn.disabled = true; suggestBox.hidden = true;
+    addMsg('user', esc(q));
+    history.push({ role: 'user', text: q });
+    const dots = addMsg('wait', '<i></i><i></i><i></i>');
+    morph(() => cap.classList.add('is-typing')); sayTicket++;
+    mood('Curious');
+    let out;
+    try {
+      if (endpoint === 'mock') out = await mockAnswer(q);
+      else {
+        const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-16) }), signal: ctl.signal });
+        clearTimeout(timer);
+        out = await res.json().catch(() => ({ error: 'busy' }));
+      }
+    } catch { out = { error: 'net' }; }
+    dots.remove();
+    if (out && out.text) {
+      history.push({ role: 'model', text: out.text });
+      addMsg('bot', format(out.text));
+      mood('Happy'); say(copy.answered[history.length % copy.answered.length], { typing: false });
+    } else {
+      history.pop();
+      addMsg('error', esc(L(copy.err[out && copy.err[out.error] ? out.error : 'busy'])));
+      mood('Waiting'); say(copy.oops, { typing: false });
+    }
+    busy = false; sendBtn.disabled = !input.value.trim();
+    if (matchMedia('(hover: hover)').matches) input.focus({ preventScroll: true });
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
+  input.addEventListener('input', () => { sendBtn.disabled = busy || !input.value.trim(); });
+  if (endpoint && askPill) askPill.hidden = false;
+
   const confirm = $('.hf-confirm');
   confirm.addEventListener('pointerenter', () => { lookAt(confirm); mood('Celebrating'); });
   confirm.addEventListener('pointerleave', () => { fx.resetGaze(actor); if (active >= 0) mood(themes[active].state); });
@@ -278,7 +374,9 @@
     fold.setAttribute('aria-label', L(copy.fold));
     actor.setAttribute('aria-label', zh() ? '和小向导打招呼' : 'Say hello to the little guide');
     text.textContent = L(current);
-    if (active >= 0) fillCard(active);
+    if (active >= 0 && active !== ASK) fillCard(active);
+    input.placeholder = L(copy.placeholder); sendBtn.setAttribute('aria-label', L(copy.send)); renderSuggest();
+    chat.setAttribute('aria-label', zh() ? '向小向导提问' : 'Ask the guide about Jamie');
   };
   new MutationObserver(language).observe(document.documentElement, { attributes: true, attributeFilter: ['data-language'] });
   language();
