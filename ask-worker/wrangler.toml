@@ -3,6 +3,8 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 # Serve at https://ask-jamie.<subdomain>.workers.dev (the site calls this URL).
 workers_dev = true
+# Keep variables added in the Cloudflare dashboard (like GEMINI_API_KEY) when this file deploys.
+keep_vars = true
 
 [observability]
 enabled = true
