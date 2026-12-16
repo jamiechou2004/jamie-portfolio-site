@@ -438,3 +438,5 @@ main{overflow-x:clip}
 .cv-orb small{color:#3a3a3c}
 @media (max-width:700px){.bl1{left:20%;top:90px}.bl2{left:auto;right:10%;top:80px}.bl3{left:auto;right:16%;top:470px}.bl4{left:6%;top:480px}
   .cv-blob{width:80px!important;height:80px!important}}
+
+.cv-glass-row::before{content:none!important}
