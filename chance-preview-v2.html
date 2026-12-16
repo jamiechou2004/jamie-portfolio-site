@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/case-dock.css?v=20261216-eyebrow">
-<link rel="stylesheet" href="/chance-preview-v2.css?v=5">
+<link rel="stylesheet" href="/chance-preview-v2.css?v=8">
 </head>
 <body data-case-dock>
 <nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#background">Background</a><a href="#approach">Approach</a><a href="#s31">Response structure</a><a href="#s32">Follow-up</a><a href="#s33">Input &amp; recovery</a><a href="#s34">Response cards</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a></nav>
@@ -185,7 +185,6 @@
           <span class="cv-fu-undo" role="button" tabindex="-1" aria-label="Back to the draft">
             <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
-          <span class="cv-tap-hint">Tap to send</span>
         </button></div>
       </div>
       <div class="cv-info">
@@ -222,9 +221,9 @@
         <ol class="cv-steps" aria-label="Input flow steps"><li><button class="cv-step is-on" data-i="0"><i>1</i><span>Result + follow-up entry</span></button></li><li><button class="cv-step" data-i="1"><i>2</i><span>Camera or library</span></button></li><li><button class="cv-step" data-i="2"><i>3</i><span>Focus the composer</span></button></li><li><button class="cv-step" data-i="3"><i>4</i><span>Select images</span></button></li><li><button class="cv-step" data-i="4"><i>5</i><span>Preview and send</span></button></li></ol>
         <div class="cv-panel">
           <p class="cv-k">If something goes wrong</p>
-          <button class="cv-err" data-err="invalid"><img src="/assets/chance/v2/err-invalid.webp" alt=""><span><b>Invalid input</b><small>Stop and go back</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
-          <button class="cv-err" data-err="long"><img src="/assets/chance/v2/err-long.webp" alt=""><span><b>Long processing</b><small>Stop and go back</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
-          <button class="cv-err" data-err="failed"><img src="/assets/chance/v2/err-failed.webp" alt=""><span><b>Generation failure</b><small>Stop and go back</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
+          <button class="cv-err" data-err="invalid"><img src="/assets/chance/v2/err-invalid.webp" alt=""><span><b>Invalid input</b><small>Preview this state</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
+          <button class="cv-err" data-err="long"><img src="/assets/chance/v2/err-long.webp" alt=""><span><b>Long processing</b><small>Preview this state</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
+          <button class="cv-err" data-err="failed"><img src="/assets/chance/v2/err-failed.webp" alt=""><span><b>Generation failure</b><small>Preview this state</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
         </div>
       </div>
     </div>
@@ -314,6 +313,7 @@
   <a class="cv-foot-top" href="#"><span class="cv-foot-top-icon"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 12.5v-9M4.25 7.25 8 3.5l3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Back to top</span></a>
 </footer>
 </main>
+<div class="cv-cursor-tip" aria-hidden="true">Tap to send</div>
 
 <!-- reflection card -->
 <div class="cv-modal" hidden>
@@ -329,6 +329,6 @@
 
 
 <script src="/case-dock.js?v=20261216-parts2" defer></script>
-<script src="/chance-preview-v2.js?v=3" defer></script>
+<script src="/chance-preview-v2.js?v=5" defer></script>
 </body>
 </html>

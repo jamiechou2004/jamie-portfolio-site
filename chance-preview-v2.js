@@ -57,6 +57,18 @@
       if (e.target.closest('.cv-fu-undo')) { show(false); return; }
       if (!fu.classList.contains('is-answer')) show(true);
     });
+    const tip = $('.cv-cursor-tip');
+    phone.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const onUndo = !!e.target.closest('.cv-fu-undo'), ans = fu.classList.contains('is-answer');
+      tip.textContent = ans ? (onUndo ? 'Back to the draft' : 'Tap ↺ to go back') : 'Tap to send';
+      tip.style.transform = `translate(${e.clientX + 16}px, ${e.clientY + 18}px)`;
+      tip.classList.add('is-on');
+    });
+    phone.addEventListener('pointerleave', () => tip.classList.remove('is-on'));
+    phone.addEventListener('click', () => setTimeout(() => {
+      tip.textContent = fu.classList.contains('is-answer') ? 'Tap ↺ to go back' : 'Tap to send';
+    }, 0));
     undo.addEventListener('keydown', e => { if (e.key === 'Enter') show(false); });
   });
 
@@ -71,14 +83,14 @@
     };
     const stop = () => clearInterval(timer);
     const play = () => { stop(); if (!reduce) timer = setInterval(() => go(i + 1), 2200); };
-    const clearErr = () => { if (!err) return; err.classList.remove('is-on'); err = null; fl.classList.remove('is-err'); };
+    const clearErr = () => { if (!err) return; $('small', err).textContent = 'Preview this state'; err.classList.remove('is-on'); err = null; fl.classList.remove('is-err'); };
     new IntersectionObserver(([e]) => (e.isIntersecting && !err ? play() : stop()), { threshold: .35 }).observe(fl);
     steps.forEach(b => b.addEventListener('click', () => { clearErr(); go(+b.dataset.i); play(); }));
     $$('.cv-err', fl).forEach(b => b.addEventListener('click', () => {
       const same = err === b; clearErr();
       if (same) { play(); return; }
       err = b; b.classList.add('is-on'); stop();
-      errBox.src = $('img', b).src; fl.classList.add('is-err');
+      errBox.src = $('img', b).src; fl.classList.add('is-err'); $('small', b).textContent = 'Close preview';
     }));
     $('.cv-flow-phone', fl).addEventListener('click', () => { if (err) { clearErr(); play(); } });
   });
