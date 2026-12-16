@@ -1009,5 +1009,10 @@ window.JAMIE_ZH = {
   "Follow today’s routine and check in": "跟着今天的护理流程打卡",
   "Find the right product easily": "轻松找到合适的产品",
   "Sent": "发送后",
+  "Consumer AI · Skin care": "消费级 AI · 护肤",
+  "Team": "团队",
+  "Status": "状态",
+  "Product & engineering": "产品与工程",
+  "Jun–Sep 2026": "2026 年 6–9 月",
   "Experiments": "实验"
 };

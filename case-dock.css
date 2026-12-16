@@ -199,3 +199,10 @@ html body[data-case-dock] main .co-path .cp-image{height:220px}
 .case-dock[data-grouped] .case-dock__segs b{background:#111}
 .case-dock[data-grouped] .case-pill.is-current{background:rgba(17,17,17,.08)!important;color:#111!important}
 .case-dock[data-grouped] .case-pill.is-current .case-pill__num{background:#fff}
+/* v2 tidy: no dot, label + chevron centered as one unit, segments span the whole button evenly */
+.case-dock[data-grouped] .case-dock__current{padding:0 16px 8px;gap:6px}
+.case-dock[data-grouped] .case-dock__current .case-pill__label::before{display:none}
+.case-dock[data-grouped] .case-dock__current .case-pill__label{padding:0}
+.case-dock[data-grouped] .case-dock__chev{position:static;margin:0;width:13px;height:13px}
+.case-dock[data-grouped] .case-dock__segs{left:16px;right:16px;bottom:7px;gap:4px}
+.case-dock[data-grouped] .case-dock__segs i{height:3px;border-radius:2px}
