@@ -1008,5 +1008,6 @@ window.JAMIE_ZH = {
   "Know my skin at a glance": "一眼看懂自己的皮肤",
   "Follow today’s routine and check in": "跟着今天的护理流程打卡",
   "Find the right product easily": "轻松找到合适的产品",
+  "Sent": "发送后",
   "Experiments": "实验"
 };
