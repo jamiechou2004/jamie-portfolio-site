@@ -9,13 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/chance-preview-v2.css?v=2">
+<link rel="stylesheet" href="/case-dock.css?v=20261216-eyebrow">
+<link rel="stylesheet" href="/chance-preview-v2.css?v=3">
 </head>
-<body>
+<body data-case-dock>
+<nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#background">Background</a><a href="#approach">Approach</a><a href="#s31">Response structure</a><a href="#s32">Follow-up</a><a href="#s33">Input &amp; recovery</a><a href="#s34">Response cards</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a></nav>
 
-<a class="cv-back" href="/#work" aria-label="Back to selected work">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a>
 
 <main>
 <!-- ============ HERO ============ -->
@@ -106,10 +105,10 @@
   </header>
   <div class="cv-ba" data-ba>
     <div class="cv-ba-left">
-      <button class="cv-ba-stage" aria-label="Switch before and after">
-        <img class="cv-ba-img is-before" src="/assets/chance/v2/before-long.webp" alt="Before: original result">
-        <img class="cv-ba-img is-after" src="/assets/chance/v2/after-screen.webp" alt="After: redesigned result">
-      </button>
+      <div class="cv-ba-stage" aria-label="Before and after screens. Scroll to read, swipe sideways to switch.">
+        <div class="cv-ba-img is-before" tabindex="0"><img src="/assets/chance/v2/before-long.webp" alt="Before: original result"></div>
+        <div class="cv-ba-img is-after" tabindex="0"><img src="/assets/chance/v2/result-long.webp" alt="After: redesigned result"></div>
+      </div>
       <div class="cv-seg" role="tablist">
         <button role="tab" aria-selected="true" data-v="before">Before</button>
         <button role="tab" aria-selected="false" data-v="after">After</button>
@@ -147,10 +146,10 @@
     <h3 class="serif cv-h3">Ordered by the next decision.</h3>
     <div class="cv-ba" data-ba>
       <div class="cv-ba-left">
-        <button class="cv-ba-stage is-body" aria-label="Switch before and after">
-          <img class="cv-ba-img is-before" src="/assets/chance/v2/s31-before.webp" alt="Before: categories side by side">
-          <img class="cv-ba-img is-after" src="/assets/chance/v2/s31-after.webp" alt="After: priority then action">
-        </button>
+        <div class="cv-ba-stage" aria-label="Before and after screens. Scroll to read, swipe sideways to switch.">
+          <div class="cv-ba-img is-before" tabindex="0" data-start=".186"><img src="/assets/chance/v2/before-long.webp" alt="Before: categories side by side"></div>
+          <div class="cv-ba-img is-after" tabindex="0" data-start=".2"><img src="/assets/chance/v2/result-long.webp" alt="After: priority then action"></div>
+        </div>
         <div class="cv-seg" role="tablist">
           <button role="tab" aria-selected="true" data-v="before">Before</button>
           <button role="tab" aria-selected="false" data-v="after">After</button>
@@ -323,24 +322,8 @@
   </article>
 </div>
 
-<!-- dock -->
-<nav class="cv-dock-wrap" aria-label="Sections">
-  <button class="cv-return" hidden aria-label="Go back to where you were">
-    <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
-  <div class="cv-dock">
-    <span class="cv-dock-label">Overview</span>
-    <span class="cv-dock-segs"></span>
-  </div>
-  <div class="cv-wheel-zone">
-    <button class="cv-wheel-dot" aria-label="Jump to a design section"></button>
-    <div class="cv-wheel" role="listbox" aria-label="Design sections">
-      <span class="cv-wheel-num">3</span>
-      <div class="cv-drum"></div>
-    </div>
-  </div>
-</nav>
 
-<script src="/chance-preview-v2.js?v=1" defer></script>
+<script src="/case-dock.js?v=20261216-parts2" defer></script>
+<script src="/chance-preview-v2.js?v=2" defer></script>
 </body>
 </html>

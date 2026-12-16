@@ -13,15 +13,37 @@
     }));
   });
 
-  /* before / after */
+  /* before / after: scrollable screens, swipe sideways or tap the back one to switch */
   $$('[data-ba]').forEach(ba => {
+    const stage = $('.cv-ba-stage', ba), pb = $('.is-before', stage), pa = $('.is-after', stage);
     const set = v => {
       ba.dataset.state = v;
+      pb.classList.toggle('is-front', v === 'before'); pa.classList.toggle('is-front', v === 'after');
       $$('.cv-seg button', ba).forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
     };
     set('before');
+    const start = () => $$('.cv-ba-img', stage).forEach(p => { const im = $('img', p); p.scrollTop = (+p.dataset.start || 0) * im.offsetHeight; });
+    $$('img', stage).forEach(im => im.complete ? start() : im.addEventListener('load', start));
     $$('.cv-seg button', ba).forEach(b => b.addEventListener('click', () => set(b.dataset.v)));
-    $('.cv-ba-stage', ba).addEventListener('click', () => set(ba.dataset.state === 'after' ? 'before' : 'after'));
+    let x0 = null, y0 = 0, moved = false;
+    stage.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; moved = false; });
+    stage.addEventListener('pointermove', e => {
+      if (x0 == null) return;
+      const dx = e.clientX - x0;
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) {
+        moved = true; stage.classList.add('is-drag');
+        const front = $('.is-front', stage); front.style.translate = `${dx * .6}px 0`; front.style.rotate = `${dx * .02}deg`;
+      }
+    });
+    const end = e => {
+      if (x0 == null) return;
+      const dx = e.clientX - x0; x0 = null; stage.classList.remove('is-drag');
+      $$('.cv-ba-img', stage).forEach(p => { p.style.translate = ''; p.style.rotate = ''; });
+      if (moved && Math.abs(dx) > 50) set(ba.dataset.state === 'after' ? 'before' : 'after');
+      else if (!moved && e.target.closest('.cv-ba-img:not(.is-front)')) set(ba.dataset.state === 'after' ? 'before' : 'after');
+    };
+    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+    stage.addEventListener('pointerleave', e => { if (x0 != null) end(e); });
   });
 
   /* 3.2 follow-up: tap to send, undo to go back */
@@ -146,63 +168,16 @@
   $('.cv-modal-bg', modal).addEventListener('click', close);
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
-  /* dock: centered label + segmented line */
-  const parts = $$('[data-part]'), segs = $('.cv-dock-segs'), label = $('.cv-dock-label');
-  parts.forEach((p, k) => {
-    const b = document.createElement('button');
-    b.setAttribute('aria-label', p.dataset.part);
-    b.addEventListener('click', () => jump(p));
-    segs.appendChild(b);
+  /* delivered cards: tilt with the cursor, springy tap */
+  $$('.cv-glass').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      if (reduce || e.pointerType !== 'mouse') return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+      c.style.transform = `rotateX(${(.5 - y) * 6}deg) rotateY(${(x - .5) * 8}deg)`;
+    });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    c.addEventListener('click', () => { c.style.transform = ''; c.classList.remove('is-pop'); void c.offsetWidth; c.classList.add('is-pop'); });
+    c.addEventListener('animationend', e => { if (e.target === c) c.classList.remove('is-pop'); });
   });
-  const segBtns = $$('button', segs);
-  const subs = $$('[data-sub]');
-  const update = () => {
-    const y = innerHeight * .4; let cur = 0;
-    parts.forEach((p, k) => { if (p.getBoundingClientRect().top < y) cur = k; });
-    let text = parts[cur].dataset.part;
-    if (parts[cur].id === 'design') {
-      subs.forEach(s => { if (s.getBoundingClientRect().top < y) text = 'Design · ' + s.dataset.sub; });
-    }
-    if (label.textContent !== text) label.textContent = text;
-    segBtns.forEach((b, k) => { b.classList.toggle('is-on', k === cur); b.classList.toggle('is-done', k < cur); });
-  };
-  addEventListener('scroll', update, { passive: true }); update();
-
-  /* return button: glance, then go back */
-  const ret = $('.cv-return'); let back = null;
-  const jump = el => {
-    back = scrollY; ret.hidden = false;
-    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  };
-  ret.addEventListener('click', () => {
-    if (back == null) return;
-    scrollTo({ top: back, behavior: reduce ? 'auto' : 'smooth' }); back = null; ret.hidden = true;
-  });
-
-  /* section wheel: 3D drum of 3.1–3.4 */
-  const zone = $('.cv-wheel-zone'), drum = $('.cv-drum');
-  let sel = 1;
-  subs.forEach((s, k) => {
-    const b = document.createElement('button');
-    b.innerHTML = `<small>${s.dataset.sub}</small><span>${s.dataset.subname}</span>`;
-    b.addEventListener('click', () => { if (k === sel) { zone.classList.remove('is-open'); jump(s); } else { sel = k; layout(); } });
-    drum.appendChild(b);
-  });
-  const dbtns = $$('button', drum);
-  const layout = () => dbtns.forEach((b, k) => {
-    const d = k - sel, ad = Math.abs(d);
-    const s = [1, .76, .58, .45][Math.min(ad, 3)];
-    b.style.transform = `translate(${ad * 26}px, ${-50 + d * 66 - (ad > 1 ? Math.sign(d) * 14 : 0)}px) scale(${s})`;
-    b.style.opacity = [1, .6, .28, 0][Math.min(ad, 3)];
-    b.style.zIndex = 10 - ad;
-    b.tabIndex = ad > 2 ? -1 : 0;
-  });
-  layout();
-  let wheelLock = 0;
-  $('.cv-wheel').addEventListener('wheel', e => {
-    e.preventDefault(); const now = Date.now(); if (now - wheelLock < 220) return; wheelLock = now;
-    sel = Math.max(0, Math.min(dbtns.length - 1, sel + Math.sign(e.deltaY))); layout();
-  }, { passive: false });
-  $('.cv-wheel-dot').addEventListener('click', () => zone.classList.toggle('is-open'));
-  document.addEventListener('click', e => { if (!zone.contains(e.target)) zone.classList.remove('is-open'); });
 })();
