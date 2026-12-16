@@ -157,3 +157,11 @@ body[data-page-view="home"] .hp-closing{padding-top:56px}
   body[data-page-view="lab"] .site-footer{--gut:44px}
   body[data-page-view="about"] .site-footer{padding-left:calc(max(0px,(100% - 1440px) / 2) + clamp(24px,4vw,72px) + 32px);padding-right:calc(max(0px,(100% - 1440px) / 2) + clamp(24px,4vw,72px) + 32px)}
 }
+
+/* Focus ring (2026-12-16): one black ring site-wide instead of the mixed blue/lavender
+   browser-style rings, shown only for keyboard focus. White inside dark surfaces. */
+html body :is(a,button,summary,[tabindex],[role=button],[role=tab]):focus-visible{outline:2px solid #111!important;outline-offset:3px!important;box-shadow:none}
+html body :is(.case-on-dark,.sw-watch-screen,.tk-sec.is-dark>.tk-wrap,[data-on-dark]) :focus-visible,html body .case-on-dark:focus-visible{outline-color:#fff!important}
+html body :is(a,button,summary,[tabindex],[role=button],[role=tab]):focus:not(:focus-visible){outline:none!important}
+/* Pressed toggles: label stays full white, not the dimmed caption white. */
+html body[data-case-mono] main .case-on-dark:is([aria-pressed=true],[aria-selected=true]) :is(span,small,p){color:#fff!important}

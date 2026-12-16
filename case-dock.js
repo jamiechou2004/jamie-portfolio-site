@@ -207,7 +207,14 @@
     };
     markDark();
     addEventListener("load", markDark);
-    document.addEventListener("click", () => setTimeout(markDark, 60));
+    // Toggles fade their fill, so checking mid-fade misreads the colour (a just-unpressed
+    // pill still looks dark and its label stays white on white). Re-check once fades settle.
+    let pending = 0;
+    const later = () => { clearTimeout(pending); pending = setTimeout(markDark, 60); };
+    document.addEventListener("click", later);
+    document.addEventListener("transitionend", (e) => {
+      if (/background|^all$/.test(e.propertyName)) later();
+    });
   }
 
   let frame = 0;
