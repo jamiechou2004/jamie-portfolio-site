@@ -43,7 +43,7 @@
       opener.className = "case-part";
       opener.id = grp.id;
       opener.innerHTML = `<span class="case-part__num">${String(grp.n).padStart(2, "0")}</span><h2 class="case-part__title">${grp.name}</h2>${
-        solo ? "" : `<ol class="case-part__kids">${grp.kids.map((k) => `<li><a class="case-part__kid" href="#${k.id}"><span>${k.num}</span>${k.label}</a></li>`).join("")}</ol>`
+        solo ? "" : `<ol class="case-part__kids">${grp.kids.map((k) => `<li><a class="case-part__kid" href="#${k.id}"><span>${k.num}</span><em>${k.label}</em><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128 40v176M64 152l64 64 64-64" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`).join("")}</ol>`
       }`;
       first.before(opener);
       first.classList.add("case-part-first");
@@ -100,13 +100,38 @@
       <button class="case-pill case-dock__current" type="button" aria-expanded="false" aria-controls="case-dock-menu">
         <span class="case-pill__num"></span><span class="case-pill__label"></span>
         <svg class="case-dock__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
-        <i class="case-dock__bar" aria-hidden="true"></i>
+        ${grouped ? `<span class="case-dock__segs" aria-hidden="true">${groups.filter((g) => g.id).map(() => "<i><b></b></i>").join("")}</span>` : `<i class="case-dock__bar" aria-hidden="true"></i>`}
       </button>
       <button class="case-dock__step" type="button" data-step="1" aria-label="Next section">${chev("M9 5l7 7-7 7")}</button>
     </div>`;
 
   if (grouped) dock.setAttribute("data-grouped", "");
-  body.append(back, dock);
+  // After an in-page jump, a round "return" button brings the reader back to where they were.
+  const ret = document.createElement("button");
+  ret.type = "button";
+  ret.className = "case-return case-glass";
+  ret.setAttribute("aria-label", "Back to where you were");
+  ret.innerHTML = `<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M80 136 32 88l48-48M32 88h128a64 64 0 0 1 0 128H88" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  body.append(back, dock, ret);
+  let returnTo = null;
+  let returnAt = 0;
+  const showReturn = (y) => { returnTo = y; returnAt = performance.now(); ret.classList.add("is-on"); };
+  const hideReturn = () => { returnTo = null; ret.classList.remove("is-on"); };
+  ret.addEventListener("click", () => {
+    if (returnTo == null) return;
+    scrollTo({ top: returnTo, behavior: reduced ? "auto" : "smooth" });
+    hideReturn();
+  });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest(".case-part__kid");
+    if (!a) return;
+    e.preventDefault();
+    const y = scrollY;
+    const id = a.getAttribute("href").slice(1);
+    history.pushState(null, "", `#${id}`);
+    document.getElementById(id).scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    showReturn(y);
+  });
 
   const current = dock.querySelector(".case-dock__current");
   const numEl = current.querySelector(".case-pill__num");
@@ -131,14 +156,8 @@
     numEl.textContent = items[i].num;
     // Reuse the menu label so translated text (i18n) carries over.
     labelEl.textContent = menuLinks[i].querySelector(".case-pill__label").textContent;
-    const g = items[i].group;
-    if (g && !g.solo) {
-      const gl = dock.querySelector(`.case-dock__gname[href="#${g.id}"]`);
-      labelEl.insertAdjacentHTML("afterbegin", `<small class="case-dock__ingroup"></small>`);
-      labelEl.firstChild.textContent = gl ? gl.lastChild.textContent : g.name;
-    }
-    current.classList.toggle("has-group", !!(g && !g.solo));
-    numEl.hidden = !items[i].num;
+    // Grouped pages: name only; the part shows as a segment in the line under it.
+    numEl.hidden = grouped || !items[i].num;
     labelEl.classList.remove("is-swap");
     void labelEl.offsetWidth;
     labelEl.classList.add("is-swap");
@@ -228,8 +247,23 @@
     setIndex(i);
     const max = document.documentElement.scrollHeight - innerHeight;
     dock.style.setProperty("--case-progress", `${max > 0 ? (scrollY / max) * 100 : 0}%`);
+    if (grouped) {
+      const parts = groups.filter((g) => g.id).map((g) => document.getElementById(g.id));
+      const segs = dock.querySelectorAll(".case-dock__segs b");
+      const pos = scrollY + line;
+      const docEnd = document.documentElement.scrollHeight;
+      parts.forEach((el, k) => {
+        const a = el.getBoundingClientRect().top + scrollY;
+        const b = k + 1 < parts.length ? parts[k + 1].getBoundingClientRect().top + scrollY : docEnd;
+        const f = scrollY >= max - 2 ? 1 : Math.max(0, Math.min(1, (pos - a) / Math.max(1, b - a)));
+        segs[k].style.transform = `scaleX(${f})`;
+      });
+    }
   };
-  addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(sync); }, { passive: true });
+  addEventListener("scroll", () => {
+    if (returnTo != null && performance.now() - returnAt > 1200 && scrollY <= returnTo + 4) hideReturn();
+    if (!frame) frame = requestAnimationFrame(sync);
+  }, { passive: true });
   addEventListener("resize", sync);
   // i18n may rewrite labels after load; refresh the pill text when the language changes.
   new MutationObserver(() => { const i = index; index = -1; setIndex(i < 0 ? 0 : i); })
