@@ -266,6 +266,35 @@ body .chance-page .cc-footer :is(a.cv2-pill, a.cv2-top, a.cv2-next-title):focus-
   body .chance-page .cv2-top-icon { width: 48px; height: 48px; }
 }
 
-/* Hero: same layout, soft frosted Klein-blue backdrop instead of plain white */
-body .chance-page .cp-hero{position:relative;isolation:isolate}
-body .chance-page .cp-hero::before{content:"";position:absolute;z-index:-1;top:-120px;bottom:-40px;left:50%;width:100vw;transform:translateX(-50%);background:#e8edfa;pointer-events:none}
+/* Hero, QoderWake-style: brand banner (logo left, real screens bleeding off the bottom) → title → 4-column facts → delivered work */
+body .chance-page .cp-hero.chb{padding-top:84px}
+body .chance-page .chb-banner{position:relative;display:grid;grid-template-columns:minmax(220px,.8fr) 1.4fr;align-items:center;height:clamp(360px,36vw,480px);border-radius:28px;overflow:hidden;background:radial-gradient(90% 120% at 85% 10%,#f6f8fe 0%,rgba(246,248,254,0) 60%),#e8edfa;padding:0 0 0 clamp(32px,5vw,72px)}
+body .chance-page .chb-brand{display:flex;flex-direction:column;gap:14px;align-self:center}
+body .chance-page .chb-brand img{width:clamp(180px,19vw,280px);height:auto;display:block}
+html body[data-case-mono] main .chb-brand span{font-size:15px;font-weight:500;letter-spacing:.01em;color:#5b6b8c!important}
+body .chance-page .chb-banner .cp-stage{position:relative;align-self:stretch;display:block!important;margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;height:100%;min-height:0}
+body .chance-page .chb-banner .cp-stage figure{position:absolute;margin:0!important;padding:0!important;background:none!important;border:0!important}
+body .chance-page .chb-banner .cp-stage figcaption,body .chance-page .chb-banner .cp-eyebrow{display:none!important}
+body .chance-page .chb-banner .cp-primary{left:6%;top:48px;width:clamp(250px,24vw,330px)!important;max-width:none!important}
+body .chance-page .chb-banner .cp-secondary{left:calc(6% + clamp(250px,24vw,330px) + 28px);top:118px;width:clamp(220px,21vw,290px)!important;max-width:none!important}
+body .chance-page .chb-banner .cp-image{display:block;border-radius:22px!important;overflow:hidden;box-shadow:0 30px 60px -30px rgba(10,30,90,.35),0 0 0 .5px rgba(10,30,90,.08)!important;height:auto!important;max-height:none!important;background:#fff}
+body .chance-page .chb-banner .cp-image img{display:block;width:100%;height:auto}
+body .chance-page .chb-banner .cp-primary .cp-image,body .chance-page .chb-banner .cp-secondary .cp-image{aspect-ratio:auto!important}
+body .chance-page .chb-banner .cp-primary img{margin-top:-98%!important}
+body .chance-page .chb-banner .cp-secondary img{margin-top:-51.4%!important}
+body .chance-page h1.chb-title{margin:56px 0 0;font-size:clamp(36px,4.2vw,56px);line-height:1.05;letter-spacing:-.04em;max-width:none}
+body .chance-page .chb-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:40px 0 0;padding:0}
+body .chance-page .chb-meta div{margin:0}
+html body[data-case-mono] main .chb-meta dt{font-size:13px;font-weight:500;color:#8e8e93!important;margin:0 0 6px}
+html body[data-case-mono] main .chb-meta dd{margin:0;font-size:16px;font-weight:550;color:#111!important}
+body .chance-page .chb .delivery-summary{margin-top:72px!important}
+@media(max-width:750px){
+  body .chance-page .cp-hero.chb{padding-top:68px}
+  body .chance-page .chb-banner{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:440px;padding:28px 0 0;border-radius:22px}
+  body .chance-page .chb-brand{align-items:center;padding:0 24px}
+  body .chance-page .chb-brand img{width:130px}
+  body .chance-page .chb-banner .cp-primary{left:8%;top:22px;width:62%!important}
+  body .chance-page .chb-banner .cp-secondary{left:auto;right:-6%;top:92px;width:52%!important}
+  body .chance-page h1.chb-title{margin-top:32px;font-size:34px}
+  body .chance-page .chb-meta{grid-template-columns:1fr 1fr;gap:20px 16px;margin-top:28px}
+}
