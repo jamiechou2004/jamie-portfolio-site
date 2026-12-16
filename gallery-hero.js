@@ -23,8 +23,8 @@
     fold: ['Fold the guide away', '收起小向导'],
   };
   const items = [
-    { verb: ['Play', '玩一玩'], name: ['The Awakening Loop', 'The Awakening Loop'], state: 'Happy', say: ['Let’s play!', '一起玩吧！'], intro: 'awakening.html', play: 'https://the-awakening-loop.vercel.app/', playLabel: ['Play the game', '直接玩游戏'] },
-    { verb: ['Reflect', '想一想'], name: ['MoodLog', 'MoodLog'], state: 'Celebrating', say: ['Time to slow down.', '慢下来想一想。'], intro: 'moodlog.html', play: 'experiments/moodlog/', playLabel: ['Try the app', '直接试用'] },
+    { verb: ['Play', '玩一玩'], name: ['The Awakening Loop', 'The Awakening Loop'], state: 'Happy', say: ['Let’s play!', '一起玩吧！'], intro: '/awakening', play: 'https://the-awakening-loop.vercel.app/', playLabel: ['Play the game', '直接玩游戏'] },
+    { verb: ['Reflect', '想一想'], name: ['MoodLog', 'MoodLog'], state: 'Celebrating', say: ['Time to slow down.', '慢下来想一想。'], intro: '/moodlog', play: 'experiments/moodlog/', playLabel: ['Try the app', '直接试用'] },
   ];
 
   let step = 'idle', active = -1, current = copy.idle, sayTicket = 0, widthAnim = null, tapAnim = null, taps = 0, lastTap = 0, tapTimer = null;

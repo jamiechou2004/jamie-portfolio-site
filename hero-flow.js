@@ -43,13 +43,13 @@
   const themes = [
     { state: 'Curious', say: ['First, I find the structure.', '先找到结构，再动手。'], num: ['01 / HOW I THINK', '01 / 我的思考方式'], title: ['I untangle things.', '理清复杂的事。'],
       text: ['Orders, priorities, and daily decisions. Finding a clearer structure is where I start.', '订单、优先级和日常决策。我从梳理清晰的结构开始。'],
-      cta: ['See it in Axel', '看看 Axel'], href: 'axel.html', art: 'illustration-exploration/thread-guide-transparent-v2.png' },
+      cta: ['See it in Axel', '看看 Axel'], href: '/axel', art: 'illustration-exploration/thread-guide-transparent-v2.png' },
     { state: 'Celebrating', say: ['I learn by building it.', '我在动手中思考。'], num: ['02 / HOW I EXPLORE', '02 / 我的探索方式'], title: ['I think by making.', '在动手中思考。'],
       text: ['Sometimes a working experiment says more than another page of ideas.', '有时，一个能动手玩的实验比一页想法更有说服力。'],
-      cta: ['Open the Gallery', '探索 Gallery'], href: 'lab.html', art: 'illustration-exploration/making-guide-transparent-v2.png' },
+      cta: ['Open the Gallery', '探索 Gallery'], href: '/lab', art: 'illustration-exploration/making-guide-transparent-v2.png' },
     { state: 'Happy', say: ['The small states count too.', '小小的状态也很重要。'], num: ['03 / WHAT I NOTICE', '03 / 我注意到的事'], title: ['The little things matter.', '小小的细节也很重要。'],
       text: ['Selection, waiting, and failure states deserve the same care as the main flow.', '选择、等待和失败状态，值得与主流程同样的关注。'],
-      cta: ['Explore the details', '看看细节'], href: 'chance.html#followup', art: 'illustration-exploration/detail-guide-transparent-v2.png' },
+      cta: ['Explore the details', '看看细节'], href: '/chance#followup', art: 'illustration-exploration/detail-guide-transparent-v2.png' },
   ];
 
   const ASK = 3, chat = $('.hf-chat'), log = $('.hf-chat-log'), suggestBox = $('.hf-chat-suggest'), form = $('.hf-chat-form'), input = $('.hf-chat-input'), sendBtn = $('.hf-chat-send');
@@ -216,7 +216,7 @@
   }
   const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const PAGES = ['chance', 'shopwise', 'axel', 'tiktok', 'honda', 'deloitte', 'work', 'about', 'lab', 'awakening', 'moodlog'];
-  const safeHref = (u) => { const m = /^\/([a-z0-9-]+)\.html(#[\w-]+)?$/i.exec(u); return m ? PAGES.includes(m[1]) : false; }
+  const safeHref = (u) => { const m = /^\/([a-z0-9-]+)(?:\.html)?(#[\w-]+)?$/i.exec(u); return m ? PAGES.includes(m[1]) : false; }
   const safeExt = (u) => /^https:\/\/(www\.)?(jamiezihanzhou\.com|linkedin\.com|github\.com)\//i.test(u) || /^mailto:[^\s"]+$/i.test(u);
   // The model writes plain text with optional [label](/page.html) links. Everything else stays text.
   const format = (t) => esc(t.replace(/\*\*(.+?)\*\*/g, '$1'))
@@ -224,7 +224,7 @@
       const raw = href.replace(/&amp;/g, '&');
       if (!safeHref(raw) && !safeExt(raw)) return label;
       const ext = /^https?:/i.test(raw);
-      return `<a href="${raw.startsWith('/') ? raw.slice(1) : raw}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
+      return `<a href="${ext ? raw : raw.replace(/\.html(?=#|$)/i, '')}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
     })
     .replace(/^\s*[-*]\s+/gm, '• ')
     .replace(/\n/g, '<br>');
@@ -235,8 +235,8 @@
     return el;
   };
   const mockAnswer = (q) => new Promise((res) => setTimeout(() => res({ text: zh()
-    ? '他在 Chance AI 重新设计了 Skin Care 的 AI 回答：先说重点，再解释原因，最后给出今天能做的事，还做了带图片的追问。可以看看 [Chance AI 案例](/chance.html)。'
-    : 'At Chance AI he redesigned the Skin Care answers: the care priority first, then why, then what to do today, plus follow-up questions with images. Take a look at the [Chance AI case study](/chance.html).' }), 1100));
+    ? '他在 Chance AI 重新设计了 Skin Care 的 AI 回答：先说重点，再解释原因，最后给出今天能做的事，还做了带图片的追问。可以看看 [Chance AI 案例](/chance)。'
+    : 'At Chance AI he redesigned the Skin Care answers: the care priority first, then why, then what to do today, plus follow-up questions with images. Take a look at the [Chance AI case study](/chance).' }), 1100));
   let busy = false;
   async function ask(q) {
     q = (q || '').trim().slice(0, 500);

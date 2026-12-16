@@ -4,7 +4,7 @@ const actor=root.querySelector('.gg-character'),home=root.querySelector('.ha-hom
 let previewIndex=-1,suppressFocus=false;
 const docks=cards.map(c=>{const d=document.createElement('div');d.className='ha-preview-dock';c.append(d);return d;});
 const states=['Curious','Celebrating','Happy'];
-const data=[{text:['Orders, priorities, and daily decisions. Finding a clearer structure is where I start.','订单、优先级和日常决策。我从梳理清晰的结构开始。'],cta:['See it in Axel','看看 Axel'],href:'axel.html'}, {text:['Sometimes a working experiment says more than another page of ideas.','有时，一个能动手玩的实验比一页想法更有说服力。'],cta:['Open the Gallery','探索 Gallery'],href:'lab.html'}, {text:['Selection, waiting, and failure states deserve the same care as the main flow.','选择、等待和失败状态，值得与主流程同样的关注。'],cta:['Explore the details','看看细节'],href:'chance.html#followup'}];
+const data=[{text:['Orders, priorities, and daily decisions. Finding a clearer structure is where I start.','订单、优先级和日常决策。我从梳理清晰的结构开始。'],cta:['See it in Axel','看看 Axel'],href:'/axel'}, {text:['Sometimes a working experiment says more than another page of ideas.','有时，一个能动手玩的实验比一页想法更有说服力。'],cta:['Open the Gallery','探索 Gallery'],href:'/lab'}, {text:['Selection, waiting, and failure states deserve the same care as the main flow.','选择、等待和失败状态，值得与主流程同样的关注。'],cta:['Explore the details','看看细节'],href:'/chance#followup'}];
 let active=-1,serial=0,motion=null,timer=null,taps=0,lastTap=0,tapMotion=null;const zh=()=>document.documentElement.dataset.language==='zh';
 function state(s){fx.set(actor,s)}
 function look(i){const r=cards[i].getBoundingClientRect();fx.gaze(actor,r.left+r.width/2,r.top+r.height/2)}

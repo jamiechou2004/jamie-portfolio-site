@@ -33,7 +33,7 @@
   for(const a of document.querySelectorAll('a[href]')){
    const raw=a.getAttribute('href');if(!raw||raw.startsWith('#')||a.hasAttribute('download'))continue;
    const u=new URL(raw,location.href);
-   if(u.origin!==location.origin||!/(?:\/|\/index.html|\/work.html|\/homepage.html|\/about.html|\/lab.html|\/chance.html|\/axel.html|\/honda.html|\/deloitte.html)$/.test(u.pathname))continue;
+   if(u.origin!==location.origin||!/(?:\/|\/(?:index|work|homepage|about|lab|chance|axel|honda|deloitte)(?:\.html)?)$/.test(u.pathname))continue;
    u.searchParams.set('lang',language);const next=u.pathname+u.search+u.hash;if(next!==raw)a.setAttribute('href',next);
   }
  }

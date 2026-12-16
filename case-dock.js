@@ -1,3 +1,5 @@
+// Clean URLs: show /work instead of /work.html in the address bar (old links keep working).
+(() => { const p = location.pathname; if (location.protocol === 'file:' || !/\.html$/i.test(p)) return; const c = p.replace(/(?:^|\/)(?:index|homepage)\.html$/i, '/').replace(/\.html$/i, ''); try { history.replaceState(history.state, '', c + location.search + location.hash); } catch {} })();
 /* Bottom-center section dock for case pages (body[data-case-dock]).
    Reads chapters from the hidden .case-chapter-nav, shows the current one in a black pill,
    prev/next arrows step through, tapping the pill grows the same container upward into the section menu. */
@@ -86,7 +88,7 @@
 
   const back = document.createElement("a");
   back.className = "case-back case-glass";
-  back.href = "/work.html";
+  back.href = "/work";
   back.setAttribute("aria-label", "Back to Work");
   back.innerHTML = chev("M15 5l-7 7 7 7");
 

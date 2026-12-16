@@ -1,3 +1,5 @@
+// Clean URLs: show /work instead of /work.html in the address bar (old links keep working).
+(() => { const p = location.pathname; if (location.protocol === 'file:' || !/\.html$/i.test(p)) return; const c = p.replace(/(?:^|\/)(?:index|homepage)\.html$/i, '/').replace(/\.html$/i, ''); try { history.replaceState(history.state, '', c + location.search + location.hash); } catch {} })();
 // Load the shared palette after page-specific styles.
 (() => { if (!document.querySelector('[data-portfolio-tokens]')) { const palette = document.createElement('link'); palette.rel = 'stylesheet'; palette.href = new URL('portfolio-tokens.css?v=20260913-1', document.currentScript.src).href; palette.dataset.portfolioTokens = ''; document.head.append(palette); } })();
 (() => {
@@ -50,10 +52,16 @@
     "deloitte.html",
   ]);
 
+  // Clean URLs (Dec 2026): pages live at /work, /chance … ; /work.html still works.
+  // Internal keys stay "work.html"; cleanHref() turns them into the public path.
   const pageName = (url) => {
     const pathname = new URL(url, window.location.href).pathname;
-    return pathname.split("/").filter(Boolean).pop() || "homepage.html";
+    const last = pathname.split("/").filter(Boolean).pop() || "homepage.html";
+    const name = last.includes(".") ? last : `${last}.html`;
+    return name === "index.html" ? "homepage.html" : name;
   };
+  const cleanHref = (href) =>
+    href === "homepage.html" ? "/" : /^[a-z0-9-]+\.html(#.*)?$/i.test(href) ? `/${href.replace(/\.html/, "")}` : href;
 
   const currentPage = pageName(window.location.href);
   const isCasePage = body.classList.contains("case-study-page");
@@ -94,7 +102,7 @@
   const chapterSourceLinks = Array.from(document.querySelectorAll(".case-chapter-nav a[href^='#']"));
 
   const railLink = ({ href, label, index, current = false, caseSection = "" }) => `
-    <a class="portfolio-rail__link${current ? " is-current" : ""}" href="${href}" data-label="${label}"${
+    <a class="portfolio-rail__link${current ? " is-current" : ""}" href="${cleanHref(href)}" data-label="${label}"${
       caseSection ? ` data-case-rail-link="${caseSection}"` : ""
     }${current ? ' aria-current="page"' : ""}>
       <span class="portfolio-rail__label">${label}</span>
@@ -109,7 +117,7 @@
 
   const railHeader = `
     <div class="portfolio-rail__header">
-      <a class="portfolio-rail__brand" href="${"homepage.html"}" aria-label="${
+      <a class="portfolio-rail__brand" href="/" aria-label="${
         isCasePage ? "Back to selected work" : "Jamie Zhou home"
       }">
         ${
@@ -459,7 +467,7 @@
 
     canonicalLinks.forEach(([href, label]) => {
       const link = document.createElement("a");
-      link.href = href;
+      link.href = cleanHref(href);
       link.textContent = label;
       if (currentPage === href) link.setAttribute("aria-current", "page");
       panel.append(link);
@@ -673,9 +681,9 @@
           <p>AI-native product designer · Research, growth, systems, motion</p>
         </div>
         <nav aria-label="Footer navigation">
-          <a href="work.html">Work</a>
-          <a href="lab.html">Gallery</a>
-          <a href="about.html">About</a>
+          <a href="/work">Work</a>
+          <a href="/lab">Gallery</a>
+          <a href="/about">About</a>
           <a href="mailto:Jamiechou2004@outlook.com">Email</a>
           <a href="https://www.linkedin.com/in/jamie-zihan-chou/" target="_blank" rel="noreferrer">LinkedIn</a>
           <a href="https://github.com/jamiechou2004" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -684,7 +692,7 @@
     body.append(footer);
   }
   if (isHomePreview) {
-    document.querySelectorAll('a[href="homepage.html"]').forEach(link => {
+    document.querySelectorAll('a[href="/"]').forEach(link => {
       link.href = window.location.pathname;
     });
   }
@@ -735,7 +743,7 @@ const shapes={
  'email':'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>'
 };
 for(const a of document.querySelectorAll('.portfolio-rail__link')){
- const href=a.getAttribute('href')||'';let key=href.split('/').pop();if(a.dataset.label==='Resume'||href.includes('Resume'))key='resume';if(href.includes('linkedin'))key='linkedin';if(href.includes('github.com'))key='github';if(a.hasAttribute('data-contact-open'))key='email';
+ const href=a.getAttribute('href')||'';let key=href.split('#')[0].split('/').pop();if(key&&!key.includes('.'))key+='.html';if(a.dataset.label==='Resume'||href.includes('Resume'))key='resume';if(href.includes('linkedin'))key='linkedin';if(href.includes('github.com'))key='github';if(a.hasAttribute('data-contact-open'))key='email';
  const icon=document.createElement('span');icon.className='np-icon';icon.setAttribute('aria-hidden','true');
  icon.innerHTML=shapes[key]?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${shapes[key]}</svg>`:({ 'chance.html':'01','shopwise.html':'02','axel.html':'03','tiktok.html':'04','honda.html':'05','deloitte.html':'06'}[key]||a.querySelector('.portfolio-rail__index')?.textContent.trim()||'•');a.prepend(icon);
  if(['chance.html','shopwise.html','axel.html','tiktok.html','honda.html','deloitte.html'].includes(key)||href.startsWith('#')){a.classList.add('np-project');icon.classList.add('np-project-number');}
@@ -745,10 +753,10 @@ for(const a of document.querySelectorAll('.portfolio-rail__link')){
 // Unavailable work remains visible without offering a navigation action.
 for(const link of document.querySelectorAll('a[href]')){
  if((link.getAttribute('href')||'').startsWith('#'))continue;
- if(['/deloitte.html','/honda.html'].some(page=>new URL(link.href,location.href).pathname.endsWith(page))){
+ if(/\/(deloitte|honda)(\.html)?$/.test(new URL(link.href,location.href).pathname)){
   const label=document.createElement('span');
   for(const attr of link.attributes)if(!['href','target','download','tabindex','role'].includes(attr.name))label.setAttribute(attr.name,attr.value);
-  label.innerHTML=link.innerHTML;label.setAttribute('aria-disabled','true');label.classList.add('portfolio-unavailable');label.removeAttribute('title');label.dataset.workInProgress='';label.setAttribute('aria-label',(new URL(link.href,location.href).pathname.endsWith('/honda.html')?'HondaConnect':'Deloitte x SCADpro')+' — Still working on it');link.replaceWith(label);
+  label.innerHTML=link.innerHTML;label.setAttribute('aria-disabled','true');label.classList.add('portfolio-unavailable');label.removeAttribute('title');label.dataset.workInProgress='';label.setAttribute('aria-label',(/\/honda(\.html)?$/.test(new URL(link.href,location.href).pathname)?'HondaConnect':'Deloitte x SCADpro')+' — Still working on it');link.replaceWith(label);
   const railLabel=label.querySelector('.portfolio-rail__label');if(railLabel&&!railLabel.querySelector('.np-wip'))railLabel.insertAdjacentHTML('beforeend','<svg class="np-wip" width="20" height="20" style="display:inline-block;margin-left:6px;vertical-align:-3px;flex:none" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="13" y="32" width="5" height="5" rx="1.6" fill="#262728"/><rect x="22" y="32" width="5" height="5" rx="1.6" fill="#262728"/><rect x="7" y="11" width="26" height="24" rx="7" fill="#2a2b2c"/><rect x="14" y="21" width="2.6" height="5" rx="1.3" fill="#fff"/><rect x="23.4" y="21" width="2.6" height="5" rx="1.3" fill="#fff"/><path d="M9 14C9 3 31 3 31 14Z" fill="#ee9a5d"/><rect x="5" y="12.5" width="30" height="4" rx="2" fill="#e3874a"/></svg>');
  }
 }
