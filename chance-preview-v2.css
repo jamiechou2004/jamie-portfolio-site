@@ -416,3 +416,25 @@ main{overflow-x:clip}
   .cv-rtext{max-width:none;min-height:0}
   .cv-rcard h3{font-size:28px;margin-top:150px}
 }
+
+/* ===== Liquid glass v2 (Apple iOS 27 kit recipe: clear white fill, blur, bright rim, colour behind) ===== */
+:root{--lg-fill:rgba(255,255,255,.34);--lg-blur:blur(22px) saturate(190%) brightness(1.04);
+  --lg-rim:inset 0 1px 0 rgba(255,255,255,.95),inset 1px 0 0 rgba(255,255,255,.55),inset -1px 0 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.4),0 0 0 .5px rgba(17,17,17,.07),0 10px 34px rgba(17,17,17,.05)}
+.cv-orb,.cv-glass,.cv-info,.cv-panel,.cv-row,.cv-acc,.cv-float,.cv-cursor-tip{background:var(--lg-fill)!important;-webkit-backdrop-filter:var(--lg-blur)!important;backdrop-filter:var(--lg-blur)!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:var(--lg-rim)!important}
+.cv-row.is-on,.cv-acc.is-open{background:rgba(255,255,255,.6)!important}
+/* colour fields behind each glass group, so the glass has something to frost */
+.cv-glass-row,.cv-accordion,.cv-rows,.cv-ba,.cv-orbit,div:has(> .cv-info),div:has(> .cv-panel){position:relative;isolation:isolate}
+.cv-glass-row::before,.cv-accordion::before,.cv-rows::before,div:has(> .cv-info)::before,div:has(> .cv-panel)::before{content:"";position:absolute;z-index:-1;pointer-events:none;filter:blur(36px);opacity:.75;
+  inset:6% 4%;background:radial-gradient(38% 46% at 18% 30%,#f6cfae 0,transparent 70%),radial-gradient(34% 44% at 82% 72%,#cdbde8 0,transparent 70%),radial-gradient(30% 40% at 55% 20%,#c4dcbb 0,transparent 70%)}
+.cv-ba:has(> .cv-info)::before,div:has(> .cv-info)::before{inset:auto 0 8% 48%;height:70%}
+.cv-accordion::before{inset:4% -6%}
+.cv-bub{display:none}
+.cv-blob{position:absolute;border-radius:50%;filter:blur(6px);animation:float 9s ease-in-out infinite;pointer-events:none;z-index:-1}
+.bl1{left:calc(16% + 70px);top:100px;width:110px;height:110px;background:radial-gradient(circle at 35% 35%,#f8d9bf,#e7925f);animation-delay:-4s}
+.bl2{left:calc(63% - 18px);top:84px;width:92px;height:92px;background:radial-gradient(circle at 35% 35%,#e8e7e3,#8f8e8a);animation-delay:-6s}
+.bl3{left:calc(68% + 74px);top:410px;width:104px;height:104px;background:radial-gradient(circle at 35% 35%,#e3d8f4,#9a7fd1);animation-delay:-2s}
+.bl4{left:calc(14% - 20px);top:440px;width:90px;height:90px;background:radial-gradient(circle at 35% 35%,#e2eedc,#4f8a69);animation-delay:-7s}
+.cv-orb{z-index:1}
+.cv-orb small{color:#3a3a3c}
+@media (max-width:700px){.bl1{left:20%;top:90px}.bl2{left:auto;right:10%;top:80px}.bl3{left:auto;right:16%;top:470px}.bl4{left:6%;top:480px}
+  .cv-blob{width:80px!important;height:80px!important}}
