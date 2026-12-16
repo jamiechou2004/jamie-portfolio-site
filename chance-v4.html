@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex"/>
+<title>Chance AI · Skin Care — Jamie Zhou</title>
+<link rel="icon" href="/favicon.svg"/>
+<link rel="stylesheet" href="/chance-v4.css?v=4"/>
+</head>
+<body>
+<header class="v-top"><a href="/work.html">← Work</a><b>Jamie Zhou</b></header>
+
+<nav class="v-tabs" aria-label="Chapters"><ol>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#problem">Problem</a></li>
+<li><a href="#approach">Approach</a></li>
+<li><a href="#design">Design</a></li>
+<li><a href="#outcome">Outcome</a></li>
+<li><a href="#reflection">Reflection</a></li>
+</ol></nav>
+
+<main>
+<div class="v-wrap">
+
+<section class="v-hero" id="overview">
+  <div class="v-banner v-wide">
+    <div class="v-banner__brand"><img src="/assets/chance/brand/chance-wordmark.png" alt="Chance AI"/></div>
+    <div class="v-banner__screens" aria-hidden="true">
+      <div class="v-crop a" style="--y:-98%"><img src="/assets/chance/2026-09-10/result-full.png" alt=""/></div>
+      <div class="v-crop b" style="--y:-51.4%"><img src="/assets/chance/2026-09-10/followup-draft.png" alt=""/></div>
+    </div>
+  </div>
+  <h1>Chance AI Skin Care: turning a skin analysis into a clear next step</h1>
+  <dl class="v-facts">
+    <div><dt>Role</dt><dd>Product Designer</dd></div>
+    <div><dt>Timeline</dt><dd>Jun – Sep 2026</dd></div>
+    <div><dt>Team</dt><dd>Product &amp; engineering</dd></div>
+    <div><dt>Status</dt><dd>Shipped in Chance AI</dd></div>
+  </dl>
+
+  <div class="v-sec" style="padding-top:72px">
+    <p class="v-eyebrow">Overview</p>
+    <h2>An answer, a next step, a connected experience</h2>
+    <p>Chance AI’s Skin Care agent reads a face photo and returns a skin analysis. The analysis was ready, but people still had to work out what it meant and what to do next. I designed three connected layers of the experience, working with product and engineering through implementation review.</p>
+    <div class="v-grid3">
+      <div class="v-item"><img class="ill" src="/assets/delivery-20260923/chance-response-transparent.png" alt=""/><h4>Response structure</h4><p>The analysis is organized around the care priority, its explanation and the next action.</p></div>
+      <div class="v-item"><img class="ill" src="/assets/delivery-20260923/chance-followup-transparent.png" alt=""/><h4>Contextual follow-up</h4><p>Suggested questions, free text and image input build on the same analysis.</p></div>
+      <div class="v-item"><img class="ill" src="/assets/delivery-20260923/chance-states-transparent.png" alt=""/><h4>Interaction states</h4><p>Selection, waiting and failure states, defined with product and engineering.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="v-sec" id="problem">
+  <p class="v-eyebrow">Problem</p>
+  <h2>The analysis was ready. The next step wasn’t.</h2>
+  <p>The original result listed content by category: status, explanation, advice, routine, products. Each part was correct, but nothing told people which part mattered first, why the advice applied to them, or what to do now.</p>
+  <div class="v-panel v-wide">
+    <figure class="v-fig"><div class="v-crop v-card" style="--h:460px;border-radius:18px"><img src="/assets/chance/2026-09-10-complete/2091-13072.png" alt="Original Skin Care result before the redesign"/></div><figcaption>Original result</figcaption></figure>
+  </div>
+  <div class="v-grid3">
+    <div class="v-item"><h4>What matters first?</h4><p>No clear hierarchy of care concerns.</p></div>
+    <div class="v-item"><h4>Why this advice?</h4><p>Recommendations had no understandable basis.</p></div>
+    <div class="v-item"><h4>What happens next?</h4><p>No clear path into care and follow-up.</p></div>
+  </div>
+</section>
+
+<section class="v-sec" id="approach">
+  <p class="v-eyebrow">Approach</p>
+  <h2>From one analysis to ongoing care</h2>
+  <p>I set one goal for the whole experience: the result should be understandable, actionable, and open to the next question. That gave three jobs, each answered by a part of the design below.</p>
+  <div class="v-panel v-wide">
+    <figure class="v-fig"><div class="v-crop v-card" style="--y:-150%;--h:220px"><img src="/assets/chance/2026-09-10/result-full.png" alt="Care priority"/></div><figcaption><b>Find the priority</b>Information → understanding</figcaption></figure>
+    <figure class="v-fig"><div class="v-crop v-card" style="--y:-534%;--h:220px"><img src="/assets/chance/2026-09-10/result-full.png" alt="Daily care routine"/></div><figcaption><b>Plan today’s care</b>Advice → action</figcaption></figure>
+    <figure class="v-fig"><div class="v-crop v-card" style="--y:-51%;--h:220px"><img src="/assets/chance/2026-09-10/followup-draft.png" alt="Suggested questions"/></div><figcaption><b>Continue in context</b>Result → follow-up</figcaption></figure>
+  </div>
+</section>
+
+<section class="v-sec" id="design">
+  <p class="v-eyebrow">Design</p>
+  <h2>Four parts of one response</h2>
+  <p>Each part answers one of the questions above. Together they turn a static result into something people can act on and keep talking to.</p>
+
+  <div class="v-sub" id="structure">
+    <h3><span class="n">3.1</span>Response structure: ordered by the next decision</h3>
+    <p>I turned separate content categories into the sequence of questions people actually ask, so the care priority comes first and the explanation and action follow.</p>
+    <div class="v-panel v-wide">
+      <figure class="v-fig"><div class="v-crop v-card" style="--h:440px;border-radius:18px"><img src="/assets/chance/2026-09-10-complete/2091-13072.png" alt="Before: parallel content categories"/></div><figcaption><b>Before</b>Content categories</figcaption></figure>
+      <span class="v-arrow" aria-hidden="true">→</span>
+      <figure class="v-fig"><div class="v-crop v-card" style="--y:-98%;--h:440px;border-radius:18px"><img src="/assets/chance/2026-09-10/result-full.png" alt="After: care priority, then explanation and action"/></div><figcaption><b>After</b>Decision sequence</figcaption></figure>
+    </div>
+    <ol class="v-steps"><li>What is happening?</li><li>Why?</li><li>What comes first?</li><li>What can I do today?</li><li>Do I need support?</li></ol>
+  </div>
+
+  <div class="v-sub" id="followup">
+    <h3><span class="n">3.2</span>Follow-up: help people start, leave room for their own question</h3>
+    <p>Two entry points build on the same analysis: a suggested question people review before sending, or their own question with optional images. Both answers continue from the existing result.</p>
+    <div class="v-panel v-wide">
+      <figure class="v-fig"><div class="v-phone"><img src="/assets/chance/2026-09-10/followup-draft.png" alt="Suggested question filled into the composer"/></div><figcaption><b>Suggested question</b>Tap, review, send</figcaption></figure>
+      <span class="v-arrow" aria-hidden="true">→</span>
+      <figure class="v-fig"><div class="v-phone"><img src="/assets/chance/2026-09-23-followup/suggested-answer.png" alt="Answer with explanation and care priority"/></div><figcaption><b>Answer</b>Explanation and care priority</figcaption></figure>
+    </div>
+    <div class="v-panel v-wide">
+      <figure class="v-fig"><div class="v-crop v-phone" style="aspect-ratio:1170/1681"><img src="/assets/chance/2026-09-10/multimodal-compose.png" alt="Own question with image attachments"/></div><figcaption><b>Own question</b>Write, add images, send</figcaption></figure>
+      <span class="v-arrow" aria-hidden="true">→</span>
+      <figure class="v-fig"><div class="v-phone"><img src="/assets/chance/2026-09-23-followup/image-question-answer.png" alt="Answer to a question with images, with care steps"/></div><figcaption><b>Answer</b>Explanation and care steps</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="v-sub" id="interaction">
+    <h3><span class="n">3.3</span>Input &amp; recovery: make interruptions understandable</h3>
+    <p>Adding images can stop at a limit, wait on an upload, or fail. Each state says what happened and what to do next, so the question is never lost in a dead end.</p>
+    <div class="v-panel v-wide">
+      <figure class="v-fig"><div class="v-phone"><img src="/assets/chance/2026-09-10/selection-ten.png" alt="Selection limit"/></div><figcaption><b>Select</b>Selection limit</figcaption></figure>
+      <figure class="v-fig"><div class="v-phone"><img src="/assets/chance/2026-09-10/upload-pending.png" alt="Upload in progress"/></div><figcaption><b>Review</b>Upload in progress</figcaption></figure>
+      <figure class="v-fig"><div class="v-phone"><img src="/assets/chance/2026-09-10/upload-failed.png" alt="Upload failed"/></div><figcaption><b>Send</b>Upload failed</figcaption></figure>
+    </div>
+    <div class="v-panel v-wide">
+      <figure class="v-fig"><div class="v-wideimg"><img src="/assets/chance/2026-09-10-complete/2091-14308.png" alt="Invalid input message"/></div><figcaption>Invalid input</figcaption></figure>
+      <figure class="v-fig"><div class="v-wideimg"><img src="/assets/chance/2026-09-10-complete/2091-14332.png" alt="Long processing message"/></div><figcaption>Long processing</figcaption></figure>
+      <figure class="v-fig"><div class="v-wideimg"><img src="/assets/chance/2026-09-10-complete/2091-14349.png" alt="Generation failure message"/></div><figcaption>Generation failure</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="v-sub" id="lego">
+    <h3><span class="n">3.4</span>Response cards: one response, composable parts</h3>
+    <p>Lego is the team’s internal name for its composable response-card system. Skin Care brings several cards together; some, like the schedule card, can also support other agents.</p>
+    <div class="v-panel v-wide">
+      <figure class="v-fig"><div class="v-crop v-card" style="--y:-148%;--h:250px"><img src="/assets/chance/2026-09-10/result-full.png" alt="Care summary card"/></div><figcaption><b>Care summary</b></figcaption></figure>
+      <figure class="v-fig"><div class="v-crop v-card" style="--y:-349%;--h:250px"><img src="/assets/chance/2026-09-10/result-full.png" alt="Skin pattern card"/></div><figcaption><b>Skin pattern</b></figcaption></figure>
+      <figure class="v-fig"><div class="v-crop v-card" style="--y:-521%;--h:250px"><img src="/assets/chance/2026-09-10/result-full.png" alt="Care routine card"/></div><figcaption><b>Care routine</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="v-sec" id="outcome">
+  <p class="v-eyebrow">Outcome</p>
+  <h2>The result became something people could act on</h2>
+  <p>We tested the redesigned flow with the internal team before launch.</p>
+  <dl class="v-metrics">
+    <div class="before"><dt>Before</dt><dd>Few could say what to do after an analysis</dd></div>
+    <div><dt>After</dt><dd>Most understood their skin and the next step</dd></div>
+  </dl>
+  <div class="v-panel v-wide">
+    <figure class="v-fig"><div class="v-crop v-card" style="--y:-292%;--h:220px"><img src="/assets/chance/2026-09-10/result-full.png" alt="Skin snapshot"/></div><figcaption><b>Know my skin at a glance</b></figcaption></figure>
+    <figure class="v-fig"><div class="v-crop v-card" style="--y:-534%;--h:220px"><img src="/assets/chance/2026-09-10/result-full.png" alt="Skin diary and routine"/></div><figcaption><b>Follow today’s routine and check in</b></figcaption></figure>
+    <figure class="v-fig"><div class="v-crop v-card" style="--y:-667%;--h:220px"><img src="/assets/chance/2026-09-10/result-full.png" alt="Recommended product"/></div><figcaption><b>Find the right product easily</b></figcaption></figure>
+  </div>
+</section>
+
+<section class="v-sec" id="reflection">
+  <p class="v-eyebrow">Reflection</p>
+  <h2>Design the relationships, not just the screens</h2>
+  <div class="v-grid2">
+    <div class="v-item"><h4>Small parts, shared rules</h4><p>Define how response cards share context and combine before thinking about reuse across agents.</p></div>
+    <div class="v-item"><h4>The in-between states matter</h4><p>Waiting and failure belong to the same experience as the answer. Next: keep the question and images for retry.</p></div>
+    <div class="v-item"><h4>Keep the choice human</h4><p>AI suggests, the system explains its state, and the person decides whether to act or continue.</p></div>
+    <div class="v-item"><h4>Shipping is only the beginning</h4><p>Next time I would test understanding (can people name the care priority?) and continued use (do they follow up and come back?).</p></div>
+  </div>
+</section>
+
+<footer class="v-next"><a href="/work.html"><small>Back</small>All work</a><a href="/shopwise.html"><small>Next case</small>Shopwise <span>→</span></a></footer>
+</div>
+</main>
+<script src="/chance-v4.js?v=1"></script>
+</body>
+</html>
