@@ -42,7 +42,12 @@
         button.setAttribute('aria-label', label(open));
       };
       button.addEventListener('click', e => { e.stopPropagation(); toggle(); });
-      row.addEventListener('click', toggle);
+      // Whole item is the click target (the + stays the keyboard control).
+      item.addEventListener('click', e => {
+        if (e.target.closest('a, button, input, select, textarea, label, iframe, video')) return;
+        if (String(getSelection && getSelection()).trim()) return;
+        toggle();
+      });
     }
   }
   // Headlines that used <br> for stacking now sit on one line: keep a space instead.

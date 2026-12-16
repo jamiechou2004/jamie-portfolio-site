@@ -83,7 +83,8 @@ body .chance-page .delivery-grid h3 { margin: 0 !important; font-size: 20px !imp
   transition: transform .25s ease, background-color .2s ease;
 }
 .cv2-toggle::after { transform: rotate(90deg); }
-.cv2-row:hover .cv2-toggle { box-shadow: var(--cv2-shadow-hover); transform: scale(1.06); }
+.cv2-item { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .cv2-item:hover .cv2-toggle { box-shadow: var(--cv2-shadow-hover); transform: scale(1.06); } }
 .cv2-item.is-open .cv2-toggle { background: var(--cv2-ink); }
 .cv2-item.is-open .cv2-toggle::before, .cv2-item.is-open .cv2-toggle::after { background: #fff; }
 .cv2-item.is-open .cv2-toggle::after { transform: rotate(0deg); }

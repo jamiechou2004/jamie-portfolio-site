@@ -19,7 +19,15 @@
       btn.setAttribute('aria-label', open ? (zh() ? '收起说明' : 'Hide details') : (zh() ? '展开说明' : 'Show details'));
     };
     btn.addEventListener('click', e => { e.stopPropagation(); toggle(); });
-    row.addEventListener('click', toggle);
+    // The whole card is the target (the + is the keyboard control). Skip clicks on other
+    // controls, text being selected, and, outside cards, clicks inside the open body.
+    const isCard = item.classList.contains('sw-card');
+    item.addEventListener('click', e => {
+      if (e.target.closest('a, button, input, select, textarea, label, iframe, video, [role="tab"]')) return;
+      if (!isCard && !row.contains(e.target)) return;
+      if (String(getSelection && getSelection()).trim()) return;
+      toggle();
+    });
   });
 
   // Segmented tabs: each .sw-seg[data-tab] switches sibling [data-panel] inside its section
