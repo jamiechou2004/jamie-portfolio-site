@@ -215,12 +215,14 @@
     }));
   }
   const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const safeHref = (u) => /^\/[a-z0-9-]+\.html(#[\w-]+)?$/i.test(u) || /^https:\/\/(www\.)?(jamiezihanzhou\.com|linkedin\.com|github\.com)\//i.test(u) || /^mailto:[^\s"]+$/i.test(u);
+  const PAGES = ['chance', 'shopwise', 'axel', 'tiktok', 'honda', 'deloitte', 'work', 'about', 'lab', 'awakening', 'moodlog'];
+  const safeHref = (u) => { const m = /^\/([a-z0-9-]+)\.html(#[\w-]+)?$/i.exec(u); return m ? PAGES.includes(m[1]) : false; }
+  const safeExt = (u) => /^https:\/\/(www\.)?(jamiezihanzhou\.com|linkedin\.com|github\.com)\//i.test(u) || /^mailto:[^\s"]+$/i.test(u);
   // The model writes plain text with optional [label](/page.html) links. Everything else stays text.
   const format = (t) => esc(t.replace(/\*\*(.+?)\*\*/g, '$1'))
     .replace(/\[([^\]]{1,80})\]\(([^)\s]{1,200})\)/g, (m, label, href) => {
       const raw = href.replace(/&amp;/g, '&');
-      if (!safeHref(raw)) return label;
+      if (!safeHref(raw) && !safeExt(raw)) return label;
       const ext = /^https?:/i.test(raw);
       return `<a href="${raw.startsWith('/') ? raw.slice(1) : raw}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
     })
