@@ -441,3 +441,20 @@ main{overflow-x:clip}
 
 .cv-glass-row::before{content:none!important}
 .cv-accordion::before,.cv-rows::before,div:has(> .cv-info)::before,div:has(> .cv-panel)::before,.cv-ba::before{content:none!important}
+/* interruption rows: same + → × as the accordion, gentle hover lift */
+.cv-err .cv-undo-ic{display:block;width:36px;height:36px;justify-self:end;margin-right:4px;background:#f2f2f4!important;transform:none;transition:transform .5s var(--spring),background .3s!important}
+.cv-err .cv-undo-ic::before,.cv-err .cv-undo-ic::after{content:"";position:absolute;inset:auto;left:12px!important;top:17.2px!important;right:auto!important;bottom:auto!important;width:12px;height:1.6px;border-radius:2px;background:var(--ink)!important;-webkit-mask:none!important;mask:none!important;transition:background .3s}
+.cv-err .cv-undo-ic::after{transform:rotate(90deg)}
+.cv-err.is-on .cv-undo-ic{transform:rotate(45deg)!important;background:var(--ink)!important}
+.cv-err.is-on .cv-undo-ic::before,.cv-err.is-on .cv-undo-ic::after{background:#fff!important}
+.cv-err{transition:background .3s,transform .45s var(--spring),box-shadow .3s}
+.cv-err img{transition:transform .45s var(--spring)}
+@media (hover:hover){
+  .cv-err:hover{transform:translateY(-2px)}
+  .cv-err:hover img{transform:scale(1.04)}
+  .cv-err:hover .cv-undo-ic{transform:scale(1.1)}
+  .cv-err.is-on:hover .cv-undo-ic{transform:rotate(45deg) scale(1.1)!important}
+  .cv-acc:not(.is-open):hover{transform:translateY(-2px)}
+  .cv-acc:not(.is-open):hover .cv-plus{transform:scale(1.1)}
+}
+.cv-acc{transition:grid-template-rows .55s var(--ease),transform .45s var(--spring),background .3s}
