@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/case-dock.css?v=20261216-eyebrow">
-<link rel="stylesheet" href="/chance-preview-v2.css?v=8">
+<link rel="stylesheet" href="/chance-preview-v2.css?v=9">
 </head>
 <body data-case-dock>
 <nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#background">Background</a><a href="#approach">Approach</a><a href="#s31">Response structure</a><a href="#s32">Follow-up</a><a href="#s33">Input &amp; recovery</a><a href="#s34">Response cards</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a></nav>
@@ -70,7 +70,7 @@
   </header>
   <div class="cv-split">
     <figure class="cv-original">
-      <div class="cv-screen-frame"><img src="/assets/chance/v2/before-long.webp" alt="Original Skin Care result, before redesign"></div>
+      <div class="cv-screen-frame"><img src="/assets/chance/v2/before-v2.webp" alt="Original Skin Care result, before redesign"></div>
       <figcaption>Original result, before redesign</figcaption>
     </figure>
     <div class="cv-accordion" data-accordion>
@@ -106,7 +106,7 @@
   <div class="cv-ba" data-ba>
     <div class="cv-ba-left">
       <div class="cv-ba-stage" aria-label="Before and after screens. Scroll to read, swipe sideways to switch.">
-        <div class="cv-ba-img is-before" tabindex="0"><img src="/assets/chance/v2/before-long.webp" alt="Before: original result"></div>
+        <div class="cv-ba-img is-before" tabindex="0"><img src="/assets/chance/v2/before-v2.webp" alt="Before: original result"></div>
         <div class="cv-ba-img is-after" tabindex="0"><img src="/assets/chance/v2/result-long.webp" alt="After: redesigned result"></div>
       </div>
       <div class="cv-seg" role="tablist">
@@ -147,7 +147,7 @@
     <div class="cv-ba" data-ba>
       <div class="cv-ba-left">
         <div class="cv-ba-stage" aria-label="Before and after screens. Scroll to read, swipe sideways to switch.">
-          <div class="cv-ba-img is-before" tabindex="0" data-start=".186"><img src="/assets/chance/v2/before-long.webp" alt="Before: categories side by side"></div>
+          <div class="cv-ba-img is-before" tabindex="0" data-start=".33"><img src="/assets/chance/v2/before-v2.webp" alt="Before: categories side by side"></div>
           <div class="cv-ba-img is-after" tabindex="0" data-start=".2"><img src="/assets/chance/v2/result-long.webp" alt="After: priority then action"></div>
         </div>
         <div class="cv-seg" role="tablist">
@@ -279,10 +279,10 @@
   <p class="cv-label">Reflection</p>
   <h2 class="serif">Think beyond the individual card.</h2>
   <div class="cv-orbit" data-orbit>
-    <button class="cv-orb o1" data-r="0"><small>01</small><span class="serif">Shared rules</span><em>Open ↗</em></button>
-    <button class="cv-orb o2" data-r="1"><small>02</small><span class="serif">In-between</span><em>Open ↗</em></button>
-    <button class="cv-orb o3" data-r="2"><small>03</small><span class="serif">Human choice</span><em>Open ↗</em></button>
-    <button class="cv-orb o4" data-r="3"><small>04</small><span class="serif">Ship &amp; learn</span><em>Open ↗</em></button>
+    <button class="cv-orb o1" data-r="0"><small><i class="cv-dot d1"></i>01</small><span class="serif">Shared rules</span><em>Open ↗</em></button>
+    <button class="cv-orb o2" data-r="1"><small><i class="cv-dot d2"></i>02</small><span class="serif">In-between</span><em>Open ↗</em></button>
+    <button class="cv-orb o3" data-r="2"><small><i class="cv-dot d3"></i>03</small><span class="serif">Human choice</span><em>Open ↗</em></button>
+    <button class="cv-orb o4" data-r="3"><small><i class="cv-dot d4"></i>04</small><span class="serif">Ship &amp; learn</span><em>Open ↗</em></button>
     <i class="cv-bub b1"></i><i class="cv-bub b2"></i><i class="cv-bub b3"></i><i class="cv-bub b4"></i><i class="cv-bub b5"></i>
     <div class="cv-guide" aria-hidden="true">
       <svg viewBox="0 0 300 200">
@@ -320,15 +320,18 @@
   <div class="cv-modal-bg"></div>
   <article class="cv-rcard" role="dialog" aria-modal="true" aria-labelledby="cv-rtitle">
     <button class="cv-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <p class="cv-k cv-rk"></p>
-    <h3 class="serif" id="cv-rtitle"></h3>
-    <p class="cv-rbody"></p>
-    <ol class="cv-rsteps"></ol>
+    <div class="cv-rart" aria-hidden="true"></div>
+    <div class="cv-rtext">
+      <p class="cv-rtag"><i></i><span></span></p>
+      <h3 id="cv-rtitle"></h3>
+      <p class="cv-rbody"></p>
+      <p class="cv-rnum"></p>
+    </div>
   </article>
 </div>
 
 
 <script src="/case-dock.js?v=20261216-parts2" defer></script>
-<script src="/chance-preview-v2.js?v=5" defer></script>
+<script src="/chance-preview-v2.js?v=6" defer></script>
 </body>
 </html>

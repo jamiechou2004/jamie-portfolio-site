@@ -122,11 +122,18 @@
   });
 
   /* reflection: orb morphs into a card */
+  const G = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+  const ART = [
+    `<svg viewBox="0 0 320 360" preserveAspectRatio="xMaxYMid slice">${G('ga', '#f7dcc4', '#e3895a')}<g fill="url(#ga)"><rect x="70" y="10" width="150" height="150" rx="40" transform="skewX(-18)"/><rect x="250" y="10" width="150" height="150" rx="40" transform="skewX(-18)"/><rect x="130" y="190" width="150" height="150" rx="40" transform="skewX(18)"/><rect x="300" y="190" width="150" height="150" rx="40" transform="skewX(18)"/></g></svg>`,
+    `<svg viewBox="0 0 320 360" preserveAspectRatio="xMaxYMid slice">${G('gb', '#fbfbfa', '#a6a5a1')}<g fill="url(#gb)"><circle cx="150" cy="110" r="72"/><path d="M78 196a72 72 0 0 0 144 0z"/><path d="M78 342a72 72 0 0 1 144 0z"/><circle cx="320" cy="40" r="66"/><circle cx="320" cy="200" r="66"/><circle cx="320" cy="350" r="66"/></g></svg>`,
+    `<svg viewBox="0 0 320 360" preserveAspectRatio="xMaxYMid slice"><defs><radialGradient id="gc" cx=".62" cy=".5" r=".6"><stop offset="0" stop-color="#9a7fd1"/><stop offset=".55" stop-color="#cdbde8"/><stop offset="1" stop-color="#ece6f2" stop-opacity="0"/></radialGradient><linearGradient id="gc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a3e0"/></linearGradient></defs><ellipse cx="230" cy="180" rx="190" ry="120" fill="url(#gc)"/><circle cx="230" cy="180" r="74" fill="url(#gc2)"/><circle cx="230" cy="180" r="36" fill="#a98ad8"/></svg>`,
+    `<svg viewBox="0 0 320 360" preserveAspectRatio="xMaxYMid slice">${G('gd', '#e9f1e4', '#3f7a5c')}<g fill="url(#gd)"><rect x="200" y="-30" width="220" height="150" rx="28"/><rect x="140" y="110" width="280" height="130" rx="28" opacity=".85"/><rect x="80" y="230" width="340" height="160" rx="28" opacity=".7"/></g></svg>`,
+  ];
   const R = [
-    { k: '01 · Modularity', t: 'Small parts. Shared rules. Room to grow.', b: 'Design how response cards share context and combine. A system, not single screens.', s: ['Response', 'Action', 'Follow-up', 'Shared context'] },
-    { k: '02 · In-between states', t: 'The in-between states matter, too.', b: 'Waiting and failure are part of the answer. Tell people what is happening, keep their question for retry.', s: ['Waiting', 'Failed', 'Retry', 'Nothing lost'] },
-    { k: '03 · User control', t: 'Keep the choice human.', b: 'AI suggests. The system explains its state. The person decides whether to act.', s: ['Suggest', 'Explain', 'Decide', 'Person in control'] },
-    { k: '04 · Evidence', t: 'Shipping is only the beginning.', b: 'Shipping does not prove it works. Next: test understanding and continued use.', s: ['Ship', 'Understand', 'Return', 'Real-world signal'] },
+    { k: 'System thinking', t: 'Small parts. Shared rules.', b: 'Response cards share context and combine. Design the system, not single screens.' },
+    { k: 'States', t: 'The in-between matters too.', b: 'Waiting and failure are part of the answer. Say what is happening, keep the question for retry.' },
+    { k: 'Control', t: 'Keep the choice human.', b: 'AI suggests, the system explains its state, and the person decides whether to act.' },
+    { k: 'Next', t: 'Shipping is only the start.', b: 'Shipping does not prove it works. Next: test understanding and continued use.' },
   ];
   const modal = $('.cv-modal'), card = $('.cv-rcard', modal);
   let fromOrb = null;
@@ -142,8 +149,9 @@
   };
   const open = orb => {
     const d = R[+orb.dataset.r]; fromOrb = orb;
-    $('.cv-rk', card).textContent = d.k; $('h3', card).textContent = d.t; $('.cv-rbody', card).textContent = d.b;
-    $('.cv-rsteps', card).innerHTML = d.s.map(x => `<li>${x}</li>`).join('');
+    const i = +orb.dataset.r; card.dataset.t = i + 1;
+    $('.cv-rtag span', card).textContent = d.k; $('h3', card).textContent = d.t; $('.cv-rbody', card).textContent = d.b;
+    $('.cv-rnum', card).textContent = `0${i + 1} / 04`; $('.cv-rart', card).innerHTML = ART[i];
     modal.hidden = false;
     if (!reduce) { flipFrom(orb); card.offsetWidth; }
     card.style.transition = 'transform .75s cubic-bezier(.34,1.3,.64,1), border-radius .6s cubic-bezier(.22,1,.36,1)';
