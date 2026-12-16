@@ -440,3 +440,4 @@ main{overflow-x:clip}
   .cv-blob{width:80px!important;height:80px!important}}
 
 .cv-glass-row::before{content:none!important}
+.cv-accordion::before,.cv-rows::before,div:has(> .cv-info)::before,div:has(> .cv-panel)::before,.cv-ba::before{content:none!important}
