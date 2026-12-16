@@ -997,5 +997,16 @@ window.JAMIE_ZH = {
   "Outcome": "结果",
   "Response cards": "回答卡片",
   "What changed after launch.": "上线之后，改变了什么。",
+  "The result became something": "分析结果，",
+  "people could act on.": "终于变成了能行动的东西。",
+  "Internal team test": "内部团队测试",
+  "Few could say what to do after an analysis.": "看完分析后，很少有人说得出下一步该做什么。",
+  "Most understood their skin and the next step.": "大多数人看懂了自己的皮肤状况和下一步。",
+  "UNDERSTAND": "看懂",
+  "ACT": "行动",
+  "CHOOSE": "选择",
+  "Know my skin at a glance": "一眼看懂自己的皮肤",
+  "Follow today’s routine and check in": "跟着今天的护理流程打卡",
+  "Find the right product easily": "轻松找到合适的产品",
   "Experiments": "实验"
 };
