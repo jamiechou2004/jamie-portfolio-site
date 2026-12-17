@@ -20,6 +20,9 @@
       ba.dataset.state = v;
       pb.classList.toggle('is-front', v === 'before'); pa.classList.toggle('is-front', v === 'after');
       $$('.cv-seg button', ba).forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
+      /* black cursor: the front screen scrolls and swipes, the back one switches */
+      [pb, pa].forEach(p => { p.dataset.cursorLabel = p.classList.contains('is-front') ? 'Scroll · Swipe ↔' : (p === pb ? 'See Before' : 'See After'); });
+      window.siteCursorRefresh?.();
     };
     set('before');
     const start = () => $$('.cv-ba-img', stage).forEach(p => { const im = $('img', p); p.scrollTop = (+p.dataset.start || 0) * im.offsetHeight; });
@@ -57,18 +60,15 @@
       if (e.target.closest('.cv-fu-undo')) { show(false); return; }
       if (!fu.classList.contains('is-answer')) show(true);
     });
-    const tip = $('.cv-cursor-tip');
-    phone.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      const onUndo = !!e.target.closest('.cv-fu-undo'), ans = fu.classList.contains('is-answer');
-      tip.textContent = ans ? (onUndo ? 'Back to the draft' : 'Tap ↺ to go back') : 'Tap to send';
-      tip.style.transform = `translate(${e.clientX + 16}px, ${e.clientY + 18}px)`;
-      tip.classList.add('is-on');
-    });
-    phone.addEventListener('pointerleave', () => tip.classList.remove('is-on'));
-    phone.addEventListener('click', () => setTimeout(() => {
-      tip.textContent = fu.classList.contains('is-answer') ? 'Tap ↺ to go back' : 'Tap to send';
-    }, 0));
+    /* the site's black cursor carries the hint */
+    const hint = e => {
+      const ans = fu.classList.contains('is-answer'), onUndo = !!(e && e.target.closest && e.target.closest('.cv-fu-undo'));
+      phone.dataset.cursorLabel = ans ? (onUndo ? 'Back to the draft' : 'Tap ↺ to go back') : 'Tap to send';
+      window.siteCursorRefresh?.();
+    };
+    hint();
+    phone.addEventListener('pointerover', hint);
+    phone.addEventListener('click', e => setTimeout(() => hint(e), 0));
     undo.addEventListener('keydown', e => { if (e.key === 'Enter') show(false); });
   });
 
