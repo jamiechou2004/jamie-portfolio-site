@@ -14,3 +14,9 @@
 }
 @media (hover:none),(pointer:coarse){.portfolio-cursor{display:none!important}}
 @media (prefers-reduced-motion:reduce){.portfolio-cursor{transition:none!important}}
+/* Scroll hint: a tiny mouse with a wheel dot rolling down, inside the black pill */
+.portfolio-cursor span{display:inline-flex;align-items:center;gap:10px}
+.pc-scroll{position:relative;display:inline-block;width:14px;height:21px;border:2px solid currentColor;border-radius:8px;box-sizing:border-box}
+.pc-scroll b{position:absolute;left:50%;top:3px;width:3px;height:5px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:pc-wheel 1.2s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes pc-wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(7px);opacity:0}100%{transform:translateY(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pc-scroll b{animation:none}}

@@ -21,12 +21,29 @@
       pb.classList.toggle('is-front', v === 'before'); pa.classList.toggle('is-front', v === 'after');
       $$('.cv-seg button', ba).forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
       /* black cursor: the front screen scrolls and swipes, the back one switches */
-      [pb, pa].forEach(p => { p.dataset.cursorLabel = p.classList.contains('is-front') ? 'Scroll · Swipe ↔' : (p === pb ? 'See Before' : 'See After'); });
+      [pb, pa].forEach(p => {
+        const front = p.classList.contains('is-front');
+        p.dataset.cursorLabel = front ? 'Scroll' : (p === pb ? 'See Before' : 'See After');
+        if (front) p.dataset.cursorIcon = 'scroll'; else delete p.dataset.cursorIcon;
+      });
       window.siteCursorRefresh?.();
     };
     set('before');
     const start = () => $$('.cv-ba-img', stage).forEach(p => { const im = $('img', p); p.scrollTop = (+p.dataset.start || 0) * im.offsetHeight; });
     $$('img', stage).forEach(im => im.complete ? start() : im.addEventListener('load', start));
+    /* once, when the screen comes into view: scroll it a little and back, so viewers see it moves */
+    if (!reduce) {
+      let nudged = false;
+      new IntersectionObserver(([e], io) => {
+        if (!e.isIntersecting || nudged) return;
+        nudged = true; io.disconnect();
+        const f = $('.is-front', stage), y = f.scrollTop;
+        setTimeout(() => {
+          f.scrollTo({ top: y + 220, behavior: 'smooth' });
+          setTimeout(() => f.scrollTo({ top: y, behavior: 'smooth' }), 900);
+        }, 500);
+      }, { threshold: .6 }).observe(stage);
+    }
     $$('.cv-seg button', ba).forEach(b => b.addEventListener('click', () => set(b.dataset.v)));
     let x0 = null, y0 = 0, moved = false;
     stage.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; moved = false; });

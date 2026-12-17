@@ -21,9 +21,12 @@
     if (!fine.matches || e.pointerType === 'touch' || !(el instanceof Element)) { hide(); return; }
     const labelled = el.closest('[data-cursor-label]');
     const text = labelled ? labelled.dataset.cursorLabel : '';
+    const icon = labelled ? labelled.dataset.cursorIcon || '' : '';
     const target = el.closest("a,button,[role='button'],[role='tab'],summary,label");
-    if (label.textContent !== text) {
+    if (label.dataset.text !== text + icon) {
+      label.dataset.text = text + icon;
       label.textContent = text;
+      if (icon === 'scroll') label.insertAdjacentHTML('beforeend', '<i class="pc-scroll" aria-hidden="true"><b></b></i>');
       cur.style.width = text ? `${Math.max(172, label.scrollWidth + 44)}px` : '';
     }
     cur.dataset.hasLabel = String(Boolean(text));
