@@ -32,16 +32,22 @@
   height: 300px; border-radius: 22px; overflow: hidden;
   color: #1d1f22; text-decoration: none;
   background:
-    radial-gradient(120% 70% at 100% 100%, rgba(var(--tint), .38), rgba(var(--tint), 0) 70%),
-    linear-gradient(180deg, #fbfaf8, #f3f1ee);
-  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(0,0,0,.05), 0 18px 40px -18px rgba(30,30,30,.28);
+    radial-gradient(130% 80% at 100% 100%, rgba(var(--tint), .46), rgba(var(--tint), 0) 72%),
+    linear-gradient(180deg, #f8f7f4, #efede9);
+  /* Edge: a crisp hairline + a tight contact shadow so the card reads on pure white. */
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 0 0 1px rgba(20,20,20,.10),
+    0 1px 2px rgba(20,20,20,.08),
+    0 4px 10px -2px rgba(20,20,20,.10),
+    0 22px 44px -20px rgba(20,20,20,.32);
 }
 a.xc-face { cursor: pointer; }
 
 /* Header strip: logo tile + company. Separated by tone, not a line. */
 .xc-head {
   display: flex; align-items: center; gap: 10px;
-  padding: 14px 18px; background: rgba(255,255,255,.72);
+  padding: 14px 18px; background: rgba(255,255,255,.82);
 }
 .xc-logo {
   flex: none; width: 30px; height: 30px; border-radius: 8px; overflow: hidden;
@@ -71,6 +77,8 @@ a.xc-face { cursor: pointer; }
     scrollbar-width: none;
   }
   .xc-deck::-webkit-scrollbar { display: none; }
+  /* Scroll row clips big shadows: keep only hairline + contact shadow here. */
+  .xc-face { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(20,20,20,.10), 0 1px 2px rgba(20,20,20,.08), 0 4px 10px -2px rgba(20,20,20,.10); }
   .xc-card, .xc-card:nth-child(n) { --r: 0deg; --y: 0px; margin-left: 0; flex-basis: 244px; scroll-snap-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .xc-card { transition: none; } }
