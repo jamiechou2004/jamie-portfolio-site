@@ -1,0 +1,84 @@
+/* About — Experience cards v2 (preview): light tinted cards, logo header, tags, fanned stack. */
+.xc-deck {
+  list-style: none; margin: 0 auto; padding: 24px 0 40px;
+  display: flex; justify-content: center; align-items: flex-start;
+}
+.xc-card {
+  --r: 0deg; --y: 0px; --tint: 236, 232, 226;
+  position: relative; flex: 0 0 222px; margin-left: -18px;
+  transform: translateY(var(--y)) rotate(var(--r));
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+  z-index: var(--z, 1);
+}
+.xc-card:first-child { margin-left: 0; }
+.xc-card:nth-child(1) { --r: -7deg;   --y: 26px; --z: 1; }
+.xc-card:nth-child(2) { --r: -3.5deg; --y: 6px;  --z: 2; }
+.xc-card:nth-child(3) { --r: 1deg;    --y: 0px;  --z: 3; }
+.xc-card:nth-child(4) { --r: 4deg;    --y: 8px;  --z: 4; }
+.xc-card:nth-child(5) { --r: 7.5deg;  --y: 28px; --z: 5; }
+@media (hover: hover) and (pointer: fine) {
+  .xc-card:hover { --r: 0deg; --y: -14px; z-index: 9; }
+}
+
+/* Brand tints: a soft glow of each company's color rising from the bottom corner. */
+.xc-card[data-org="chance"]   { --tint: 244, 150, 96; }
+.xc-card[data-org="deloitte"] { --tint: 134, 188, 36; }
+.xc-card[data-org="axel"]     { --tint: 92, 128, 214; }
+.xc-card[data-org="ipsos"]    { --tint: 20, 170, 160; }
+.xc-card[data-org="scad"]     { --tint: 214, 176, 92; }
+
+.xc-face {
+  display: flex; flex-direction: column;
+  height: 300px; border-radius: 22px; overflow: hidden;
+  color: #1d1f22; text-decoration: none;
+  background:
+    radial-gradient(130% 80% at 100% 100%, rgba(var(--tint), .46), rgba(var(--tint), 0) 72%),
+    linear-gradient(180deg, #f8f7f4, #efede9);
+  /* Edge: a crisp hairline + a tight contact shadow so the card reads on pure white. */
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 0 0 1px rgba(20,20,20,.10),
+    0 1px 2px rgba(20,20,20,.08),
+    0 4px 10px -2px rgba(20,20,20,.10),
+    0 22px 44px -20px rgba(20,20,20,.32);
+}
+a.xc-face { cursor: pointer; }
+
+/* Header strip: logo tile + company. Separated by tone, not a line. */
+.xc-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 18px; background: rgba(255,255,255,.82);
+}
+.xc-logo {
+  flex: none; width: 30px; height: 30px; border-radius: 8px; overflow: hidden;
+  background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08);
+  display: grid; place-items: center;
+}
+.xc-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.xc-logo.is-mark img { width: 62%; height: 62%; object-fit: contain; }
+.xc-org { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+
+.xc-body { padding: 20px 18px 0; }
+.xc-role { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 400; letter-spacing: -0.015em; color: #55585d; }
+.xc-when { display: block; margin-top: 8px; font-size: 13px; color: #8a8d92; font-variant-numeric: tabular-nums; }
+
+/* Tags: soft rounded rectangles (not capsules, which are reserved for buttons). */
+.xc-tags { list-style: none; margin: auto 0 0; padding: 0 16px 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+.xc-tags li {
+  font-size: 12.5px; line-height: 1; padding: 7px 9px; border-radius: 8px;
+  background: rgba(255,255,255,.62); color: #3c3f44;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.05) inset;
+}
+
+@media (max-width: 760px) {
+  .xc-deck {
+    justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 calc(50% - 50vw); padding: 18px 20px 36px; gap: 12px;
+    scrollbar-width: none;
+  }
+  .xc-deck::-webkit-scrollbar { display: none; }
+  /* Scroll row clips big shadows: keep only hairline + contact shadow here. */
+  .xc-face { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(20,20,20,.10), 0 1px 2px rgba(20,20,20,.08), 0 4px 10px -2px rgba(20,20,20,.10); }
+  .xc-card, .xc-card:nth-child(n) { --r: 0deg; --y: 0px; margin-left: 0; flex-basis: 244px; scroll-snap-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .xc-card { transition: none; } }
