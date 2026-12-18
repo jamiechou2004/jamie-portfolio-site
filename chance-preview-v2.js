@@ -77,15 +77,16 @@
       if (e.target.closest('.cv-fu-undo')) { show(false); return; }
       if (!fu.classList.contains('is-answer')) show(true);
     });
-    /* the site's black cursor carries the hint */
-    const hint = e => {
-      const ans = fu.classList.contains('is-answer'), onUndo = !!(e && e.target.closest && e.target.closest('.cv-fu-undo'));
-      phone.dataset.cursorLabel = ans ? (onUndo ? 'Back to the draft' : 'Tap ↺ to go back') : 'Tap to send';
+    /* the site's black cursor carries the hint: 'Tap to send' on the draft;
+       once answered it is the plain dot again, slightly bigger over the back button */
+    const hint = () => {
+      const ans = fu.classList.contains('is-answer');
+      if (ans) { delete phone.dataset.cursorLabel; phone.dataset.cursorPlain = ''; }
+      else { phone.dataset.cursorLabel = 'Tap to send'; delete phone.dataset.cursorPlain; }
       window.siteCursorRefresh?.();
     };
     hint();
-    phone.addEventListener('pointerover', hint);
-    phone.addEventListener('click', e => setTimeout(() => hint(e), 0));
+    phone.addEventListener('click', () => setTimeout(hint, 0));
     undo.addEventListener('keydown', e => { if (e.key === 'Enter') show(false); });
   });
 
