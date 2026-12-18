@@ -22,7 +22,8 @@
     const labelled = el.closest('[data-cursor-label]');
     const text = labelled ? labelled.dataset.cursorLabel : '';
     const icon = labelled ? labelled.dataset.cursorIcon || '' : '';
-    const target = el.closest("a,button,[role='button'],[role='tab'],summary,label");
+    let target = el.closest("a,button,[role='button'],[role='tab'],summary,label");
+    if (target && target.hasAttribute('data-cursor-plain')) target = null;
     if (label.dataset.text !== text + icon) {
       label.dataset.text = text + icon;
       label.textContent = text;
