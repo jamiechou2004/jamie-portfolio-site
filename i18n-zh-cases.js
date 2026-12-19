@@ -225,7 +225,7 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
  "05 · Outcome": "05 · 结果",
  "Built to turn a plan": "为了把一份计划",
  "into an order.": "变成一个订单。",
- "Shopwise makes money two ways: a membership, and sponsored placement for partner brands. Both depend on room plans turning into orders that arrive, fit and stay. So every design decision had to answer one of four business needs.": "Shopwise 有两种收入：会员费，以及合作品牌的推广位。两者都依赖房间方案变成订单，并且送得到、放得下、不退货。所以每个设计决定都要回应四个业务需求之一。",
+ "Shopwise earns from a membership, plus delivery, assembly and service fees. All three depend on room plans turning into orders that arrive, fit and stay. Recommendations rank only by space, style and budget. So every design decision had to answer one of four business needs.": "Shopwise 的收入来自会员费，以及配送、安装和服务费。三者都依赖房间方案变成订单，并且送得到、放得下、不退货。推荐只按空间、风格和预算排序。所以每个设计决定都要回应四个业务需求之一。",
  "It’s a concept, so there are no launch numbers. Flip a card to see how the design answers each need.": "这是概念项目，所以没有上线数据。翻开卡片，看设计如何回应每个需求。",
  "Business need 01 · Bigger orders": "业务需求 01 · 更大的订单",
  "Sell the room, not one piece": "卖整个房间，不只卖一件",
