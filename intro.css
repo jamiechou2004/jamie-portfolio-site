@@ -1,0 +1,7 @@
+/* Entry intro: yin-yang swirl of the ribbon-J mark, then it opens into the site. ≤3s, once per session. */
+html.intro-pending::before{content:"";position:fixed;inset:0;z-index:2147483646;background:#fff}
+.site-intro{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#fff;cursor:pointer;overflow:hidden}
+.site-intro svg{width:min(28vw,132px);height:auto;overflow:visible}
+.site-intro g{transform-box:view-box;transform-origin:50px 51.5px}
+html.intro-playing .site-header .brand-mark{opacity:0}
+@media (prefers-reduced-motion:reduce){.site-intro{display:none}}
