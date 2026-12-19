@@ -345,3 +345,33 @@
   .ia-ai-node{font-size:13px;padding:8px 12px}
 }
 @media (max-width:600px){.ia-phone{width:200px}}
+
+/* 05 Outcome (ref: jon.design): headline left / body right, then big cards with the UI large and the text over the bottom */
+.oc-label{text-align:left}
+.oc-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-bottom:64px}
+.oc-head h2{font-size:clamp(36px,4.4vw,56px);line-height:1.15}
+.oc-body p{font-size:19px;line-height:1.6;color:#3a3a3c;max-width:520px}
+.oc-body p+p{margin-top:20px}
+.oc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.oc-card{position:relative;overflow:hidden;border-radius:32px;background:#f7f3ee;height:640px}
+.oc-stage{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;padding-top:48px}
+.oc-stage img{display:block;border-radius:26px;border:1px solid rgba(17,17,17,.06);background:#fff}
+.oc-front{width:250px;position:relative;z-index:2;transition:transform .7s var(--spring)}
+.oc-back{width:210px;margin-right:-60px;margin-top:36px;transform:rotate(-5deg);transition:transform .7s var(--spring)}
+.oc-card:hover .oc-back{transform:rotate(-8deg) translateX(-22px)}
+.oc-card:hover .oc-front{transform:translateY(-8px)}
+.oc-text{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:120px 40px 34px;background:linear-gradient(to bottom,rgba(247,243,238,0),#f7f3ee 30%)}
+.oc-k{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#b36636;margin-bottom:10px}
+.oc-text h3{font-size:clamp(24px,2.4vw,32px);font-weight:600;letter-spacing:-.025em;line-height:1.15;color:var(--ink)}
+.oc-text p:not(.oc-k){font-size:17px;line-height:1.5;color:#3a3a3c;margin-top:10px;max-width:480px}
+.oc-text p.oc-ev{font-size:14px;color:var(--soft);margin-top:12px}
+@media (max-width:900px){
+  .oc-head{grid-template-columns:1fr;gap:24px}
+  .oc-grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .oc-card{height:600px;border-radius:26px}
+  .oc-front{width:200px}.oc-back{width:165px;margin-right:-50px}
+  .oc-text{padding:100px 24px 26px}
+  .oc-body p{font-size:17px}
+}
