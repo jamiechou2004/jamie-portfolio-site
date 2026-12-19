@@ -37,3 +37,24 @@
 .about-editorial .xp-front .xb-chip { background: rgba(255,255,255,.12); color: rgba(255,255,255,.85); }
 .about-editorial .xp-front .xb-role { color: rgba(255,255,255,.62); }
 .about-editorial .xp-front .xb-foot .xf-icon { width: 48px; height: 48px; border-radius: 13px; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+
+/* Back = the original v1 info card: light tint, logo + company header strip, role, dates, tags. */
+.xp-card[data-org="chance"]   { --tint: 244, 150, 96; }
+.xp-card[data-org="deloitte"] { --tint: 134, 188, 36; }
+.xp-card[data-org="axel"]     { --tint: 92, 128, 214; }
+.xp-card[data-org="ipsos"]    { --tint: 20, 170, 160; }
+.xp-card[data-org="scad"]     { --tint: 214, 176, 92; }
+.about-editorial .xp-back {
+  padding: 0 !important; color: #1d1f22;
+  background: radial-gradient(130% 80% at 100% 100%, rgba(var(--tint), .46), rgba(var(--tint), 0) 72%), linear-gradient(180deg, #f8f7f4, #efede9) !important;
+}
+.about-editorial .xp-back .xc-head { display: flex; align-items: center; gap: 10px; padding: 14px 56px 14px 18px; background: rgba(255,255,255,.82); }
+.about-editorial .xp-back .xc-logo { flex: none; width: 30px; height: 30px; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); display: grid; place-items: center; }
+.about-editorial .xp-back .xc-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.about-editorial .xp-back .xc-logo.is-mark img { width: 62%; height: 62%; object-fit: contain; }
+.about-editorial .xp-back .xc-org { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; color: #1d1f22; }
+.about-editorial .xp-back .xb-body { display: block; padding: 18px 18px 0; }
+.about-editorial .xp-back p.xf-role { padding-right: 0; color: #55585d !important; }
+.about-editorial .xp-back .xf-tags { padding: 0 16px 16px; }
+.about-editorial .xp-back .xp-actions { margin: -4px 16px 16px; }
+.about-editorial .xp-back .xp-close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; z-index: 2; }
