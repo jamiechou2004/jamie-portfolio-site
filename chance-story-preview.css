@@ -33,7 +33,7 @@
 .cs-ring{position:relative;width:min(100%,460px);margin:0 auto}
 .cs-ring svg{display:block;width:100%;height:auto;overflow:visible}
 .cs-seg{cursor:pointer;outline:none}
-.cs-seg .base{stroke:#ececee}
+.cs-seg .base{stroke:#ededef}
 .cs-seg .fill{transition:stroke-dashoffset .5s var(--ease)}
 .cs-head{transition:fill .3s}
 .cs-seg .lbl{font:500 15px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;fill:#a1a1a6;transition:fill .4s}
@@ -63,13 +63,18 @@
 .cs-prob b{display:block;font-size:64px;line-height:1;font-weight:600;letter-spacing:-.04em;color:rgba(17,17,17,.06);margin-bottom:18px}
 .cs-prob p{margin:0;font-size:17px;line-height:1.45}
 .cs-arrow{display:flex;justify-content:center;padding:18px 0;color:#c7c7cc}
-.cs-goalc{border-radius:24px;padding:28px 26px 26px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.05),0 14px 34px rgba(17,17,17,.06);color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.cs-pg-row+.cs-pg-row{margin-top:20px}
+.cs-goalc{border-radius:24px;padding:24px 0 0 24px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.05),0 14px 34px rgba(17,17,17,.06);color:inherit;text-decoration:none;display:grid;grid-template-columns:1fr 1fr;gap:16px;height:230px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
 .cs-goalc:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(17,17,17,.05),0 20px 44px rgba(17,17,17,.09)}
-.cs-goalc svg{width:26px;height:26px;color:#111}
-.cs-goalc h4{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:24px;margin:22px 0 6px}
-.cs-goalc p{margin:0;font-size:15px;color:#6e6e73}
-.cs-goalc small{margin-top:28px;font-size:13px;color:#8a8a8e;display:flex;align-items:center;gap:6px}
+.cs-goalc-t{display:flex;flex-direction:column;padding-bottom:24px;min-width:0}
+.cs-goalc svg{width:24px;height:24px;color:#111}
+.cs-goalc h4{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:22px;margin:18px 0 6px}
+.cs-goalc p{margin:0;font-size:14px;line-height:1.4;color:#6e6e73}
+.cs-goalc small{margin-top:auto;font-size:13px;color:#8a8a8e;display:flex;flex-wrap:wrap;gap:0 6px}
 .cs-goalc small b{font-weight:500;color:#111}
+.cs-goalc-img{margin:0;border-radius:18px 0 0 0;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.06)}
+.cs-goalc-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0;transition:transform .6s var(--ease)}
+.cs-goalc:hover .cs-goalc-img img{transform:scale(1.04)}
 
 /* 5. Iteration: one row, the open step widens to show its detail */
 .cs-iter{display:flex;gap:30px;height:240px;padding:4px 0 24px}
@@ -88,11 +93,9 @@
 .cs-step-in p{margin:auto 0 0;font-size:15px;line-height:1.5;color:#3a3a3c;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .5s var(--ease);min-width:240px}
 .cs-step.on .cs-step-in p{opacity:1;transform:none;transition-delay:.2s}
 
-/* 6. Outcome carousel */
-.cs-car{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;padding:12px 24px 44px;margin:0 -24px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
-.cs-car.at-end{-webkit-mask-image:none;mask-image:none}
-.cs-car::-webkit-scrollbar{display:none}
-.cs-card{flex:none;width:340px;height:440px;scroll-snap-align:start;border-radius:28px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.05),0 16px 40px rgba(17,17,17,.06);padding:30px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+/* 6. Outcome: plain static cards */
+.cs-out{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cs-card{height:420px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.05),0 16px 40px rgba(17,17,17,.06);padding:30px;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .cs-card small{font-size:13px;color:#8a8a8e}
 .cs-card .cs-q{font-family:"Libre Baskerville",Georgia,serif;font-size:27px;line-height:1.3;margin:18px 0 0;color:#111}
 .cs-card .cs-foot{margin-top:auto;font-size:14px;line-height:1.5;color:#6e6e73}
@@ -107,17 +110,9 @@
 .cs-metric em{font-style:normal;font-size:13px;color:#8a8a8e}
 .cs-metric .north{padding-top:18px}
 .cs-metric .north span{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:30px}
-.cs-car-ctl{display:flex;align-items:center;justify-content:space-between;margin-top:-12px}
-.cs-arrows{display:flex;gap:10px}
-.cs-arrows button{width:44px;height:44px;border-radius:50%;border:0;background:#111;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity .3s,transform .3s var(--ease)}
-.cs-arrows button:hover:not(:disabled){transform:scale(1.06)}
-.cs-arrows button:disabled{opacity:.18;cursor:default}
-.cs-arrows svg{width:16px;height:16px}
-.cs-prog{width:140px;height:2px;background:#ececee;border-radius:2px;overflow:hidden}
-.cs-prog i{display:block;height:100%;background:#111;border-radius:2px;transition:transform .25s linear}
-
 @media (max-width:860px){
   .cs-why,.cs-goal,.cs-pg-row{grid-template-columns:1fr}
+  .cs-goalc{height:200px}
   .cs-loop{grid-template-columns:1fr;gap:28px}
   .cs-shot{height:400px}
   .cs-seg .lbl{display:none}
@@ -130,5 +125,11 @@
   .cs-step-in p{display:none;min-width:0;margin-top:14px}
   .cs-step.on .cs-step-in p{display:block}
   .cs-arrow{padding:10px 0}
-  .cs-card{width:82vw;height:420px}
+  .cs-out{grid-template-columns:1fr}
+  .cs-card{height:auto;min-height:300px}
+  .cs-card.is-img img{height:260px}
 }
+
+.cs-back{fill:none;stroke:#c7c7cc;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cs-back-t{font:500 13px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;fill:#a1a1a6}
+@media (max-width:860px){.cs-back-t{display:none}}

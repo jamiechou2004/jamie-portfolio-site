@@ -5,12 +5,12 @@
   const ring = document.querySelector('[data-cs-ring]');
   if (ring) {
     const S = [
-      { n: 'Analyze', l: 'Analyze', c: '#e08a5a', who: 'A score and one top focus, not a wall of results.', img: '/assets/chance/v2/hero-phone.webp', full: true },
-      { n: 'Start Today\u2019s Care', l: 'Start care', c: '#1d1d1f', who: 'One button turns the result into today\u2019s plan.', img: '/assets/chance/preview/s34-summary.webp' },
-      { n: 'Routine check-in', l: 'Check in', c: '#3f7a5c', who: 'Steps built from the analysis. Tick them off.', img: '/assets/chance/preview/s34-routine.webp' },
-      { n: 'Skin Diary', l: 'Diary', c: '#a98ad8', who: 'Each day fills a circle. The record shows change by area.', img: '/assets/chance/preview/crop-routine.webp' },
-      { n: 'Come back tomorrow', l: 'Return', c: '#a1a1a6', who: 'Reminders by the team. Then the loop starts again.', img: null },
+      { n: 'Analyze', l: 'Analyze', who: 'A score and one top focus, not a wall of results.', img: '/assets/chance/v2/hero-phone.webp', full: true },
+      { n: 'Start Today\u2019s Care', l: 'Start care', who: 'One button turns the result into today\u2019s plan.', img: '/assets/chance/preview/s34-summary.webp' },
+      { n: 'Routine check-in', l: 'Check in', who: 'Steps built from the analysis. Tick them off.', img: '/assets/chance/preview/s34-routine.webp' },
+      { n: 'Skin Diary', l: 'Diary', who: 'Today fills a circle. Tomorrow, the loop starts again.', img: '/assets/chance/preview/diary.webp' },
     ];
+    S.forEach(x => x.c = '#111');
     const DUR = 3200;
     const svg = ring.querySelector('svg'), ns = 'http://www.w3.org/2000/svg', cx = 200, cy = 200, R = 160, gap = 6;
     const rad = a => (a - 90) * Math.PI / 180;
@@ -30,6 +30,9 @@
         + `<path d="${arc(a0, a1)}" stroke="transparent" stroke-width="56" fill="none"/>`;
       svg.appendChild(g);
     });
+    const back = document.createElementNS(ns, 'g');
+    back.innerHTML = `<path class="cs-back" d="M${cx - 4} ${cy - R - 5}L${cx + 2} ${cy - R}L${cx - 4} ${cy - R + 5}"/><text class="cs-back-t" x="${cx}" y="${cy - R - 18}" text-anchor="middle">Tomorrow</text>`;
+    svg.appendChild(back);
     const segs = [...svg.querySelectorAll('.cs-seg')];
     const head = document.createElementNS(ns, 'circle');
     head.setAttribute('r', '7'); head.setAttribute('class', 'cs-head'); head.setAttribute('stroke', '#fff'); head.setAttribute('stroke-width', '3');
