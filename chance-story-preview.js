@@ -26,14 +26,20 @@
       g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', `Step ${i + 1}: ${s.n}`);
       g.innerHTML = `<path class="base" d="${arc(a0, a1)}" stroke-width="6" stroke-linecap="round" fill="none"/>`
         + `<path class="fill" d="${arc(a0, a1)}" stroke="${s.c}" stroke-width="6" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`
-        + `<text class="lbl" x="${lx.toFixed(1)}" y="${(ly + 5).toFixed(1)}" text-anchor="${anchor}">${s.l}</text>`
+        + `<text class="lbl" data-en="${s.l}" x="${lx.toFixed(1)}" y="${(ly + 5).toFixed(1)}" text-anchor="${anchor}">${s.l}</text>`
         + `<path d="${arc(a0, a1)}" stroke="transparent" stroke-width="56" fill="none"/>`;
       svg.appendChild(g);
     });
     const back = document.createElementNS(ns, 'g');
-    back.innerHTML = `<path class="cs-back" d="M${cx - 4} ${cy - R - 5}L${cx + 2} ${cy - R}L${cx - 4} ${cy - R + 5}"/><text class="cs-back-t" x="${cx}" y="${cy - R - 18}" text-anchor="middle">Tomorrow</text>`;
+    back.innerHTML = `<path class="cs-back" d="M${cx - 4} ${cy - R - 5}L${cx + 2} ${cy - R}L${cx - 4} ${cy - R + 5}"/><text class="cs-back-t" data-en="Tomorrow" x="${cx}" y="${cy - R - 18}" text-anchor="middle">Tomorrow</text>`;
     svg.appendChild(back);
     const segs = [...svg.querySelectorAll('.cs-seg')];
+    const localize = () => {
+      const zh = document.documentElement.lang.startsWith('zh'), D = window.JAMIE_ZH || {};
+      svg.querySelectorAll('text[data-en]').forEach(t => { const e = t.dataset.en; t.textContent = zh && D[e] ? D[e] : e; });
+    };
+    localize();
+    new MutationObserver(localize).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     const head = document.createElementNS(ns, 'circle');
     head.setAttribute('r', '7'); head.setAttribute('class', 'cs-head'); head.setAttribute('stroke', '#fff'); head.setAttribute('stroke-width', '3');
     svg.appendChild(head);
