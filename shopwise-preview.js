@@ -2,6 +2,7 @@
 (() => {
   const page = document.querySelector('main');
   if (!page) return;
+  document.documentElement.classList.add('js-sw'); // live reveals (4.5) start closed
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -78,6 +79,7 @@
     }
   });
 
+
   /* 4.4 Try it: the real coded app, seeded per start point (same-origin localStorage) */
   const KEY = 'shopwise-prototype-v1';
   const ANSWERS = { goal: 'home', floorPlan: false, rooms: [{ name: 'Bedrooms', count: 1 }, { name: 'Living rooms', count: 1 }, { name: 'Bathrooms', count: 1 }], size: '800–1,199', planRooms: 'living-bedroom', planRoomsCustom: '', furniture: 'fresh', keeping: [], livingWith: ['Just me'], everyDay: ['Work from home', 'Hosting', 'Storage'], style: 'warm', budget: 3000, location: 'New York, NY', timing: 'two-weeks', timingNote: '' };
@@ -138,4 +140,85 @@
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!frame) start(flow); } }, { rootMargin: '400px 0px' });
     io.observe(tryEl);
   }
+})();
+
+/* Research flip card: click / Enter / Space turns it over */
+(() => {
+  const card = document.querySelector('[data-flip]');
+  if (!card) return;
+  const dots = [...document.querySelectorAll('.sw2-flip-dots i')];
+  const faces = [...card.querySelectorAll('.sw2-face')];
+  const set = flipped => {
+    card.classList.toggle('is-flipped', flipped);
+    dots.forEach((d, i) => d.classList.toggle('is-on', i === (flipped ? 1 : 0)));
+    faces.forEach((f, i) => f.setAttribute('aria-hidden', String(i !== (flipped ? 1 : 0))));
+    card.setAttribute('aria-label', flipped ? 'Who I talked to. Showing the interior designer. Flip to see IKEA store staff.' : 'Who I talked to. Showing IKEA store staff. Flip to see the interior designer.');
+    card.dataset.cursorLabel = flipped ? 'Flip back' : 'Flip it';
+    window.siteCursorRefresh?.();
+  };
+  set(false);
+  card.addEventListener('click', () => set(!card.classList.contains('is-flipped')));
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); } });
+})();
+
+/* Reflection: orb morphs into a tinted card (same template as /chance) */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!$('.cv-modal')) return;
+  /* reflection: orb morphs into a card */
+  const G = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+  const ART = [
+    `<svg viewBox="0 0 320 360" preserveAspectRatio="xMaxYMid slice">${G('ga', '#f7dcc4', '#e3895a')}<g fill="url(#ga)"><rect x="70" y="10" width="150" height="150" rx="40" transform="skewX(-18)"/><rect x="250" y="10" width="150" height="150" rx="40" transform="skewX(-18)"/><rect x="130" y="190" width="150" height="150" rx="40" transform="skewX(18)"/><rect x="300" y="190" width="150" height="150" rx="40" transform="skewX(18)"/></g></svg>`,
+    `<svg viewBox="0 0 320 360" preserveAspectRatio="xMaxYMid slice">${G('gb', '#fbfbfa', '#a6a5a1')}<g fill="url(#gb)"><circle cx="150" cy="110" r="72"/><path d="M78 196a72 72 0 0 0 144 0z"/><path d="M78 342a72 72 0 0 1 144 0z"/><circle cx="320" cy="40" r="66"/><circle cx="320" cy="200" r="66"/><circle cx="320" cy="350" r="66"/></g></svg>`,
+    `<svg viewBox="0 0 320 360" preserveAspectRatio="xMaxYMid slice"><defs><radialGradient id="gc" cx=".62" cy=".5" r=".6"><stop offset="0" stop-color="#9a7fd1"/><stop offset=".55" stop-color="#cdbde8"/><stop offset="1" stop-color="#ece6f2" stop-opacity="0"/></radialGradient><linearGradient id="gc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9a3e0"/></linearGradient></defs><ellipse cx="230" cy="180" rx="190" ry="120" fill="url(#gc)"/><circle cx="230" cy="180" r="74" fill="url(#gc2)"/><circle cx="230" cy="180" r="36" fill="#a98ad8"/></svg>`,
+    `<svg viewBox="0 0 320 360" preserveAspectRatio="xMaxYMid slice">${G('gd', '#e9f1e4', '#3f7a5c')}<g fill="url(#gd)"><rect x="200" y="-30" width="220" height="150" rx="28"/><rect x="140" y="110" width="280" height="130" rx="28" opacity=".85"/><rect x="80" y="230" width="340" height="160" rx="28" opacity=".7"/></g></svg>`,
+  ];
+  const R = [
+    { k: 'Boundaries', t: 'Decide where AI stops.', b: 'Most of the work was choosing what the assistant must not do: guess sizes, hide doubt, or spend money.', a: 0, c: 1 },
+    { k: 'Trust', t: 'Uncertainty can build trust.', b: 'Marking an estimate and making it editable felt more trustworthy than a confident wrong answer.', a: 1, c: 2 },
+    { k: 'Next', t: 'Build it for real.', b: 'A coded React prototype for all five flows, and replace beyond the lamp.', a: 3, c: 4 },
+  ];
+  const modal = $('.cv-modal'), card = $('.cv-rcard', modal);
+  let fromOrb = null;
+  const place = () => { card.style.transform = 'translate(-50%,-50%)'; };
+  const flipFrom = orb => {
+    const a = orb.getBoundingClientRect();
+    card.style.transition = 'none'; card.style.borderRadius = '32px'; place();
+    const b = card.getBoundingClientRect();
+    const sx = a.width / b.width, sy = a.height / b.height;
+    card.style.transform = `translate(${a.left - b.left - b.width / 2}px,${a.top - b.top - b.height / 2}px) scale(${sx},${sy})`;
+    card.style.borderRadius = `${a.width / 2 / sx}px / ${a.height / 2 / sy}px`;
+    return { a, b };
+  };
+  const open = orb => {
+    const d = R[+orb.dataset.r]; fromOrb = orb;
+    const i = +orb.dataset.r; card.dataset.t = d.c;
+    $('.cv-rtag span', card).textContent = d.k; $('h3', card).textContent = d.t; $('.cv-rbody', card).textContent = d.b;
+    $('.cv-rnum', card).textContent = `0${i + 1} / 03`; $('.cv-rart', card).innerHTML = ART[d.a];
+    modal.hidden = false;
+    if (!reduce) { flipFrom(orb); card.offsetWidth; }
+    card.style.transition = 'transform .75s cubic-bezier(.34,1.3,.64,1), border-radius .6s cubic-bezier(.22,1,.36,1)';
+    requestAnimationFrame(() => { place(); card.style.borderRadius = '32px'; modal.classList.add('is-open'); orb.style.opacity = 0; });
+    $('.cv-x', card).focus({ preventScroll: true });
+  };
+  const close = () => {
+    if (modal.hidden) return;
+    modal.classList.remove('is-open');
+    const orb = fromOrb;
+    if (orb && !reduce) {
+      const a = orb.getBoundingClientRect(), b = card.getBoundingClientRect();
+      const sx = a.width / b.width, sy = a.height / b.height;
+      card.style.transition = 'transform .5s cubic-bezier(.22,1,.36,1), border-radius .5s';
+      card.style.transform = `translate(${a.left - b.left - b.width / 2}px,${a.top - b.top - b.height / 2}px) scale(${sx},${sy})`;
+      card.style.borderRadius = `${a.width / 2 / sx}px / ${a.height / 2 / sy}px`;
+      setTimeout(() => { modal.hidden = true; orb.style.opacity = ''; orb.focus({ preventScroll: true }); }, 480);
+    } else { modal.hidden = true; if (orb) orb.style.opacity = ''; }
+  };
+  $$('.cv-orb').forEach(o => o.addEventListener('click', () => open(o)));
+  $('.cv-x', card).addEventListener('click', close);
+  $('.cv-modal-bg', modal).addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
 })();

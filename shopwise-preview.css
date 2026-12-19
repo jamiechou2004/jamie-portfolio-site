@@ -220,3 +220,51 @@
   .sw2-rc{min-height:0;padding-top:210px}
   .sw2-rart{width:170px;height:180px}
 }
+
+/* research: one flip card, two experts (front IKEA staff, back interior designer) */
+.sw2-flip-wrap{max-width:960px;margin:0 auto;text-align:center}
+.sw2-flip{display:block;perspective:1600px;outline:none;cursor:pointer;text-align:left;border-radius:32px}
+.sw2-flip:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sw2-flip-inner{position:relative;display:grid;transform-style:preserve-3d;transition:transform .8s var(--spring)}
+.sw2-flip.is-flipped .sw2-flip-inner{transform:rotateY(180deg)}
+.sw2-face{grid-area:1/1;display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;padding:28px 48px 28px 28px;background:#fff;border:1px solid var(--card-line);border-radius:32px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.sw2-face.is-back{transform:rotateY(180deg)}
+.sw2-face img{width:300px;aspect-ratio:300/375;object-fit:cover;border-radius:20px;background:#f4ede3}
+.sw2-role{font-size:clamp(30px,3.2vw,40px);font-weight:600;letter-spacing:-.025em;line-height:1.1;color:var(--ink);margin:10px 0 0}
+.sw2-fk{margin-top:40px}
+.sw2-fh{font-size:24px;line-height:1.35;margin:10px 0 14px;color:#3a3a3c}
+.sw2-face .sw2-answer{color:var(--muted)}
+.sw2-flip-dots{display:flex;justify-content:center;gap:6px;margin-top:22px}
+.sw2-flip-dots i{width:6px;height:6px;border-radius:3px;background:rgba(17,17,17,.2);transition:width .4s var(--ease),background .4s}
+.sw2-flip-dots i.is-on{width:20px;background:var(--ink)}
+.sw2-flip-wrap .sw2-caption{margin-top:16px}
+.sw2-touch-hint{display:none}
+@media (hover:none){.sw2-touch-hint{display:inline}}
+@media (hover:hover){.sw2-flip:hover .sw2-flip-inner{transform:rotateY(-4deg)}.sw2-flip.is-flipped:hover .sw2-flip-inner{transform:rotateY(176deg)}}
+@media (max-width:700px){
+  .sw2-face{grid-template-columns:1fr;gap:22px;padding:20px 20px 28px}
+  .sw2-face img{width:100%}
+  .sw2-fk{margin-top:26px}
+  .sw2-fh{font-size:21px}
+}
+
+/* 4.4 + 4.5: live-page sections (shopwise.css / shopwise.js) inside a .sw-page wrapper */
+.sw2 .sw-page.sw2-legacy{width:auto;margin:0;padding:0}
+.sw2-legacy .sw-live,.sw2-sys-live{text-align:left;max-width:1160px;margin:0 auto}
+.sw2-legacy .sw-seg{display:flex;width:max-content;margin:0 auto 48px}
+.sw2-legacy .sw-seg button{text-align:center}
+.sw2-legacy .sw-pill{text-decoration:none}
+.sw2-sys-live{max-width:900px}
+.sw2-legacy .sw-tokens{justify-content:center}
+.sw2-legacy .cv-eyebrow,.sw2-legacy .cv-h3{text-align:center}
+
+/* reflection: same orb → card template as /chance (3 thoughts) */
+.sw2-o3{left:calc(50% - 75px);top:450px;width:150px;height:150px;animation-delay:-1.5s}
+.sw2-bl3{left:calc(50% - 40px)!important;top:520px!important}
+@media (max-width:960px){.sw2-o3{left:calc(50% - 75px)!important;top:470px}}
+@media (max-width:600px){.sw2-o3{left:calc(50% - 59px)!important;top:480px}.sw2-bl3{top:540px!important}}
+.sw2-sys-live{margin-top:56px}
+.sw2-legacy .sw-ds{margin-top:8px}
+/* type wheel fans out to the right of Aa, so the row starts on the left like the live page */
+.sw2-sys-live{max-width:1120px}
+.sw2-legacy .sw-tokens{justify-content:flex-start}
