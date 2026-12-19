@@ -458,3 +458,6 @@ main{overflow-x:clip}
   .cv-acc:not(.is-open):hover .cv-plus{transform:scale(1.1)}
 }
 .cv-acc{transition:grid-template-rows .55s var(--ease),transform .45s var(--spring),background .3s}
+
+/* Mobile: the later .cv-outcome two-column rule (above) re-applied on phones and squeezed the text; stack it again. */
+@media (max-width:960px){.cv-outcome{grid-template-columns:1fr}.cv-out-steps{min-width:0}}

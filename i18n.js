@@ -32,7 +32,7 @@
  function visit(root){
    if(root.nodeType===Node.TEXT_NODE){text(root);return;}
    if(root.nodeType!==Node.ELEMENT_NODE||root.matches(skip))return;
-   for(const name of ['aria-label','title','placeholder','alt','data-label'])attr(root,name);
+   for(const name of ['aria-label','title','placeholder','alt','data-label','data-cursor-label'])attr(root,name);
    for(const node of root.childNodes)visit(node);
  }
  function syncLinks(){
@@ -50,7 +50,7 @@
   ball.querySelector('[data-language-target]').textContent=target;
  }
  let observer;
- function apply(){observer?.disconnect();visit(document.body);visit(document.querySelector('title'));controls();syncLinks();observer?.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','alt','data-label']});}
+ function apply(){observer?.disconnect();visit(document.body);visit(document.querySelector('title'));controls();syncLinks();observer?.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','alt','data-label','data-cursor-label']});}
  function choose(next){
   if(!supported(next)||next===language)return;language=next;store(next);apply();
   document.querySelector('[data-language-status]').textContent=next==='zh'?'已切换至中文':'Switched to English';
@@ -67,7 +67,7 @@
   });
   observer=new MutationObserver(records=>{
    observer.disconnect();for(const r of records){if(r.type==='childList')r.addedNodes.forEach(visit);else if(r.type==='characterData')text(r.target);else visit(r.target);}
-   observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','alt','data-label']});
+   observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','alt','data-label','data-cursor-label']});
   });apply();
   window.addEventListener('popstate',()=>{language=read();apply();});
   window.addEventListener('pageshow',()=>{language=read();apply();});

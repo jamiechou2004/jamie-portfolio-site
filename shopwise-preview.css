@@ -406,3 +406,5 @@
 .sw2-step-ai .cv-step.is-on i{color:#fff}
 @media (max-width:900px){.tf-grid{grid-template-columns:1fr}.tf-stage{height:460px}}
 @media (max-width:600px){.tf-stage{height:400px;padding-top:56px}.tf-after{width:50%}.tf-before{width:40%;margin-right:-6%}}
+.sw2 .sw2-legacy > .cv-sub-sec:first-of-type{padding-top:140px}
+@media (max-width:600px){.sw2 .sw2-legacy > .cv-sub-sec:first-of-type{padding-top:110px}}
