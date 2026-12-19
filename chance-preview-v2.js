@@ -148,10 +148,10 @@
     `<svg viewBox="0 0 320 360" preserveAspectRatio="xMaxYMid slice">${G('gd', '#e9f1e4', '#3f7a5c')}<g fill="url(#gd)"><rect x="200" y="-30" width="220" height="150" rx="28"/><rect x="140" y="110" width="280" height="130" rx="28" opacity=".85"/><rect x="80" y="230" width="340" height="160" rx="28" opacity=".7"/></g></svg>`,
   ];
   const R = [
-    { k: 'System thinking', t: 'Small parts. Shared rules.', b: 'Response cards share context and combine. Design the system, not single screens.' },
-    { k: 'States', t: 'The in-between matters too.', b: 'Waiting and failure are part of the answer. Say what is happening, keep the question for retry.' },
-    { k: 'Control', t: 'Keep the choice human.', b: 'AI suggests, the system explains its state, and the person decides whether to act.' },
-    { k: 'Next', t: 'Shipping is only the start.', b: 'Shipping does not prove it works. Next: test understanding and continued use.' },
+    { k: 'Ownership', t: 'An intern can own the whole thing.', b: 'I followed Skin Care from the first data signal to release, then kept changing it as the numbers came in. Seeing the whole path showed me that handing off the design isn\u2019t where the work ends.' },
+    { k: 'Data', t: 'Start from the number, not the screen.', b: 'We picked Skin Care because it was the most-used feature, and set the goal as daily use and retention. After that, every change had to answer one question: does this bring people back tomorrow?' },
+    { k: 'Harness', t: 'Put reins on the AI.', b: 'Most of my prototypes were built with AI in Codex. A vague prompt gets you AI slop. What worked was deciding first: the goal, how the information should be ordered, the spacing rules. Then I wrote all of it down. The more precisely I described the design, the more the output looked like one.' },
+    { k: 'Taste', t: 'Craft is the floor, not the job.', b: 'With a design system already in place, layout and spacing were the easy part. The real work was deciding what to build and why, then using taste to make people want to stay.' },
   ];
   const modal = $('.cv-modal'), card = $('.cv-rcard', modal);
   let fromOrb = null;
