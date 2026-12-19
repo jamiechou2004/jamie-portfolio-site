@@ -228,7 +228,7 @@
   const ia = document.querySelector('[data-ia]');
   if (!ia) return;
   const cols = [...ia.querySelectorAll('.ia-col')];
-  const row = ia.querySelector('.ia-row'), runner = ia.querySelector('.ia-runner');
+  const row = ia.querySelector('.ia-row'), runner = ia.querySelector('.ia-runner') || document.createElement('i');
   const img = ia.querySelector('.ia-phone img');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur = -1, timer = 0, auto = !reduce, swapT = 0;
@@ -237,31 +237,76 @@
     clearTimeout(swapT); img.classList.add('is-fading');
     swapT = setTimeout(() => { img.src = src; img.onload = () => img.classList.remove('is-fading'); }, reduce ? 0 : 180);
   };
+  const placeStem = i => {
+    const c = cols[i], n = c.querySelector('.ia-node'), ks = c.querySelector('.ia-kids');
+    const nr = n.getBoundingClientRect(), kr = ks.getBoundingClientRect();
+    const z = (document.body.currentCSSZoom || 1);
+    ks.style.setProperty('--x', `${(nr.left + nr.width / 2 - kr.left) / z}px`);
+  };
   const kidsOf = c => [...c.querySelectorAll('.ia-kid')];
-  const pickKid = (c, k) => { kidsOf(c).forEach(x => x.classList.toggle('is-on', x === k)); show(k.dataset.img); };
+  const briefs = new Map(cols.map(c => [c, c.querySelector('.ia-brief')]));
+  const mob = matchMedia('(max-width: 900px)');
+  const tip = (c, k) => {
+    const r = k.parentElement;
+    if (!mob.matches) return [k.offsetLeft + k.offsetWidth / 2, 14, 0, -1];
+    const right = c.matches('[data-k="plan"],[data-k="orders"]');
+    return [right ? r.clientWidth : 0, k.offsetTop + k.offsetHeight / 2, right ? 1 : -1, 0];
+  };
+  const hop = (c, k, jump) => {
+    const sp = c.querySelector('.ia-sprite'); if (!sp) return;
+    const [x, y, ax, ay] = tip(c, k);
+    const fx = parseFloat(sp.dataset.x ?? x), fy = parseFloat(sp.dataset.y ?? y);
+    sp.dataset.x = x; sp.dataset.y = y;
+    const end = `translate(${x}px,${y}px)`;
+    if (reduce || !jump || Math.hypot(fx - x, fy - y) < 1) { sp.style.transform = end; return; }
+    const d = Math.hypot(x - fx, y - fy), h = Math.min(26, 10 + d / 8);
+    const P = (t, s) => `translate(${fx + (x - fx) * t + ax * h * s}px,${fy + (y - fy) * t + ay * h * s}px)`;
+    sp.animate([
+      { transform: P(0, 0) + ' scale(1.15,.85)' },
+      { transform: P(.2, .7) + ' scale(.9,1.12)', offset: .2 },
+      { transform: P(.5, 1) + ' scale(1)', offset: .5 },
+      { transform: P(1, 0) + ' scale(1.25,.8)', offset: .82 },
+      { transform: end }
+    ], { duration: 560, easing: 'cubic-bezier(.3,.7,.4,1)' });
+    sp.style.transform = end;
+  };
+  const pickKid = (c, k, jump = true) => {
+    kidsOf(c).forEach(x => x.classList.toggle('is-on', x === k));
+    show(k.dataset.img); hop(c, k, jump);
+    const b = briefs.get(c);
+    if (b && b.textContent !== k.dataset.brief) { b.classList.add('is-fading'); setTimeout(() => { b.textContent = k.dataset.brief || ''; b.classList.remove('is-fading'); }, reduce ? 0 : 150); }
+  };
   const activate = i => {
     cur = i;
     cols.forEach((c, j) => { c.classList.toggle('is-on', j === i); c.querySelector('.ia-node').setAttribute('aria-expanded', String(j === i)); });
-    const x = (i + .5) / cols.length * 100;
-    row.style.setProperty('--x', `${x}%`);
+    placeStem(i);
     // runner travels along the line (line spans the 1st to last column centre)
     runner.style.left = `${i / (cols.length - 1) * 100}%`;
     const c = cols[i];
-    kidsOf(c).forEach(x => x.classList.remove('is-on'));
-    show(c.querySelector('.ia-node').dataset.img);
+    kid = 0;
+    requestAnimationFrame(() => pickKid(c, kidsOf(c)[0], false));
+  };
+  let kid = 0;
+  const step = () => {
+    const ks = kidsOf(cols[cur]);
+    if (kid < ks.length - 1) { kid++; pickKid(cols[cur], ks[kid]); }
+    else activate((cur + 1) % cols.length);
   };
   const stop = () => { auto = false; clearInterval(timer); };
   cols.forEach((c, i) => {
     c.querySelector('.ia-node').addEventListener('click', () => { stop(); activate(i); });
     kidsOf(c).forEach(k => {
       k.addEventListener('click', () => { stop(); pickKid(c, k); });
-      k.addEventListener('mouseenter', () => { if (cur === i) { stop(); pickKid(c, k); } });
+      k.addEventListener('mouseenter', () => { if (cur === i && !k.classList.contains('is-on')) { stop(); pickKid(c, k); } });
     });
   });
   activate(0);
+  const refit = () => { placeStem(cur); const c = cols[cur]; const k = c && c.querySelector('.ia-kid.is-on'); if (k) hop(c, k, false); };
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-language-switch]')) setTimeout(refit, 140); });
+  addEventListener('resize', () => { placeStem(cur); const c = cols[cur]; const k = c && c.querySelector('.ia-kid.is-on'); if (k) hop(c, k, false); });
   new IntersectionObserver(([e]) => {
     clearInterval(timer);
-    if (e.isIntersecting && auto) timer = setInterval(() => activate((cur + 1) % cols.length), 3600);
+    if (e.isIntersecting && auto) timer = setInterval(step, 2200);
   }, { threshold: .5 }).observe(ia);
 })();
 
@@ -288,8 +333,9 @@
   function fit(){ rows.forEach(function(r){ var k=r.querySelectorAll('.ia-kid'); if(!k.length) return;
     var a=k[0], b=k[k.length-1];
     r.style.setProperty('--l', (a.offsetLeft+a.offsetWidth/2-1)+'px');
-    r.style.setProperty('--r', (r.clientWidth-(b.offsetLeft+b.offsetWidth/2)-1)+'px'); }); }
+    r.style.setProperty('--r', (r.clientWidth-(b.offsetLeft+b.offsetWidth/2)-1)+'px');
+    r.style.setProperty('--b', (r.clientHeight-(b.offsetTop+b.offsetHeight/2)-1)+'px'); }); }
   fit(); addEventListener('resize',fit); addEventListener('load',fit);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
-  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.ia-node')) setTimeout(fit,20); });
+  document.addEventListener('click',function(){ setTimeout(fit,20); setTimeout(fit,120); });
 })();
