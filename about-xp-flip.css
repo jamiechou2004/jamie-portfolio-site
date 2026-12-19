@@ -1,0 +1,86 @@
+/* About — experience flip cards, light version (loads after about-cards.css; flip/tilt logic stays in about-cards.js).
+   Front: big app-icon logo + the company's own wordmark. Back: role, time, tags, back button. */
+.about-editorial .xp-deck { --card-w: 196px; --card-h: 300px; }
+/* Less overlap than the old metal deck, so every wordmark stays whole. */
+.about-editorial .xp-card { margin-left: -12px; }
+.about-editorial .xp-card:first-child { margin-left: 0; }
+
+.xp-card[data-org="chance"]   { --tint: 244, 150, 96; }
+.xp-card[data-org="deloitte"] { --tint: 134, 188, 36; }
+.xp-card[data-org="axel"]     { --tint: 92, 128, 214; }
+.xp-card[data-org="ipsos"]    { --tint: 20, 170, 160; }
+.xp-card[data-org="scad"]     { --tint: 214, 176, 92; }
+
+.about-editorial .xp-face {
+  border-radius: 22px; color: #1d1f22;
+  background:
+    radial-gradient(130% 80% at 100% 100%, rgba(var(--tint), .42), rgba(var(--tint), 0) 72%),
+    linear-gradient(180deg, #f9f8f5, #f0eeea);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 0 0 1px rgba(20,20,20,.10),
+    0 1px 2px rgba(20,20,20,.08),
+    0 4px 10px -2px rgba(20,20,20,.10),
+    0 22px 44px -20px rgba(20,20,20,.32);
+}
+.about-editorial .xp-face::before { content: none; }
+
+/* ---------- Front ---------- */
+.about-editorial .xp-front {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+  border: 0; padding: 0 22px; cursor: pointer;
+  background:
+    radial-gradient(80% 60% at 50% 42%, rgba(var(--tint), .30), rgba(var(--tint), 0) 70%),
+    linear-gradient(180deg, #f9f8f5, #f0eeea);
+}
+.about-editorial .xp-front > * { position: static; }
+.xf-icon {
+  width: 84px; height: 84px; border-radius: 20px; overflow: hidden; background: #fff;
+  display: grid; place-items: center; flex: none;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 12px 26px -10px rgba(20,20,20,.40);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.xf-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.xf-icon.is-mark img { width: 56%; height: 56%; object-fit: contain; }
+.xf-word { display: block; height: 24px; width: auto; max-width: 140px; object-fit: contain; }
+.xf-word.is-script { height: 32px; }
+.xf-word.is-lockup { height: 34px; }
+@media (hover: hover) and (pointer: fine) {
+  .xp-card:hover .xf-icon { transform: translateY(-3px) scale(1.04); }
+}
+
+/* ---------- Back ---------- */
+.about-editorial .xp-back { padding: 24px 20px 18px; gap: 0; }
+.about-editorial .xp-back > * { position: relative; }
+.about-editorial .xp-back p.xf-role { margin: 0; padding-right: 40px; font-size: 18px !important; line-height: 1.25; font-weight: 400; letter-spacing: -0.015em; color: #3c3f44 !important; }
+.xf-when { display: block; margin-top: 8px; font-size: 13px; color: #85888d; font-variant-numeric: tabular-nums; }
+.xf-tags { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.xf-tags li { font-size: 12.5px; line-height: 1; padding: 7px 9px; border-radius: 8px; background: rgba(255,255,255,.66); color: #3c3f44; box-shadow: 0 0 0 1px rgba(0,0,0,.05) inset; }
+.about-editorial .xp-actions { margin-top: 14px; }
+
+/* Back = white circle icon button in the corner. */
+.about-editorial .xp-back .xp-close {
+  position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; color: #1d1f22; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.08);
+}
+.about-editorial .xp-back .xp-close:hover { background: #fff; color: #000; transform: rotate(-20deg); }
+.about-editorial .xp-back .xp-close svg { width: 18px; height: 18px; }
+.about-editorial .xp-back .xp-close { transition: transform .25s ease; }
+
+/* Case link = the site's black pill button. */
+.about-editorial .xp-link {
+  height: 36px; padding: 0 16px; gap: 6px; color: #fff; background: #1d1f22; box-shadow: none; font-weight: 500;
+}
+.about-editorial .xp-link::before { content: none; }
+.about-editorial .xp-link:hover { background: #33363b; }
+.about-editorial .xp-front:focus-visible, .about-editorial .xp-close:focus-visible, .about-editorial .xp-link:focus-visible { outline: 2px solid #1d1f22; outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  /* Scroll row clips big shadows: keep hairline + contact shadow only. */
+  body .about-editorial .xp-card .xp-face { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(20,20,20,.10), 0 1px 2px rgba(20,20,20,.08), 0 4px 10px -2px rgba(20,20,20,.10) !important; }
+  /* Swipe row runs to both screen edges. */
+  body .about-editorial .xp-deck { margin-inline: calc(50% - 50vw) !important; padding: 16px calc(50vw - 50%) 24px !important; scroll-padding-inline: calc(50vw - 50%); }
+}
+/* Desktop shows the hint on the cursor; only touch screens need the line under the title. */
+@media (hover: hover) and (pointer: fine) { .about-editorial .xp-tip { display: none; } }
