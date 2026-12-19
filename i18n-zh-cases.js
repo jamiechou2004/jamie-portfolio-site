@@ -356,4 +356,7 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
  "After delivery: how does it feel at home?": "送达之后：在家感觉如何？",
  "Pick the piece that has a problem.": "选出有问题的那件家具。",
  "The swap is approved and scheduled.": "换货已批准并安排好。",
+  "Style detail": "风格详情",
+  "One style, its pieces, and a plan that starts from it.": "一种风格、它包含的家具，以及从这个风格开始的方案。",
+  "Pick a new lamp: the delivery date stays": "换一盏新灯，送货日期不变",
 });
