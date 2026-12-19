@@ -23,3 +23,17 @@
   .xp-card:hover .xb-bg img { transform: scale(1.22); transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
 }
 .xb-bg img { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+
+/* D2: one shared front for every card (only the logo changes). Soft graphite glass, white type. */
+.about-editorial .xp-front { background: #1d1f22; }
+.about-editorial .xp-front .xb-bg {
+  inset: 0;
+  background:
+    radial-gradient(70% 55% at 18% 8%, rgba(255,255,255,.16), rgba(255,255,255,0) 70%),
+    radial-gradient(80% 60% at 90% 95%, rgba(255,255,255,.08), rgba(255,255,255,0) 70%),
+    linear-gradient(160deg, #3a3c40 0%, #26282b 55%, #1b1c1f 100%);
+}
+.about-editorial .xp-front .xb-bg img, .about-editorial .xp-front .xb-bg::after { display: none; }
+.about-editorial .xp-front .xb-chip { background: rgba(255,255,255,.12); color: rgba(255,255,255,.85); }
+.about-editorial .xp-front .xb-role { color: rgba(255,255,255,.62); }
+.about-editorial .xp-front .xb-foot .xf-icon { width: 48px; height: 48px; border-radius: 13px; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
