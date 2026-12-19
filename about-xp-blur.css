@@ -38,23 +38,23 @@
 .about-editorial .xp-front .xb-role { color: rgba(255,255,255,.62); }
 .about-editorial .xp-front .xb-foot .xf-icon { width: 48px; height: 48px; border-radius: 13px; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
 
-/* Back = the original v1 info card: light tint, logo + company header strip, role, dates, tags. */
-.xp-card[data-org="chance"]   { --tint: 244, 150, 96; }
-.xp-card[data-org="deloitte"] { --tint: 134, 188, 36; }
-.xp-card[data-org="axel"]     { --tint: 92, 128, 214; }
-.xp-card[data-org="ipsos"]    { --tint: 20, 170, 160; }
-.xp-card[data-org="scad"]     { --tint: 214, 176, 92; }
-.about-editorial .xp-back {
-  padding: 0 !important; color: #1d1f22;
-  background: radial-gradient(130% 80% at 100% 100%, rgba(var(--tint), .46), rgba(var(--tint), 0) 72%), linear-gradient(180deg, #f8f7f4, #efede9) !important;
+/* D3: front = the original brushed-graphite metal card (pointer-lit, with sliding sheen). Same for every card. */
+.about-editorial .xp-front {
+  padding: 24px 24px 22px;
+  background: linear-gradient(155deg, #4a4f57 0%, #2a2e34 38%, #1a1d21 70%, #2c3036 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.25), 0 26px 38px -20px rgba(10,12,16,.6) !important;
 }
-.about-editorial .xp-back .xc-head { display: flex; align-items: center; gap: 10px; padding: 14px 56px 14px 18px; background: rgba(255,255,255,.82); }
-.about-editorial .xp-back .xc-logo { flex: none; width: 30px; height: 30px; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); display: grid; place-items: center; }
-.about-editorial .xp-back .xc-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.about-editorial .xp-back .xc-logo.is-mark img { width: 62%; height: 62%; object-fit: contain; }
-.about-editorial .xp-back .xc-org { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; color: #1d1f22; }
-.about-editorial .xp-back .xb-body { display: block; padding: 18px 18px 0; }
-.about-editorial .xp-back p.xf-role { padding-right: 0; color: #55585d !important; }
-.about-editorial .xp-back .xf-tags { padding: 0 16px 16px; }
-.about-editorial .xp-back .xp-actions { margin: -4px 16px 16px; }
-.about-editorial .xp-back .xp-close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; z-index: 2; }
+.about-editorial .xp-front::before {
+  content: ""; position: absolute; inset: 8px; border-radius: 18px; z-index: 0;
+  background:
+    radial-gradient(120% 80% at var(--mx, 30%) var(--my, 16%), rgba(255,255,255,.20), rgba(255,255,255,0) 55%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, rgba(0,0,0,0) 1px 3px, rgba(0,0,0,.05) 3px 4px),
+    linear-gradient(160deg, #3a3f46 0%, #24272c 45%, #1b1d21 70%, #2a2e34 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), inset 0 1px 0 rgba(255,255,255,.12), inset 0 -10px 22px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.45);
+}
+.about-editorial .xp-front > .xp-sheen { position: absolute; inset: 8px; z-index: 0; }
+.about-editorial .xp-front .xb-chip { background: rgba(255,255,255,.10); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); color: rgba(238,240,243,.85); }
+.about-editorial .xp-front .xb-name { color: #f3f4f6; text-shadow: 0 1px 0 rgba(0,0,0,.5); }
+.about-editorial .xp-front .xb-role { color: #b4bac2; }
+.about-editorial .xp-front .xb-foot .xf-icon { box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 0 0 3px rgba(255,255,255,.10), 0 6px 12px -4px rgba(0,0,0,.5); }
+@media (max-width: 900px) { body .about-editorial .xp-front { box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 0 1px rgba(0,0,0,.2) !important; } }
