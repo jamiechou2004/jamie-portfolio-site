@@ -222,3 +222,45 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
 })();
+
+/* 4.2 IA map: pick a place (black), its screens drop out of the terracotta dot; the phone shows the screen */
+(() => {
+  const ia = document.querySelector('[data-ia]');
+  if (!ia) return;
+  const cols = [...ia.querySelectorAll('.ia-col')];
+  const row = ia.querySelector('.ia-row'), runner = ia.querySelector('.ia-runner');
+  const img = ia.querySelector('.ia-phone img');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = -1, timer = 0, auto = !reduce, swapT = 0;
+  const show = src => {
+    if (img.getAttribute('src') === src) return;
+    clearTimeout(swapT); img.classList.add('is-fading');
+    swapT = setTimeout(() => { img.src = src; img.onload = () => img.classList.remove('is-fading'); }, reduce ? 0 : 180);
+  };
+  const kidsOf = c => [...c.querySelectorAll('.ia-kid')];
+  const pickKid = (c, k) => { kidsOf(c).forEach(x => x.classList.toggle('is-on', x === k)); show(k.dataset.img); };
+  const activate = i => {
+    cur = i;
+    cols.forEach((c, j) => { c.classList.toggle('is-on', j === i); c.querySelector('.ia-node').setAttribute('aria-expanded', String(j === i)); });
+    const x = (i + .5) / cols.length * 100;
+    row.style.setProperty('--x', `${x}%`);
+    // runner travels along the line (line spans the 1st to last column centre)
+    runner.style.left = `${i / (cols.length - 1) * 100}%`;
+    const c = cols[i];
+    kidsOf(c).forEach(x => x.classList.remove('is-on'));
+    show(c.querySelector('.ia-node').dataset.img);
+  };
+  const stop = () => { auto = false; clearInterval(timer); };
+  cols.forEach((c, i) => {
+    c.querySelector('.ia-node').addEventListener('click', () => { stop(); activate(i); });
+    kidsOf(c).forEach(k => {
+      k.addEventListener('click', () => { stop(); pickKid(c, k); });
+      k.addEventListener('mouseenter', () => { if (cur === i) { stop(); pickKid(c, k); } });
+    });
+  });
+  activate(0);
+  new IntersectionObserver(([e]) => {
+    clearInterval(timer);
+    if (e.isIntersecting && auto) timer = setInterval(() => activate((cur + 1) % cols.length), 3600);
+  }, { threshold: .5 }).observe(ia);
+})();
