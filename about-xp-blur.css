@@ -1,0 +1,60 @@
+/* Preview D: front = the logo's own colors blurred into the whole card, white text, small sharp logo bottom-left. */
+.about-editorial .xp-front { background: rgb(var(--glow)); color: #fff; display: flex; flex-direction: column; align-items: flex-start; padding: 16px; text-align: left; }
+.about-editorial .xp-front > .xb-chip, .about-editorial .xp-front > .xb-name, .about-editorial .xp-front > .xb-role, .about-editorial .xp-front > .xb-foot { position: relative; inset: auto; z-index: 1; }
+.about-editorial .xp-front .xb-bg { position: absolute; inset: -35%; z-index: 0;
+  background: radial-gradient(60% 55% at 70% 75%, rgba(var(--glow), 1), rgba(var(--glow), .55) 55%, rgba(var(--glow), .25)), rgb(var(--glow)); }
+.about-editorial .xp-front .xb-bg img { mix-blend-mode: soft-light; opacity: .9; }
+.xb-bg img { width: 100%; height: 100%; object-fit: cover; display: block; filter: blur(38px) saturate(1.35); transform: scale(1.1); }
+.about-editorial .xp-front .xb-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,32,36,.28), rgba(30,32,36,.12) 45%, rgba(30,32,36,.30)); }
+.about-editorial .xp-front .xb-chip {
+    font-size: 11.5px; line-height: 1; padding: 6px 8px; border-radius: 7px;
+  color: rgba(255,255,255,.92); background: rgba(255,255,255,.18);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-variant-numeric: tabular-nums;
+}
+.about-editorial .xp-front .xb-name { margin-top: 14px; font-size: 24px; line-height: 1.1; font-weight: 500; letter-spacing: -0.025em; color: #fff; }
+.about-editorial .xp-front .xb-role { margin-top: 10px; font-size: 13px; line-height: 1.35; color: rgba(255,255,255,.82); }
+.about-editorial .xp-front .xb-foot { margin-top: auto; }
+.about-editorial .xp-front .xb-foot .xf-icon {
+  position: static; translate: none; width: 40px; height: 40px; border-radius: 11px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 6px 14px -6px rgba(0,0,0,.4);
+}
+.about-editorial .xp-front .xb-foot .xf-icon.is-mark img { width: 60%; height: 60%; }
+@media (hover: hover) and (pointer: fine) {
+  .xp-card:hover .xb-bg img { transform: scale(1.22); transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+}
+.xb-bg img { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+
+/* D2: one shared front for every card (only the logo changes). Soft graphite glass, white type. */
+.about-editorial .xp-front { background: #1d1f22; }
+.about-editorial .xp-front .xb-bg {
+  inset: 0;
+  background:
+    radial-gradient(70% 55% at 18% 8%, rgba(255,255,255,.16), rgba(255,255,255,0) 70%),
+    radial-gradient(80% 60% at 90% 95%, rgba(255,255,255,.08), rgba(255,255,255,0) 70%),
+    linear-gradient(160deg, #3a3c40 0%, #26282b 55%, #1b1c1f 100%);
+}
+.about-editorial .xp-front .xb-bg img, .about-editorial .xp-front .xb-bg::after { display: none; }
+.about-editorial .xp-front .xb-chip { background: rgba(255,255,255,.12); color: rgba(255,255,255,.85); }
+.about-editorial .xp-front .xb-role { color: rgba(255,255,255,.62); }
+.about-editorial .xp-front .xb-foot .xf-icon { width: 48px; height: 48px; border-radius: 13px; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+
+/* D3: front = the original brushed-graphite metal card (pointer-lit, with sliding sheen). Same for every card. */
+.about-editorial .xp-front {
+  padding: 24px 24px 22px;
+  background: linear-gradient(155deg, #4a4f57 0%, #2a2e34 38%, #1a1d21 70%, #2c3036 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.25), 0 26px 38px -20px rgba(10,12,16,.6) !important;
+}
+.about-editorial .xp-front::before {
+  content: ""; position: absolute; inset: 8px; border-radius: 18px; z-index: 0;
+  background:
+    radial-gradient(120% 80% at var(--mx, 30%) var(--my, 16%), rgba(255,255,255,.20), rgba(255,255,255,0) 55%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, rgba(0,0,0,0) 1px 3px, rgba(0,0,0,.05) 3px 4px),
+    linear-gradient(160deg, #3a3f46 0%, #24272c 45%, #1b1d21 70%, #2a2e34 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), inset 0 1px 0 rgba(255,255,255,.12), inset 0 -10px 22px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.45);
+}
+.about-editorial .xp-front > .xp-sheen { position: absolute; inset: 8px; z-index: 0; }
+.about-editorial .xp-front .xb-chip { background: rgba(255,255,255,.10); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); color: rgba(238,240,243,.85); }
+.about-editorial .xp-front .xb-name { color: #f3f4f6; text-shadow: 0 1px 0 rgba(0,0,0,.5); }
+.about-editorial .xp-front .xb-role { color: #b4bac2; }
+.about-editorial .xp-front .xb-foot .xf-icon { box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 0 0 3px rgba(255,255,255,.10), 0 6px 12px -4px rgba(0,0,0,.5); }
+@media (max-width: 900px) { body .about-editorial .xp-front { box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 0 1px rgba(0,0,0,.2) !important; } }

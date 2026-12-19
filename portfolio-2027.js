@@ -282,7 +282,7 @@
     const imageLink = target?.matches('.chance-page a[href$=".png"]');
     const sectionLink = target?.matches('.chance-page [data-cursor-action="explore"]');
     const inProgress = target?.matches('[data-work-in-progress]');
-    portfolioCursorLabel.textContent = inProgress ? (document.documentElement.dataset.language==='zh'?'整理中':'Still working on it') : sectionLink ? 'Explore ↓' : imageLink ? 'View image' : cover ? 'View work ↗' : '';
+    portfolioCursorLabel.textContent = inProgress ? (document.documentElement.dataset.language==='zh'?'整理中':'Still working on it') : sectionLink ? 'Explore ↓' : imageLink ? 'View image' : cover ? ((document.documentElement.dataset.language==='zh' && target.dataset.cursorLabelZh) || target.dataset.cursorLabel || 'View work ↗') : '';
     portfolioCursor.dataset.hasLabel = String(Boolean(inProgress || sectionLink || imageLink || cover));
     portfolioCursor.dataset.interactive = String(Boolean(target && !inProgress));
     portfolioCursor.style.width = inProgress ? "200px" : "";
