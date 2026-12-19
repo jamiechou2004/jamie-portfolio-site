@@ -264,3 +264,20 @@
     if (e.isIntersecting && auto) timer = setInterval(() => activate((cur + 1) % cols.length), 3600);
   }, { threshold: .5 }).observe(ia);
 })();
+
+/* Outcome: flip cards (front = need, back = how + evidence) */
+(function(){
+  document.querySelectorAll('[data-oc-flip]').forEach(function(card){
+    var front=card.querySelector('.oc-face-front'), back=card.querySelector('.oc-face-back');
+    function toggle(){
+      var f=card.classList.toggle('is-flipped');
+      card.setAttribute('aria-pressed', f?'true':'false');
+      back.setAttribute('aria-hidden', f?'false':'true');
+      front.setAttribute('aria-hidden', f?'true':'false');
+      card.dataset.cursorLabel = f ? 'Flip back' : 'Flip it';
+      window.siteCursorRefresh && window.siteCursorRefresh();
+    }
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
+  });
+})();
