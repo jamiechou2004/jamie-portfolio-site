@@ -1,269 +1,234 @@
-<!DOCTYPE html>
-<html id="sf-rounded-site" lang="en">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="Jamie Zhou’s Shopwise case study: an AI furniture planner that helps a new mover furnish a whole home on one budget, and knows where AI should stop." name="description"/>
-<meta content="#ffffff" name="theme-color"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jamie Zhou’s Shopwise case study: an AI furniture planner that helps a new mover furnish a whole home on one budget, and knows where AI should stop.">
 <title>Shopwise — A home that feels like you | Jamie Zhou</title>
-<link href="/favicon.svg?v=r2-20260911" rel="icon" type="image/svg+xml"/>
-<link href="/portfolio-2027.css?v=20261205-railtip" rel="stylesheet"/>
-<link href="/site-typography.css?v=20261004-sf1" rel="stylesheet"/>
-<link href="/i18n.css?v=20261019-globe" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="/toc-feedback.css?v=20261019-1" rel="stylesheet"/>
-<link href="/shopwise.css?v=20261208-1" rel="stylesheet"/>
-<link rel="stylesheet" href="/case-dock.css?v=20261205-3"><link rel="stylesheet" href="/polish.css?v=20261216-more"></head>
-<body class="case-study-page sw-case" data-case-dock data-case-mono>
-<div aria-hidden="true" class="scroll-progress"></div>
-<header class="site-header">
-<a aria-label="Jamie Zhou home" class="brand" href="/"><span class="brand-mark"><img alt="" aria-hidden="true" height="32" src="/assets/identity/r2-ribbon.svg" width="32"/></span></a>
-<nav aria-label="Case navigation" class="site-nav">
-<a href="/">Work</a><a href="#how">How it works</a><a href="#try">Try it</a><a data-contact-open="" href="mailto:Jamiechou2004@outlook.com">Contact</a>
-</nav>
-</header>
+<link rel="icon" href="/favicon.svg?v=r2-20260911" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Lexend+Deca:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shopwise.css?v=20261208-1">
+<link rel="stylesheet" href="/case-dock.css?v=20261216-eyebrow">
+<link rel="stylesheet" href="/chance-preview-v2.css?v=13">
+<link rel="stylesheet" href="/shopwise-preview.css?v=11">
+<link rel="stylesheet" href="/site-cursor.css?v=20261217b">
+</head>
+<body data-case-dock class="sw2">
+<nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#data">Supporting data</a><a href="#s41">Try it</a><a href="#s42ia">Information architecture</a><a href="#s43ai">Where AI stops</a><a href="#s44">The other side</a><a href="#s45">Design system</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a></nav>
 
-<main class="sw-page" id="main-content">
-
-<!-- 01 Hero -->
-<section class="sw-hero" id="overview" aria-labelledby="sw-title">
-  <div class="sw-hero-copy">
-    <div class="sw-brand"><img src="/assets/shopwise/logo.webp?v=2" alt="" width="48" height="48"/><span>shopwise</span></div>
-    <h1 id="sw-title">A new place. <br/>A home that feels like you.</h1>
-    <dl class="sw-meta">
-      <div><dt>Role</dt><dd>Solo project</dd></div>
-      <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
-      <div><dt>Platforms</dt><dd>iPhone · Apple Watch · Web console</dd></div>
-      <div><dt>Tools</dt><dd>Figma · React + TypeScript</dd></div>
-    </dl>
-  </div>
-  <div class="sw-hero-phones" aria-hidden="true">
-    <div class="sw-phone"><img src="/assets/shopwise/design-1.webp" alt="" width="585" height="1266" fetchpriority="high"/></div>
-    <div class="sw-phone"><img src="/assets/shopwise/design-3.webp" alt="" width="585" height="1266"/></div>
-    <div class="sw-phone"><img src="/assets/shopwise/checkout-2.webp" alt="" width="585" height="1266"/></div>
+<main>
+<!-- ============ HERO ============ -->
+<section class="cv-hero" id="overview" data-part="Overview">
+  <p class="sw2-label">Shopwise&nbsp; · &nbsp;Furniture planner</p>
+  <h1 class="serif">A new place. <br>A home that feels like you.</h1>
+  <p class="cv-hero-sub">Plan a whole room on one budget. See what fits, what it costs, and change any piece. AI helps; you decide.</p>
+  <dl class="cv-meta">
+    <div><dt>Role</dt><dd>Solo project</dd></div>
+    <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+    <div><dt>Platforms</dt><dd>iPhone · Apple Watch · Web console</dd></div>
+    <div><dt>Tools</dt><dd>Figma · React + TypeScript</dd></div>
+  </dl>
+  <div class="sw2-hero-stage">
+    <figure class="cv-float sw2-f1"><img src="/assets/shopwise/design-1.webp" alt="Budget step: $3,000 total budget" width="585" height="1266"></figure>
+    <div class="cv-iphone sw2-hero-phone"><div class="cv-screen"><img src="/assets/shopwise/design-3.webp" alt="Shopwise room plan: sofa, lamp and table priced against a $3,000 budget" width="585" height="1266" fetchpriority="high"></div></div>
+    <figure class="cv-float sw2-f3"><img src="/assets/shopwise/checkout-2.webp" alt="Review costs: $2,807 of $3,000" width="585" height="1266"></figure>
   </div>
 </section>
 
-<nav aria-label="Case study chapters" class="case-chapter-nav sw-chapters"><a href="#overview">01 Overview</a><a href="#problem">02 Problem</a><a href="#user">03 The user</a><a href="#research">04 Research</a><a href="#testing">05 Testing</a><a href="#how">06 How it works</a><a href="#ai">07 Where AI stops</a><a href="#other">08 Watch &amp; console</a><a href="#try">09 Try it</a><a href="#system">10 Design system</a><a href="#reflection">11 Reflection</a></nav>
-<!-- 02 Problem -->
-<section class="sw-section" id="problem">
-  <div class="sw-head"><p class="sw-kicker">01 / The problem</p><h2>Furnishing a home is harder <br/>than choosing a product.</h2></div>
-  <div class="sw-stats">
-    <article class="sw-card sw-stat"><strong>1 in 9</strong><span>Americans moved in 2024</span><small class="sw-source">Point2Homes / Census, via Axios, 2025</small></article>
-    <article class="sw-card sw-stat"><strong>$74B</strong><span>US home furnishings bought online</span><small class="sw-source">IBISWorld, via Home News Now, 2025</small></article>
-    <article class="sw-card sw-stat"><strong>60%</strong><span>of online buyers got the wrong size</span><small class="sw-source">Fixtuur survey, 1,500 UK buyers, Oct 2025</small></article>
-  </div>
-  <div class="sw-pains">
-    <article class="sw-card sw-reveal"><span class="sw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v3M11 8v4M15 8v3M19 8v3"/></svg></span><div class="sw-reveal-row"><h3>Hard to picture what fits</h3><button class="sw-plus" type="button" aria-expanded="false" aria-label="Show details"></button></div><p class="sw-reveal-body">Product photos show other people’s rooms.</p></article>
-    <article class="sw-card sw-reveal"><span class="sw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5H7l6 7-6 7h10"/></svg></span><div class="sw-reveal-row"><h3>Hard to add up the total</h3><button class="sw-plus" type="button" aria-expanded="false" aria-label="Show details"></button></div><p class="sw-reveal-body">Every piece has its own site, cart and fees.</p></article>
-    <article class="sw-card sw-reveal"><span class="sw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span><div class="sw-reveal-row"><h3>Hard to change one piece</h3><button class="sw-plus" type="button" aria-expanded="false" aria-label="Show details"></button></div><p class="sw-reveal-body">One swap can mean redoing the plan.</p></article>
-  </div>
-</section>
-
-<!-- 03 Alex -->
-<section class="sw-section" id="user">
-  <div class="sw-head"><p class="sw-kicker">02 / The user</p><h2>Alex just moved <br/>to New York.</h2></div>
-  <div class="sw-alex">
-    <figure class="sw-alex-portrait"><img src="/assets/shopwise/alex.webp" alt="Illustration of Alex holding a coffee and a phone in front of moving boxes" width="720" height="840" loading="lazy"/></figure>
-    <div class="sw-alex-copy">
-      <p class="sw-big">$3,000</p>
-      <p class="sw-big-label">to furnish an empty apartment</p>
-      <ul class="sw-facts">
-        <li><span class="sw-icon sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4-9-4zM7 11v4c0 1.5 2.2 3 5 3s5-1.5 5-3v-4"/></svg></span>Just graduated, first job</li>
-        <li><span class="sw-icon sm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span>Lives alone</li>
-        <li><span class="sw-icon sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg></span>Empty apartment</li>
-      </ul>
-      <button class="sw-pill sw-pill-toggle" type="button" aria-expanded="false" aria-controls="sw-storyboards"><span>See the storyboards</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
-    </div>
-  </div>
-  <div class="sw-storyboards" id="sw-storyboards" hidden>
-    <div class="sw-seg" role="tablist" aria-label="Storyboards">
-      <button role="tab" aria-selected="true" data-tab="sb-alex" type="button">Alex · customer</button>
-      <button role="tab" aria-selected="false" data-tab="sb-merchant" type="button">Merchant</button>
-    </div>
-    <div class="sw-sb-grid" data-panel="sb-alex">
-      <figure><img src="/assets/shopwise/sb-alex-1.webp" alt="" loading="lazy" width="960" height="540"/><figcaption>Moving into a new home</figcaption></figure>
-      <figure><img src="/assets/shopwise/sb-alex-2.webp" alt="" loading="lazy" width="960" height="540"/><figcaption>See the plan</figcaption></figure>
-      <figure data-on-dark=""><img src="/assets/shopwise/sb-alex-3.webp" alt="" loading="lazy" width="960" height="540"/><figcaption>Discovering Shopwise</figcaption></figure>
-      <figure><img src="/assets/shopwise/sb-alex-4.webp" alt="" loading="lazy" width="960" height="540"/><figcaption>Defining needs and budget</figcaption></figure>
-      <figure data-on-dark=""><img src="/assets/shopwise/sb-alex-5.webp" alt="" loading="lazy" width="960" height="540"/><figcaption>Previewing the room plan</figcaption></figure>
-      <figure><img src="/assets/shopwise/sb-alex-6.webp" alt="" loading="lazy" width="960" height="540"/><figcaption>Replacing before ordering</figcaption></figure>
-      <figure><img src="/assets/shopwise/sb-alex-7.webp" alt="" loading="lazy" width="960" height="540"/><figcaption>Reviewing and checking out</figcaption></figure>
-      <figure data-on-dark=""><img src="/assets/shopwise/sb-alex-8.webp" alt="" loading="lazy" width="960" height="540"/><figcaption>Following delivery to the door</figcaption></figure>
-      <figure><img src="/assets/shopwise/sb-alex-9.webp" alt="" loading="lazy" width="768" height="432"/><figcaption>Furnished, settled, at home</figcaption></figure>
-    </div>
-    <div class="sw-sb-grid" data-panel="sb-merchant" hidden>
-      <figure><img src="/assets/shopwise/sb-merchant-1.webp" alt="" loading="lazy" width="768" height="432"/><figcaption>Receiving store orders</figcaption></figure>
-      <figure><img src="/assets/shopwise/sb-merchant-2.webp" alt="" loading="lazy" width="768" height="432"/><figcaption>Reviewing order details</figcaption></figure>
-      <figure><img src="/assets/shopwise/sb-merchant-3.webp" alt="" loading="lazy" width="768" height="432"/><figcaption>Confirming and accepting</figcaption></figure>
-      <figure data-on-dark=""><img src="/assets/shopwise/sb-merchant-4.webp" alt="" loading="lazy" width="768" height="432"/><figcaption>Finding the right items</figcaption></figure>
-      <figure data-on-dark=""><img src="/assets/shopwise/sb-merchant-5.webp" alt="" loading="lazy" width="768" height="432"/><figcaption>Checking product condition</figcaption></figure>
-      <figure><img src="/assets/shopwise/sb-merchant-6.webp" alt="" loading="lazy" width="768" height="432"/><figcaption>Packing and labeling</figcaption></figure>
-      <figure data-on-dark=""><img src="/assets/shopwise/sb-merchant-7.webp" alt="" loading="lazy" width="768" height="432"/><figcaption>Handing over and shipping</figcaption></figure>
-      <figure data-on-dark=""><img src="/assets/shopwise/sb-merchant-8.webp" alt="" loading="lazy" width="768" height="432"/><figcaption>Delivery and receipt</figcaption></figure>
-      <figure><img src="/assets/shopwise/sb-merchant-9.webp" alt="" loading="lazy" width="768" height="432"/><figcaption>Completing each store order</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- 04 Research -->
-<section class="sw-section" id="research">
-  <div class="sw-head"><p class="sw-kicker">03 / Research</p><h2>Plans don’t fail in the store. <br/>They fail at the door.</h2></div>
-  <div class="sw-seg" role="tablist" aria-label="Experts">
-    <button role="tab" aria-selected="true" data-tab="ex-ikea" type="button">IKEA store staff</button>
-    <button role="tab" aria-selected="false" data-tab="ex-designer" type="button">Interior designer</button>
-  </div>
-  <div class="sw-expert" data-panel="ex-ikea">
-    <div class="sw-card sw-expert-card">
-      <span class="sw-chip">Doorways</span>
-      <h3>Shoppers forget to measure the way in.</h3>
-      <p class="sw-answer"><span class="sw-icon sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Shopwise asks for door and elevator size before checkout.</p>
-    </div>
-    <figure class="sw-expert-portrait"><img src="/assets/shopwise/expert-ikea.webp" alt="Illustration of an IKEA store staff member with a tape measure" width="717" height="896" loading="lazy"/></figure>
-  </div>
-  <div class="sw-expert" data-panel="ex-designer" hidden>
-    <div class="sw-card sw-expert-card">
-      <span class="sw-chip">Measure first</span>
-      <h3>Nothing is final until the room is measured.</h3>
-      <p class="sw-answer"><span class="sw-icon sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Shopwise starts every plan from your room size.</p>
-    </div>
-    <figure class="sw-expert-portrait"><img src="/assets/shopwise/expert-designer.webp" alt="Illustration of an interior designer" width="717" height="896" loading="lazy"/></figure>
-  </div>
-  <div class="sw-note sw-reveal"><div class="sw-reveal-row"><h3>Plus two usability sessions on wireframes</h3><button class="sw-plus" type="button" aria-expanded="false" aria-label="Show details"></button></div><p class="sw-reveal-body">Two moderated sessions (P1, P2) on the first wireframes. What they changed is below.</p></div>
-</section>
-
-<!-- 05 What testing changed -->
-<section class="sw-section" id="testing">
-  <div class="sw-head"><p class="sw-kicker">04 / What testing changed</p><h2>Two sessions. <br/>Three fixes.</h2></div>
-  <div class="sw-pairs">
-    <article class="sw-pair">
-      <div class="sw-pair-phones" data-front="after">
-        <div class="sw-phone sw-pc" data-side="before"><img src="/assets/shopwise/wf-costs.webp" alt="Wireframe: one total before buying" loading="lazy" width="585" height="1266"/><button class="sw-tag" type="button" data-show="before" aria-pressed="false">Before</button></div>
-        <div class="sw-phone sw-pc" data-side="after"><img src="/assets/shopwise/checkout-2.webp" alt="Hi-fi: each cost on its own line, $2,807 of $3,000" loading="lazy" width="585" height="1266"/><button class="sw-tag" type="button" data-show="after" aria-pressed="true">After</button></div>
+<!-- ============ 01 PROBLEM ============ -->
+<section class="cv-sec" id="problem" data-part="Problem">
+  <header class="cv-opener sw2-opener">
+    <p class="sw2-label">01&nbsp; · &nbsp;Problem</p>
+    <h2 class="serif">Furnishing a home is harder <br>than choosing a product.</h2>
+    <p class="cv-sub">Moving in means buying a whole room at once, on one budget.</p>
+  </header>
+  <div class="sw2-who">
+    <article class="sw2-card sw2-alex">
+      <img src="/assets/shopwise/alex.webp" alt="Illustration of Alex holding a coffee and a phone in front of moving boxes" width="720" height="840" loading="lazy">
+      <div>
+        <p class="sw2-k">Who it’s for</p>
+        <h3 class="serif">Alex just moved <br>to New York.</h3>
+        <p class="sw2-big">$3,000</p>
+        <p class="sw2-big-label">to furnish an empty apartment</p>
+        <ul class="sw2-facts"><li>Just graduated</li><li>Lives alone</li><li>Empty apartment</li></ul>
       </div>
-      <div class="sw-reveal"><div class="sw-reveal-row"><h3>Every charge listed</h3><button class="sw-plus" type="button" aria-expanded="false" aria-label="Show details"></button></div><p class="sw-reveal-body">P2 saw a total over budget and couldn’t tell why. Now each cost has its own line, with what’s left of the budget.</p></div>
     </article>
-    <article class="sw-pair">
-      <div class="sw-pair-phones" data-front="after">
-        <div class="sw-phone sw-pc" data-side="before"><img src="/assets/shopwise/wf-lamp.webp" alt="Wireframe: lamp detail" loading="lazy" width="585" height="1266"/><button class="sw-tag" type="button" data-show="before" aria-pressed="false">Before</button></div>
-        <div class="sw-phone sw-pc" data-side="after"><img src="/assets/shopwise/change-1.webp" alt="Hi-fi: Replace button on the selected lamp" loading="lazy" width="585" height="1266"/><button class="sw-tag" type="button" data-show="after" aria-pressed="true">After</button></div>
+    <div class="cv-accordion sw2-pains" data-accordion>
+      <button class="cv-acc is-open" aria-expanded="true">
+        <span class="cv-acc-k">Pain 01</span>
+        <span class="cv-acc-q serif">Hard to picture what fits</span>
+        <span class="cv-acc-a"><span>Product photos show other people’s rooms.</span></span>
+        <i class="cv-plus" aria-hidden="true"></i>
+      </button>
+      <button class="cv-acc" aria-expanded="false">
+        <span class="cv-acc-k">Pain 02</span>
+        <span class="cv-acc-q serif">Hard to add up the total</span>
+        <span class="cv-acc-a"><span>Every piece has its own site, cart and fees.</span></span>
+        <i class="cv-plus" aria-hidden="true"></i>
+      </button>
+      <button class="cv-acc" aria-expanded="false">
+        <span class="cv-acc-k">Pain 03</span>
+        <span class="cv-acc-q serif">Hard to change one piece</span>
+        <span class="cv-acc-a"><span>One swap can mean redoing the plan.</span></span>
+        <i class="cv-plus" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 RESEARCH ============ -->
+<section class="cv-sec" id="research" data-part="Research">
+  <header class="cv-opener sw2-opener">
+    <p class="sw2-label">02&nbsp; · &nbsp;Research</p>
+    <h2 class="serif">Plans don’t fail in the store. <br>They fail at the door.</h2>
+    <p class="cv-sub">I talked to IKEA store staff and an interior designer, then ran two usability sessions on the first wireframes.</p>
+  </header>
+  <div class="sw2-flip-wrap">
+    <div class="sw2-flip" role="button" tabindex="0" data-flip data-cursor-label="Flip it" aria-label="Who I talked to. Showing IKEA store staff. Flip to see the interior designer.">
+      <div class="sw2-flip-inner">
+      <div class="sw2-face is-front">
+        <img src="/assets/shopwise/expert-ikea.webp" alt="Illustration of an IKEA store staff member with a tape measure" width="717" height="896" loading="lazy">
+        <div class="sw2-face-body">
+          <p class="sw2-who-tabs" aria-hidden="true"><span class="is-on">IKEA store staff</span><span class="">Interior designer</span></p>
+          <p class="sw2-k sw2-who-k">Who I talked to: <span class="sr">IKEA store staff</span></p>
+          <p class="sw2-k sw2-fk">Finding&nbsp; · &nbsp;Doorways</p>
+          <h3 class="serif sw2-fh">Shoppers forget to measure the way in.</h3>
+          <p class="sw2-answer"><b>What Shopwise does</b>Asks for door and elevator size before checkout.</p>
+        </div>
       </div>
-      <div class="sw-reveal"><div class="sw-reveal-row"><h3>Replace sits on the item</h3><button class="sw-plus" type="button" aria-expanded="false" aria-label="Show details"></button></div><p class="sw-reveal-body">P2 couldn’t find where to swap a piece. Replace moved onto the selected item.</p></div>
-    </article>
-    <article class="sw-pair">
-      <div class="sw-pair-phones" data-front="after">
-        <div class="sw-phone sw-pc" data-side="before"><img src="/assets/shopwise/wf-add.webp" alt="Wireframe: sofa detail without an add action" loading="lazy" width="585" height="1266"/><button class="sw-tag" type="button" data-show="before" aria-pressed="false">Before</button></div>
-        <div class="sw-phone sw-pc" data-side="after"><img src="/assets/shopwise/hf-add.webp" alt="Hi-fi: Add to plan on the sofa" loading="lazy" width="585" height="1266"/><button class="sw-tag" type="button" data-show="after" aria-pressed="true">After</button></div>
+      <div class="sw2-face is-back">
+        <img src="/assets/shopwise/expert-designer.webp" alt="Illustration of an interior designer" width="717" height="896" loading="lazy">
+        <div class="sw2-face-body">
+          <p class="sw2-who-tabs" aria-hidden="true"><span class="">IKEA store staff</span><span class="is-on">Interior designer</span></p>
+          <p class="sw2-k sw2-who-k">Who I talked to: <span class="sr">Interior designer</span></p>
+          <p class="sw2-k sw2-fk">Finding&nbsp; · &nbsp;Measure first</p>
+          <h3 class="serif sw2-fh">Nothing is final until the room is measured.</h3>
+          <p class="sw2-answer"><b>What Shopwise does</b>Starts every plan from your room size.</p>
+        </div>
       </div>
-      <div class="sw-reveal"><div class="sw-reveal-row"><h3>Add to plan, on the item</h3><button class="sw-plus" type="button" aria-expanded="false" aria-label="Show details"></button></div><p class="sw-reveal-body">P1 liked a piece but had no way to add it. Add to plan now sits on the item.</p></div>
-    </article>
+      </div>
+    </div>
+    <div class="sw2-flip-dots" aria-hidden="true"><i class="is-on"></i><i></i></div>
+    <p class="sw2-caption sw2-touch-hint">Tap the card to flip it.</p>
   </div>
 </section>
 
-<!-- 06 How Shopwise works -->
-<section class="sw-section" id="how">
-  <div class="sw-head"><p class="sw-kicker">05 / How Shopwise works</p><h2>One order. <br/>Five moments.</h2></div>
-  <div class="sw-seg sw-seg-scroll" role="tablist" aria-label="Workflows">
-    <button role="tab" aria-selected="false" data-tab="wf-onb" type="button">Onboarding</button>
-    <button role="tab" aria-selected="false" data-tab="wf-design" type="button">Design a room</button>
-    <button role="tab" aria-selected="false" data-tab="wf-change" type="button">Change a piece</button>
-    <button role="tab" aria-selected="true" data-tab="wf-checkout" type="button">Checkout</button>
-    <button role="tab" aria-selected="false" data-tab="wf-delivery" type="button">Delivery &amp; after</button>
-  </div>
-  <div class="sw-trio" data-panel="wf-onb" hidden>
-    <figure class="sw-phone"><img src="/assets/shopwise/onb-1.webp" alt="" loading="lazy" width="585" height="1266"/><figcaption>Welcome</figcaption></figure>
-    <figure class="sw-phone"><img src="/assets/shopwise/onb-2.webp" alt="" loading="lazy" width="585" height="1266"/><figcaption>Greeting</figcaption></figure>
-    <figure class="sw-phone"><img src="/assets/shopwise/onb-3.webp" alt="" loading="lazy" width="585" height="1266"/><figcaption>Home</figcaption></figure>
-  </div>
-  <div class="sw-trio" data-panel="wf-design" hidden>
-    <figure class="sw-phone"><img src="/assets/shopwise/design-1.webp" alt="" loading="lazy" width="585" height="1266"/><figcaption>Budget</figcaption></figure>
-    <figure class="sw-phone"><img src="/assets/shopwise/design-2.webp" alt="" loading="lazy" width="585" height="1266"/><figcaption>Your brief</figcaption></figure>
-    <figure class="sw-phone"><img src="/assets/shopwise/design-3.webp" alt="" loading="lazy" width="585" height="1266"/><figcaption>Room plan</figcaption></figure>
-  </div>
-  <div class="sw-trio" data-panel="wf-change" hidden>
-    <figure class="sw-phone"><img src="/assets/shopwise/change-1.webp" alt="" loading="lazy" width="585" height="1266"/><figcaption>Pick a piece</figcaption></figure>
-    <figure class="sw-phone"><img src="/assets/shopwise/change-2.webp" alt="" loading="lazy" width="585" height="1266"/><figcaption>Browse lamps</figcaption></figure>
-    <figure class="sw-phone"><img src="/assets/shopwise/change-3.webp" alt="" loading="lazy" width="585" height="1266"/><figcaption>Try it in the room</figcaption></figure>
-  </div>
-  <div class="sw-trio" data-panel="wf-checkout">
-    <figure class="sw-phone"><img src="/assets/shopwise/checkout-1.webp" alt="" loading="lazy" width="585" height="1266"/><figcaption>Your furniture</figcaption></figure>
-    <figure class="sw-phone"><img src="/assets/shopwise/checkout-2.webp" alt="" loading="lazy" width="585" height="1266"/><figcaption>Review costs</figcaption></figure>
-    <figure class="sw-phone"><img src="/assets/shopwise/checkout-3.webp" alt="" loading="lazy" width="585" height="1266"/><figcaption>Lamp sold out</figcaption></figure>
-  </div>
-  <div class="sw-trio" data-panel="wf-delivery" hidden>
-    <figure data-on-dark="" class="sw-phone"><img src="/assets/shopwise/delivery-1.webp?v=2" alt="" loading="lazy" width="585" height="1266"/><figcaption>Crew check-in</figcaption></figure>
-    <figure class="sw-phone"><img src="/assets/shopwise/delivery-2.webp" alt="" loading="lazy" width="585" height="1266"/><figcaption>Photo of the issue</figcaption></figure>
-    <figure class="sw-phone"><img src="/assets/shopwise/delivery-3.webp" alt="" loading="lazy" width="585" height="1266"/><figcaption>Exchange approved</figcaption></figure>
+<!-- ============ 03 DATA ============ -->
+<section class="cv-sec" id="data" data-part="Supporting data">
+  <header class="cv-opener sw2-opener">
+    <p class="sw2-label">03&nbsp; · &nbsp;Supporting data</p>
+    <h2 class="serif">It happens often, and it <br>goes wrong on size.</h2>
+    <p class="cv-sub">Moving is common, buying furniture online is normal, and fit is where it breaks.</p>
+  </header>
+  <div class="sw2-stats">
+    <article class="sw2-card sw2-stat"><strong>1 in 9</strong><span>Americans moved in 2024</span><small>Point2Homes / Census, via Axios, 2025</small></article>
+    <article class="sw2-card sw2-stat"><strong>$74B</strong><span>US home furnishings bought online</span><small>IBISWorld, via Home News Now, 2025</small></article>
+    <article class="sw2-card sw2-stat"><strong>60%</strong><span>of online buyers got the wrong size</span><small>Fixtuur survey, 1,500 UK buyers, Oct 2025</small></article>
   </div>
 </section>
 
-<!-- 07 Where AI stops -->
-<section class="sw-section" id="ai">
-  <div class="sw-head"><p class="sw-kicker">06 / Where AI stops</p><h2>AI helps. <br/>You decide.</h2></div>
-  <div class="sw-rules">
-    <article class="sw-card sw-rule"><div class="sw-rule-img"><video class="sw-rec" muted loop playsinline preload="none" poster="/assets/shopwise/video/ai-estimate.webp" aria-label="Screen recording: Estimates are labelled and editable"><source src="/assets/shopwise/video/ai-estimate.mp4" type="video/mp4"/></video></div><h3>Estimates are labelled and editable</h3></article>
-    <article class="sw-card sw-rule"><div class="sw-rule-img"><video class="sw-rec" muted loop playsinline preload="none" poster="/assets/shopwise/video/ai-swap.webp" aria-label="Screen recording: A trial swap waits for Keep"><source src="/assets/shopwise/video/ai-swap.mp4" type="video/mp4"/></video></div><h3>A trial swap waits for Keep</h3></article>
-    <article class="sw-card sw-rule"><div class="sw-rule-img"><video class="sw-rec" muted loop playsinline preload="none" poster="/assets/shopwise/video/ai-decide.webp" aria-label="Screen recording: Nothing is added or paid without you"><source src="/assets/shopwise/video/ai-decide.mp4" type="video/mp4"/></video></div><h3>Nothing is added or paid without you</h3></article>
-    <article class="sw-card sw-rule"><div class="sw-rule-img"><video class="sw-rec" muted loop playsinline preload="none" poster="/assets/shopwise/video/ai-photo.webp" aria-label="Screen recording: A photo can’t prove the size"><source src="/assets/shopwise/video/ai-photo.mp4" type="video/mp4"/></video></div><h3>A photo can’t prove the size</h3></article>
-  </div>
-</section>
+<!-- ============ 04 DESIGN ============ -->
+<section class="cv-sec" id="design" data-part="Design">
+  <header class="cv-opener sw2-opener">
+    <p class="sw2-label">04&nbsp; · &nbsp;Design</p>
+    <h2 class="serif">One order. Five moments.</h2>
+    <p class="cv-sub">Each moment answers one question Alex has, from setting a budget to the crew at the door.</p>
+  </header>
 
-<!-- 08 The other side -->
-<section class="sw-section" id="other">
-  <div class="sw-head"><p class="sw-kicker">07 / The other side</p><h2>The same order, <br/>from the wrist and the console.</h2></div>
-  <div class="sw-seg" role="tablist" aria-label="Other surfaces">
-    <button role="tab" aria-selected="true" data-tab="os-watch" type="button">Apple Watch</button>
-    <button role="tab" aria-selected="false" data-tab="os-gm" type="button">GM console</button>
+  <!-- 4.1 Try it -->
+  <div class="cv-sub-sec sw2-sub" id="s41">
+    <p class="cv-eyebrow">4.1&nbsp; Design · Try it</p>
+    <h3 class="serif cv-h3">Don’t take my word for it. Tap through it.</h3>
+    <div class="sw2-try" data-try>
+      <div class="cv-iphone sw2-try-phone"><div class="cv-screen sw-iphone-screen">
+        <div class="sw-statusbar" aria-hidden="true"><span>9:41</span><span class="sw-sb-icons"><svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10" y="3" width="3.2" height="9" rx="1"/><rect x="15" y="0" width="3.2" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.3c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 8.5.6 10.4 10.4 0 0 0 1.1 3.6l1.2 1.2A8.7 8.7 0 0 1 8.5 2.3Z"/><path d="M8.5 5.7c1.5 0 2.8.6 3.8 1.5l1.2-1.2a7 7 0 0 0-10 0l1.2 1.2c1-.9 2.3-1.5 3.8-1.5Z"/><path d="M8.5 9c.6 0 1.1.2 1.5.6L8.5 11.2 7 9.6c.4-.4.9-.6 1.5-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".5"/></svg></span></div>
+        <div class="sw-homebar" aria-hidden="true"></div>
+      </div></div>
+      <div class="sw2-card sw2-start">
+        <p class="sw2-k">Start from</p>
+        <ol class="cv-steps">
+          <li><button class="cv-step" data-flow="onboarding"><i>1</i><span>Onboarding<small>Set a $3,000 budget</small></span></button></li>
+          <li><button class="cv-step is-on" data-flow="design"><i>2</i><span>Design a room<small>See the room plan</small></span></button></li>
+          <li><button class="cv-step" data-flow="change"><i>3</i><span>Change a piece<small>Swap the lamp</small></span></button></li>
+          <li><button class="cv-step" data-flow="checkout"><i>4</i><span>Checkout<small>Review every cost</small></span></button></li>
+          <li><button class="cv-step" data-flow="delivery"><i>5</i><span>Delivery<small>Track the crew</small></span></button></li>
+          <li><button class="cv-step" data-flow="ai"><i>6</i><span>Ask AI<small>Chat with Shoppal</small></span></button></li>
+        </ol>
+        <a class="sw2-open" id="sw2-open-full" href="/shopwise-app/#/setup/1" target="_blank" rel="noopener">Open full screen ↗</a>
+      </div>
+    </div>
   </div>
-  <div class="sw-watches" data-panel="os-watch">
+
+  <!-- 4.2 IA -->
+  <div class="cv-sub-sec sw2-sub" id="s42ia">
+    <p class="cv-eyebrow">4.2&nbsp; Design · Information architecture</p>
+    <h3 class="serif cv-h3">Four places. One plan in the middle.</h3>
+    <div class="sw2-ia" data-ia>
+      <div class="ia-map">
+        <div class="ia-ai"><span class="ia-ai-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z" fill="currentColor"/></svg>Shoppal AI</span><span class="ia-ai-note">Reachable from Home and My Plan. It suggests; you tap Add.</span></div>
+        <div class="ia-row">
+          <span class="ia-line" aria-hidden="true"><i class="ia-runner"></i></span>
+        <div class="ia-col" data-k="onb">
+          <button class="ia-node" type="button" data-img="/assets/shopwise/onb-1.webp" aria-expanded="false"><small>01</small>Onboarding</button>
+          <i class="ia-dot" aria-hidden="true"></i>
+          <div class="ia-kids"><span class="ia-stem" aria-hidden="true"></span><div class="ia-kid-row"><button class="ia-kid" type="button" data-img="/assets/shopwise/onb-1.webp">Sign up</button><button class="ia-kid" type="button" data-img="/assets/shopwise/onb-2.webp">Greeting</button><button class="ia-kid" type="button" data-img="/assets/shopwise/design-1.webp">Budget</button><button class="ia-kid" type="button" data-img="/assets/shopwise/design-2.webp">Your brief</button></div><p class="ia-note">Ten quick questions end in one budget.</p></div>
+        </div>
+        <div class="ia-col" data-k="home">
+          <button class="ia-node" type="button" data-img="/assets/shopwise/onb-3.webp" aria-expanded="false"><small>02</small>Home</button>
+          <i class="ia-dot" aria-hidden="true"></i>
+          <div class="ia-kids"><span class="ia-stem" aria-hidden="true"></span><div class="ia-kid-row"><button class="ia-kid" type="button" data-img="/assets/shopwise/onb-3.webp">Search</button><button class="ia-kid" type="button" data-img="/assets/shopwise/hf-add.webp">Piece detail</button><button class="ia-kid" type="button" data-img="/assets/shopwise/ai-room.webp">Ask Shoppal</button></div><p class="ia-note">Browse furniture, or just describe the room.</p></div>
+        </div>
+        <div class="ia-col" data-k="plan">
+          <button class="ia-node" type="button" data-img="/assets/shopwise/design-3.webp" aria-expanded="false"><small>03</small>My Plan</button>
+          <i class="ia-dot" aria-hidden="true"></i>
+          <div class="ia-kids"><span class="ia-stem" aria-hidden="true"></span><div class="ia-kid-row"><button class="ia-kid" type="button" data-img="/assets/shopwise/design-3.webp">Room plan</button><button class="ia-kid" type="button" data-img="/assets/shopwise/change-1.webp">Swap a piece</button><button class="ia-kid" type="button" data-img="/assets/shopwise/change-2.webp">Browse lamps</button><button class="ia-kid" type="button" data-img="/assets/shopwise/change-3.webp">Try in room</button><button class="ia-kid" type="button" data-img="/assets/shopwise/checkout-2.webp">Checkout</button></div><p class="ia-note">The whole room on one budget. Everything else hangs off it.</p></div>
+        </div>
+        <div class="ia-col" data-k="orders">
+          <button class="ia-node" type="button" data-img="/assets/shopwise/checkout-3.webp" aria-expanded="false"><small>04</small>Orders</button>
+          <i class="ia-dot" aria-hidden="true"></i>
+          <div class="ia-kids"><span class="ia-stem" aria-hidden="true"></span><div class="ia-kid-row"><button class="ia-kid" type="button" data-img="/assets/shopwise/checkout-3.webp">Track order</button><button class="ia-kid" type="button" data-img="/assets/shopwise/delivery-1.webp">Crew check-in</button><button class="ia-kid" type="button" data-img="/assets/shopwise/delivery-2.webp">Report an issue</button><button class="ia-kid" type="button" data-img="/assets/shopwise/delivery-3.webp">Exchange</button></div><p class="ia-note">After paying: delivery, and an easy way to fix it.</p></div>
+        </div>
+        </div>
+      </div>
+      <div class="cv-iphone ia-phone"><div class="cv-screen"><img src="/assets/shopwise/onb-1.webp" alt="Shopwise screen" width="585" height="1266" loading="lazy"></div></div>
+    </div>
+    <p class="sw2-caption ia-hint">Pick a place, then a screen. The phone shows it.</p>
+  </div>
+
+  <!-- 4.2 -->
+  <div class="cv-sub-sec sw2-sub" id="s43ai">
+    <p class="cv-eyebrow">4.3&nbsp; Design · Where AI stops</p>
+    <h3 class="serif cv-h3">AI helps. You decide.</h3>
+    <div class="sw2-rules">
+      <figure><div class="cv-iphone"><div class="cv-screen"><video class="sw-rec" muted loop playsinline preload="metadata" aria-label="Screen recording: Estimates are labelled and editable"><source src="/assets/shopwise/video/ai-estimate.mp4#t=2" type="video/mp4"></video></div></div><figcaption>Estimates are labelled and editable</figcaption></figure>
+      <figure><div class="cv-iphone"><div class="cv-screen"><video class="sw-rec" muted loop playsinline preload="metadata" aria-label="Screen recording: A trial swap waits for Keep"><source src="/assets/shopwise/video/ai-swap.mp4#t=0.3" type="video/mp4"></video></div></div><figcaption>A trial swap waits for Keep</figcaption></figure>
+      <figure><div class="cv-iphone"><div class="cv-screen"><video class="sw-rec" muted loop playsinline preload="metadata" aria-label="Screen recording: Nothing is added or paid without you"><source src="/assets/shopwise/video/ai-decide.mp4#t=2" type="video/mp4"></video></div></div><figcaption>Nothing is added or paid without you</figcaption></figure>
+      <figure><div class="cv-iphone"><div class="cv-screen"><video class="sw-rec" muted loop playsinline preload="metadata" aria-label="Screen recording: A photo can’t prove the size"><source src="/assets/shopwise/video/ai-photo.mp4#t=2" type="video/mp4"></video></div></div><figcaption>A photo can’t prove the size</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- 4.3 -->
+  <div class="cv-sub-sec sw2-sub" id="s44">
+    <p class="cv-eyebrow">4.4&nbsp; Design · The other side</p>
+    <h3 class="serif cv-h3">The same order, from the wrist <br>and the console.</h3>
+    <div class="sw2-watch-stage">
+      <div class="sw-watches">
     <figure data-on-dark="" class="sw-watch" data-watch="live"><div class="sw-watch-dev"><div class="sw-watch-screen"><div class="sw-w-view is-on"><div class="sw-w-top"><span>FRI OCT 31</span><b data-clock="9:40">9:40</b></div><div class="sw-w-card sw-w-live"><img class="sw-w-app" src="/assets/shopwise/logo.webp" alt=""/><p class="sw-w-orange">Arriving · <span data-eta>25</span> min</p><p>Ken · ~10:05</p><div class="sw-w-track"><i data-progress></i></div></div><div class="sw-w-card sw-w-mini"><p class="sw-w-dim">Today · 10–12</p><p>7 pieces · 1 swap</p></div></div></div><img class="sw-watch-bezel" src="/assets/shopwise/watch-s11-46.webp" alt="" width="840" height="1320" loading="lazy"/></div><figcaption>Arriving · 25 min</figcaption></figure>
     <figure data-on-dark="" class="sw-watch" data-watch="door"><div class="sw-watch-dev"><div class="sw-watch-screen"><div class="sw-w-view is-on" data-view="ask"><div class="sw-w-top sw-w-top-r"><b>10:05</b></div><div class="sw-w-card sw-w-note"><img class="sw-w-app" src="/assets/shopwise/logo.webp" alt=""/><span class="sw-w-now">now</span><p class="sw-w-strong">Crew is at your door</p><p>Ken + 1 · 7 pieces</p></div><button class="sw-w-btn" type="button" data-go="call">Call Ken</button><button class="sw-w-btn" type="button" data-go="done">Dismiss</button></div><div class="sw-w-view" data-view="call"><p class="sw-w-dim sw-w-center">Calling…</p><p class="sw-w-big sw-w-center">Ken</p><p class="sw-w-dim sw-w-center">Shopwise crew</p><button class="sw-w-end" type="button" data-go="ask" aria-label="End call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14.5c5-4.6 13-4.6 18 0l-2.4 2.6-3.4-1.6v-2.6c-2.1-.7-4.3-.7-6.4 0v2.6l-3.4 1.6z" fill="currentColor"/></svg></button></div><div class="sw-w-view" data-view="done"><div class="sw-w-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="sw-w-strong sw-w-center">Ken will knock</p><p class="sw-w-dim sw-w-center">Dismissed</p></div></div><img class="sw-watch-bezel" src="/assets/shopwise/watch-s11-46.webp" alt="" width="840" height="1320" loading="lazy"/></div><figcaption>Crew is at your door</figcaption></figure>
     <figure data-on-dark="" class="sw-watch" data-watch="rate"><div class="sw-watch-dev"><div class="sw-watch-screen"><div class="sw-w-view is-on" data-view="ask"><div class="sw-w-top sw-w-top-r"><b>10:52</b></div><div class="sw-w-card sw-w-note"><img class="sw-w-app" src="/assets/shopwise/logo.webp" alt=""/><span class="sw-w-now">now</span><p class="sw-w-strong">How was your delivery?</p><p>Ken’s crew · 7 pieces</p></div><button class="sw-w-btn is-accent" type="button" data-go="rate">Rate</button><button class="sw-w-btn" type="button" data-go="later">Not now</button></div><div class="sw-w-view" data-view="rate"><p class="sw-w-strong sw-w-center">Rate Ken’s crew</p><div class="sw-w-stars"><button type="button" data-star="1" aria-label="1 star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="currentColor"/></svg></button><button type="button" data-star="2" aria-label="2 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="currentColor"/></svg></button><button type="button" data-star="3" aria-label="3 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="currentColor"/></svg></button><button type="button" data-star="4" aria-label="4 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="currentColor"/></svg></button><button type="button" data-star="5" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="currentColor"/></svg></button></div><p class="sw-w-dim sw-w-center">Tap a star</p></div><div class="sw-w-view" data-view="thanks"><div class="sw-w-check is-accent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="sw-w-strong sw-w-center">Thanks, Alex</p><p class="sw-w-dim sw-w-center">Ken’s crew will see it</p></div><div class="sw-w-view" data-view="later"><p class="sw-w-strong sw-w-center">We’ll ask tonight</p><p class="sw-w-dim sw-w-center">Once you’ve settled in</p></div></div><img class="sw-watch-bezel" src="/assets/shopwise/watch-s11-46.webp" alt="" width="840" height="1320" loading="lazy"/></div><figcaption>How was your delivery?</figcaption></figure>
   </div>
-  <div class="sw-console" data-panel="os-gm" hidden>
-    <div class="sw-gmwin"><div class="sw-browser-bar"><i></i><i></i><i></i><span>Shopwise · GM console</span><a class="sw-gm-open" href="/shopwise-gm/" target="_blank" rel="noopener">Open full screen</a></div><div class="sw-gmwin-screen"><img src="/assets/shopwise/gm-console.webp?v=2" alt="GM console: order SW-10482 held at the hub, store runs, delivery and what Shopwise earns" loading="lazy" width="1440" height="900"/></div></div>
-  </div>
-</section>
-
-<!-- 08 Try it -->
-<section class="sw-section" id="try">
-  <div class="sw-head"><p class="sw-kicker">08 / Try it</p><h2>Don’t take my word for it. <br/>Tap through it here.</h2></div>
-  <div class="sw-seg" role="tablist" aria-label="Live prototypes">
-    <button role="tab" aria-selected="true" data-live="customer" type="button">Customer app</button>
-    <button role="tab" aria-selected="false" data-live="gm" type="button">GM console</button>
-  </div>
-  <div class="sw-live" data-mode="customer">
-    <div class="sw-device">
-      <div class="sw-iphone">
-        <div class="sw-iphone-screen">
-          <div class="sw-statusbar" aria-hidden="true"><span>9:41</span><span class="sw-sb-icons"><svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10" y="3" width="3.2" height="9" rx="1"/><rect x="15" y="0" width="3.2" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.3c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 8.5.6 10.4 10.4 0 0 0 1.1 3.6l1.2 1.2A8.7 8.7 0 0 1 8.5 2.3Z"/><path d="M8.5 5.7c1.5 0 2.8.6 3.8 1.5l1.2-1.2a7 7 0 0 0-10 0l1.2 1.2c1-.9 2.3-1.5 3.8-1.5Z"/><path d="M8.5 9c.6 0 1.1.2 1.5.6L8.5 11.2 7 9.6c.4-.4.9-.6 1.5-.6Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".5"/></svg></span></div>
-          <div class="sw-homebar" aria-hidden="true"></div>
-        </div>
-        <img class="sw-iphone-bezel" src="/assets/shopwise/iphone-17-pro-silver.webp" alt="" width="900" height="1840" aria-hidden="true"/>
-      </div>
-      <div class="sw-browser">
-        <div class="sw-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Shopwise · GM console</span></div>
-        <div class="sw-browser-screen"></div>
-      </div>
     </div>
-    <div class="sw-flows" aria-label="Start from a flow">
-      <p class="sw-flows-label">Start from</p>
-      <div class="sw-flow-grid">
-        <button type="button" data-flow="onboarding"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.4z"/></svg><span>Onboarding</span></button>
-        <button type="button" data-flow="design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M10 20v-5h4v5"/></svg><span>Design a room</span></button>
-        <button type="button" data-flow="change"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg><span>Change a piece</span></button>
-        <button type="button" data-flow="checkout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Checkout</span></button>
-        <button type="button" data-flow="delivery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span>Delivery</span></button>
-        <button type="button" data-flow="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6zM18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Ask AI</span></button>
-      </div>
-      <a class="sw-pill" id="sw-open-full" href="/shopwise-app/#/home" target="_blank" rel="noopener"><span>Open full screen</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12"/></svg></a>
-    </div>
+    <p class="sw2-caption">Arriving → Crew at the door → Rate the delivery&nbsp; · &nbsp;Tap the watch buttons. <a href="/shopwise-gm/" target="_blank" rel="noopener">Open the GM console ↗</a></p>
   </div>
-</section>
 
-<!-- 09 Design system -->
-<section class="sw-section" id="system">
-  <div class="sw-head"><p class="sw-kicker">09 / Design system</p><h2>Warm white, one accent, <br/>one typeface.</h2></div>
+  <div class="sw-page sw2-legacy">
+  <!-- 4.5 -->
+  <div class="cv-sub-sec sw2-sub" id="s45">
+    <p class="cv-eyebrow">4.5&nbsp; Design · System</p>
+    <h3 class="serif cv-h3">Warm white, one accent, one typeface.</h3>
+    <div class="sw2-sys-live">
   <div class="sw-tokens">
     <span style="--c:#ffffff" data-hex="#FFFFFF"></span><span style="--c:#f6f4f1" data-hex="#F6F4F1"></span><span style="--c:#efeae4" data-hex="#EFEAE4"></span><span style="--c:#f6e7dc" data-hex="#F6E7DC"></span><span style="--c:#b36636" data-hex="#B36636"></span><span style="--c:#7d4423" data-hex="#7D4423"></span><span style="--c:#171412" data-hex="#171412"></span>
     <button class="sw-aa" type="button" aria-expanded="false" aria-controls="sw-type-cloud" aria-label="Show the type scale">Aa</button>
@@ -299,25 +264,147 @@
       <a class="sw-ds-img" href="/assets/shopwise/foundations.webp" target="_blank" rel="noopener"><img src="/assets/shopwise/foundations.webp" alt="Shopwise UI foundations: color, typography, spacing and radius tokens" loading="lazy" width="1200" height="675"/></a>
     </div>
   </div>
+    </div>
+  </div>
+  </div><!-- /sw-page -->
 </section>
 
-<!-- 10 Reflection -->
-<section class="sw-section" id="reflection">
-  <div class="sw-head"><p class="sw-kicker">10 / Reflection</p><h2>The hardest AI decision <br/>is where it should stop.</h2></div>
-  <div class="sw-lessons">
-    <article class="sw-card sw-reveal"><span class="sw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></svg></span><div class="sw-reveal-row"><h3>Decide where AI stops</h3><button class="sw-plus" type="button" aria-expanded="false" aria-label="Show details"></button></div><p class="sw-reveal-body">Most of the work was choosing what the assistant must not do: guess sizes, hide doubt, or spend money.</p></article>
-    <article class="sw-card sw-reveal"><span class="sw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div class="sw-reveal-row"><h3>Uncertainty can build trust</h3><button class="sw-plus" type="button" aria-expanded="false" aria-label="Show details"></button></div><p class="sw-reveal-body">Marking an estimate and making it editable felt more trustworthy than a confident wrong answer.</p></article>
-    <article class="sw-card sw-reveal"><span class="sw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><div class="sw-reveal-row"><h3>Next: build it for real</h3><button class="sw-plus" type="button" aria-expanded="false" aria-label="Show details"></button></div><p class="sw-reveal-body">A coded React prototype for all five flows, and replace beyond the lamp.</p></article>
+<!-- ============ 05 OUTCOME ============ -->
+<section class="cv-sec" id="outcome" data-part="Outcome">
+  <p class="sw2-label oc-label">05&nbsp; · &nbsp;Outcome</p>
+  <div class="oc-head">
+    <h2 class="serif">Built to turn a plan <br>into an order.</h2>
+    <div class="oc-body">
+      <p>Shopwise only earns when a room plan becomes an order that arrives, fits and stays. So every design decision had to answer one of four business needs.</p>
+      <p>It’s a concept, so there are no launch numbers. Flip a card to see how the design answers each need.</p>
+    </div>
+  </div>
+  <div class="oc-grid">
+    <article class="oc-card" role="button" tabindex="0" aria-pressed="false" data-oc-flip data-cursor-label="Flip it">
+      <div class="oc-inner">
+        <div class="oc-face oc-face-front">
+          <div class="oc-stage">
+            <img class="oc-back" src="/assets/shopwise/checkout-1.webp" alt="Your furniture: 7 pieces in one plan" width="585" height="1266" loading="lazy">
+            <img class="oc-front" src="/assets/shopwise/design-3.webp" alt="Room plan with sofa, lamp and table, $2,850 of $3,000" width="585" height="1266" loading="lazy">
+          </div>
+          <div class="oc-text"><p class="oc-k">Business need 01&nbsp; · &nbsp;Bigger orders</p><h3>Sell the room, not one piece</h3></div>
+        </div>
+        <div class="oc-face oc-face-back" aria-hidden="true">
+          <p class="oc-k">Business need 01&nbsp; · &nbsp;Bigger orders</p>
+          <p class="oc-how">AI builds one plan for the whole room, so Alex checks out 7 pieces from 3 stores as a single order.</p>
+        </div>
+      </div>
+    </article>
+    <article class="oc-card" role="button" tabindex="0" aria-pressed="false" data-oc-flip data-cursor-label="Flip it">
+      <div class="oc-inner">
+        <div class="oc-face oc-face-front">
+          <div class="oc-stage">
+            <img class="oc-back" src="/assets/shopwise/ai-estimate.webp" alt="AI uses the wall size Alex set" width="585" height="1266" loading="lazy">
+            <img class="oc-front" src="/assets/shopwise/ai-room.webp" alt="Three sofas that fit the wall, with clearance" width="585" height="1266" loading="lazy">
+          </div>
+          <div class="oc-text"><p class="oc-k">Business need 02&nbsp; · &nbsp;Fewer returns</p><h3>Fit is checked before it ships</h3></div>
+        </div>
+        <div class="oc-face oc-face-back" aria-hidden="true">
+          <p class="oc-k">Business need 02&nbsp; · &nbsp;Fewer returns</p>
+          <p class="oc-how">Every plan starts from the room’s size, and checkout asks for door and elevator size.</p>
+          <div class="oc-stat"><b>60%</b><span>of online furniture buyers got the wrong size</span></div>
+        </div>
+      </div>
+    </article>
+    <article class="oc-card" role="button" tabindex="0" aria-pressed="false" data-oc-flip data-cursor-label="Flip it">
+      <div class="oc-inner">
+        <div class="oc-face oc-face-front">
+          <div class="oc-stage">
+            <img class="oc-back" src="/assets/shopwise/design-1.webp" alt="Budget set to $3,000" width="585" height="1266" loading="lazy">
+            <img class="oc-front" src="/assets/shopwise/checkout-2.webp" alt="Review costs: $2,807 of $3,000, every charge listed" width="585" height="1266" loading="lazy">
+          </div>
+          <div class="oc-text"><p class="oc-k">Business need 03&nbsp; · &nbsp;Checkout completion</p><h3>A total people trust</h3></div>
+        </div>
+        <div class="oc-face oc-face-back" aria-hidden="true">
+          <p class="oc-k">Business need 03&nbsp; · &nbsp;Checkout completion</p>
+          <p class="oc-how">Each charge has its own line, with what’s left of the $3,000 budget, right before pay.</p>
+          <div class="oc-stat oc-quote"><span>From usability testing</span><b>One total, over budget, no reason</b><span>That’s where P2 stalled on the wireframe.</span></div>
+        </div>
+      </div>
+    </article>
+    <article class="oc-card" role="button" tabindex="0" aria-pressed="false" data-oc-flip data-cursor-label="Flip it">
+      <div class="oc-inner">
+        <div class="oc-face oc-face-front">
+          <div class="oc-stage">
+            <img class="oc-back" src="/assets/shopwise/delivery-3.webp" alt="Exchange approved" width="585" height="1266" loading="lazy">
+            <img class="oc-front" src="/assets/shopwise/checkout-3.webp" alt="Order SW-10482: lamp sold out, pick a new one to keep the date" width="585" height="1266" loading="lazy">
+          </div>
+          <div class="oc-text"><p class="oc-k">Business need 04&nbsp; · &nbsp;Saved orders</p><h3>A sold-out piece doesn’t cancel the order</h3></div>
+        </div>
+        <div class="oc-face oc-face-back" aria-hidden="true">
+          <p class="oc-k">Business need 04&nbsp; · &nbsp;Saved orders</p>
+          <p class="oc-how">When the lamp sells out, Alex picks a new one and keeps the delivery date. The crew and the console see the same change.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+  <p class="sw2-caption sw2-touch-hint">Tap a card to flip it.</p>
+</section>
+
+<!-- ============ 06 REFLECTION ============ -->
+<section class="cv-sec" id="reflection" data-part="Reflection">
+  <header class="cv-opener sw2-opener">
+    <p class="sw2-label">06&nbsp; · &nbsp;Reflection</p>
+    <h2 class="serif">The hardest AI decision <br>is where it should stop.</h2>
+  </header>
+  <div class="cv-orbit" data-orbit>
+    <button class="cv-orb o1" data-r="0"><small><i class="cv-dot d1"></i>01</small><span class="serif">Where AI stops</span><em>Open ↗</em></button>
+    <button class="cv-orb o2" data-r="1"><small><i class="cv-dot d2"></i>02</small><span class="serif">Honest doubt</span><em>Open ↗</em></button>
+    <button class="cv-orb sw2-o3" data-r="2"><small><i class="cv-dot d4"></i>03</small><span class="serif">Build it for real</span><em>Open ↗</em></button>
+    <i class="cv-blob bl1" aria-hidden="true"></i><i class="cv-blob bl2" aria-hidden="true"></i><i class="cv-blob bl4 sw2-bl3" aria-hidden="true"></i>
+    <div class="cv-guide" aria-hidden="true">
+      <svg viewBox="0 0 300 200">
+        <ellipse cx="80" cy="172" rx="40" ry="3" fill="#e6e7e3"/><ellipse cx="210" cy="172" rx="44" ry="3" fill="#e6e7e3"/>
+        <g class="g-stack"><rect x="176" y="134" width="68" height="36" rx="9" fill="#b7cda9"/><rect x="188" y="100" width="44" height="34" rx="9" fill="#f4cfae"/></g>
+        <path class="g-piece" d="M132 170c0-20 28-20 28 0z" fill="#ee9a5d"/>
+        <g class="g-spark"><path d="M186 46l-7-7M210 36v-10M234 46l7-7" stroke="#ee9a5d" stroke-width="3.5" stroke-linecap="round"/></g>
+        <rect x="56" y="160" width="14" height="12" rx="4" fill="#262728"/><rect x="88" y="160" width="14" height="12" rx="4" fill="#262728"/>
+        <g class="g-body"><rect x="38" y="82" width="82" height="82" rx="21" fill="#25282C"/>
+          <g class="g-eyes"><g class="g-open"><rect class="g-eye" x="61" y="104" width="9" height="15" rx="4.5" fill="#fff"/><rect class="g-eye" x="88" y="104" width="9" height="15" rx="4.5" fill="#fff"/></g>
+          <g class="g-happy"><path d="M61 114c2-5 8-5 10 0M87 114c2-5 8-5 10 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+          <circle cx="80" cy="134" r="3.2" fill="#fff"/></g></g>
+      </svg>
+      <p>Tap a thought</p>
+    </div>
   </div>
 </section>
 
-<footer class="sw-footer">
-  <div class="sw-next"><p>Next / Complex systems</p><a class="sw-next-title" href="/axel">Explore Axel</a><div class="sw-next-actions"><a class="sw-pill" href="/axel"><span>View case study</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75"/></svg></a><a class="sw-text-link" href="/">Back to selected work</a></div></div>
-  <a class="sw-top" href="#"><span class="sw-top-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.5v-9M4.25 7.25 8 3.5l3.75 3.75"/></svg></span><span>Back to top</span></a>
+<footer class="cv-foot">
+  <div class="cv-foot-next">
+    <p>Next / Complex systems</p>
+    <a class="cv-foot-title" href="/axel">Explore Axel</a>
+    <div class="cv-foot-actions">
+      <a class="cv-foot-pill" href="/axel"><span>View case study</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="cv-foot-link" href="/">Back to selected work</a>
+    </div>
+  </div>
+  <a class="cv-foot-top" href="#"><span class="cv-foot-top-icon"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 12.5v-9M4.25 7.25 8 3.5l3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Back to top</span></a>
 </footer>
 </main>
-<script src="/portfolio-2027.js?v=20261216-clean"></script>
-<script src="/shopwise.js?v=20261128-7"></script>
-<script src="/case-dock.js?v=20261216-clean"></script><script src="/i18n-zh.js?v=20261204-wip"></script><script src="/i18n.js?v=20261216-clean"></script>
+
+<!-- reflection card -->
+<div class="cv-modal" hidden>
+  <div class="cv-modal-bg"></div>
+  <article class="cv-rcard" role="dialog" aria-modal="true" aria-labelledby="cv-rtitle">
+    <button class="cv-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="cv-rart" aria-hidden="true"></div>
+    <div class="cv-rtext">
+      <p class="cv-rtag"><i></i><span></span></p>
+      <h3 id="cv-rtitle"></h3>
+      <p class="cv-rbody"></p>
+      <p class="cv-rnum"></p>
+    </div>
+  </article>
+</div>
+
+<script src="/case-dock.js?v=20261216-clean" defer></script>
+<script src="/site-cursor.js?v=20261218" defer></script>
+<script src="/shopwise.js?v=20261128-7" defer></script>
+<script src="/shopwise-preview.js?v=7" defer></script>
 </body>
 </html>
