@@ -23,7 +23,8 @@
 .sw2-alex h3{font-size:24px;line-height:1.25;margin:10px 0 12px}
 .sw2-big{font-size:56px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
 .sw2-big-label{font-size:15px;margin-top:6px}
-.sw2-facts{font-size:13px;color:var(--soft);margin-top:10px}
+.sw2-facts{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sw2-facts li{font-size:13px;line-height:1;color:#6b4a33;background:#f4ede3;padding:7px 12px;border-radius:999px;cursor:default;user-select:none}
 .sw2-pains{max-width:none}
 .sw2-pains .cv-acc-q{font-size:21px;padding:26px 0}
 .sw2-pains .cv-acc.is-open .cv-acc-q{font-size:24px;padding:8px 0 10px}
