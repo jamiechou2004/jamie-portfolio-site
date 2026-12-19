@@ -1,0 +1,25 @@
+/* Preview D: front = the logo's own colors blurred into the whole card, white text, small sharp logo bottom-left. */
+.about-editorial .xp-front { background: rgb(var(--glow)); color: #fff; display: flex; flex-direction: column; align-items: flex-start; padding: 16px; text-align: left; }
+.about-editorial .xp-front > .xb-chip, .about-editorial .xp-front > .xb-name, .about-editorial .xp-front > .xb-role, .about-editorial .xp-front > .xb-foot { position: relative; inset: auto; z-index: 1; }
+.about-editorial .xp-front .xb-bg { position: absolute; inset: -35%; z-index: 0;
+  background: radial-gradient(60% 55% at 70% 75%, rgba(var(--glow), 1), rgba(var(--glow), .55) 55%, rgba(var(--glow), .25)), rgb(var(--glow)); }
+.about-editorial .xp-front .xb-bg img { mix-blend-mode: soft-light; opacity: .9; }
+.xb-bg img { width: 100%; height: 100%; object-fit: cover; display: block; filter: blur(38px) saturate(1.35); transform: scale(1.1); }
+.about-editorial .xp-front .xb-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,32,36,.28), rgba(30,32,36,.12) 45%, rgba(30,32,36,.30)); }
+.about-editorial .xp-front .xb-chip {
+    font-size: 11.5px; line-height: 1; padding: 6px 8px; border-radius: 7px;
+  color: rgba(255,255,255,.92); background: rgba(255,255,255,.18);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-variant-numeric: tabular-nums;
+}
+.about-editorial .xp-front .xb-name { margin-top: 14px; font-size: 24px; line-height: 1.1; font-weight: 500; letter-spacing: -0.025em; color: #fff; }
+.about-editorial .xp-front .xb-role { margin-top: 10px; font-size: 13px; line-height: 1.35; color: rgba(255,255,255,.82); }
+.about-editorial .xp-front .xb-foot { margin-top: auto; }
+.about-editorial .xp-front .xb-foot .xf-icon {
+  position: static; translate: none; width: 40px; height: 40px; border-radius: 11px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 6px 14px -6px rgba(0,0,0,.4);
+}
+.about-editorial .xp-front .xb-foot .xf-icon.is-mark img { width: 60%; height: 60%; }
+@media (hover: hover) and (pointer: fine) {
+  .xp-card:hover .xb-bg img { transform: scale(1.22); transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+}
+.xb-bg img { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
