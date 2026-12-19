@@ -385,3 +385,24 @@
   .oc-text{padding:100px 24px 26px}
   .oc-body p{font-size:17px}
 }
+
+/* 4.3 What testing changed */
+.tf-sub{max-width:640px;margin:-8px auto 40px}
+.tf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tf-card{min-width:0}
+.tf-stage{position:relative;height:440px;border-radius:28px;background:#f7f3ee;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;padding-top:64px;margin-bottom:22px}
+.tf-stage figure{margin:0;position:relative}
+.tf-stage img{display:block;width:100%;border-radius:22px;border:1px solid rgba(17,17,17,.06);background:#fff}
+.tf-stage figcaption{position:absolute;top:-24px;left:4px;font-size:12px;font-weight:500;color:var(--soft);white-space:nowrap}
+.tf-after{width:44%;z-index:2;transition:transform .7s var(--spring)}
+.tf-before{width:36%;margin-right:-8%;margin-top:34px;transform:rotate(-5deg);transition:transform .7s var(--spring)}
+.tf-before figcaption{transform:rotate(5deg);top:-28px}
+.tf-card:hover .tf-before{transform:rotate(-8deg) translateX(-14px)}
+.tf-card:hover .tf-after{transform:translateY(-6px)}
+.tf-card h4{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
+.tf-card p:not(.oc-k){font-size:16px;line-height:1.5;color:#3a3a3c;margin-top:8px}
+.sw2-step-ai{margin-top:10px}
+.sw2-step-ai .cv-step i{color:#b36636}
+.sw2-step-ai .cv-step.is-on i{color:#fff}
+@media (max-width:900px){.tf-grid{grid-template-columns:1fr}.tf-stage{height:460px}}
+@media (max-width:600px){.tf-stage{height:400px;padding-top:56px}.tf-after{width:50%}.tf-before{width:40%;margin-right:-6%}}

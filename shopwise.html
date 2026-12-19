@@ -12,11 +12,11 @@
 <link rel="stylesheet" href="/shopwise.css?v=20261208-1">
 <link rel="stylesheet" href="/case-dock.css?v=20261216-eyebrow">
 <link rel="stylesheet" href="/chance-preview-v2.css?v=13">
-<link rel="stylesheet" href="/shopwise-preview.css?v=11">
+<link rel="stylesheet" href="/shopwise-preview.css?v=12">
 <link rel="stylesheet" href="/site-cursor.css?v=20261217b">
 </head>
 <body data-case-dock class="sw2">
-<nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#data">Supporting data</a><a href="#s41">Try it</a><a href="#s42ia">Information architecture</a><a href="#s43ai">Where AI stops</a><a href="#s44">The other side</a><a href="#s45">Design system</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a></nav>
+<nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#data">Supporting data</a><a href="#s41">Try it</a><a href="#s42ia">Information architecture</a><a href="#s43tf">What testing changed</a><a href="#s43ai">Where AI stops</a><a href="#s44">The other side</a><a href="#s45">Design system</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a></nav>
 
 <main>
 <!-- ============ HERO ============ -->
@@ -134,7 +134,7 @@
   <header class="cv-opener sw2-opener">
     <p class="sw2-label">04&nbsp; · &nbsp;Design</p>
     <h2 class="serif">One order. Five moments.</h2>
-    <p class="cv-sub">Each moment answers one question Alex has, from setting a budget to the crew at the door.</p>
+    <p class="cv-sub">Each moment answers one question Alex has, from setting a budget to the crew at the door. Shoppal, the AI assistant, isn’t a sixth moment: it personalizes all five.</p>
   </header>
 
   <!-- 4.1 Try it -->
@@ -154,7 +154,7 @@
           <li><button class="cv-step" data-flow="change"><i>3</i><span>Change a piece<small>Swap the lamp</small></span></button></li>
           <li><button class="cv-step" data-flow="checkout"><i>4</i><span>Checkout<small>Review every cost</small></span></button></li>
           <li><button class="cv-step" data-flow="delivery"><i>5</i><span>Delivery<small>Track the crew</small></span></button></li>
-          <li><button class="cv-step" data-flow="ai"><i>6</i><span>Ask AI<small>Chat with Shoppal</small></span></button></li>
+          <li class="sw2-step-ai"><button class="cv-step" data-flow="ai"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z" fill="currentColor"/></svg></i><span>Ask Shoppal AI<small>Works inside every moment</small></span></button></li>
         </ol>
         <a class="sw2-open" id="sw2-open-full" href="/shopwise-app/#/setup/1" target="_blank" rel="noopener">Open full screen ↗</a>
       </div>
@@ -197,9 +197,39 @@
     <p class="sw2-caption ia-hint">Pick a place, then a screen. The phone shows it.</p>
   </div>
 
+  <!-- 4.3 What testing changed -->
+  <div class="cv-sub-sec sw2-sub" id="s43tf">
+    <p class="cv-eyebrow">4.3&nbsp; Design · What testing changed</p>
+    <h3 class="serif cv-h3">Two sessions. Three fixes.</h3>
+    <p class="cv-sub tf-sub">Two moderated sessions (P1, P2) on the first wireframes. Each fix moved a decision back next to the thing being decided.</p>
+    <div class="tf-grid">
+      <article class="tf-card">
+        <div class="tf-stage">
+          <figure class="tf-before"><img src="/assets/shopwise/wf-costs.webp" alt="Wireframe: one total before buying" width="585" height="1266" loading="lazy"><figcaption>Wireframe</figcaption></figure>
+          <figure class="tf-after"><img src="/assets/shopwise/checkout-2.webp" alt="Final: each cost on its own line" width="585" height="1266" loading="lazy"><figcaption>Final</figcaption></figure>
+        </div>
+        <p class="oc-k">Fix 01</p><h4>Every charge listed</h4><p>P2 saw a total over budget and couldn’t tell why. Now each cost has its own line, with what’s left of the budget.</p>
+      </article>
+      <article class="tf-card">
+        <div class="tf-stage">
+          <figure class="tf-before"><img src="/assets/shopwise/wf-lamp.webp" alt="Wireframe: lamp detail" width="585" height="1266" loading="lazy"><figcaption>Wireframe</figcaption></figure>
+          <figure class="tf-after"><img src="/assets/shopwise/change-1.webp" alt="Final: Replace on the selected lamp" width="585" height="1266" loading="lazy"><figcaption>Final</figcaption></figure>
+        </div>
+        <p class="oc-k">Fix 02</p><h4>Replace sits on the item</h4><p>P2 couldn’t find where to swap a piece. Replace moved onto the selected item.</p>
+      </article>
+      <article class="tf-card">
+        <div class="tf-stage">
+          <figure class="tf-before"><img src="/assets/shopwise/wf-add.webp" alt="Wireframe: sofa detail without an add action" width="585" height="1266" loading="lazy"><figcaption>Wireframe</figcaption></figure>
+          <figure class="tf-after"><img src="/assets/shopwise/hf-add.webp" alt="Final: Add to plan on the sofa" width="585" height="1266" loading="lazy"><figcaption>Final</figcaption></figure>
+        </div>
+        <p class="oc-k">Fix 03</p><h4>Add to plan, on the item</h4><p>P1 liked a piece but had no way to add it. Add to plan now sits on the item.</p>
+      </article>
+    </div>
+  </div>
+
   <!-- 4.2 -->
   <div class="cv-sub-sec sw2-sub" id="s43ai">
-    <p class="cv-eyebrow">4.3&nbsp; Design · Where AI stops</p>
+    <p class="cv-eyebrow">4.4&nbsp; Design · Where AI stops</p>
     <h3 class="serif cv-h3">AI helps. You decide.</h3>
     <div class="sw2-rules">
       <figure><div class="cv-iphone"><div class="cv-screen"><video class="sw-rec" muted loop playsinline preload="metadata" aria-label="Screen recording: Estimates are labelled and editable"><source src="/assets/shopwise/video/ai-estimate.mp4#t=2" type="video/mp4"></video></div></div><figcaption>Estimates are labelled and editable</figcaption></figure>
@@ -211,7 +241,7 @@
 
   <!-- 4.3 -->
   <div class="cv-sub-sec sw2-sub" id="s44">
-    <p class="cv-eyebrow">4.4&nbsp; Design · The other side</p>
+    <p class="cv-eyebrow">4.5&nbsp; Design · The other side</p>
     <h3 class="serif cv-h3">The same order, from the wrist <br>and the console.</h3>
     <div class="sw2-watch-stage">
       <div class="sw-watches">
@@ -226,7 +256,7 @@
   <div class="sw-page sw2-legacy">
   <!-- 4.5 -->
   <div class="cv-sub-sec sw2-sub" id="s45">
-    <p class="cv-eyebrow">4.5&nbsp; Design · System</p>
+    <p class="cv-eyebrow">4.6&nbsp; Design · System</p>
     <h3 class="serif cv-h3">Warm white, one accent, one typeface.</h3>
     <div class="sw2-sys-live">
   <div class="sw-tokens">
@@ -275,7 +305,7 @@
   <div class="oc-head">
     <h2 class="serif">Built to turn a plan <br>into an order.</h2>
     <div class="oc-body">
-      <p>Shopwise only earns when a room plan becomes an order that arrives, fits and stays. So every design decision had to answer one of four business needs.</p>
+      <p>Shopwise makes money two ways: a membership, and sponsored placement for partner brands. Both depend on room plans turning into orders that arrive, fit and stay. So every design decision had to answer one of four business needs.</p>
       <p>It’s a concept, so there are no launch numbers. Flip a card to see how the design answers each need.</p>
     </div>
   </div>
