@@ -1,0 +1,101 @@
+/* About — experience flip cards, light version (loads after about-cards.css; flip/tilt logic stays in about-cards.js).
+   Front: big app-icon logo + the company's own wordmark. Back: role, time, tags, back button. */
+.about-editorial .xp-deck { --card-w: 214px; --card-h: 310px; }
+/* Less overlap than the old metal deck, so every wordmark stays whole. */
+.about-editorial .xp-card { margin-left: -12px; }
+.about-editorial .xp-card:first-child { margin-left: 0; }
+
+
+.about-editorial .xp-face {
+  border-radius: 22px; color: #1d1f22;
+  background: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 0 0 1px rgba(20,20,20,.10),
+    0 1px 2px rgba(20,20,20,.08),
+    0 4px 10px -2px rgba(20,20,20,.10),
+    0 22px 44px -20px rgba(20,20,20,.32);
+}
+.about-editorial .xp-face::before { content: none; }
+
+/* ---------- Front ---------- */
+.about-editorial .xp-front {
+  display: block; border: 0; padding: 0; cursor: pointer; background: #fbfaf7;
+}
+.about-editorial .xp-front > * { position: static; }
+/* Brand tints for the glow. */
+.xp-card[data-org="chance"]   { --glow: 255, 150, 70; }
+.xp-card[data-org="deloitte"] { --glow: 134, 188, 36; }
+.xp-card[data-org="axel"]     { --glow: 70, 110, 220; }
+.xp-card[data-org="ipsos"]    { --glow: 15, 175, 169; }
+.xp-card[data-org="scad"]     { --glow: 225, 170, 60; }
+
+/* Top: white info panel (reference: small meta, big name, one detail line). */
+.about-editorial .xp-front .xf-panel {
+  position: absolute; left: 6px; right: 6px; top: 6px; z-index: 2;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+  height: 132px; padding: 14px 16px 14px; border-radius: 18px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 6px 16px -10px rgba(0,0,0,.18);
+}
+.xf-when-top { position: absolute; top: 14px; left: 16px; font-size: 12.5px; color: #9a9da2; font-variant-numeric: tabular-nums; }
+.xf-name { font-size: 22px; line-height: 1.08; font-weight: 600; letter-spacing: -0.025em; color: #1d1f22; }
+.xf-role-top { font-size: 12.5px; line-height: 1.3; color: #55585d; }
+
+/* Bottom: a soft blurred glow of the brand color with the logo floating in it. */
+.about-editorial .xp-front .xf-glow {
+  position: absolute; left: -20%; right: -20%; bottom: -34%; height: 92%; z-index: 0;
+  background:
+    radial-gradient(closest-side, rgba(var(--glow), .78), rgba(var(--glow), .42) 45%, rgba(var(--glow), .12) 75%, rgba(var(--glow), 0));
+  filter: blur(14px);
+  transition: transform .6s cubic-bezier(.2,.8,.2,1);
+}
+.about-editorial .xp-front .xf-icon {
+  position: absolute; left: 50%; top: 66%; translate: -50% -50%; z-index: 1;
+  width: 72px; height: 72px; border-radius: 18px; overflow: hidden; background: #fff;
+  display: grid; place-items: center;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.6), 0 10px 24px -8px rgba(0,0,0,.35);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .xp-card:hover .xf-glow { transform: scale(1.08); }
+  .xp-card:hover .xf-icon { transform: translateY(-4px); }
+}
+.xf-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.xf-icon.is-mark img { width: 56%; height: 56%; object-fit: contain; }
+
+/* ---------- Back ---------- */
+.about-editorial .xp-back { padding: 24px 20px 18px; gap: 0; }
+.about-editorial .xp-back > * { position: relative; }
+.about-editorial .xp-back p.xf-role { margin: 0; padding-right: 40px; font-size: 18px !important; line-height: 1.25; font-weight: 400; letter-spacing: -0.015em; color: #3c3f44 !important; }
+.xf-when { display: block; margin-top: 8px; font-size: 13px; color: #85888d; font-variant-numeric: tabular-nums; }
+.xf-tags { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.xf-tags li { font-size: 12.5px; line-height: 1; padding: 7px 9px; border-radius: 8px; background: rgba(255,255,255,.66); color: #3c3f44; box-shadow: 0 0 0 1px rgba(0,0,0,.05) inset; }
+.about-editorial .xp-actions { margin-top: 14px; }
+
+/* Back = white circle icon button in the corner. */
+.about-editorial .xp-back .xp-close {
+  position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; color: #1d1f22; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.08);
+}
+.about-editorial .xp-back .xp-close:hover { background: #fff; color: #000; transform: rotate(-20deg); }
+.about-editorial .xp-back .xp-close svg { width: 18px; height: 18px; }
+.about-editorial .xp-back .xp-close { transition: transform .25s ease; }
+
+/* Case link = the site's black pill button. */
+.about-editorial .xp-link {
+  height: 36px; padding: 0 16px; gap: 6px; color: #fff; background: #1d1f22; box-shadow: none; font-weight: 500;
+}
+.about-editorial .xp-link::before { content: none; }
+.about-editorial .xp-link:hover { background: #33363b; }
+.about-editorial .xp-front:focus-visible, .about-editorial .xp-close:focus-visible, .about-editorial .xp-link:focus-visible { outline: 2px solid #1d1f22; outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  /* Scroll row clips big shadows: keep hairline + contact shadow only. */
+  body .about-editorial .xp-card .xp-face { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(20,20,20,.10), 0 1px 2px rgba(20,20,20,.08), 0 4px 10px -2px rgba(20,20,20,.10) !important; }
+  /* Swipe row runs to both screen edges. */
+  body .about-editorial .xp-deck { margin-inline: calc(50% - 50vw) !important; padding: 16px calc(50vw - 50%) 24px !important; }
+  .about-editorial .xp-card { scroll-snap-align: center; }
+}
+/* Desktop shows the hint on the cursor; only touch screens need the line under the title. */
+@media (hover: hover) and (pointer: fine) { .about-editorial .xp-tip { display: none; } }
