@@ -13,11 +13,10 @@ body[data-case-dock] main{padding-bottom:120px}
 /* Glass material shared by floating controls */
 .case-glass{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 0 0 .5px rgba(20,22,26,.10),0 10px 30px -8px rgba(20,22,26,.22),inset 0 1px 0 rgba(255,255,255,.7)}
 
-/* Top corners: back + language */
+/* Top-left: back (language ball sits beside the dock, see i18n.css) */
 .case-back{position:fixed;top:18px;left:20px;z-index:120;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#111;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 .case-back:hover{transform:scale(1.06)}
 .case-back svg{width:20px;height:20px}
-body[data-case-dock] .language-switch{top:18px!important;right:20px!important;left:auto!important;bottom:auto!important;border:0;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 0 0 .5px rgba(20,22,26,.10),0 10px 30px -8px rgba(20,22,26,.22)}
 
 /* Bottom dock: one glass container. Closed = a pill with prev / current / next.
    Open = the same container grows upward into the section menu; every item is the same pill shape,
@@ -62,7 +61,6 @@ body[data-case-dock] .ax-hero-stage .ax-image{border-radius:16px}
 @media(max-width:750px){
   body[data-case-dock] .ax-page{width:calc(100% - 32px)}
   .case-back{top:12px;left:12px;width:40px;height:40px}
-  body[data-case-dock] .language-switch{top:12px!important;right:12px!important}
   .case-dock{bottom:14px;width:min(316px,calc(100vw - 24px))}
   .case-dock.is-open{width:calc(100vw - 24px)}
   .case-dock__menu ol{grid-template-columns:1fr;max-height:60vh;overflow:auto}
