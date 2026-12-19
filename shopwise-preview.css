@@ -482,3 +482,17 @@
 .tf-big-text{text-align:left}
 @media (max-width:900px){.pt-line{padding-left:30px;margin-left:6px}.pt-dot{left:-30px}}
 .tf-big-text .oc-k{margin:0}.tf-big-text h4{margin:10px 0 0}
+
+/* 4.2 IA v3: thicker, rounded connectors (one arch per place) */
+.ia-line{height:2px;border-radius:2px;background:rgba(17,17,17,.14)}
+.ia-drop{border-left-width:2px}
+.ia-stem{width:2px;margin-left:-1px;border-radius:2px;background:#b36636}
+.ia-kid-row{position:relative;border-top:0!important;padding-top:0}
+.ia-kid-row::before{content:"";position:absolute;top:0;left:var(--l,14px);right:var(--r,14px);height:14px;border:2px solid #b36636;border-bottom:0;border-radius:14px 14px 0 0}
+.ia-kid{padding-top:22px}
+.ia-kid::before{top:0;width:2px;height:14px;margin-left:-1px;border-radius:2px}
+.ia-kid:first-child::before,.ia-kid:last-child::before{display:none}
+@media (max-width:900px){
+  .ia-kid-row::before{left:0;right:0;height:0;border-width:2px 0 0;border-radius:2px}
+  .ia-kid{padding-top:12px}
+}

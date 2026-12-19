@@ -281,3 +281,15 @@
     card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
   });
 })();
+
+/* IA: arch spans from the first to the last sub-page */
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('.ia-kid-row')); if(!rows.length) return;
+  function fit(){ rows.forEach(function(r){ var k=r.querySelectorAll('.ia-kid'); if(!k.length) return;
+    var a=k[0], b=k[k.length-1];
+    r.style.setProperty('--l', (a.offsetLeft+a.offsetWidth/2-1)+'px');
+    r.style.setProperty('--r', (r.clientWidth-(b.offsetLeft+b.offsetWidth/2)-1)+'px'); }); }
+  fit(); addEventListener('resize',fit); addEventListener('load',fit);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.ia-node')) setTimeout(fit,20); });
+})();
