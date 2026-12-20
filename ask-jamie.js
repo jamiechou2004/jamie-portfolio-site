@@ -137,8 +137,8 @@
   form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
   input.addEventListener('input', () => { sendBtn.disabled = busy || !input.value.trim(); });
 
-  // a one-time hello the first time the heading is on screen (desktop only; touch screens always show the label)
-  if (hover.matches && !reduce.matches && 'IntersectionObserver' in window) {
+  // a one-time hello the first time the heading is on screen; after that only the guide shows (hover reveals the label)
+  if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       io.disconnect();

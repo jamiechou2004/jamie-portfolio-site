@@ -60,7 +60,6 @@
 
 /* label shows on hover, keyboard focus, while open, during the one-time hello, and always on touch screens */
 .aj:is(:hover,:focus-within,[data-open=true],[data-peek=true]) .aj-talk{max-width:260px;padding:0 12px 0 6px;opacity:1}
-@media(hover:none){.aj .aj-talk{max-width:260px;padding:0 12px 0 6px;opacity:1}}
 .aj:not([data-open=true]) .aj-spark{display:none}
 .aj:not([data-open=true]) .aj-text{font-weight:500}
 .aj:not([data-open=true]):hover .aj-capsule{color:var(--text-strong,#111)}
