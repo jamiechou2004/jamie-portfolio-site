@@ -598,3 +598,8 @@
 .tc-shot img{width:260px}
 .tc-card{background:#fff;border-radius:28px;padding:40px 40px 36px;box-shadow:0 0 0 1px rgba(17,17,17,.06),0 18px 40px -24px rgba(20,22,26,.22)}
 @media (max-width:900px){.tc-opt{grid-template-columns:1fr;gap:24px}.tc-shot img{width:62%}.tc-card{padding:28px 24px}}
+/* Jamie: trade-off shows Final by default; Before / Final glass toggle for contrast */
+.tc-tabs{max-width:1040px;margin:0 auto}
+.tc-opt[hidden]{display:none}
+.tc-opt.is-on{animation:tfIn .5s ease both}
+.tc-seg{margin-bottom:36px}

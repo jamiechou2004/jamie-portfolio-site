@@ -386,4 +386,6 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
   "Shopwise has to run the hub, delivery and assembly.": "Shopwise 需要自己运营中转仓、配送和安装。",
   "Pro:": "优点：",
   "Con:": "缺点：",
+  "Before": "之前",
+  "Compare with the wireframe": "和线框图对比",
 });

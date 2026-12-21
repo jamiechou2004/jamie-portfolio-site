@@ -378,9 +378,7 @@
 })();
 
 /* 4.3 fixes: segmented capsule switches one panel */
-(() => {
-  const seg = document.querySelector('.tf-seg');
-  if (!seg) return;
+document.querySelectorAll('.tf-seg').forEach(seg => {
   const tabs = [...seg.querySelectorAll('[role="tab"]')];
   const thumb = seg.querySelector('.tf-seg-thumb');
   const zoom = () => (document.documentElement.currentCSSZoom || 1);
@@ -402,7 +400,7 @@
     t.addEventListener('click', () => pick(i));
     t.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        e.preventDefault(); pick((i + (e.key === 'ArrowRight' ? 1 : 2)) % 3, true);
+        e.preventDefault(); pick((i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length, true);
       }
     });
   });
@@ -411,4 +409,4 @@
   document.addEventListener('click', e => { if (e.target.closest('[data-language-toggle]')) setTimeout(refit, 120); });
   if (document.fonts) document.fonts.ready.then(refit);
   refit();
-})();
+});
