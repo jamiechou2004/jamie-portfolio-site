@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Jamie Zhou’s Axel case study: restaurant operations, from 27 interviews to an Agent the manager approves.">
 <title>Axel — See the day. Decide what’s next. | Jamie Zhou</title>
+<meta name="description" content="Research-led design for restaurant operations: Today’s Summary, guided setup and manager-controlled actions.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg?v=r2-20260911" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +16,7 @@
 <link rel="stylesheet" href="/site-cursor.css?v=20261221-magnet">
 <link rel="stylesheet" href="/i18n.css?v=20261219-ball">
 <link rel="stylesheet" href="/chance-story-preview.css?v=15">
-<link rel="stylesheet" href="/axel-preview.css?v=1">
+<link rel="stylesheet" href="/axel-preview.css?v=3">
 <link rel="stylesheet" href="/more-work.css?v=5">
 </head>
 <body data-case-dock data-cursor-magnet>
@@ -44,16 +45,30 @@
 <section class="cv-sec cv-delivered">
   <h2 class="serif cv-center">What I delivered.</h2>
   <div class="ax-deliv">
-    <article><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M17.5 17.5 24 24"/></svg><h3>Research &amp; direction</h3><p>27 restaurant interviews</p></article>
-    <article><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="21" height="18" rx="3.5"/><path d="M3.5 10.5h21M9 15h10M9 18.5h6"/></svg><h3>Summary &amp; guided setup</h3><p>See the day, set it up by goal</p></article>
-    <article><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9.5A9 9 0 1 0 23 15"/><path d="M23 4v6h-6"/></svg><h3>Exception handling</h3><p>Review, recover, resume</p></article>
+    <article><div class="ax-dstage">
+      <img class="ax-dph" style="left:9%;top:20%;--r:-8deg" src="/assets/axel/research/field-repeal.jpg" alt="" loading="lazy">
+      <img class="ax-dph" style="left:32%;top:14%;--r:3deg;z-index:2" src="/assets/axel/research/field-corleones.jpg" alt="" loading="lazy">
+      <img class="ax-dph" style="left:56%;top:23%;--r:10deg" src="/assets/axel/research/field-sushi-thai.jpg" alt="" loading="lazy">
+      <div class="ax-dg ax-dnum" style="left:7.5%;bottom:8%;z-index:3"><b>27</b><span>restaurants interviewed</span></div>
+    </div><h3>Research &amp; direction</h3><p>27 restaurant interviews</p></article>
+    <article><div class="ax-dstage">
+      <div class="ax-dg" style="left:8%;top:11%;width:63%"><small class="ax-dmut">Active deliveries</small><div class="ax-dkpi"><b>23</b><em>1 overdue</em></div></div>
+      <div class="ax-dg" style="right:7%;bottom:9%;width:68%"><small class="ax-dk">Goal setup</small><strong>Focus on dinner delivery reliability</strong><span class="ax-dbtn">Continue</span></div>
+    </div><h3>Summary &amp; guided setup</h3><p>See the day, set it up by goal</p></article>
+    <article><div class="ax-dstage">
+      <div class="ax-dg" style="left:8%;top:12%;width:78%"><small class="ax-dk">Partial success</small><strong>Draft could not be saved</strong><ul><li><i>✓</i>Task created</li><li><i class="ax-dblue">↻</i>Message draft failed</li></ul></div>
+      <div class="ax-dg ax-dbtns" style="right:7%;bottom:9%"><span class="ax-dbtn2">Cancel</span><span class="ax-dbtn">Retry failed step only</span></div>
+    </div><h3>Exception handling</h3><p>Review, recover, resume</p></article>
   </div>
-  <ol class="ax-chain" aria-label="The story in four steps">
-    <li><i></i><small>Research</small><b>27 restaurants</b></li>
-    <li><i></i><small>Iteration 1</small><b>One shared view</b></li>
-    <li><i></i><small>Testing</small><b>Clear, not actionable</b></li>
-    <li class="is-on"><i></i><small>2026</small><b>The Agent proposes</b></li>
-  </ol>
+  <div class="ax-story" data-ax-story aria-label="The story in four steps">
+    <svg class="ax-story-svg" aria-hidden="true"><path class="ax-story-ghost"/><path class="ax-story-line" pathLength="1"/><circle class="ax-story-dot" r="5"/></svg>
+    <ol>
+      <li style="--y:118px"><span class="ax-node ax-node-img"><img src="/assets/axel/research/field-corleones.jpg" alt="" loading="lazy"></span><small>Research</small><b>27 restaurants</b></li>
+      <li style="--y:58px"><span class="ax-node ax-node-img ax-node-ui"><img src="/assets/axel/preview/v1-dashboard.webp" alt="" loading="lazy"></span><small>Iteration 1</small><b>One shared view</b></li>
+      <li style="--y:150px"><span class="ax-node ax-node-q">“</span><small>Testing</small><b>Clear, not actionable</b></li>
+      <li style="--y:18px" class="is-on"><span class="ax-node ax-node-end"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><small>2026</small><b>Axel suggests the fix</b></li>
+    </ol>
+  </div>
 </section>
 
 <!-- ============ BACKGROUND ============ -->
@@ -284,6 +299,7 @@
 {k:'Inside',t:'Work inside the tools they already use.',b:'Next time I would build into Toast and the delivery apps instead of beside them.'}];</script>
 <script src="/chance-preview-v2.js?v=10" defer></script>
 <script src="/chance-story-preview.js?v=9" defer></script>
+<script src="/ax-story.js?v=1" defer></script>
 <script src="/more-work.js?v=5"></script>
 </body>
 </html>

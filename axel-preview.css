@@ -12,18 +12,12 @@
 .ax .cv-hero-stage .f3{right:0;top:250px;width:320px;z-index:2}
 
 /* story chain under What I delivered */
-.ax-chain{list-style:none;margin:96px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
-.ax-chain li{position:relative;padding-right:24px}
-.ax-chain li i{display:block;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #111;position:relative;z-index:1}
-.ax-chain li:not(:last-child)::after{content:"";position:absolute;left:14px;right:0;top:6px;height:2px;background:#111}
-.ax-chain li.is-on i{background:#111}
-.ax-chain small{display:block;margin-top:20px;font-size:13px;color:var(--soft)}
-.ax-chain b{display:block;margin-top:4px;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:22px;line-height:1.3}
 
 /* full-bleed photo band: big stat + one glass card (Jamie: 30–50% black scrim on photos) */
 .ax-band{position:relative;height:min(760px,56vw);min-height:520px;margin-top:140px;overflow:hidden;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.45)}
 .ax-band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ax-band::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.42)}
+.ax-band::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.42)}
+.ax-band-stat,.ax-band-card{z-index:2}
 .ax-band-stat{position:absolute;left:max(24px,calc(50% - 580px));bottom:72px}
 .ax-band-stat strong{display:block;font-size:clamp(96px,11vw,160px);line-height:.95;font-weight:600;letter-spacing:-.04em}
 .ax-band-stat span{display:block;margin-top:16px;font-size:18px;font-weight:500}
@@ -72,9 +66,7 @@
   .ax .cv-hero-stage .f1{width:170px;top:200px}
   .ax .cv-hero-stage .f3{width:200px;top:260px}
   .ax-split,.ax .ax-ba,.ax .ax-two{grid-template-columns:1fr}
-  .ax-chain{grid-template-columns:1fr 1fr;row-gap:36px}
-  .ax-chain li:nth-child(2)::after{display:none}
-}
+    }
 @media (max-width:600px){
   .ax .ax-hero-stage{height:300px}
   .ax .ax-hero-screen{height:300px;border-radius:14px 14px 0 0}
@@ -103,11 +95,6 @@
   .ax-band-card{background:rgba(0,0,0,.22)}
 }
 
-/* What I delivered: quiet icon row */
-.ax-deliv{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;max-width:1160px;margin:64px auto 0}
-.ax-deliv svg{width:28px;height:28px;color:#111;display:block;margin-bottom:22px}
-.ax-deliv h3{margin:0;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:24px;line-height:1.3}
-.ax-deliv p{margin:10px 0 0;font-size:15px;color:var(--muted)}
 /* Research: pressure line, heavier toward the handoff */
 .ax-press{list-style:none;margin:80px 0 0;padding:26px 0 0;display:grid;grid-template-columns:repeat(4,1fr)}
 .ax-press li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -121,9 +108,6 @@
 .ax-press b{margin-top:22px;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:22px}
 .ax-press span{font-size:14px;color:var(--muted);margin-top:6px}
 @media (max-width:600px){
-  .ax-deliv{grid-template-columns:1fr;gap:36px;margin-top:40px}
-  .ax-deliv svg{margin-bottom:14px}
-  .ax-deliv h3{font-size:21px}
   .ax-press{grid-template-columns:1fr;padding:0;margin-top:48px;row-gap:28px}
   .ax-press li{display:grid;grid-template-columns:30px 1fr;column-gap:18px;align-items:start;text-align:left}
   .ax-press li i{grid-row:1/3;justify-self:center;margin:4px 0 0!important}
@@ -132,4 +116,67 @@
   .ax-press b{margin-top:0;font-size:19px}
   .ax-press span{margin-top:4px}
   .ax-press em{display:none}
+}
+
+/* What I delivered: product moments (soft stage + crisp UI fragments) */
+.ax-deliv{--ax-blue:#1f5bd8;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1160px;margin:64px auto 0}
+.ax-dstage{position:relative;aspect-ratio:368/340;border-radius:24px;overflow:hidden;background:radial-gradient(120% 90% at 20% 0%,#e9effb 0%,#f6f7fb 45%,#fbf8f4 100%);font-family:Inter,system-ui,sans-serif}
+.ax-dph{position:absolute;width:41%;aspect-ratio:15/17;object-fit:cover;border-radius:12px;border:5px solid #fff;box-shadow:0 18px 36px -16px rgba(23,43,77,.35);transform:rotate(var(--r))}
+.ax-dg{position:absolute;box-sizing:border-box;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 40px -18px rgba(23,43,77,.28),0 0 0 1px rgba(23,43,77,.06);color:#111;text-align:left}
+.ax-dg small{display:block;font-size:13px}
+.ax-dmut{color:#5b6472}
+.ax-dk{font-size:11px!important;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ax-blue)}
+.ax-dg strong{display:block;font-size:15px;font-weight:600;line-height:1.35;margin:8px 0 14px}
+.ax-dkpi{display:flex;align-items:center;gap:10px;margin-top:6px}
+.ax-dkpi b{font-size:40px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.ax-dkpi em{font-style:normal;font-size:12px;font-weight:600;color:var(--ax-blue);background:#e8effd;padding:4px 8px;border-radius:7px}
+.ax-dnum{display:flex;align-items:baseline;gap:8px;padding:12px 16px}
+.ax-dnum b{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:30px;line-height:1}
+.ax-dnum span{font-size:13px;color:#5b6472}
+.ax-dg ul{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.9;color:#5b6472}
+.ax-dg li i{font-style:normal;color:#111;margin-right:8px}
+.ax-dg li i.ax-dblue{color:var(--ax-blue)}
+.ax-dbtn,.ax-dbtn2{display:inline-block;font-size:13px;font-weight:600;padding:9px 14px;border-radius:9px;white-space:nowrap}
+.ax-dbtn{background:var(--ax-blue);color:#fff}
+.ax-dbtn2{color:#111;font-weight:500;box-shadow:0 0 0 1px #dfe3ea}
+.ax-dbtns{display:flex;gap:8px;padding:12px}
+.ax-deliv h3{margin:26px 0 0;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:24px;line-height:1.3}
+.ax-deliv p{margin:8px 0 0;font-size:15px;color:var(--muted)}
+@media (max-width:1100px){.ax-deliv{gap:18px}.ax-dg{padding:14px 16px}.ax-dkpi b{font-size:32px}.ax-deliv h3{font-size:21px}}
+@media (max-width:760px){.ax-deliv{grid-template-columns:1fr;gap:40px;margin-top:40px;max-width:440px}.ax-dg{padding:18px 20px}.ax-dkpi b{font-size:40px}}
+
+/* Story line: four steps on a curve that dips at testing and rises to 2026 */
+.ax-story{position:relative;max-width:1160px;margin:96px auto 0}
+.ax-story-svg{position:absolute;left:0;top:0;width:100%;height:220px;overflow:visible;pointer-events:none}
+.ax-story-ghost{fill:none;stroke:#111;stroke-opacity:.08;stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round}
+.ax-story-line{fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1)}
+.ax-story.is-in .ax-story-line{stroke-dashoffset:0}
+.ax-story-dot{fill:#111;opacity:0}
+.ax-story ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.ax-story li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:var(--y)}
+.ax-node{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;position:relative;z-index:1;box-shadow:0 0 0 1.5px #111,0 14px 28px -14px rgba(23,43,77,.45);transform:scale(.6);opacity:0;transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+.ax-story.is-in .ax-node{transform:none;opacity:1}
+.ax-story li:nth-child(1) .ax-node{transition-delay:.05s}.ax-story li:nth-child(2) .ax-node{transition-delay:.55s}.ax-story li:nth-child(3) .ax-node{transition-delay:1.05s}.ax-story li:nth-child(4) .ax-node{transition-delay:1.6s}
+.ax-node-img{overflow:hidden;border:3px solid #fff;box-sizing:border-box}
+.ax-node-img img{width:100%;height:100%;object-fit:cover}
+.ax-node-ui img{object-position:0 0;transform:scale(2.2);transform-origin:12% 18%}
+.ax-node-q{font-family:"Libre Baskerville",Georgia,serif;font-size:40px;line-height:1;padding-top:16px;box-sizing:border-box}
+.ax-node-end{width:64px;height:64px;background:#111;color:#fff;box-shadow:0 14px 30px -12px rgba(17,17,17,.55)}
+.ax-node-end svg{width:26px;height:26px}
+.ax-node-end::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px solid #111;opacity:0}
+.ax-story.is-done .ax-node-end::after{animation:axPulse 2.4s ease-out infinite}
+@keyframes axPulse{0%{opacity:.35;transform:scale(.85)}100%{opacity:0;transform:scale(1.35)}}
+.ax-story small{display:block;margin-top:22px;font-size:13px;color:var(--soft)}
+.ax-story b{display:block;margin-top:4px;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:21px;line-height:1.3}
+@media (prefers-reduced-motion:reduce){.ax-story-line{transition:none;stroke-dashoffset:0}.ax-node{transition:none;transform:none;opacity:1}.ax-story.is-done .ax-node-end::after{animation:none}}
+@media (max-width:760px){
+  .ax-story{margin-top:64px}
+  .ax-story-svg{display:none}
+  .ax-story ol{grid-template-columns:1fr;row-gap:30px}
+  .ax-story ol::before{content:"";position:absolute;left:27px;top:28px;bottom:40px;width:2px;background:#111}
+  .ax-story li{display:grid;grid-template-columns:56px 1fr;column-gap:20px;align-items:center;text-align:left;padding-top:0}
+  .ax-story li .ax-node{grid-row:1/3}
+  .ax-node-end{width:56px;height:56px}
+  .ax-story small{margin-top:0;align-self:end}
+  .ax-story b{margin-top:2px;align-self:start;font-size:19px}
 }

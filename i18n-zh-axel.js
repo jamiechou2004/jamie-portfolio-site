@@ -22,6 +22,7 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
  "Testing": "测试",
  "Clear, not actionable": "看得清，但没法行动",
  "The Agent proposes": "由 Agent 提方案",
+ "Axel suggests the fix": "Axel 给出解决方案",
  "Owners pay for time saved.": "老板为省下的时间付费。",
  "Managers need the next action.": "经理需要的是下一步动作。",
  "Signal": "信号",
