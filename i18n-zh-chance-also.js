@@ -3,7 +3,7 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
  "What this project taught me.": "这个项目教会我的事。",
  "Also at Chance": "在 Chance 还做了",
  "Beyond Skin Care.": "Skin Care 之外。",
- "Chance grew from angel round to Series A while I was there.": "我在的这段时间，Chance 从天使轮走到了 A 轮。",
+ "Chance grew from angel round to Pre-A while I was there.": "我在的这段时间，Chance 从天使轮走到了 Pre-A 轮。",
  "Two AI agents": "两个 AI agent",
  "Photo and World Cup star photo agents, from prompt to in-app.": "「拍照」和「世界杯球星合影」两个 agent，从写 prompt 到接进 App。",
  "Share cards": "分享卡片",
