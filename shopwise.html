@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="/hf-arrive.js"></script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Jamie Zhou’s Shopwise case study: an AI furniture planner that helps a new mover furnish a whole home on one budget, and knows where AI should stop.">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/shopwise.css?v=20261208-1">
 <link rel="stylesheet" href="/case-dock.css?v=20261216-eyebrow">
 <link rel="stylesheet" href="/chance-preview-v2.css?v=13">
-<link rel="stylesheet" href="/shopwise-preview.css?v=20">
+<link rel="stylesheet" href="/shopwise-preview.css?v=23">
 <link rel="stylesheet" href="/site-cursor.css?v=20261217b">
 <link rel="stylesheet" href="/i18n.css?v=20261219-ball">
 <link rel="stylesheet" href="/more-work.css?v=5">
@@ -122,9 +122,9 @@
         <div class="sw2-face-body">
           <p class="sw2-who-tabs" aria-hidden="true"><span class="">IKEA store staff</span><span class="is-on">Interior designer</span></p>
           <p class="sw2-k sw2-who-k">Who I talked to: <span class="sr">Interior designer</span></p>
-          <p class="sw2-k sw2-fk">Finding&nbsp; · &nbsp;Measure first</p>
-          <h3 class="serif sw2-fh">Nothing is final until the room is measured.</h3>
-          <p class="sw2-answer"><b>What Shopwise does</b>Starts every plan from your room size.</p>
+          <p class="sw2-k sw2-fk">Finding&nbsp; · &nbsp;The fun part</p>
+          <h3 class="serif sw2-fh">The joy is watching the room come together.</h3>
+          <p class="sw2-answer"><b>What Shopwise does</b>Start from a style, then see each piece in your room before you keep it.</p>
         </div>
       </div>
       </div>
@@ -217,28 +217,46 @@
     <p class="cv-eyebrow">4.3&nbsp; Design · What testing changed</p>
     <h3 class="serif cv-h3">Five testers. Three fixes.</h3>
     <p class="cv-sub tf-sub">Five people tested the wireframes. The hi-fi was rebuilt from what they found.</p>
-    <div class="tf-grid">
-      <article class="tf-card">
-        <div class="tf-stage">
-          <figure class="tf-before"><img src="/assets/shopwise/wf-costs.webp" alt="Wireframe: one total before buying" width="585" height="1266" loading="lazy"><figcaption>Wireframe</figcaption></figure>
-          <figure class="tf-after"><img src="/assets/shopwise/final/1116-338.webp" alt="Final: each cost on its own line" width="585" height="1266" loading="lazy"><figcaption>Final</figcaption></figure>
-        </div>
-        <p class="oc-k">Fix 01</p><h4>Every charge listed</h4><p>A tester set about $1,300, but the plan came to about $2,850 and they couldn’t tell why. Now each cost has its own line, against the budget.</p>
-      </article>
-      <article class="tf-card">
-        <div class="tf-stage">
-          <figure class="tf-before"><img src="/assets/shopwise/wf-lamp.webp" alt="Wireframe: lamp detail" width="585" height="1266" loading="lazy"><figcaption>Wireframe</figcaption></figure>
-          <figure class="tf-after"><img src="/assets/shopwise/final/1115-224.webp" alt="Final: Replace on the selected lamp" width="585" height="1266" loading="lazy"><figcaption>Final</figcaption></figure>
-        </div>
-        <p class="oc-k">Fix 02</p><h4>Replace sits on the item</h4><p>The swap button sat far from the picture, and the way back wasn’t clear. Replace now sits on the selected item.</p>
-      </article>
-      <article class="tf-card">
-        <div class="tf-stage">
-          <figure class="tf-before"><img src="/assets/shopwise/wf-add.webp" alt="Wireframe: sofa detail without an add action" width="585" height="1266" loading="lazy"><figcaption>Wireframe</figcaption></figure>
-          <figure class="tf-after"><img src="/assets/shopwise/final/1392-930.webp" alt="Final: Linen sofa card with Add to plan" width="585" height="1266" loading="lazy"><figcaption>Final</figcaption></figure>
-        </div>
-        <p class="oc-k">Fix 03</p><h4>Add to plan, on the item</h4><p>A tester liked a piece but had no way to add it. Add to plan now sits on the item.</p>
-      </article>
+    <div class="tf-tabs">
+      <div class="tf-seg" role="tablist" aria-label="Fixes from testing"><i class="tf-seg-thumb" aria-hidden="true"></i><button type="button" role="tab" id="tf-tab-0" aria-controls="tf-panel-0" aria-selected="true" tabindex="0">Fix 01</button><button type="button" role="tab" id="tf-tab-1" aria-controls="tf-panel-1" aria-selected="false" tabindex="-1">Fix 02</button><button type="button" role="tab" id="tf-tab-2" aria-controls="tf-panel-2" aria-selected="false" tabindex="-1">Fix 03</button></div>
+      <div class="tf-panels">
+        <article class="tf-panel is-on" role="tabpanel" id="tf-panel-0" aria-labelledby="tf-tab-0">
+          <div class="tf-stage">
+            <figure class="tf-before"><img src="/assets/shopwise/wf-costs.webp" alt="Wireframe: one total before buying" width="585" height="1266" loading="lazy"><figcaption>Wireframe</figcaption></figure>
+            <figure class="tf-after"><img src="/assets/shopwise/final/1116-338.webp" alt="Final: each cost on its own line" width="585" height="1266" loading="lazy"><figcaption>Final</figcaption></figure>
+          </div>
+          <div class="tf-info">
+            <p class="oc-k">Fix 01</p>
+            <h4>Every charge listed</h4>
+            <div class="tf-ic"><p class="tf-ic-k">What a tester hit</p><p>A tester set about $1,300, but the plan came to about $2,850 and couldn’t tell why.</p></div>
+            <div class="tf-ic"><p class="tf-ic-k">What changed</p><p>Each cost has its own line, against the budget.</p></div>
+          </div>
+        </article>
+        <article class="tf-panel" role="tabpanel" id="tf-panel-1" aria-labelledby="tf-tab-1" hidden>
+          <div class="tf-stage">
+            <figure class="tf-before"><img src="/assets/shopwise/wf-lamp.webp" alt="Wireframe: lamp detail" width="585" height="1266" loading="lazy"><figcaption>Wireframe</figcaption></figure>
+            <figure class="tf-after"><img src="/assets/shopwise/final/1115-224.webp" alt="Final: Replace on the selected lamp" width="585" height="1266" loading="lazy"><figcaption>Final</figcaption></figure>
+          </div>
+          <div class="tf-info">
+            <p class="oc-k">Fix 02</p>
+            <h4>Replace sits on the item</h4>
+            <div class="tf-ic"><p class="tf-ic-k">What a tester hit</p><p>The swap button sat far from the picture, and the way back wasn’t clear.</p></div>
+            <div class="tf-ic"><p class="tf-ic-k">What changed</p><p>Replace sits on the selected item, with Keep right beside it.</p></div>
+          </div>
+        </article>
+        <article class="tf-panel" role="tabpanel" id="tf-panel-2" aria-labelledby="tf-tab-2" hidden>
+          <div class="tf-stage">
+            <figure class="tf-before"><img src="/assets/shopwise/wf-add.webp" alt="Wireframe: sofa detail without an add action" width="585" height="1266" loading="lazy"><figcaption>Wireframe</figcaption></figure>
+            <figure class="tf-after"><img src="/assets/shopwise/final/1392-930.webp" alt="Final: Linen sofa card with Add to plan" width="585" height="1266" loading="lazy"><figcaption>Final</figcaption></figure>
+          </div>
+          <div class="tf-info">
+            <p class="oc-k">Fix 03</p>
+            <h4>Add to plan, on the item</h4>
+            <div class="tf-ic"><p class="tf-ic-k">What a tester hit</p><p>A tester liked a piece but had no way to add it.</p></div>
+            <div class="tf-ic"><p class="tf-ic-k">What changed</p><p>Add to plan sits on the item itself.</p></div>
+          </div>
+        </article>
+      </div>
     </div>
     <article class="tf-big">
       <div class="tf-big-stage">
@@ -454,12 +472,12 @@
 </div>
 
 <script src="/i18n-zh.js?v=20261219-cases" defer></script>
-<script src="/i18n-zh-cases.js?v=20261219e" defer></script>
+<script src="/i18n-zh-cases.js?v=20261221a" defer></script>
 <script src="/i18n.js?v=20261219-cases" defer></script>
 <script src="/case-dock.js?v=20261216-clean" defer></script>
 <script src="/site-cursor.js?v=20261218" defer></script>
 <script src="/shopwise.js?v=20261128-7" defer></script>
-<script src="/shopwise-preview.js?v=10" defer></script>
+<script src="/shopwise-preview.js?v=11" defer></script>
 <script src="/more-work.js?v=5"></script>
 </body>
 </html>
