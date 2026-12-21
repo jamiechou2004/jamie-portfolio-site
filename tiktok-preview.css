@@ -250,7 +250,7 @@
 .tk-thumb{display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#111;opacity:.32;filter:grayscale(1);transform:scale(.97);transition:opacity .5s,filter .5s,transform .6s cubic-bezier(.3,1.4,.5,1)}
 .tk-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .tk-play li.is-on .tk-thumb{opacity:1;filter:none;transform:none}
-.tk-play small{display:block;margin-top:52px;font-size:13px;color:var(--soft)}
+.tk-play small{display:block;margin-top:24px;font-size:13px;color:var(--soft)}
 .tk-play b{display:block;margin-top:4px;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:22px;line-height:1.3}
 .tk-track{position:absolute;left:0;right:0;height:4px;border-radius:2px;background:#ececee;top:0;pointer-events:none}
 .tk-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:linear-gradient(90deg,var(--tk-cyan),var(--tk-red))}
@@ -291,7 +291,7 @@
   .tk-play{margin-top:64px}
   .tk-play ol{gap:8px}
   .tk-thumb{border-radius:12px}
-  .tk-play small{margin-top:36px;font-size:11px}
+  .tk-play small{margin-top:14px;font-size:11px}
   .tk-play b{font-size:14px}
   .tk-trades{grid-template-columns:1fr;gap:56px}
   .tk-tg ol{gap:28px}
