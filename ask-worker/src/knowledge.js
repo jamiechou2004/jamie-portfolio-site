@@ -57,5 +57,5 @@ V-safe public-health campaign: research (92 survey participants, 11 interviews),
 The Awakening Loop (/awakening.html): a playful "same block, every day, until..." piece. MoodLog (/moodlog.html): name the feeling, then write it down. Where Tonight: an agent that clarifies what you want, compares three options and helps you pick.
 
 ## Other pages
-About: /about.html · All work: /work.html · Résumé: the Resume button at the top of any page.
+About: /about.html · All work: /work.html · Résumé: "Resume" in the left side menu on every page (on phones, inside the menu button at the top right).
 `;
