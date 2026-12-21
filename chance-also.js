@@ -10,3 +10,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const pick = n => (n % 7 === 3 ? 'a' : n % 5 === 0 ? 'k' : n % 3 === 1 ? 'm' : '');
   box.innerHTML = Array.from({ length: 50 }, (_, n) => `<i class="${pick(n)}"></i>`).join('');
 });
+document.addEventListener('DOMContentLoaded', () => {
+  const row = document.querySelector('.ca-row'); if (!row) return;
+  const [prev, next] = document.querySelectorAll('.ca-arrow');
+  const step = () => { const c = row.querySelector('.ca-card'); return c ? c.getBoundingClientRect().width + 20 : 340; };
+  const sync = () => {
+    prev.disabled = row.scrollLeft < 4;
+    next.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
+  };
+  prev.addEventListener('click', () => row.scrollBy({ left: -step() }));
+  next.addEventListener('click', () => row.scrollBy({ left: step() }));
+  row.addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync); sync();
+});
