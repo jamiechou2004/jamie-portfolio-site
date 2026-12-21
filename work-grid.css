@@ -6,7 +6,7 @@
 .wk-grid a.hp-cover:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(16,20,24,.05),0 26px 60px rgba(16,20,24,.13)}
 .wk-grid .hp-cover video,.wk-grid .hp-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .wk-grid .axel-cover-video,.wk-grid .hp-cover.hp-chance video{object-fit:cover}
-.wk-grid .wk-honda{background:#0d0f12}
+.wk-grid .wk-honda{background:#f4f1ee}
 .wk-grid .wk-deloitte{background:#f4f4f2}
 .wk-grid .hp-caption{flex-direction:column;gap:12px;padding-top:20px}
 .wk-grid .hp-caption h3{font-size:clamp(22px,2vw,26px);margin:0 0 6px}
