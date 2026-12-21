@@ -53,7 +53,8 @@
   };
   function magnet(target, px, py, z) {
     let el = target;
-    if (el && (el.closest('[data-cursor-plain],[data-no-magnet],[role="tablist"]') || el.disabled)) el = null; // segmented toggles keep the plain dot
+    // Only inside opted-in zones ([data-magnet-zone]) and the floating case dock; content controls keep the plain dot.
+    if (el && (!el.closest('[data-magnet-zone],.case-dock') || el.closest('[data-cursor-plain],[data-no-magnet],[role="tablist"]') || el.disabled)) el = null;
     let r = el && el.getBoundingClientRect();
     if (r && (r.width > 440 || r.height > 140 || !r.width)) { el = null; r = null; }
     if (el !== M.el) {
