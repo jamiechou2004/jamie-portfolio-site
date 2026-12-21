@@ -85,7 +85,8 @@ html[data-language=zh] .mw-title{font-family:-apple-system,BlinkMacSystemFont,"P
 .mw-card:focus-visible{outline:2px solid #111;outline-offset:4px}
 
 /* the guide peeks over the front card; the bubble is the small text beside the stack */
-.mw-guide{position:absolute;left:24px;top:96px;pointer-events:none;transition:transform .45s var(--mw-ease)}
+.mw-guide{position:absolute;left:24px;top:96px;pointer-events:none;transition:transform .45s var(--mw-ease);clip-path:inset(-400px -800px 0 -800px)}
+.mw:not(.mw-guide-on) .mw-guide{visibility:hidden;transition:transform .45s var(--mw-ease),visibility 0s .25s}
 .mw-hands{position:absolute;left:24px;top:96px;pointer-events:none;transition:transform .45s var(--mw-ease)}
 .mw-body{position:absolute;left:0;top:-48px;width:70px;height:56px;translate:0 60px;transition:translate .22s ease-in}
 .mw-guide-on .mw-body{translate:0 0;transition:translate .42s cubic-bezier(.34,1.56,.64,1)}
