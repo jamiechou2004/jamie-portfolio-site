@@ -3,3 +3,5 @@ deloitte.svg "D." mark built from the official Deloitte wordmark (Wikimedia Comm
 axel.png     copy of assets/axel/axel-logo.png (Axel's real logo, already used on the Axel case page)
 ipsos.png    Ipsos App Store icon (Ipsos developer account, apps.apple.com developer id983560306)
 scad.png     SCAD App Store icon (apps.apple.com id1059477031)
+
+honda.png — Honda motorcycle wing logo, rendered from https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg (trademark of Honda Motor Co.; used to label the HondaConnect project card).
