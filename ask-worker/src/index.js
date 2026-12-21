@@ -33,7 +33,11 @@ async function askGemini(env, contents) {
   let last = 'unavailable';
   const tried = [];
   for (const model of models) {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    // A model that hangs must not hold the visitor: give each one 8 seconds, then try the next.
+    let res;
+    try {
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      signal: AbortSignal.timeout(8000),
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
       body: JSON.stringify({
@@ -41,12 +45,17 @@ async function askGemini(env, contents) {
         contents,
         generationConfig: { temperature: 0.4, maxOutputTokens: 1024 },
       }),
-    });
+      });
+    } catch (e) {
+      tried.push(`${model}:${e && e.name === 'TimeoutError' ? 'timeout' : 'fetch-failed'}`);
+      continue;
+    }
     if (res.ok) {
       const data = await res.json();
       const text = (data.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('').trim();
       if (text) return { text, model };
       last = 'empty';
+      tried.push(`${model}:empty`);
       continue;
     }
     // Quota used up, model retired or overloaded: try the next model in the list.
