@@ -238,3 +238,68 @@
   .tk-fixes-row{grid-template-columns:1fr}
   .tk-mod-t dd{font-size:16px}
 }
+
+/* ===== round 2: TikTok colours, playback story, trade-offs ===== */
+.tk{--tk-cyan:#25f4ee;--tk-cyan-ink:#00b8b2}
+.tk .cs-goal-big{background:linear-gradient(140deg,#e3fbfa 0%,#fff 55%,#fff0f3 100%)}
+
+/* story under What I delivered = a video progress bar */
+.tk-play{position:relative;max-width:1160px;margin:96px auto 0;--th:0px}
+.tk-play ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.tk-play li{display:flex;flex-direction:column}
+.tk-thumb{display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#111;opacity:.32;filter:grayscale(1);transform:scale(.97);transition:opacity .5s,filter .5s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.tk-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.tk-play li.is-on .tk-thumb{opacity:1;filter:none;transform:none}
+.tk-play small{display:block;margin-top:52px;font-size:13px;color:var(--soft)}
+.tk-play b{display:block;margin-top:4px;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:22px;line-height:1.3}
+.tk-track{position:absolute;left:0;right:0;height:4px;border-radius:2px;background:#ececee;top:0;pointer-events:none}
+.tk-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:linear-gradient(90deg,var(--tk-cyan),var(--tk-red))}
+.tk-fill::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.12),0 4px 10px rgba(17,17,17,.25)}
+
+/* trade-offs: four groups, rejected option struck through, then the pick */
+.tk-trades{display:grid;grid-template-columns:repeat(4,1fr);gap:48px;max-width:1160px;margin:0 auto}
+.tk-tg-h{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:14px;font-weight:600}
+.tk-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.tk-dot.is-c,.tk-page .d1{background:var(--tk-cyan-ink,#00b8b2)}
+.tk-dot.is-r,.tk-page .d2{background:#fe2c55}
+.tk-dot.is-k,.tk-page .d3{background:#111}
+.tk-dot.is-g,.tk-page .d4{background:linear-gradient(135deg,#25f4ee,#fe2c55)}
+.tk-tg ol{list-style:none;margin:0;padding:0;display:grid;gap:40px}
+.tk-tg li{padding-top:24px}
+.tk-tg s{display:block;font-size:14px;color:#a1a1a6;text-decoration-thickness:1px}
+.tk-tg b{display:block;margin-top:6px;font-weight:400;font-size:21px;line-height:1.3}
+.tk-tg p{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+
+/* reflection: TikTok colours instead of orange / purple / green */
+.tk-page .bl1{background:radial-gradient(circle at 35% 35%,#d8fdfb,#25f4ee)}
+.tk-page .bl2{background:radial-gradient(circle at 35% 35%,#ffd6de,#fe2c55)}
+.tk-page .bl3{background:radial-gradient(circle at 35% 35%,#8a8a8e,#111)}
+.tk-page .bl4{background:radial-gradient(circle at 30% 30%,#25f4ee,#fe2c55)}
+.tk-page .cv-rtag i{background:#00b8b2}
+.tk-page .cv-rcard[data-t="2"] .cv-rtag i{background:#fe2c55}
+.tk-page .cv-rcard[data-t="3"] .cv-rtag i{background:#111}
+.tk-page .cv-rcard[data-t="4"] .cv-rtag i{background:linear-gradient(135deg,#25f4ee,#fe2c55)}
+.tk-page .cv-rcard[data-t="1"] stop:first-child{stop-color:#e3fdfc}.tk-page .cv-rcard[data-t="1"] stop:last-child{stop-color:#25f4ee}
+.tk-page .cv-rcard[data-t="2"] stop:first-child{stop-color:#fff0f3}.tk-page .cv-rcard[data-t="2"] stop:last-child{stop-color:#fe2c55}
+.tk-page .cv-rcard[data-t="3"] stop:first-child{stop-color:#111}.tk-page .cv-rcard[data-t="3"] stop:nth-child(2){stop-color:#8a8a8e}.tk-page .cv-rcard[data-t="3"] stop:last-child{stop-color:#f2f2f3}
+.tk-page .cv-rcard[data-t="4"] stop:first-child{stop-color:#25f4ee}.tk-page .cv-rcard[data-t="4"] stop:last-child{stop-color:#fe2c55}
+
+@media (max-width:960px){
+  .tk-trades{grid-template-columns:1fr 1fr;gap:56px 32px}
+}
+@media (max-width:600px){
+  .tk-play{margin-top:64px}
+  .tk-play ol{gap:8px}
+  .tk-thumb{border-radius:12px}
+  .tk-play small{margin-top:36px;font-size:11px}
+  .tk-play b{font-size:14px}
+  .tk-trades{grid-template-columns:1fr;gap:56px}
+  .tk-tg ol{gap:28px}
+}
+.tk-page .cv-rcard{background:#e6fbfa}
+.tk-page .cv-rcard[data-t="2"]{background:#fff0f3}
+.tk-page .cv-rcard[data-t="3"]{background:#f2f2f3}
+.tk-page .cv-rcard[data-t="4"]{background:linear-gradient(120deg,#e6fbfa,#fff0f3)}
+.tk-page .cv-rcard[data-t="3"] circle[fill="#a98ad8"]{fill:#fe2c55}
+.tk-thumb{position:relative}
+.tk-thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(17,17,17,.08);pointer-events:none}
