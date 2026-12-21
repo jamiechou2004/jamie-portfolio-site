@@ -591,3 +591,10 @@
 .tc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:700px){.tc{margin-top:72px}.tc-grid{grid-template-columns:1fr;gap:56px}.tc-shot img{width:62%}}
 .tc-opt,.tc-list li{text-align:left}
+/* Jamie: trade-off vertical (A above B); each row = screen left, white info card right */
+.tc-grid{grid-template-columns:1fr;gap:64px;max-width:1040px}
+.tc-opt{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.tc-shot{margin:0}
+.tc-shot img{width:260px}
+.tc-card{background:#fff;border-radius:28px;padding:40px 40px 36px;box-shadow:0 0 0 1px rgba(17,17,17,.06),0 18px 40px -24px rgba(20,22,26,.22)}
+@media (max-width:900px){.tc-opt{grid-template-columns:1fr;gap:24px}.tc-shot img{width:62%}.tc-card{padding:28px 24px}}
