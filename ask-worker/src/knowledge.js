@@ -47,8 +47,8 @@ B2B SaaS for independent restaurants. He planned interviews and led field visits
 ### TikTok Local Dining (page: /tiktok.html) — product design challenge, 2026
 Focus: helping people decide where and what to eat right inside TikTok after a food video (restaurant decision and trust in dish recommendations), not maps or location technology. TikTok Local Services / dining. Insight: TikTok wins restaurant discovery, but the decision happens in Google Maps, Yelp or Rednote. Talked with four Atlanta diners. Design: the place page opens as a half sheet over the still-playing video; dishes before reviews; per-person price; "Guide me there" and "Get a ride" on every screen; a step-by-step guide to the door; dish recommendations that only count from diners verified as having visited (check-in). Validated with a working prototype; P3: "I didn't hesitate, I went straight to directions."
 
-### HondaConnect (page: /honda.html) — team concept, still building
-Honda Rebel 500 round-display HMI + companion app for new riders (Pack Mode group riding, community heatmap, assistance). Jamie mainly contributed research and supported parts of the UI.
+### HondaConnect (page: /honda.html) — team concept, finished case study
+Honda Rebel 500 round-display HMI + companion app for new riders (Pack Mode group riding, community heatmap, Bike Bump, request assistance). Team Bravo, SCAD SDES 495 + UXDG 315. Jamie mainly contributed research (dealership visits, synthesis of 130+ data points from 5 participants into 4 design rules) and supported parts of the UI. Key decisions: map controls moved from a TV-style list back to the handlebar D-pad; media folded into a universal trip bar so Pack Mode got its own page; alerts appear in that trip bar in orange. It is a concept, not a launched product, so there are no launch metrics.
 
 ### Deloitte × SCADpro (page: /deloitte.html) — team project
 V-safe public-health campaign: research (92 survey participants, 11 interviews), touchpoints in provider offices, pharmacies and pop-ups, campaign visuals, and an interactive "office" presentation.
