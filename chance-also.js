@@ -1,10 +1,4 @@
-/* Reflection copy for the Skin Care project (overrides the internship-wide set) + persona dots. */
-window.CHANCE_REFLECTION = [
-  { k: 'Signal', t: 'Start from what people already use.', b: 'We picked Skin Care because it was the most-used feature, not because it was fun to design. Making it a daily habit was the shortest path to more daily users, and that gave every later decision a clear test.' },
-  { k: 'Loop', t: 'An answer ends a visit. A next step starts one.', b: 'The old result was the last screen. Turning it into Today\u2019s Care and a Skin Diary gave people a reason to open the app again tomorrow. In our team test, most people could finally say what to do next.' },
-  { k: 'Reins', t: 'Shape the AI answer before styling it.', b: 'Raw answers were long and unordered. Fixing the order first, care priority, then why, then the next action, did more for clarity than any visual polish.' },
-  { k: 'Next', t: 'Watch day seven, not day one.', b: 'So far the proof is an internal test. Next I\u2019d watch check-in completion across the first week, and whether people who open their Skin Diary come back more often.' },
-];
+/* Also at Chance: persona lanes, typed prompt, row arrows. (Reflection uses the internship set in chance-preview-v2.js.) */
 document.addEventListener('DOMContentLoaded', () => {
   // persona accounts drifting by (illustrative handles, 50 in total)
   const names = ['glowwithlena','mira.skin','dewydays','noah.routine','skinbysol','ivy.morning','calm.cleanse','spf.everyday','tess.glow','juno.care','barefaced.kai','rin.rituals','oat.and.honey','lumi.notes','sage.skin','aria.daily','kiki.dew','milo.mask','nora.serum','pia.selfcare'];
@@ -18,12 +12,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // typed prompt in the agents card
   const ty = document.querySelector('.ca-type');
   if (ty) {
-    const lines = ty.dataset.lines.split('|'); let li = 0, ci = 0, dir = 1;
+    const linesFor = () => (document.documentElement.lang === 'zh-CN' ? ty.dataset.linesZh || ty.dataset.lines : ty.dataset.lines).split('|');
+    let lines = linesFor(), li = 0, ci = 0, dir = 1;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ty.textContent = lines[0]; }
     else (function step() {
-      const l = lines[li]; ci += dir; ty.textContent = l.slice(0, ci);
+      const l = lines[li % lines.length]; ci += dir; ty.textContent = l.slice(0, ci);
       if (dir > 0 && ci >= l.length) { dir = -1; return setTimeout(step, 1800); }
-      if (dir < 0 && ci <= 0) { dir = 1; li = (li + 1) % lines.length; return setTimeout(step, 400); }
+      if (dir < 0 && ci <= 0) { dir = 1; lines = linesFor(); li = (li + 1) % lines.length; return setTimeout(step, 400); }
       setTimeout(step, dir > 0 ? 55 : 22);
     })();
   }
