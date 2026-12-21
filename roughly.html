@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="/i18n.css?v=20261219-ball">
 <link rel="stylesheet" href="lab-covers.css?v=20261221-rough">
 <link rel="stylesheet" href="lab-project.css?v=20261221-rough">
-<link rel="stylesheet" href="/polish.css?v=20261216-more"></head>
+<link rel="stylesheet" href="roughly.css?v=20261221-1">
+<link rel="stylesheet" href="/polish.css?v=20261221-rail"></head>
   <body class="portfolio-redesign" data-page-view="lab-project">
     <div class="cursor-light" aria-hidden="true"></div>
 
@@ -56,16 +57,92 @@
 </div>
 </section>
 
-<p class="lp-what">Food tracking that’s allowed to be rough. <span>Snap or say it. Get a range. Change one thing a week.</span></p>
+<p class="lp-what">A rough record you keep beats a perfect one you quit. <span>Roughly helps Gen Z adults turn everyday meals into one small, realistic improvement, without counting every gram.</span></p>
 
-<ol class="lp-steps" aria-label="How it works">
-<li class="lp-step"><div class="lp-vis rp-vis" aria-hidden="true"><div class="rp-phone is-l"><img src="assets/roughly/photo.jpg" alt=""></div></div>
-<div class="lp-step-text"><b><i>1</i>Snap or say</b><p>A photo, a few words, or both.</p></div></li>
-<li class="lp-step"><div class="lp-vis rp-vis" aria-hidden="true"><div class="rp-phone is-range"><img src="assets/roughly/estimate.jpg" alt=""></div></div>
-<div class="lp-step-text"><b><i>2</i>Get a range</b><p>720–960, not 843. Close enough to act on.</p></div></li>
-<li class="lp-step"><div class="lp-vis rp-vis" aria-hidden="true"><div class="rp-phone is-r"><img src="assets/roughly/weekly.png" alt=""></div></div>
-<div class="lp-step-text"><b><i>3</i>Adjust one thing</b><p>A weekly pattern, then one small action.</p></div></li>
+<section class="rg-sec" aria-labelledby="rg-problem">
+<p class="rg-eyebrow">01 · Problem</p>
+<h2 id="rg-problem">Where recording breaks down.</h2>
+<div class="rg-people">
+<article class="rg-person"><b>Alex</b><small>Getting started</small><p>Recording is too difficult in the moment.</p><span>Drop-off · steps 5–6</span></article>
+<article class="rg-person"><b>Sam</b><small>Starting again</small><p>A missed day turns into a restart.</p><span>Drop-off · step 6</span></article>
+<article class="rg-person"><b>Jordan</b><small>Connecting habits</small><p>Recording does not create enough value afterward.</p><span>Drop-off · steps 6–7</span></article>
+</div>
+<figure class="rg-shot"><img src="assets/roughly/journey-alex.jpg" alt="Alex's current-state journey: snaps a photo, can't tell the portion, skips entry, learns nothing."></figure>
+<p class="rg-note">Alex: my own experience plus 3–4 informal chats. Sam and Jordan: hypothesis personas, not yet validated.</p>
+</section>
+
+<section class="rg-sec" aria-labelledby="rg-loop">
+<p class="rg-eyebrow">02 · Approach</p>
+<h2 id="rg-loop">One loop the product must solve.</h2>
+<ol class="rg-loop">
+<li><i>01</i>Lower recording effort</li>
+<li><i>02</i>Preserve useful context</li>
+<li><i>03</i>Explain patterns</li>
+<li><i>04</i>Suggest one achievable action</li>
+<li class="is-end"><i>05</i>Give users a reason to continue</li>
 </ol>
+</section>
+
+<section class="rg-sec" aria-labelledby="rg-design">
+<p class="rg-eyebrow">03 · Design</p>
+<h2 id="rg-design">Each pain gets one design response.</h2>
+<div class="rg-moves">
+<article class="rg-move is-wide"><div class="rg-move-vis"><div class="rg-phone is-l"><img src="assets/roughly/photo.jpg" alt=""></div><div class="rg-phone is-c"><img src="assets/roughly/estimate.jpg" alt=""></div></div>
+<div class="rg-move-text"><small>Alex · eating out</small><p class="rg-pain">A photo can’t show portions or sauces.</p><h3>Photo + one sentence → a range, with where it came from.</h3></div></article>
+<article class="rg-move"><div class="rg-move-vis"><div class="rg-phone "><img src="assets/roughly/talk.png" alt=""></div></div>
+<div class="rg-move-text"><small>Alex · home cooking</small><p class="rg-pain">Weighing and typing interrupt cooking.</p><h3>Talk while cooking. The card fills in. The scale is optional.</h3></div></article>
+<article class="rg-move"><div class="rg-move-vis"><div class="rg-phone "><img src="assets/roughly/action.png" alt=""></div></div>
+<div class="rg-move-text"><small>Alex · review</small><p class="rg-pain">Records pile up with no next step.</p><h3>One pattern, one small action, waiting on Today.</h3></div></article>
+<article class="rg-move"><div class="rg-move-vis"><div class="rg-phone "><img src="assets/roughly/welcome-back.png" alt=""></div></div>
+<div class="rg-move-text"><small>Sam · coming back</small><p class="rg-pain">After a gap, catching up feels too big.</p><h3>Start today. Missed days stay empty. No streak.</h3></div></article>
+<article class="rg-move"><div class="rg-move-vis"><div class="rg-phone "><img src="assets/roughly/meals-activity.png" alt=""></div></div>
+<div class="rg-move-text"><small>Jordan · wristband</small><p class="rg-pain">Workouts and food live in separate apps.</p><h3>The wristband adds activity to the same weekly review.</h3></div></article>
+</div>
+</section>
+
+<section class="rg-sec" aria-labelledby="rg-test">
+<p class="rg-eyebrow">04 · Testing</p>
+<h2 id="rg-test">Tested with 3 people. Three things changed.</h2>
+<div class="rg-stats">
+<div><b>3</b><span>participants, age ~20–25</span></div>
+<div><b>3–4</b><span>tasks each: first launch, photo check-in, weekly review</span></div>
+<div><b>3–4<small>/7</small></b><span>most ease scores. Nearly everyone felt lost at the start.</span></div>
+</div>
+<div class="rg-fixes">
+<article class="rg-fix"><div class="rg-ba"><figure><div class="rg-phone is-wire"><img src="assets/roughly/t1-before.png" alt=""></div><figcaption>Before</figcaption></figure><figure><div class="rg-phone is-wire"><img src="assets/roughly/t1-after.png" alt=""></div><figcaption>After</figcaption></figure></div><p><i>1</i>Welcome went straight to setup. Added a “How it works” screen.</p></article>
+<article class="rg-fix"><div class="rg-ba"><figure><div class="rg-phone is-wire"><img src="assets/roughly/t2-before.png" alt=""></div><figcaption>Before</figcaption></figure><figure><div class="rg-phone is-wire"><img src="assets/roughly/t2-after.png" alt=""></div><figcaption>After</figcaption></figure></div><p><i>2</i>Empty Today had no clear first step. Added a “Start here” hint.</p></article>
+<article class="rg-fix"><div class="rg-ba"><figure><div class="rg-phone is-wire"><img src="assets/roughly/t3-before.png" alt=""></div><figcaption>Before</figcaption></figure><figure><div class="rg-phone is-wire"><img src="assets/roughly/t3-after.png" alt=""></div><figcaption>After</figcaption></figure></div><p><i>3</i>Two options, no examples. Added real examples to each.</p></article>
+</div>
+</section>
+
+<section class="rg-sec" aria-labelledby="rg-system">
+<p class="rg-eyebrow">05 · Design system</p>
+<h2 id="rg-system">From grayscale to Roughly.</h2>
+<div class="rg-evolve">
+<figure><div class="rg-phone is-wire"><img src="assets/roughly/v4-estimate.png" alt=""></div><figcaption>Wireframe V4</figcaption></figure>
+<span class="rg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<figure><div class="rg-phone "><img src="assets/roughly/estimate.jpg" alt=""></div><figcaption>Hi-fi V6.1</figcaption></figure>
+</div>
+<div class="rg-brand">
+<article class="rg-name"><img src="assets/roughly/mascot.svg" alt="" aria-hidden="true"><p><b>Roughly</b> promises honest ranges, not fake-precise numbers. The companion is <b>Tilde</b>: the ~ sign means “approximately”.</p></article>
+<ul class="rg-principles">
+<li><b>Honest</b><span>Ranges + sources, never exact claims.</span></li>
+<li><b>Light</b><span>One photo, one sentence.</span></li>
+<li><b>Kind</b><span>No guilt, no streaks, no “failed”.</span></li>
+<li><b>Useful</b><span>Every week ends with one doable next step.</span></li>
+</ul>
+</div>
+<ul class="rg-palette" aria-label="Color palette">
+<li style="--c:#2E5BDA"><b>Cobalt</b><span>#2E5BDA</span></li>
+<li style="--c:#1F2A44"><b>Navy</b><span>#1F2A44</span></li>
+<li style="--c:#FFF9EC" class="is-light"><b>Cream</b><span>#FFF9EC</span></li>
+<li style="--c:#FFD95A" class="is-light"><b>Sun</b><span>#FFD95A</span></li>
+<li style="--c:#FFB59E" class="is-light"><b>Peach</b><span>#FFB59E</span></li>
+</ul>
+<figure class="rg-shot"><img src="assets/roughly/components-crop.jpg" alt="Roughly components: action card, pattern card, voice bar, option card, range bar, source chip, toast, banner."></figure>
+<p class="rg-note rg-mood-note">Mood board: three directions. The final cream, navy and mascot grew from C, Pocket Companion.</p>
+<figure class="rg-shot rg-mood"><img src="assets/roughly/moodboard.jpg" alt="Mood board with three directions: Warm Kitchen Journal, Fresh Signal and Pocket Companion."></figure>
+</section>
 
 <section class="lp-end lc-rough" aria-label="Try the prototype">
 <span class="lc-ghost" aria-hidden="true" translate="no">Eat</span>
