@@ -25,6 +25,7 @@
   const items = [
     { verb: ['Play', '玩一玩'], name: ['The Awakening Loop', 'The Awakening Loop'], state: 'Happy', say: ['Let’s play!', '一起玩吧！'], intro: '/awakening', play: 'https://the-awakening-loop.vercel.app/', playLabel: ['Play the game', '直接玩游戏'] },
     { verb: ['Reflect', '想一想'], name: ['MoodLog', 'MoodLog'], state: 'Celebrating', say: ['Time to slow down.', '慢下来想一想。'], intro: '/moodlog', play: 'experiments/moodlog/', playLabel: ['Try the app', '直接试用'] },
+    { verb: ['Notice', '留意一下'], name: ['Roughly', 'Roughly'], state: 'Curious', say: ['Eat, notice, adjust.', '吃、留意、微调。'], intro: '/roughly', play: 'https://www.figma.com/proto/tTyNUZIMWo7Iwmslau64RO/Roughly?page-id=825%3A3737&node-id=825-3738&starting-point-node-id=825%3A3738&scaling=scale-down&content-scaling=fixed', playLabel: ['Try the prototype', '直接试原型'] },
   ];
 
   let step = 'idle', active = -1, current = copy.idle, sayTicket = 0, widthAnim = null, tapAnim = null, taps = 0, lastTap = 0, tapTimer = null;
