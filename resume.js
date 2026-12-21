@@ -39,12 +39,19 @@
     [1.01, { at: 0.605, suggest: [["When can he start?", "他什么时候可以入职？"], ["What kind of team is he looking for?", "他想加入什么样的团队？"]] }],
   ];
   const pick = (x, y) => (x > SIDE ? right : left).find(([end]) => y < end)[1];
-  let current = null, wait = 0, hide = 0;
+  let current = null, wait = 0, hide = 0, move = 0;
   const go = (part) => {
     if (part === current) return;
     current = part;
-    guide.style.setProperty("--at", `${part.at * 100}%`);
-    guide.askGuide.setTopic(part);
+    clearTimeout(move);
+    const arrive = () => {
+      guide.style.setProperty("--at", `${part.at * 100}%`);
+      guide.askGuide.setTopic(part);
+      delete guide.dataset.tuck;
+    };
+    if (guide.dataset.open === "true" || !guide.style.getPropertyValue("--at")) return arrive();
+    guide.dataset.tuck = "true"; // slip behind the paper, come out at the new spot
+    move = setTimeout(arrive, 230);
   };
   go(intro);
 
