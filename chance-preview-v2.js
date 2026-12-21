@@ -148,11 +148,11 @@
     `<svg viewBox="0 0 320 360" preserveAspectRatio="xMaxYMid slice">${G('gd', '#e9f1e4', '#3f7a5c')}<g fill="url(#gd)"><rect x="200" y="-30" width="220" height="150" rx="28"/><rect x="140" y="110" width="280" height="130" rx="28" opacity=".85"/><rect x="80" y="230" width="340" height="160" rx="28" opacity=".7"/></g></svg>`,
   ];
   const R = window.CHANCE_REFLECTION || [
-    { k: 'Ownership', t: 'An intern can own the whole thing.', b: 'I followed Skin Care from the first data signal to release, then kept changing it as the numbers came in. Seeing the whole path showed me that handing off the design isn\u2019t where the work ends.' },
-    { k: 'Data', t: 'Start from the number, not the screen.', b: 'We picked Skin Care because it was the most-used feature, and set the goal as daily use and retention. After that, every change had to answer one question: does this bring people back tomorrow?' },
-    { k: 'Harness', t: 'Put reins on the AI.', b: 'Most of my prototypes were built with AI in Codex. A vague prompt gets you AI slop. What worked was deciding first: the goal, how the information should be ordered, the spacing rules. Then I wrote all of it down. The more precisely I described the design, the more the output looked like one.' },
-    { k: 'Taste', t: 'Craft is the floor, not the job.', b: 'With a design system already in place, layout and spacing were the easy part. The real work was deciding what to build and why, then using taste to make people want to stay.' },
-  ];
+  { k: 'Ownership', t: 'An intern can own the whole thing.', b: 'On Skin Care I went from the first data signal to the shipped loop: analysis, Today\u2019s Care, Skin Diary. I shaped the loop with our PM, then kept changing it as the check-in and screen-time numbers came in.' },
+  { k: 'Data', t: 'Start from the number, not the screen.', b: 'Skin Care was the most-used feature in Chance, so it became the bet, with daily use and retention as the goal. Every change then had one test: does this bring people back tomorrow?' },
+  { k: 'Harness', t: 'Put reins on the AI.', b: 'Raw AI answers were long and unordered, so I fixed the order: care priority, then why, then the next action. I built my prototypes with AI in Codex the same way: the more precisely I wrote down the goal, the order and the spacing, the more the output looked designed.' },
+  { k: 'Taste', t: 'Craft is the floor, not the job.', b: 'Chance already had a design system, so layout and spacing were the easy part. The real work was choosing what to build, like turning the last screen into a daily loop, and making it feel worth coming back to.' },
+];
   const modal = $('.cv-modal'), card = $('.cv-rcard', modal);
   let fromOrb = null;
   const place = () => { card.style.transform = 'translate(-50%,-50%)'; };
