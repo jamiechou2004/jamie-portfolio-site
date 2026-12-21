@@ -53,7 +53,7 @@
   };
   function magnet(target, px, py, z) {
     let el = target;
-    if (el && (el.closest('[data-cursor-plain],[data-no-magnet]') || el.disabled)) el = null;
+    if (el && (el.closest('[data-cursor-plain],[data-no-magnet],[role="tablist"]') || el.disabled)) el = null; // segmented toggles keep the plain dot
     let r = el && el.getBoundingClientRect();
     if (r && (r.width > 440 || r.height > 140 || !r.width)) { el = null; r = null; }
     if (el !== M.el) {
