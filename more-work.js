@@ -37,7 +37,7 @@
   const ART = {
     chance: `<span class="g g1"><b>Your skin today</b><i class="bar" style="--w:78%"></i><i class="bar" style="--w:54%"></i><span class="chip">${SPARK}Next step</span></span><span class="orb"></span>`,
     shopwise: `<span class="g g1"><small>Living room</small><b>$2,180 <em>of $3,000</em></b><i class="track"><i style="--w:72%"></i></i></span><span class="g g2"><i class="sw"></i><i class="sw"></i><i class="sw"></i></span>`,
-    axel: `<span class="g g1"><span class="row"><i class="dot o"></i><b>1 delivery at risk</b></span><span class="row dim"><i class="dot k"></i><i class="bar" style="--w:70%"></i></span><span class="row dim"><i class="dot k"></i><i class="bar" style="--w:52%"></i></span></span><span class="chip">${SPARK}Ask Agent</span>`,
+    axel: `<span class="g g1"><span class="row"><i class="dot o"></i><b>1 delivery at risk</b></span><span class="row dim"><i class="dot k"></i><i class="bar" style="--w:70%"></i></span><span class="row dim"><i class="dot k"></i><i class="bar" style="--w:52%"></i></span></span><span class="chip">${SPARK}Ask for help</span>`,
     tiktok: `<span class="g g1"><span class="row"><span class="pin">${PIN}</span><b>Good Harvest</b></span><i class="bar" style="--w:62%"></i><span class="cta">Guide me there</span></span>`,
     honda: `<span class="dial"><b>45</b><small>mph</small></span><span class="g g1"><small>Ride invite</small><b>Erin J. +2</b></span>`,
     deloitte: `<span class="g g1"><small>v-safe</small><b>Sign up in<br>3 minutes</b><i class="bar" style="--w:70%"></i></span><span class="leaf"></span>`,
