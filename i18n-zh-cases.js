@@ -359,4 +359,13 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
   "Style detail": "风格详情",
   "One style, its pieces, and a plan that starts from it.": "一种风格、它包含的家具，以及从这个风格开始的方案。",
   "Pick a new lamp: the delivery date stays": "换一盏新灯，送货日期不变",
+  "What a tester hit": "测试者遇到的问题",
+  "What changed": "改了什么",
+  "Fixes from testing": "测试带来的修改",
+  "A tester set about $1,300, but the plan came to about $2,850 and couldn’t tell why.": "一位测试者设了约 $1,300 的预算，生成的方案却要约 $2,850，而且看不出原因。",
+  "Each cost has its own line, against the budget.": "每笔费用单独一行，并和预算对照。",
+  "The swap button sat far from the picture, and the way back wasn’t clear.": "替换按钮离图片太远，返回路径也不清楚。",
+  "Replace sits on the selected item, with Keep right beside it.": "“替换”就放在选中的商品上，“保留”就在旁边。",
+  "A tester liked a piece but had no way to add it.": "一位测试者看中了一件家具，却不知道怎么加进方案。",
+  "Add to plan sits on the item itself.": "“加入方案”直接放在商品上。",
 });

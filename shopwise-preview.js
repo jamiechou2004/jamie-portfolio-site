@@ -339,3 +339,39 @@
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   document.addEventListener('click',function(){ setTimeout(fit,20); setTimeout(fit,120); });
 })();
+
+/* 4.3 fixes: segmented capsule switches one panel */
+(() => {
+  const seg = document.querySelector('.tf-seg');
+  if (!seg) return;
+  const tabs = [...seg.querySelectorAll('[role="tab"]')];
+  const thumb = seg.querySelector('.tf-seg-thumb');
+  const zoom = () => (document.documentElement.currentCSSZoom || 1);
+  const place = t => {
+    const z = zoom(), sr = seg.getBoundingClientRect(), r = t.getBoundingClientRect();
+    thumb.style.setProperty('--tx', (r.left - sr.left) / z + 'px');
+    thumb.style.setProperty('--tw', r.width / z + 'px');
+  };
+  const pick = (i, focus) => {
+    tabs.forEach((t, j) => {
+      const on = j === i;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(t.getAttribute('aria-controls'));
+      p.hidden = !on; p.classList.toggle('is-on', on);
+    });
+    place(tabs[i]); if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(i));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault(); pick((i + (e.key === 'ArrowRight' ? 1 : 2)) % 3, true);
+      }
+    });
+  });
+  const refit = () => place(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+  addEventListener('resize', refit);
+  document.addEventListener('click', e => { if (e.target.closest('[data-language-toggle]')) setTimeout(refit, 120); });
+  if (document.fonts) document.fonts.ready.then(refit);
+  refit();
+})();

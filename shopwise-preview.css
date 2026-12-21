@@ -527,3 +527,32 @@
   .ia-brief,.ia-note{text-align:center}
 }
 @media (max-width:900px){.ia-col[data-k="plan"] .ia-kids,.ia-col[data-k="orders"] .ia-kids{align-items:flex-end}}
+
+/* 4.3 fixes: segmented capsule + one panel (stage left, info cards right) */
+.tf-seg{position:relative;display:flex;width:max-content;margin:0 auto 28px;padding:4px;border-radius:999px;background:#f2f2f4}
+.tf-seg button{position:relative;z-index:1;padding:10px 22px;border:0;background:none;font:inherit;font-size:15px;font-weight:500;color:#6e6e73;cursor:pointer;transition:color .35s}
+.tf-seg button[aria-selected="true"]{color:#fff}
+.tf-seg button:focus:not(:focus-visible){outline:none}
+.tf-seg-thumb{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:999px;background:var(--ink,#111);transform:translateX(var(--tx,4px));width:var(--tw,0);transition:transform .5s var(--spring,cubic-bezier(.2,.9,.3,1.15)),width .5s var(--spring,cubic-bezier(.2,.9,.3,1.15))}
+.tf-panel{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.tf-panel[hidden]{display:none}
+.tf-panel.is-on{animation:tfIn .5s ease both}
+@keyframes tfIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tf-panel .tf-stage{height:580px;margin:0;padding-top:76px}
+.tf-panel .tf-after{width:240px}.tf-panel .tf-before{width:200px;margin-right:-40px}
+.tf-panel:hover .tf-before{transform:rotate(-8deg) translateX(-14px)}
+.tf-panel:hover .tf-after{transform:translateY(-6px)}
+.tf-info{text-align:left}
+.tf-info .oc-k{margin:0}
+.tf-info h4{margin:10px 0 28px;font-size:clamp(28px,2.8vw,38px);font-weight:600;letter-spacing:-.025em;line-height:1.12;color:var(--ink,#111)}
+.tf-ic{background:#f7f3ee;border-radius:20px;padding:20px 24px}
+.tf-ic+.tf-ic{margin-top:12px}
+.tf-ic-k{font-size:13px;font-weight:500;color:#8a8a8e;margin:0 0 6px}
+.tf-ic p:not(.tf-ic-k){font-size:17px;line-height:1.5;color:var(--ink,#111);margin:0}
+@media (max-width:900px){
+  .tf-panel{grid-template-columns:1fr;gap:24px}
+  .tf-panel .tf-stage{height:460px;padding-top:60px}
+  .tf-panel .tf-after{width:50%}.tf-panel .tf-before{width:40%;margin-right:-6%}
+  .tf-seg button{padding:10px 18px}
+}
+@media (prefers-reduced-motion:reduce){.tf-panel.is-on{animation:none}.tf-seg-thumb{transition:none}}
