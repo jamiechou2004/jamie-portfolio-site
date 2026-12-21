@@ -112,6 +112,42 @@
     const fit = () => { if (frame) frame.style.transform = `scale(${phone.clientWidth / 402})`; };
     addEventListener('resize', fit);
     const LIGHT = [/^\/$/, /^\/style\//, /^\/setup\/generating/, /^\/plan$/, /^\/plan\/lamp(\/replace|\/try\/.*)?$/, /^\/notify$/, /^\/check-in$/];
+    /* Taps inside the prototype must never move the portfolio page.
+       The app calls scrollIntoView / focus, which also scroll every parent window. */
+    let lockY = null, lockUntil = 0;
+    const lock = () => { lockY = scrollY; lockUntil = performance.now() + 900; };
+    const unlock = () => { lockUntil = 0; };
+    addEventListener('scroll', () => {
+      if (lockY !== null && performance.now() < lockUntil && Math.abs(scrollY - lockY) > 1) scrollTo(0, lockY);
+    }, { passive: true });
+    ['wheel', 'touchmove', 'keydown'].forEach(t => addEventListener(t, unlock, { passive: true }));
+    const contain = () => {
+      try {
+        const W = frame.contentWindow, D = W.document, EP = W.Element.prototype;
+        if (!EP.__swContained) {
+          EP.__swContained = true;
+          EP.scrollIntoView = function (o) {
+            const end = o && typeof o === 'object' && o.block === 'end';
+            const behavior = (o && typeof o === 'object' && o.behavior) || 'auto';
+            const r = this.getBoundingClientRect();
+            for (let p = this.parentElement; p && p !== D.body && p !== D.documentElement; p = p.parentElement) {
+              const oy = W.getComputedStyle(p).overflowY;
+              if (/(auto|scroll)/.test(oy) && p.scrollHeight > p.clientHeight) {
+                const pr = p.getBoundingClientRect();
+                p.scrollBy({ top: end ? r.bottom - pr.bottom : r.top - pr.top, behavior });
+                return;
+              }
+            }
+            W.scrollBy({ top: end ? r.bottom - W.innerHeight : r.top, behavior });
+          };
+          const f = W.HTMLElement.prototype.focus;
+          W.HTMLElement.prototype.focus = function (o) { return f.call(this, Object.assign({}, o, { preventScroll: true })); };
+        }
+        D.addEventListener('pointerdown', lock, true);
+        D.addEventListener('keydown', lock, true);
+        D.addEventListener('touchmove', unlock, { passive: true, capture: true });
+      } catch (e) {}
+    };
     const start = name => {
       const f = FLOWS[name];
       try { localStorage.setItem(KEY, JSON.stringify(f.seed)); } catch (e) {}
@@ -126,13 +162,14 @@
             phone.classList.toggle('no-status', path === '/notify');
           } catch (e) {}
         };
-        frame.addEventListener('load', () => { sync(); try { frame.contentWindow.addEventListener('hashchange', sync); } catch (e) {} });
+        frame.addEventListener('load', () => { sync(); try { frame.contentWindow.addEventListener('hashchange', sync); } catch (e) {} contain(); });
       }
       frame.src = `${APP}?flow=${name}&t=${Date.now()}#${f.hash}`;
       openFull.href = `${APP}#${f.hash}`;
       fit();
     };
     btns.forEach(b => b.addEventListener('click', () => {
+      lock();
       flow = b.dataset.flow;
       btns.forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
       start(flow);
