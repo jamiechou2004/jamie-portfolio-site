@@ -180,3 +180,20 @@
 .ca-grid i{background:#f6eff2}
 .ca-bar i{background:#eee3e8}
 .ca-cta{background:#573ba7}
+
+/* v6: white stage (Jamie), grid kept very faint */
+.t-one{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M11 8v6M8 11h6' stroke='%23ededf0' stroke-width='1'/%3E%3C/svg%3E") 0 0/22px 22px,#fff}
+.ca-p{background:#fff;border-color:rgba(17,17,17,.06);box-shadow:0 4px 12px rgba(17,17,17,.05)}
+.ca-p i{background:#efeff2!important}
+.ca-p:nth-child(5n+2) i{background:#111!important}
+.ca-p:nth-child(7n+4) i,.ca-p:nth-child(4n+1) i{background:#573ba7!important}
+.ca-ask{background:#fff;border-color:rgba(17,17,17,.06);box-shadow:0 8px 22px rgba(17,17,17,.07)}
+.ca-rc svg circle:first-child{stroke:#efeff2}
+.ca-rc-top i{background:#efeff2}
+.ca-rc-bars i{background:linear-gradient(90deg,#111 var(--w),#efeff2 0)}
+.ca-rc,.ca-win,.ca-po{box-shadow:0 0 0 1px rgba(17,17,17,.05),0 14px 30px rgba(17,17,17,.09)}
+.ca-po.p1 .arc,.ca-po.p3 .sun{}
+.ca-po.p1 .arc{background:#efeff2}
+.ca-po.p3 .sun{box-shadow:0 46px 0 -12px #efeff2}
+.ca-grid i{background:#f4f4f6}
+.ca-bar i{background:#e8e8ec}
