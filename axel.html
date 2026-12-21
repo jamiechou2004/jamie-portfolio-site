@@ -1,390 +1,290 @@
-<!doctype html><html id="sf-rounded-site" lang="en"><head><script src="hf-arrive.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Axel — Jamie Zhou</title><meta name="description" content="Research-led design for restaurant operations: Today’s Summary, guided setup and manager-controlled actions."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/portfolio-2027.css?v=20261205-railtip"><link rel="stylesheet" href="/portfolio-tokens.css?v=606ed47e3b"><link rel="stylesheet" href="/chance-reflection.css"><link rel="stylesheet" href="/axel-editorial.css?v=20261015-dialog-cursor"><style>.delivery-summary{margin:30px 0 36px;padding:24px 0;border-top:1px solid #d7dcda;border-bottom:1px solid #d7dcda}.delivery-summary>p{font-size:11px;letter-spacing:.14em;color:#506875;margin:0 0 18px}.delivery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.delivery-grid h3{font-size:17px;line-height:1.35;margin:0 0 8px;color:#202526}.delivery-grid p{font-size:14px;line-height:1.65;color:#617079;margin:0;max-width:38ch}@media(max-width:650px){.delivery-grid{grid-template-columns:1fr;gap:20px}.delivery-summary{margin:24px 0}.delivery-grid p{max-width:none}}</style><style>
-.delivery-feature{position:relative;display:grid;grid-template-columns:minmax(185px,.85fr) 3fr;gap:40px;margin:36px 0 44px;padding:34px;border:1px solid #dce3e5;border-radius:24px;background:linear-gradient(120deg,#e7eef1,#edf1f0 55%,#e6ecef);overflow:hidden}.delivery-intro>p{margin:0 0 22px;font-size:10px;font-weight:600;letter-spacing:.17em;color:#486275}.delivery-intro h2{font-size:clamp(22px,2.1vw,31px);line-height:1.15;letter-spacing:-.045em;margin:0 0 17px;font-weight:650;color:#20282b}.delivery-intro>span{display:block;font-size:12px;line-height:1.6;color:#617079;max-width:24ch}.delivery-feature .delivery-grid{gap:26px;align-items:start}.delivery-label{display:flex;gap:10px;align-items:baseline;margin:18px 0 9px}.delivery-label>span{font-size:10px;font-weight:600;color:#6f8797;font-variant-numeric:tabular-nums}.delivery-feature .delivery-grid h3{font-size:16px;line-height:1.3;letter-spacing:-.025em;margin:0}.delivery-feature .delivery-grid p{font-size:14px;line-height:1.7;color:#586970}.delivery-visual{height:126px;position:relative;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(255,255,255,.4);overflow:hidden}.dv-sheet{width:96px;height:100px;background:#fcfdfc;border:1px solid #d9e1e4;border-radius:9px;box-shadow:0 7px 16px #3549590c;transform:rotate(-5deg);padding:14px}.dv-sheet i,.dv-sheet b,.dv-sheet span,.dv-sheet em{display:block;border-radius:2px;background:#dbe3e6;height:4px;margin-bottom:8px}.dv-sheet i{width:27px;background:#849cab;height:3px}.dv-sheet b{width:58px;background:#506c80;height:9px}.dv-sheet span{width:60px}.dv-sheet span+span{width:40px}.dv-sheet em{height:12px;background:#dce7ed;width:44px;margin-top:10px}.dv-priority{position:absolute;right:9%;bottom:17px;background:#45667c;border:1px solid #fff9;color:white;padding:7px 10px;border-radius:7px;font-size:9px;letter-spacing:.01em;box-shadow:0 5px 12px #38546915}.dv-answer{position:absolute;top:23px;left:18%;width:96px;height:42px;padding:13px;background:#fdfefd;border:1px solid #d9e1e4;border-radius:9px}.dv-answer i{display:block;height:4px;width:65px;background:#c6d4dc;border-radius:3px;margin-bottom:7px}.dv-answer i+i{width:42px}.dv-question{position:absolute;right:9%;bottom:20px;z-index:1;display:flex;align-items:center;gap:14px;background:#dce8ef;border:1px solid #c7d6df;color:#3c5b70;border-radius:9px;padding:11px;font-size:10px}.dv-question span{display:grid;place-items:center;width:17px;height:17px;background:#4a6c83;color:white;border-radius:50%;font-size:13px}.dv-thread{position:absolute;top:63px;left:27%;height:30px;width:30px;border-left:1px solid #8ca4b2;border-bottom:1px solid #8ca4b2;border-radius:0 0 0 10px}.dv-states{flex-direction:column;gap:7px}.dv-state{display:flex;align-items:center;gap:12px;padding:7px 11px;background:#fdfefd;border:1px solid #d9e1e4;border-radius:7px;width:116px}.dv-state:nth-child(2){transform:translateX(12px);background:#e3ebf0}.dv-state span{font-size:12px;color:#4a6c83;width:14px;text-align:center;line-height:1}.dv-state i{width:55px;height:4px;background:#bdcdd7;border-radius:3px}@media(max-width:1100px){.delivery-feature{grid-template-columns:1fr;gap:24px}.delivery-intro h2{font-size:27px}.delivery-intro h2 br{display:none}.delivery-intro h2 br:after{content:' '}.delivery-intro>span{max-width:none}.delivery-intro>p{margin-bottom:12px}}@media(max-width:650px){.delivery-feature{padding:24px 20px;border-radius:19px;gap:25px}.delivery-intro h2{font-size:26px;max-width:20ch}.delivery-feature .delivery-grid{grid-template-columns:1fr;gap:27px}.delivery-feature article{display:grid;grid-template-columns:92px 1fr;column-gap:16px}.delivery-visual{grid-row:1 / 3;height:105px}.delivery-label{margin:0 0 8px;gap:7px}.delivery-feature .delivery-grid h3{font-size:16px}.delivery-feature .delivery-grid p{font-size:13px}.dv-sheet{transform:rotate(-5deg) scale(.75)}.dv-priority{font-size:7px;padding:5px;right:2px;bottom:12px}.dv-answer{left:6%;width:70px;padding:10px;top:14px}.dv-answer i{width:48px}.dv-question{font-size:7px;gap:4px;right:3%;padding:7px;bottom:17px}.dv-thread{left:18%;top:55px}.dv-state{width:72px;padding:7px;gap:7px}.dv-state i{width:29px}.dv-state:nth-child(2){transform:translateX(4px)}}
-
-.ax-delivery{background:linear-gradient(120deg,#e7ecf2,#edf0f3 60%,#e6ecf4);border-color:#dbe1e9}.ax-delivery .delivery-intro h2{color:#263c59}.ax-delivery .delivery-intro>p,.ax-delivery .delivery-label>span{color:#3c5e88}.av-research{flex-direction:column;padding:16px}.av-notes{display:flex;gap:6px;width:100%;justify-content:center}.av-notes i{font-style:normal;font-size:9px;background:#fff;padding:9px 10px;border-radius:5px;border:1px solid #d6dfe8;box-shadow:0 3px 5px #263c5905}.av-notes i:first-child{transform:rotate(-7deg)}.av-notes i:last-child{transform:rotate(6deg)}.av-bracket{height:17px;width:65%;border:1px solid #8ba1bc;border-top:0;border-radius:0 0 5px 5px;position:relative;margin-bottom:11px}.av-bracket:after{content:'';height:11px;position:absolute;top:16px;left:50%;border-left:1px solid #8ba1bc}.av-research>b{font-size:9px;font-weight:500;background:#3f5e83;color:#fff;border-radius:5px;padding:8px 13px}.av-window{width:136px;height:91px;background:#fff;border:1px solid #cbd6e1;border-radius:7px;box-shadow:0 7px 14px #243b5910;transform:rotate(-3deg)}.av-chrome{height:15px;border-bottom:1px solid #e2e7ed;display:flex;gap:3px;align-items:center;padding-left:7px}.av-chrome i{width:3px;height:3px;background:#a4b3c5;border-radius:50%}.av-layout{display:flex;height:73px;padding:7px;gap:8px}.av-layout>span{width:19px;background:#e8edf4;border-radius:2px}.av-layout>div{display:grid;flex:1;grid-template-columns:repeat(3,1fr);gap:4px}.av-layout b{grid-column:1/-1;background:#9fb4d0;border-radius:3px;height:23px}.av-layout i{height:24px;background:#e0e8f3;border-radius:3px}.av-config{position:absolute;bottom:12px;right:8%;font-size:8px;padding:6px 8px;border-radius:5px;color:#fff;background:#3f5e83}.av-recovery{flex-direction:column;padding:14px}.av-track{display:flex;align-items:center;width:95%;justify-content:center}.av-track span{font-size:8px;padding:10px 7px;border-radius:5px;background:#fff;border:1px solid #cfdbe5;white-space:nowrap}.av-track span:last-child{border-color:#be9f71;background:#f4ede2;color:#82623c}.av-track b{height:1px;width:17px;background:#a9b7c7}.av-return{width:90%;position:relative;display:flex;align-items:center;justify-content:flex-end;padding-top:21px}.av-return strong{font-size:8px;font-weight:500;color:#3f5e83}.av-return>span{font-size:19px;margin-left:8px;color:#3f5e83}.av-return i{position:absolute;height:14px;width:41%;border-right:1px solid #8ba1bc;border-bottom:1px solid #8ba1bc;right:15px;top:0;border-radius:0 0 5px 0}
-@media(max-width:650px){.av-research{padding:6px}.av-notes{gap:2px}.av-notes i{font-size:6px;padding:7px 4px}.av-research>b{font-size:6px;padding:7px 4px}.av-window{transform:rotate(-3deg) scale(.65);flex-shrink:0}.av-config{font-size:6px;padding:4px;right:3px;bottom:14px}.av-recovery{padding:4px}.av-track span{font-size:6px;padding:7px 3px}.av-track b{width:5px}.av-return{width:100%;padding-top:19px}.av-return strong{font-size:6px}.av-return>span{font-size:15px;margin-left:3px}}
-</style><style>.ax-delivery{grid-column:1 / -1;width:100%;box-sizing:border-box}</style><style>.delivery-feature .generated-visual{height:156px;padding:0;background:transparent;border-radius:14px}.delivery-feature .generated-visual img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:normal}@media(max-width:650px){.delivery-feature .generated-visual{height:105px;width:92px}.delivery-feature .generated-visual img{object-fit:contain}}</style>  <link rel="stylesheet" href="site-typography.css?v=20261004-sf1">
-<link rel="stylesheet" href="color-refinement.css?v=20261007-1">
+<!doctype html>
+<html lang="en">
+<head><script src="/hf-arrive.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jamie Zhou’s Axel case study: restaurant operations, from 27 interviews to an Agent the manager approves.">
+<title>Axel — See the day. Decide what’s next. | Jamie Zhou</title>
+<meta name="description" content="Research-led design for restaurant operations: Today’s Summary, guided setup and manager-controlled actions.">
+<link rel="canonical" href="https://jamiezihanzhou.com/axel">
+<link rel="icon" href="/favicon.svg?v=r2-20260911" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/case-dock.css?v=20261216-eyebrow">
+<link rel="stylesheet" href="/chance-preview-v2.css?v=20261221-glass">
+<link rel="stylesheet" href="/site-cursor.css?v=20261221-magnet">
 <link rel="stylesheet" href="/i18n.css?v=20261219-ball">
-<link rel="stylesheet" href="/toc-feedback.css?v=20261019-1"><link rel="stylesheet" href="/axel-story.css?v=20261104-3"><link rel="stylesheet" href="/axel-v3.css?v=20261104-2"><link rel="stylesheet" href="/axel-v1x.css?v=20261104-1"><link rel="stylesheet" href="/axel-v1x-pages.css?v=20261104-3"><link rel="stylesheet" href="/axel-learned.css?v=20261104-3"><link rel="stylesheet" href="/axel-goals.css?v=20261104-1"><link rel="stylesheet" href="/case-dock.css?v=20261219-ball"><link rel="stylesheet" href="/polish.css?v=20261216-more"></head><body class="case-study-page axel-case" data-custom-case-hero data-case-dock data-case-mono><div class="scroll-progress" aria-hidden="true"></div><header class="site-header"><a class="brand" href="/" aria-label="Jamie Zhou home"><span class="brand-mark"><img src="/assets/identity/r2-ribbon.svg" alt="" width="32" height="32"></span></a><nav class="site-nav" aria-label="Main navigation"><a href="/">Work</a><a href="mailto:Jamiechou2004@outlook.com" data-contact-open>Contact</a></nav></header><main class="ax-page chance-page" id="main-content"><nav class="case-chapter-nav" aria-label="Chapters">
-<a href="#overview">Overview</a>
-<a href="#research">Research &amp; problem</a>
-<a href="#journey">Journey</a>
-<a href="#opportunities">Opportunities</a>
-<a href="#structure">Structure</a>
-<a href="#first-design">First design</a>
-<a href="#testing">Testing</a>
-<a href="#update">2026 UI update</a>
-<a href="#summary">Today’s Summary</a>
-<a href="#turning-point">Why an Agent?</a>
-<a href="#define-action">Guided setup</a>
-<a href="#exceptions">Handling exceptions</a>
-<a href="#impact">Impact</a>
-<a href="#reflection">What I learned</a>
-</nav><section id="overview" class="ax-hero"><div class="ax-top"><strong>Axel</strong><span>RESTAURANT OPERATIONS / UX CASE STUDY</span></div><div class="ax-hero-intro"><div><p class="ax-kicker">01 / OVERVIEW</p><h1>See the day.<br>Decide what’s next.</h1><p class="ax-lede">From a shared overview to guided actions.<br>A research-led exploration of restaurant management.</p></div><dl class="ax-meta"><div><dt>Role</dt><dd>Team lead<br>Course team project</dd></div><div><dt>My focus</dt><dd>UX research<br>Interaction design<br>Prototyping</dd></div><div><dt>Deliverable</dt><dd>Interface design &amp; interactive prototype<br>Summary · Guided setup · Exception handling</dd></div></dl><section class="delivery-summary delivery-feature ax-delivery" aria-labelledby="delivery-title"><div class="delivery-intro"><p>MY DELIVERED WORK</p><h2 id="delivery-title">See the work. <br>Shape the workspace. <br>Keep control.</h2><span>From restaurant research to connected operational flows.</span></div><div class="delivery-grid">
-<article><div class="delivery-visual generated-visual" aria-hidden="true"><img src="assets/delivery-20260923/axel-research-transparent.png" alt="" width="1254" height="1254" loading="eager"></div><div class="delivery-label"><span>01</span><h3>Research &amp; direction</h3></div><p>I synthesized restaurant POS interviews into a shared overview and a direction for guided actions.</p></article>
-<article><div class="delivery-visual generated-visual" aria-hidden="true"><img src="assets/delivery-20260923/axel-setup-transparent.png" alt="" width="1254" height="1254" loading="eager"></div><div class="delivery-label"><span>02</span><h3>Summary &amp; guided setup</h3></div><p>I designed the daily overview and the goal, preview, confirmation, and recovery flow.</p></article>
-<article><div class="delivery-visual generated-visual" aria-hidden="true"><img src="assets/delivery-20260923/axel-recovery-transparent.png" alt="" width="1254" height="1254" loading="eager"></div><div class="delivery-label"><span>03</span><h3>Exception handling</h3></div><p>I designed how managers clarify a problem, review a plan, recover a failed step, and resume the task.</p></article>
-</div></section></div><div class="ax-hero-stage">
-<figure class="ax-figure ax-summary-full"><a class="ax-image" href="/assets/axel/2026-09-13/summary.svg" data-ax-image aria-label="View image: Axel Today’s Summary: top viewport"><img src="/assets/axel/2026-09-13/summary.svg" alt="Axel Today’s Summary: top viewport" loading="eager" decoding="async" width="1329" height="554"/><span class="ax-image-hint">View image ↗</span></a><figcaption>Later Summary design · Sample operational data.</figcaption></figure>
-</div><div class="ax-journey-labels"><span>Research</span><span aria-hidden="true">→</span><span>Today’s Summary</span><span aria-hidden="true">→</span><span>Define Action</span></div>
-<div class="gx">
-<p class="gx-label">Challenge</p>
-<p class="gx-challenge">How might we help restaurant managers decide faster and act on orders during service?</p>
-<div class="gx-cols">
-<div class="gx-col"><p class="gx-label">Business goal</p><b>Become the daily decision layer independent restaurants pay for, on top of their POS and delivery apps.</b><ul><li>Lower operating cost</li><li>Higher efficiency</li><li>More completed orders</li></ul><small>Why owners would pay</small></div>
-<div class="gx-col is-user"><p class="gx-label">User goal</p><b>See what needs attention in a rush, and act without switching tools.</b><ul><li>One view of every channel</li><li>The next action, not more numbers</li></ul><small>What managers need during service</small></div>
-</div></div></section><section id="research" class="ax-section">
-<div class="ax-heading"><p class="ax-kicker">02 / RESEARCH & PROBLEM</p><h2>27 restaurants.<br>The manager had to connect the dots.</h2><p>As team lead, I planned the interviews and led field visits with owners, managers and staff. The synthesis pointed to a management task that crossed tools: understanding what needed attention across orders, delivery channels and the team.</p></div>
-<div class="v3 v3-ctx">
+<link rel="stylesheet" href="/chance-story-preview.css?v=15">
+<link rel="stylesheet" href="/axel-preview.css?v=1">
+<link rel="stylesheet" href="/more-work.css?v=5">
+</head>
+<body data-case-dock data-cursor-magnet>
+<nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#background">Background</a><a href="#research">Research</a><a href="#approach">Approach</a><a href="#why">Why it changed</a><a href="#s31">Today’s Summary</a><a href="#s32">Guided setup</a><a href="#s33">Exceptions</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a></nav>
 
 
-
-<div class="v3-board">
-<div class="v3-pane">
-<p class="v3-label">Research</p>
-<div class="v3-big"><strong>27</strong><span>restaurants interviewed<br>owners, managers and staff</span></div>
-<div class="v3-bars"><div><span>Savannah, GA</span><i style="width:100%"></i><b>16</b></div><div><span>Seattle &amp; Anchorage</span><i style="width:69%;background:#8aa1b8"></i><b>11</b></div></div>
-<div class="v3-mix"><i style="flex:16;background:#003d8f"></i><i style="flex:3;background:#4d6fa8"></i><i style="flex:3;background:#8aa1c8"></i><i style="flex:3;background:#b6c6de"></i><i style="flex:2;background:#d8dfe8"></i></div>
-<div class="v3-mix-l"><span style="flex:16">16 various cuisine</span><span style="flex:3">3 fast food</span><span style="flex:3">3 cafés</span><span style="flex:3">3 bistros</span><span style="flex:2">2 hotel</span></div>
-<div class="v3-photos"><img src="/assets/axel/research/field-repeal.jpg" alt="Repeal 37, Savannah" loading="lazy"><img src="/assets/axel/research/field-corleones.jpg" alt="Corleone’s Trattoria, Savannah" loading="lazy"><img src="/assets/axel/research/field-sushi-thai.jpg" alt="Sushi-Thai, Savannah" loading="lazy"><img src="/assets/axel/research/field-baked-bear.jpg" alt="The Baked Bear, Savannah" loading="lazy"></div>
-<p class="v3-note">Field visits in Savannah · Sample includes chains such as JW Marriott, Starbucks and McDonald’s.</p>
-</div>
-<div class="v3-pane is-blue">
-<p class="v3-label">Market</p>
-<div class="v3-people">
-<div><small>Buyer</small><div><b>Sofia, owner-operator</b><span>Premium Mediterranean restaurant. Pays for tools that save time and cut waste.</span></div></div>
-<div><small>User</small><div><b>John, manager</b><span>Runs service across three locations. Needs the next action, fast.</span></div></div>
-</div>
-<p class="v3-label">Segment</p>
-<p class="v3-seg">Premium independent restaurants · $1.5M–$8M revenue · 50–150 seats</p>
-</div>
-</div>
-</div>
-<div class="ax-research-layout"><div class="ax-insight-copy"><p class="ax-kicker">FROM INTERVIEWS TO A DESIGN OPPORTUNITY</p><h3>Bring the working picture together.</h3><p>The opportunity emerged from interpreting the work people described. They did not need to ask for a new feature for me to identify a need.</p></div><div class="ax-map" role="img" aria-label="POS, delivery channels and team information must be connected by the restaurant manager to identify a priority."><div class="ax-sources"><span><b>POS</b><small>Restaurant operations</small></span><span><b>Delivery channels</b><small>Cross-platform orders</small></span><span><b>Team information</b><small>People and coordination</small></span></div><div class="ax-map-join" aria-hidden="true">↓</div><div class="ax-manager"><b>Manager / owner</b><span>Assemble the picture. Decide what matters.</span></div></div></div><div class="ax-reference"><div><p class="ax-kicker">REFERENCE FOUNDATION</p><h3>Toast’s structure</h3><p>A starting reference for organizing restaurant operations.</p></div><div><p class="ax-kicker">MY DESIGN RESPONSE</p><h3>Axel’s shared overview</h3><p>A branded Summary experience, followed by a goal-based Agent exploration.</p></div></div></section>
-<section id="journey" class="ax-section">
-<div class="ax-heading"><p class="ax-kicker">03 / JOURNEY</p><h2>Stress peaks between<br>the kitchen and the courier.</h2><p>One order, four stages. The lowest point is the handoff, where errors reach the customer.</p></div><div class="v3">
-
-
-
-<div class="v3-journey"><div class="v3-jgrid">
-<div class="rh st"></div>
-<div class="st"><small>01</small>Incoming</div><div class="st"><small>02</small>Confirming</div><div class="st hot"><small>03</small>Preparing</div><div class="st hot"><small>04</small>Handoff</div>
-<div class="rh v3-scale"><span>Calm</span><span>Stressed</span></div>
-<div class="v3-mood"><div class="v3-hotband"></div>
-<svg viewBox="0 0 400 190" preserveAspectRatio="none" aria-hidden="true"><path d="M50 38 C 100 38, 100 62, 150 62 S 200 128, 250 128 S 300 158, 350 158" fill="none" stroke="#003d8f" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
-<span style="position:absolute;left:12.5%;top:38px;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;border:2.5px solid #003d8f"></span>
-<span style="position:absolute;left:37.5%;top:62px;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;border:2.5px solid #003d8f"></span>
-<span style="position:absolute;left:62.5%;top:128px;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;border:2.5px solid #8a6516"></span>
-<span style="position:absolute;left:87.5%;top:158px;width:16px;height:16px;margin:-8px;border-radius:50%;background:#8a6516;border:3px solid #fff;box-shadow:0 0 0 1.5px #8a6516"></span>
-<span style="position:absolute;left:70%;top:170px;font-size:12px;font-weight:600;color:#8a6516;white-space:nowrap">Low point: rush-hour handoff</span>
-</div>
-<div class="rh">Touchpoints</div>
-<div>Toast POS, UberEats tablet, DoorDash dashboard</div><div>Printed tickets, phone calls</div><div class="hot">Kitchen display, tickets, shouting</div><div class="hot">POS, tickets, bag labels</div>
-<div class="rh">Pain point</div>
-<div>Information is scattered; no time to read in a rush</div><div>Staff can’t change an order without the manager</div><div class="hot">System lag and an unclear queue</div><div class="hot">Wrong labels and bags at volume</div>
-<div class="rh">Opportunity</div>
-<div class="opp">One feed for every channel</div><div class="opp">Let staff verify orders</div><div class="opp hot">Status and timing on each order</div><div class="opp hot">Handoff details in one place</div>
-</div></div>
-</div></section>
-<section id="opportunities" class="ax-section">
-<div class="ax-heading"><p class="ax-kicker">04 / OPPORTUNITIES</p><h2>Every module answers<br>a moment in John’s shift.</h2><p>Three opportunities, each traced from a journey pain to the part of Axel it became.</p></div><div class="v3">
-
-
-
-<div class="v3-map">
-<div class="v3-map-row v3-map-head" style="display:grid"><span>Journey pain</span><i style="visibility:hidden"></i><span>Opportunity</span><i style="visibility:hidden"></i><span>Design response</span></div>
-<div class="v3-map-row"><div class="pain"><small>Stage 01 · Incoming</small><b>Orders arrive from four places.</b></div><i></i><div class="opp"><small>Opportunity</small><b><em>01</em>Unified Order Management</b></div><i></i><div class="mod"><small>Module</small><b>Real-time order feed</b><div class="v3-mini"><span>All</span><span>In-store 8</span><span>Online 15</span></div></div></div>
-<div class="v3-map-row"><div class="pain"><small>Stage 03–04 · Preparing, handoff</small><b>Late and wrong orders surface too late.</b></div><i></i><div class="opp"><small>Opportunity</small><b><em>02</em>Smart Error Control</b></div><i></i><div class="mod"><small>Module</small><b>Status and timing on every order</b><div class="v3-mini"><span class="n">NEW · 2 min</span><span class="p">IN PROGRESS · 8 min</span></div></div></div>
-<div class="v3-map-row"><div class="pain"><small>Stage 02 · Confirming</small><b>Staff wait for the manager to edit.</b></div><i></i><div class="opp"><small>Opportunity</small><b><em>03</em>Empowered Staff Permissions</b></div><i></i><div class="mod"><small>Module</small><b>Roles and permissions</b><div class="v3-mini"><span class="r">Manager</span><span class="r">Staff</span><span>Can verify orders</span></div></div></div>
-</div>
-</div></section>
-<section id="structure" class="ax-section">
-<div class="ax-heading"><p class="ax-kicker">05 / STRUCTURE</p><h2>One role, one sidebar,<br>two management areas.</h2><p>We scoped the first release to the manager and grouped every page under orders or staff.</p></div><aside class="dd"><span>Design decision</span><b>Design for one role first: the manager.</b><p>The person making decisions in a rush is the manager. One role kept the IA to two areas and every page focused on the next decision.</p></aside><div class="v3">
-
-
-
-<div class="v3-ia"><div class="v3-ia-cols">
-<div><div class="v3-ia-root">Orders Management</div><div class="v3-ia-kids"><span>Unified Order View<small>Merged feeds</small></span><span>Manual Entry<small>Phone / walk-in</small></span><span>Issue Resolution<small>Missing items</small></span></div></div>
-<div><div class="v3-ia-root">Staff Management</div><div class="v3-ia-kids"><span>Roles &amp; Permissions<small>Manager vs staff</small></span><span>Shift Scheduling<small>Task assignment</small></span></div></div>
-</div>
-<div class="as-wires"><figure class="as-wire"><div class="w" aria-hidden="true"><i></i><div><span></span><b></b></div></div><figcaption>Dashboard</figcaption></figure><figure class="as-wire"><div class="w" aria-hidden="true"><i></i><div><span></span><b style="--wf:repeating-linear-gradient(#eceef1 0 12%,transparent 12% 18%)"></b></div></div><figcaption>Order management</figcaption></figure><figure class="as-wire"><div class="w" aria-hidden="true"><i></i><div><span></span><b style="--wf:repeating-linear-gradient(90deg,#eceef1 0 23%,transparent 23% 26%)"></b></div></div><figcaption>Menu &amp; content</figcaption></figure><figure class="as-wire"><div class="w" aria-hidden="true"><i></i><div><span></span><b style="--wf:repeating-linear-gradient(90deg,#eceef1 0 22%,transparent 22% 26%)"></b></div></div><figcaption>Staff management</figcaption></figure><figure class="as-wire"><div class="w" aria-hidden="true"><i></i><div><span></span><b style="--wf:repeating-linear-gradient(#eceef1 0 18%,transparent 18% 23%)"></b></div></div><figcaption>Notifications &amp; alerts</figcaption></figure><figure class="as-wire"><div class="w" aria-hidden="true"><i></i><div><span></span><b style="--wf:repeating-linear-gradient(#eceef1 0 22%,transparent 22% 27%)"></b></div></div><figcaption>Settings · integrations</figcaption></figure></div>
-</div>
-</div></section>
-<section id="first-design" class="ax-section">
-<div class="ax-heading"><span class="as-iter">Iteration 1 · Fall 2025</span><p class="ax-kicker">06 / FIRST DESIGN</p><h2>Today’s Summary:<br>three questions, one screen.</h2></div><div class="v3">
-
-
-
-<div class="v3-first v1x-wrap" data-v1x>
-<div class="v1x-stage">
-<div class="v1x-fit"><div class="v1x" translate="no" aria-label="Iteration 1 Axel prototype, interactive">
-<header class="v1x-top"><span class="v1x-logo"><img src="/assets/axel/axel-logo.png" alt="Axel" width="16" height="19"></span><span class="v1x-chip">Axel Operations</span><span class="v1x-sp"></span><span class="v1x-chip">Tue, Oct 28 · 2:11 PM</span><span class="v1x-sp"></span><span class="v1x-chip">EN</span><span class="v1x-chip">Manager</span></header>
-<div class="v1x-body">
-<nav class="v1x-nav" aria-label="Prototype navigation"><button type="button" data-go="dashboard" class="on" aria-current="page">Dashboard</button><button type="button" data-go="orders">Orders</button><button type="button" data-go="menu">Menu</button><button type="button" data-go="staff">Staff</button><button type="button" data-go="notifications">Notifications</button><button type="button" data-go="settings">Settings</button></nav>
-<div class="v1x-view v1x-dash" data-view="dashboard">
-<div class="v1x-main">
-<div class="v1x-title"><b>Today’s Summary</b><small>Live · updated 2 min ago</small></div>
-<button type="button" class="v1x-zone" data-zone="1" aria-describedby="v1x-tip-1">
-<span class="v1x-kpis">
-<span class="v1x-kpi"><small>Total orders</small><strong>142</strong><em class="up">+12% vs last Tue</em></span>
-<span class="v1x-kpi"><small>Active deliveries</small><strong>23</strong><em class="warn">3 running late</em></span>
-<span class="v1x-kpi"><small>Avg prep time</small><strong>18<i>min</i></strong><em class="warn">2 min over target</em></span>
-<span class="v1x-kpi is-add"><span>+</span><small>Add module</small></span>
-</span>
-<span class="v1x-num">1</span>
-</button>
-<button type="button" class="v1x-zone" data-zone="2" aria-describedby="v1x-tip-2">
-<span class="v1x-feedhead"><b>Real-time order feed</b><span class="v1x-tabs"><span class="on">All</span><span>In-store</span><span>Online</span></span></span>
-<span class="v1x-feeds">
-<span class="v1x-feed"><span class="v1x-fh">In-store <i>8</i></span>
-<span class="v1x-order"><span><b>#1456</b><small>3 items · John D.</small></span><span><small>2 min</small><u class="new">New</u></span></span>
-<span class="v1x-order"><span><b>#1455</b><small>5 items · Sarah M.</small></span><span><small>8 min</small><u class="prog">In progress</u></span></span></span>
-<span class="v1x-feed"><span class="v1x-fh">Online <i>15</i></span>
-<span class="v1x-order"><span><b>#222 · Uber Eats</b><small>3 items · Jack C.</small></span><span><small>3 min</small><u class="new">New</u></span></span>
-<span class="v1x-order is-late"><span><b>#221 · DoorDash</b><small>7 items · Jack C.</small></span><span><small>10 min</small><u class="prog">In progress</u></span></span></span>
-</span>
-<span class="v1x-num">2</span>
-</button>
-</div>
-<button type="button" class="v1x-zone v1x-side" data-zone="3" aria-describedby="v1x-tip-3">
-<span class="v1x-box"><b>Daily trends</b><span class="v1x-bars"><i style="height:38%"></i><i style="height:72%"></i><i style="height:92%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:86%"></i><i class="sat" style="height:64%"></i></span><span class="v1x-kv"><span>Peak hour</span><b>12–2 PM</b></span><span class="v1x-kv"><span>Busiest day</span><b>Saturday</b></span></span>
-<span class="v1x-box"><b>Live notifications</b><span class="v1x-note">Order #1423 completed</span><span class="v1x-note">New online order</span><span class="v1x-note">Shift change at 3 PM</span><span class="v1x-note is-warn">Low stock: tomatoes</span></span>
-<span class="v1x-num">3</span>
-</button>
-</div>
-<section class="v1x-view v1x-page" data-view="orders" hidden aria-label="Orders">
-<div class="pg-head"><b>Order management</b><span class="pg-btn is-primary">+ Manual entry</span></div>
-<div class="pg-alerts"><span class="is-warn"><b>3</b>Delayed orders</span><span><b>6</b>Missing items</span><span><b>9</b>Complaints</span><span><b>20</b>Active deliveries</span></div>
-<div class="pg-tabs"><span class="on">All 123</span><span>New 12</span><span>In progress 14</span><span>Ready 9</span><span>Completed 10</span><span>Cancelled 2</span></div>
-<div class="pg-card pg-table">
-<div class="tr th"><span>Order</span><span>Time</span><span>Source</span><span>Items</span><span>Customer</span><span>Total</span><span>Status</span></div>
-<div class="tr"><span><b>#1456</b></span><span>12:09 PM</span><span>In-store</span><span>3</span><span>Peter K.</span><span>$67.00</span><span><u class="new">New</u></span></div>
-<div class="tr"><span><b>#1455</b></span><span>12:01 PM</span><span>In-store</span><span>5</span><span>Sarah L.</span><span>$84.50</span><span><u class="prog">In progress</u></span></div>
-<div class="tr"><span><b>#222</b></span><span>11:58 AM</span><span>Uber Eats</span><span>3</span><span>Maya R.</span><span>$45.50</span><span><u class="new">New</u></span></div>
-<div class="tr is-late"><span><b>#221</b></span><span>11:52 AM</span><span>DoorDash</span><span>7</span><span>Leo T.</span><span>$112.00</span><span><u class="late">Delayed 18 min</u></span></div>
-<div class="tr"><span><b>#1454</b></span><span>11:47 AM</span><span>In-store</span><span>2</span><span>Mike R.</span><span>$31.00</span><span><u class="ready">Ready</u></span></div>
-<div class="pg-foot">Showing 1–5 of 123 orders</div>
-</div>
+<main class="ax">
+<!-- ============ HERO ============ -->
+<section class="cv-hero" id="overview" data-part="Overview">
+  <h1 class="serif">See the day.<br>Decide what’s next.</h1>
+  <p class="cv-hero-sub">Axel · Restaurant operations. A daily decision layer for independent restaurants.</p>
+  <dl class="cv-meta">
+    <div><dt>Role</dt><dd>Team lead</dd></div>
+    <div><dt>Status</dt><dd>Interactive prototype</dd></div>
+    <div><dt>Timeline</dt><dd>Fall 2025 · 2026 UI update</dd></div>
+    <div><dt>Team</dt><dd>Course team project</dd></div>
+  </dl>
+  <div class="cv-hero-stage ax-hero-stage">
+    <figure class="cv-float f1"><img src="/assets/axel/preview/crop-kpi.webp" alt="Active deliveries, one overdue"><figcaption><b class="serif">What’s late</b><span>at a glance</span></figcaption></figure>
+    <div class="ax-screen ax-hero-screen"><img src="/assets/axel/cover/poster.jpg" alt="Axel Today’s Summary with the Agent drawer"></div>
+    <figure class="cv-float f3"><img src="/assets/axel/preview/crop-rule.webp" alt="Proposed reminder rule"><figcaption><b class="serif">Review first</b><span>Nothing changes until you approve</span></figcaption></figure>
+  </div>
 </section>
 
-<section class="v1x-view v1x-page" data-view="menu" hidden aria-label="Menu">
-<div class="pg-head"><b>Menu &amp; content</b><span class="pg-btn is-primary">+ Add item</span></div>
-<div class="pg-tabs"><span class="on">All items</span><span>Mains</span><span>Salads</span><span>Sides</span><span>Drinks</span><span class="pg-search">Search items, ingredients…</span></div>
-<div class="pg-menu">
-<div class="mi"><i style="--c:#e8c39a"></i><b>Fried Chicken</b><small>Mains · $20.00</small><button type="button" class="sw is-on" data-toggle aria-pressed="true"><span>In stock</span></button></div>
-<div class="mi"><i style="--c:#b9d7a8"></i><b>Caesar Salad</b><small>Salads · $10.00</small><button type="button" class="sw is-on" data-toggle aria-pressed="true"><span>In stock</span></button></div>
-<div class="mi is-low"><i style="--c:#e2b8a4"></i><b>Chicken Breast Bowl</b><small>Mains · $16.00 · Low stock</small><button type="button" class="sw is-on" data-toggle aria-pressed="true"><span>In stock</span></button></div>
-<div class="mi is-out"><i style="--c:#c6d7a0"></i><b>Avocado Toast</b><small>Sides · $12.00</small><button type="button" class="sw" data-toggle aria-pressed="false"><span>Out of stock</span></button></div>
-<div class="mi is-low"><i style="--c:#e9a796"></i><b>Tomato Soup</b><small>Sides · $8.50 · Low stock</small><button type="button" class="sw is-on" data-toggle aria-pressed="true"><span>In stock</span></button></div>
-<div class="mi"><i style="--c:#f0dc8c"></i><b>House Lemonade</b><small>Drinks · $4.50</small><button type="button" class="sw is-on" data-toggle aria-pressed="true"><span>In stock</span></button></div>
-</div>
+<!-- ============ DELIVERED ============ -->
+<section class="cv-sec cv-delivered">
+  <h2 class="serif cv-center">What I delivered.</h2>
+  <div class="ax-deliv">
+    <article><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M17.5 17.5 24 24"/></svg><h3>Research &amp; direction</h3><p>27 restaurant interviews</p></article>
+    <article><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="21" height="18" rx="3.5"/><path d="M3.5 10.5h21M9 15h10M9 18.5h6"/></svg><h3>Summary &amp; guided setup</h3><p>See the day, set it up by goal</p></article>
+    <article><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9.5A9 9 0 1 0 23 15"/><path d="M23 4v6h-6"/></svg><h3>Exception handling</h3><p>Review, recover, resume</p></article>
+  </div>
+  <ol class="ax-chain" aria-label="The story in four steps">
+    <li><i></i><small>Research</small><b>27 restaurants</b></li>
+    <li><i></i><small>Iteration 1</small><b>One shared view</b></li>
+    <li><i></i><small>Testing</small><b>Clear, not actionable</b></li>
+    <li class="is-on"><i></i><small>2026</small><b>The Agent proposes</b></li>
+  </ol>
 </section>
 
-<section class="v1x-view v1x-page" data-view="staff" hidden aria-label="Staff">
-<div class="pg-head"><b>Staff management</b><span class="pg-btn is-primary">+ Add staff member</span></div>
-<div class="pg-stats"><span><b>27</b>Active staff</span><span><b>94%</b>Attendance rate</span><span><b>37.5</b>Avg hours / week</span></div>
-<div class="pg-split">
-<div class="pg-card"><p class="pg-sub">Active staff today</p>
-<div class="st"><em>JD</em><span><b>John Doe</b><small>Manager · 8 AM – 4 PM</small></span><u class="ok">Active</u></div>
-<div class="st"><em>SM</em><span><b>Sarah Miller</b><small>Server · 10 AM – 6 PM</small></span><u class="ok">Active</u></div>
-<div class="st"><em>MR</em><span><b>Mike Roberts</b><small>Line cook · 10 AM – 6 PM</small></span><u class="ok">Active</u></div>
-<div class="st"><em>JC</em><span><b>Jack Chen</b><small>Delivery · 11 AM – 7 PM</small></span><u class="brk">On break</u></div>
-</div>
-<div class="pg-card"><p class="pg-sub">Weekly schedule <small>Oct 21 – 27</small></p>
-<div class="wk"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span class="on">Sat</span><span>Sun</span>
-<i style="--h:58%"></i><i style="--h:62%"></i><i style="--h:60%"></i><i style="--h:70%"></i><i style="--h:86%"></i><i class="on" style="--h:96%"></i><i style="--h:74%"></i></div>
-<small class="pg-note">Staff on shift per day · Saturday is the busiest</small>
-</div>
-</div>
+<!-- ============ BACKGROUND ============ -->
+<section class="cv-sec" id="background" data-part="Background">
+  <header class="cv-opener">
+    <p class="cv-label">Background</p>
+    <h2 class="serif">Owners pay for time saved.<br>Managers need the next action.</h2>
+  </header>
+  <div class="cs-why">
+    <article class="cs-tab" style="--c:#c4692f;--bg:#fbefe6"><span class="cs-tab-head">Signal</span><div class="cs-tab-body"><strong>27</strong><p>Restaurants interviewed in three cities.</p></div></article>
+    <article class="cs-tab" style="--c:#7c5cc4;--bg:#f0ebf9"><span class="cs-tab-head">Gap</span><div class="cs-tab-body"><strong>3</strong><p>Other tools to fix one late order.</p></div></article>
+    <article class="cs-tab" style="--c:#3f7a5c;--bg:#e6f1ea"><span class="cs-tab-head">Goal</span><div class="cs-tab-body"><strong>Daily</strong><p>The decision layer owners pay for.</p></div></article>
+  </div>
+  <div class="cs-goal">
+    <div class="cs-goal-big"><small>Business goal</small><strong>Pay</strong><p>Owners pay for Axel <em>on top of</em> their POS and delivery apps.</p></div>
+    <div class="cs-goal-list"><h4>Why owners would pay</h4>
+      <div class="cs-row"><div><span>Lower operating cost</span><small>Less waste, fewer redos</small></div><em class="cs-chip">Owner</em></div>
+      <div class="cs-row"><div><span>Higher efficiency</span><small>Act without switching tools</small></div><em class="cs-chip">Manager</em></div>
+      <div class="cs-row is-north"><div><span>More completed orders</span><small>Late orders caught in time</small></div><em class="cs-chip">The goal</em></div>
+    </div>
+  </div>
 </section>
 
-<section class="v1x-view v1x-page" data-view="notifications" hidden aria-label="Notifications">
-<div class="pg-head"><b>Notifications &amp; alerts</b><span class="pg-btn">Mark all read</span></div>
-<div class="pg-tabs"><span class="on">All 45</span><span>Unread 12</span><span>Orders 18</span><span>Inventory 8</span><span>Staff 7</span></div>
-<div class="pg-card pg-feed">
-<div class="nf is-warn"><b>Delayed order</b><span>Order #221 is running 18 minutes behind schedule</span><small>2 min</small></div>
-<div class="nf is-warn"><b>Low stock alert</b><span>Avocado below minimum (12 left)</span><small>5 min</small></div>
-<div class="nf"><b>New order received</b><span>Order #223 from Uber Eats · 3 items · $45.50</span><small>6 min</small></div>
-<div class="nf"><b>Shift change reminder</b><span>Sarah Miller’s shift ends in 30 minutes</span><small>8 min</small></div>
-<div class="nf is-done"><b>Order completed</b><span>Order #1453 was delivered</span><small>15 min</small></div>
-<div class="nf is-done"><b>Staff check-in</b><span>Mike Roberts checked in for the 10 AM shift</span><small>25 min</small></div>
-</div>
+<section class="ax-band" aria-label="What we learned">
+  <img src="/assets/axel/preview/band-kitchen.webp" alt="" loading="lazy">
+  <div class="ax-band-stat"><strong>27</strong><span>restaurants interviewed · Savannah, Seattle, Anchorage</span></div>
+  <div class="ax-band-card"><p class="ax-band-k">What we learned</p><ol>
+    <li>Orders arrive in four places.</li>
+    <li>Staff can’t change an order without the manager.</li>
+    <li>Late orders surface too late.</li>
+    <li>Stress peaks at the rush-hour handoff.</li></ol></div>
 </section>
 
-<section class="v1x-view v1x-page" data-view="settings" hidden aria-label="Settings">
-<div class="pg-head"><b>Settings</b><span class="pg-btn is-primary">Save changes</span></div>
-<div class="pg-split">
-<div class="pg-card"><p class="pg-sub">Restaurant profile</p>
-<label class="fd"><small>Restaurant name</small><span>Axel Kitchen &amp; Café</span></label>
-<label class="fd"><small>Address</small><span>123 Main Street, San Francisco, CA</span></label>
-<label class="fd"><small>Phone</small><span>+1 (555) 123-4567</span></label>
-<div class="fd-row"><label class="fd"><small>Time zone</small><span>Pacific Time</span></label><label class="fd"><small>Language</small><span>English (US)</span></label></div>
-</div>
-<div class="pg-card"><p class="pg-sub">Notification preferences</p>
-<div class="pr"><span><b>Email updates</b><small>Order updates by email</small></span><button type="button" class="tg is-on" data-toggle aria-pressed="true" aria-label="Email updates"></button></div>
-<div class="pr"><span><b>Weekly reports</b><small>Performance summary</small></span><button type="button" class="tg is-on" data-toggle aria-pressed="true" aria-label="Weekly reports"></button></div>
-<div class="pr"><span><b>SMS alerts</b><small>Urgent issues by text</small></span><button type="button" class="tg" data-toggle aria-pressed="false" aria-label="SMS alerts"></button></div>
-<div class="pr"><span><b>Push notifications</b><small>Real-time in the browser</small></span><button type="button" class="tg is-on" data-toggle aria-pressed="true" aria-label="Push notifications"></button></div>
-<div class="pg-plan"><span>Plan · <b>Professional</b></span><small>$99 / month</small></div>
-</div>
-</div>
+<section class="cv-sec" id="research" data-part="Research">
+  <header class="cv-opener">
+    <p class="cv-label">Research</p>
+    <h2 class="serif">Stress peaks at the handoff.</h2>
+  </header>
+  <div class="ax-photo"><img src="/assets/axel/preview/band-courier.webp" alt="" loading="lazy"></div>
+  <ol class="ax-press"><li><i></i><b>Incoming</b><span>Scattered across tools</span></li><li><i></i><b>Confirming</b><span>Waits for the manager</span></li><li><i></i><b>Preparing</b><span>Unclear queue</span></li><li class="is-peak"><em>Peak</em><i></i><b>Handoff</b><span>Wrong bags at volume</span></li></ol>
 </section>
-</div>
-</div></div>
-<div class="v1x-tip" id="v1x-tip-1" role="tooltip" data-tip="1"><small>1 · What needs attention</small><p><b>Lunch is running hot.</b> 142 orders by 2 PM, 12% above last Tuesday. Three of 23 deliveries are late, and prep is 2 minutes over target.</p><span>Sample data · Iteration 1 prototype</span></div>
-<div class="v1x-tip" id="v1x-tip-2" role="tooltip" data-tip="2"><small>2 · What explains it</small><p><b>Online is the bottleneck.</b> 15 online orders vs 8 in-store. DoorDash #221 has been in progress for 10 minutes, the oldest open order.</p><span>Sample data · Iteration 1 prototype</span></div>
-<div class="v1x-tip" id="v1x-tip-3" role="tooltip" data-tip="3"><small>3 · Where to look next</small><p><b>Prepare for the next peak.</b> Lunch peaks 12–2 PM. Tomatoes are low, so restock before dinner service.</p><span>Sample data · Iteration 1 prototype</span></div>
-</div>
-<div class="v3-calls v1x-calls">
-<button type="button" data-zone="1"><b>1</b><span><strong>What needs attention?</strong><small>Three numbers, each with a reason to care.</small></span></button>
-<button type="button" data-zone="2"><b>2</b><span><strong>What explains it?</strong><small>In-store and online feeds, every order with status and time.</small></span></button>
-<button type="button" data-zone="3"><b>3</b><span><strong>Where do I look next?</strong><small>Trends and live alerts for the rest of the shift.</small></span></button>
-<p class="v1x-hint"><span class="v1x-hint-hover">Hover a number or an area of the screen.</span><span class="v1x-hint-tap">Tap an area of the screen.</span> <span class="v1x-hint-nav">Use the sidebar to explore the other pages.</span></p>
-<div class="v1x-away" hidden><p>You’re exploring the Iteration 1 prototype. The three questions live on the dashboard.</p><button type="button" class="v1x-back">Back to dashboard</button></div>
-</div>
-</div>
-</div></section>
-<section id="testing" class="ax-section">
-<div class="ax-heading"><p class="ax-kicker">07 / TESTING</p><h2>Clear to read.<br>Not enough to act.</h2><p>Managers found the overview clear. In a real rush, they needed something else: a way to act.</p></div><div class="v3">
 
+<section class="ax-hmw"><p class="cv-label">Challenge</p><p class="serif">How might we help restaurant managers decide faster and act on orders during service?</p></section>
 
-
-<div class="tx-top">
-<div class="tx-num"><strong>80%</strong><span>positive feedback<br>across 5 restaurants</span></div>
-<div class="tx-clusters">
-<div class="tx-cl ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><b>Clarity &amp; readability</b><ul><li>Easy to understand</li><li>Good information breakdown</li><li>Effective use of color</li></ul></div>
-<div class="tx-cl bad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><b>Operational friction</b><ul><li>Can’t message customers</li><li>Slow issue handling</li><li>Limited visibility</li></ul></div>
-<div class="tx-cl next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><b>System opportunity</b><ul><li>Faster response</li><li>An action trigger</li></ul></div>
-</div></div>
-<blockquote class="tx-quote"><div><p>I don’t need reports right now. The kitchen is burning down. <mark>I need to know which fire to put out right now.</mark></p><cite><span>JD</span>Manager, YATAI Japanese Cuisine · usability test</cite></div></blockquote><aside class="dd"><span>Design decision</span><b>Pivot from a data view to an action view.</b><p>Managers needed to know which fire to put out, not last week’s numbers. Today’s Summary became about the next action.</p></aside>
-<div class="v3-path"><p class="v3-label">What happened after a manager spotted a late order</p>
-<div class="v3-path-row">
-<div class="v3-step in"><small>In Axel</small><b>Spot order #1456 running late</b></div>
-<div class="v3-break"><span>leaves Axel</span></div>
-<div class="v3-step out"><small>UberEats merchant site</small><b>Look up the order</b></div>
-<div class="v3-step out"><small>Phone</small><b>Call the courier</b></div>
-<div class="v3-step out"><small>Delivery app chat</small><b>Message the customer</b></div>
-</div>
-<div class="v3-path-foot"><span>Seen in one place</span><span></span><span>Fixed in three others</span></div>
-<div class="v3-path-evidence"><img src="/assets/axel/research/ubereats-orders.jpg" alt="UberEats merchant orders page with a reported issue" loading="lazy"><img src="/assets/axel/research/ubereats-order-detail.jpg" alt="UberEats order detail" loading="lazy"></div>
-<p class="v3-note">The UberEats merchant site on a restaurant laptop during a field visit.</p>
-</div>
-<div class="v3-response">
-<div class="v3-shot"><div class="v1 v1-da" role="img" aria-label="Iteration 1 Define Action page: insight summary, action definition, team assignment and priority">
-<div class="v1-top"><span class="v1-logo"><img src="/assets/axel/axel-logo.png" alt="Axel" width="15" height="18"></span><span class="v1-pill">Axel Operations</span><span class="v1-sp"></span><span class="v1-pill">EN</span><span class="v1-pill">Manager</span></div>
-<div class="v1-body"><nav class="v1-nav"><span class="on">Dashboard</span><span>Orders Management</span><span>Menu &amp; Content</span><span>Staff Management</span><span>Notification</span><span>Setting</span></nav>
-<div class="v1-main"><div class="v1-da-title"><b>Define Action · Total Orders</b><small>Convert insight into team actions</small></div>
-<div class="v1-da-grid"><div style="display:grid;gap:10px;align-content:start"><div class="v1-box"><b>Insight Summary</b><div class="v1-insight">This week, UberEats orders declined 5% while DoorDash grew 10%. Peak hour (6–7 PM) shows 56 orders with an average order value of $59.50.</div><div class="v1-mini"><div>UberEats Decline<strong>-5%</strong></div><div>DoorDash Growth<strong>10%</strong></div><div>Peak Hour Volume<strong>56 orders</strong></div></div></div>
-<div class="v1-box"><b>Action Definition</b><small style="color:var(--v1-sub)">Define strategy or action</small><div class="v1-field"></div></div></div>
-<div style="display:grid;gap:10px;align-content:start"><div class="v1-box"><b>Assign Team</b><div class="v1-team">Delivery Operations<small>6 members</small></div><div class="v1-team">Kitchen Team<small>6 members</small></div></div>
-<div class="v1-box"><b>Priority Level</b><span class="v1-prio" style="--c:#b8955a">High</span><span class="v1-prio" style="--c:#4b5563">Medium</span><span class="v1-prio" style="--c:#19bfae">Low</span></div></div></div></div></div></div></div>
-<div><h3>Define Action</h3><p>Turn an insight into a task, a team and a priority without leaving the page.</p><p class="lim">But the plan field was still blank. The manager had to write it during service.</p></div>
-</div>
-</div></section>
-<section id="update" class="ax-section">
-<div class="ax-heading"><span class="as-iter is-new">Update · 2026</span><p class="ax-kicker">08 / 2026 UI UPDATE</p><h2>Same research.<br>A production-grade UI.</h2><p>After the course ended, I studied product UI and rebuilt Axel on a design system. Four things changed.</p></div><aside class="dd"><span>Design decision</span><b>Replace the blank form with an Agent proposal.</b><p>A plan drafted for the manager to review is faster than one written from scratch during service, and approval keeps the manager in control.</p></aside><div class="v3">
-
-
-
-
-<div class="v3-ba">
-<figure><figcaption>Iteration 1 · 2025</figcaption><div class="v1" role="img" style="pointer-events:none" aria-label="Iteration 1 Today’s Summary: KPI cards, real-time order feed split into in-store and online, daily trends and live notifications">
-<div class="v1-top"><span class="v1-logo"><img src="/assets/axel/axel-logo.png" alt="Axel" width="15" height="18"></span><span class="v1-pill">Axel Operations</span><span class="v1-sp"></span><span class="v1-pill">Oct 26, 2025 · 2:11 AM</span><span class="v1-sp"></span><span class="v1-pill">EN</span><span class="v1-pill">Manager</span></div>
-<div class="v1-body"><nav class="v1-nav"><span class="on">Dashboard</span><span>Orders Management</span><span>Menu &amp; Content</span><span>Staff Management</span><span>Notification</span><span>Setting</span></nav>
-<div class="v1-main"><div class="v1-h"><b>Today’s Summary</b><small>Live · Updated: 2 min ago</small></div>
-<div class="v1-kpis"><div class="v1-kpi"><em>+12%</em><span>Total Orders</span><strong>142</strong></div><div class="v1-kpi"><em class="neg">-3</em><span>Active Delivery</span><strong>23</strong></div><div class="v1-kpi"><em class="neg">+12%</em><span>Avg Prep Time</span><strong>18 Min</strong></div><div class="v1-add" title="Add customized module">+</div></div>
-<div class="v1-tabs"><b>Real-Time Order Feed</b><span class="on">All</span><span>In-store</span><span>Online</span></div>
-<div class="v1-feeds"><div class="v1-feed"><div>In-Store Order <i>8</i></div><div class="v1-order"><span>#1456</span><span>2 min</span><small>3 items · Staff: John D.</small><u>NEW</u></div><div class="v1-order prog"><span>#1455</span><span>8 min</span><small>5 items · Staff: Sarah M.</small><u>IN PROGRESS</u></div></div>
-<div class="v1-feed"><div>Online Orders <i>15</i></div><div class="v1-order"><span>#222 · Uber Eat</span><span>3 min</span><small>3 items · Staff: Jack C.</small><u>NEW</u></div><div class="v1-order prog"><span>#221 · DoorDash</span><span>10 min</span><small>7 items · Staff: Jack C.</small><u>IN PROGRESS</u></div></div></div></div>
-<div class="v1-side"><div class="v1-box"><b>Daily Trends</b><div class="v1-bars"><i style="height:38%"></i><i style="height:78%"></i><i style="height:92%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:92%"></i><i style="height:68%"></i></div><div class="v1-kv"><span>Peak Hour</span><span>12–2 PM</span></div><div class="v1-kv"><span>Busiest Day</span><span>Saturday</span></div></div>
-<div class="v1-box"><b>Live Notifications</b><span class="v1-note">Order #1423 completed</span><span class="v1-note">New online order received</span><span class="v1-note">Staff shift change at 3pm</span><span class="v1-note">Low stock alert: Tomatoes</span></div></div></div></div></figure>
-<figure class="is-new"><figcaption>2026 update</figcaption><img src="/assets/axel/2026-09-13/summary.svg" alt="Axel Today’s Summary, 2026 UI" loading="lazy"></figure>
-</div>
-<div class="v3-changes">
-<div class="h"><span></span><span>Iteration 1</span><span>2026</span><span>Why</span></div>
-<div><b>01</b><s>Totals first</s><strong>Priority first</strong><span>Managers scan for what needs action, not totals.</span></div>
-<div><b>02</b><s>A blank Define Action form</s><strong>The Agent proposes, the manager approves</strong><span>A blank form leaves the planning to the busiest person in the room.</span></div>
-<div><b>03</b><s>Happy path only</s><strong>Every state designed</strong><span>Tools are judged by what happens when something fails.</span></div>
-<div><b>04</b><s>One-off screens</s><strong>One component system</strong><span>A busy manager learns the tool once.</span></div>
-</div>
-<div class="v3-bridge"><p>The rebuilt Summary comes first. Then two moments shaped the rest: preparing the view before service, and handling an exception during it.</p><span>The sections below show the 2026 design.</span></div>
-</div></section><section id="summary" class="ax-section">
-<div class="ax-heading"><p class="ax-kicker">09 / TODAY’S SUMMARY, REBUILT</p><h2>A useful overview<br>needs an order.</h2><p>I organized the view around three questions: what needs attention, what explains it, and where the manager can look next.</p></div>
-<div class="ax-summary-analysis"><div class="ax-summary-excerpt"><figure class="ax-figure ax-summary-detail"><a class="ax-image" href="/assets/axel/2026-09-13/order-context.png" data-ax-image aria-label="View image: In-store and online orders in the later Summary design"><img src="/assets/axel/2026-09-13/order-context.png" alt="In-store and online orders in the later Summary design" loading="lazy" decoding="async" width="961" height="605"/><span class="ax-image-hint">View image ↗</span></a><figcaption>Order context supports the priority shown above. Later Summary UI detail.</figcaption></figure></div><div class="ax-summary-notes"><article><span>01 / ORIENT</span><h3>Separate the channels.</h3><p>In-store and online orders remain distinct within one view, so the manager can compare both streams.</p></article><article><span>02 / UNDERSTAND</span><h3>Make status visible.</h3><p>Each order carries its state and timing. A total alone would hide where attention is needed.</p></article><article><span>03 / CONTINUE</span><h3>Keep the details nearby.</h3><p>Order-level context supports investigation after the overview identifies a priority.</p></article></div></div><p class="ax-bridge">A shared view was the first response. The work around it shaped the next one.</p></section><section id="turning-point" class="ax-section">
-<div class="ax-heading"><p class="ax-kicker">10 / WHY AN AGENT?</p><h2>Seeing the work<br>is only part of the job.</h2><p>Research informed the need for a shared overview. I then explored how managers could configure it around a goal and work through an urgent issue. These directions require their own evaluation.</p></div>
-<div class="ax-turning"><div><p class="ax-kicker">RESEARCH → INTERPRETATION</p><h3>The work continues<br>after the overview.</h3><p>Managers still need to prepare a useful view, interpret an exception and decide what to do.</p></div><div class="ax-turn-visual"><div class="ax-concept-card"><span>Today’s Summary</span><b>Make the situation visible.</b><i></i><i></i></div><span class="ax-turn-arrow" aria-hidden="true">↓</span><div class="ax-concept-card ax-concept-accent"><span>Define Action</span><b>Make a next step reviewable.</b><small>A design direction to test.</small></div></div></div><div class="ax-two-paths"><a href="#define-action"><span>A / BEFORE SERVICE</span><h3>Set up around a goal.</h3><p>Clarify → Preview → Confirm</p><b aria-hidden="true">↓</b></a><a href="#exceptions"><span>B / DURING SERVICE</span><h3>Work through an exception.</h3><p>Context → Proposal → Approval → Follow-up</p><b aria-hidden="true">↓</b></a></div><div class="ax-entry-change"><p class="ax-kicker">INTERACTION MODEL</p><div><span>Orders / Delivery / Kitchen</span><span aria-hidden="true">→</span><strong>One shared goal entry</strong></div><p>A shared entry lets the task establish the context. Guided starting points still matter: an open prompt alone can leave the manager unsure where to begin.</p></div></section><section id="define-action" class="ax-section">
-<div class="ax-heading"><p class="ax-kicker">11 / GUIDED SETUP</p><h2>Start with a goal.<br>Review before applying.</h2><p>In the dinner-delivery scenario, the Agent proposes an order of information and a reminder rule. The manager can inspect the proposal before it changes the workspace.</p></div>
-<div class="ax-state-study" data-state-study><div class="ax-state-controls" role="group" aria-label="Setup design states" hidden><button type="button" data-state="goal" aria-controls="setup-goal" aria-pressed="false">01 · Goal</button><button type="button" data-state="preview" aria-controls="setup-preview" aria-pressed="true">02 · Preview</button><button type="button" data-state="confirm" aria-controls="setup-confirm" aria-pressed="false">03 · Confirm</button><button type="button" data-state="applied" aria-controls="setup-applied" aria-pressed="false">04 · Applied</button></div>
-<article class="ax-state-panel" data-panel="goal" id="setup-goal"><div class="ax-state-image"><figure class="ax-figure "><a class="ax-image" href="/assets/axel/2026-09-15-hd/setup-goal.png" data-ax-image aria-label="View image: Axel guided setup: Offer a useful starting point."><img src="/assets/axel/2026-09-15-hd/setup-goal.png" alt="Axel guided setup: Offer a useful starting point." loading="lazy" decoding="async" width="658" height="426"/><span class="ax-image-hint">View image ↗</span></a></figure></div><div class="ax-state-copy"><p class="ax-kicker">GOAL / PROTOTYPE STATE</p><h3>Offer a useful starting point.</h3><p>Dinner delivery reliability provides a concrete scope. Manual configuration remains available.</p><small>Illustrative configuration and sample data.</small></div></article>
-<article class="ax-state-panel" data-panel="preview" id="setup-preview"><div class="ax-state-image"><figure class="ax-figure "><a class="ax-image" href="/assets/axel/2026-09-15-hd/setup-preview.png" data-ax-image aria-label="View image: Axel guided setup: Show what the configuration means."><img src="/assets/axel/2026-09-15-hd/setup-preview.png" alt="Axel guided setup: Show what the configuration means." loading="lazy" decoding="async" width="535" height="455"/><span class="ax-image-hint">View image ↗</span></a></figure></div><div class="ax-state-copy"><p class="ax-kicker">PREVIEW / PROTOTYPE STATE</p><h3>Show what the configuration means.</h3><p>The proposed metrics and reminder rule make the change inspectable. The rule remains disabled until confirmation.</p><small>Illustrative configuration and sample data.</small></div></article>
-<article class="ax-state-panel" data-panel="confirm" id="setup-confirm"><div class="ax-state-image"><figure class="ax-figure "><a class="ax-image" href="/assets/axel/2026-09-13/setup-confirm.png" data-ax-image aria-label="View image: Axel guided setup: Make approval specific."><img src="/assets/axel/2026-09-13/setup-confirm.png" alt="Axel guided setup: Make approval specific." loading="lazy" decoding="async" width="578" height="440"/><span class="ax-image-hint">View image ↗</span></a></figure></div><div class="ax-state-copy"><p class="ax-kicker">CONFIRM / PROTOTYPE STATE</p><h3>Make approval specific.</h3><p>Review the proposed configuration and its scope before applying it. The design also provides a return path.</p><small>Illustrative configuration and sample data.</small></div></article>
-<article class="ax-state-panel" data-panel="applied" id="setup-applied"><div class="ax-state-image"><figure class="ax-figure "><a class="ax-image" href="/assets/axel/2026-09-13/setup-applied.png" data-ax-image aria-label="View image: Axel guided setup: Keep recovery in context."><img src="/assets/axel/2026-09-13/setup-applied.png" alt="Axel guided setup: Keep recovery in context." loading="lazy" decoding="async" width="997" height="500"/><span class="ax-image-hint">View image ↗</span></a></figure></div><div class="ax-state-copy"><p class="ax-kicker">APPLIED / PROTOTYPE STATE</p><h3>Keep recovery in context.</h3><p>The applied workspace confirms the layout and reminder changes, with Undo configuration available beside that confirmation.</p><small>Illustrative configuration and sample data.</small></div></article>
-</div><div class="ax-inline-takeaway"><strong>Guidance gives a starting point.<br>A preview keeps the choice inspectable.</strong><p>To test: can a manager explain the changes, spot an unsuitable rule and return to a previous configuration?</p></div></section><section id="exceptions" class="ax-section ax-story">
-<div class="ax-heading"><p class="ax-kicker">12 / HANDLING EXCEPTIONS</p><h2>One delayed order.<br>A considered next step.</h2><p>Follow the task from an uncertain cause to a reviewed action—and see what happens when only part of it succeeds.</p><p class="ax-note">Prototype walkthrough · Sample data and simulated execution</p></div>
-<nav class="ax-story-nav" aria-label="Delivery story"><a href="#story-context"><span>01</span> Clarify</a><a href="#decisions"><span>02</span> Review</a><a href="#story-recovery"><span>03</span> Recover</a><a href="#story-resume"><span>04</span> Continue</a></nav>
-<div class="ax-story-scenes">
-<article id="story-context" class="ax-scene ax-clarify-scene"><div class="ax-scene-copy"><p class="ax-kicker">01 / CLARIFY</p><h3>Clarify the cause.<br>Keep the context.</h3><p>The drawer lets the manager choose where to investigate while the restaurant overview stays visible.</p><p class="ax-clarify-principle">No cause is assumed.<br><strong>The manager sets the scope.</strong></p></div><div class="ax-scene-visual ax-clarify-composition">
-<figure class="ax-story-figure ax-context-overview"><a class="ax-image" href="/assets/axel/2026-09-08/agent-context.png" data-ax-image aria-label="View full interface: Dashboard and clarification drawer"><img src="/assets/axel/2026-09-08/agent-context.png" alt="Full Axel dashboard with the clarification drawer open on the right" width="1920" height="1494" loading="lazy"><span class="ax-image-hint">View image ↗</span></a><figcaption>01 — The task opens beside Today’s Summary.</figcaption></figure>
-<figure class="ax-story-figure ax-context-detail"><p class="ax-detail-label">DRAWER DETAIL</p><a class="ax-image" href="/assets/axel/2026-09-08/agent-context.png" data-ax-image aria-label="View original image: Clarification drawer detail"><img src="/assets/axel/2026-09-08/agent-context.png" alt="Detail of the clarification drawer, showing kitchen preparation and courier handoff choices" width="1920" height="1494" loading="lazy"><span class="ax-image-hint">View image ↗</span></a><figcaption>Choose kitchen preparation or courier handoff. Neither is preselected.</figcaption></figure>
-</div></article>
-<article id="decisions" class="ax-scene"><span id="control" class="ax-anchor"></span><div class="ax-scene-copy"><p class="ax-kicker">02 / REVIEW</p><h3>Make the plan<br>inspectable.</h3><p>Expand the task to review the proposed steps, owners and limits before approving an action.</p><div class="ax-story-insight"><span>DESIGN DECISION</span><strong>Separate the plan from permission.</strong><p>A customer draft, a refund and a shift change do not share the same approval.</p></div></div><div class="ax-scene-visual">
-<figure class="ax-story-figure ax-story-proposal"><a class="ax-image" href="/assets/axel/2026-09-08/proposal.png" data-ax-image aria-label="View image: Proposed actions, guardrails and review approval entry"><img src="/assets/axel/2026-09-08/proposal.png" alt="Proposed actions, guardrails and review approval entry" loading="lazy" decoding="async" width="1920" height="1494"><span class="ax-image-hint">View image ↗</span></a><figcaption>02 — Verify pickup first, then prepare an update. The manager can edit the plan or handle it manually.</figcaption></figure>
-</div></article>
-<article id="story-recovery" class="ax-scene"><div class="ax-scene-copy"><p class="ax-kicker">03 / RECOVER</p><h3>Keep what worked.<br>Retry what didn’t.</h3><p>The internal task is created, but the customer draft fails to save. Recovery starts at the failed step.</p><div class="ax-story-insight"><span>DESIGN DECISION</span><strong>Preserve completed work.</strong><p>If automation cannot finish, carry the context into a human handoff.</p></div></div><div class="ax-scene-visual ax-story-recovery">
-<div class="ax-outcome-map" aria-label="Simulated outcome"><div><span aria-hidden="true">✓</span><p>Internal task<strong>Created</strong></p></div><div><span aria-hidden="true">↻</span><p>Customer draft<strong>Needs retry</strong></p></div></div>
-<figure class="ax-story-figure "><a class="ax-image" href="/assets/axel/2026-09-15-hd/partial-failure.png" data-ax-image aria-label="View image: Partial success: task created but customer draft could not be saved"><img src="/assets/axel/2026-09-15-hd/partial-failure.png" alt="Partial success: task created but customer draft could not be saved" loading="lazy" decoding="async" width="800" height="322"><span class="ax-image-hint">View image ↗</span></a><figcaption>03 — Retry only the failed draft. Successful actions remain intact.</figcaption></figure><div class="ax-handoff-label"><span aria-hidden="true">↳</span><p>Or continue with the team</p></div><figure class="ax-story-figure ax-story-handoff"><a class="ax-image" href="/assets/axel/2026-09-13/handoff.png" data-ax-image aria-label="View image: Human takeover with source order and context preserved"><img src="/assets/axel/2026-09-13/handoff.png" alt="Human takeover with source order and context preserved" loading="lazy" decoding="async" width="808" height="373"><span class="ax-image-hint">View image ↗</span></a><figcaption>Handoff retains the source order, evidence and plan.</figcaption></figure>
-</div></article>
-<article id="story-resume" class="ax-scene"><div class="ax-scene-copy"><p class="ax-kicker">04 / CONTINUE</p><h3>Step away.<br>Keep the thread.</h3><p>Minimizing returns the manager to the overview. Resume provides a way back to the existing task.</p><div class="ax-story-insight"><span>DESIGN DECISION</span><strong>Closing is not canceling.</strong><p>A saved step is also not proof that the delivery issue is resolved.</p></div></div><div class="ax-scene-visual">
-<figure class="ax-story-figure ax-story-resume"><a class="ax-image" href="/assets/axel/2026-09-13/resume.png" data-ax-image aria-label="View image: Minimized task and Resume entry in Axel overview"><img src="/assets/axel/2026-09-13/resume.png" alt="Minimized task and Resume entry in Axel overview" loading="lazy" decoding="async" width="1440" height="1120"><span class="ax-image-hint">View image ↗</span></a><figcaption>04 — Return to the task with its context, then check the real-world outcome.</figcaption></figure><details class="ax-details"><summary>View supporting receipts</summary><figure class="ax-story-figure "><a class="ax-image" href="/assets/axel/2026-09-08/receipts-board.png" data-ax-image aria-label="View image: Original board showing simulated receipts"><img src="/assets/axel/2026-09-08/receipts-board.png" alt="Original board showing simulated receipts" loading="lazy" decoding="async" width="1920" height="1080"><span class="ax-image-hint">View image ↗</span></a><figcaption>Original design board · Simulated execution</figcaption></figure></details></div></article></div>
-<div class="ax-story-ending"><span aria-hidden="true">↳</span><p>The design extends beyond the answer.<br><strong>It also defines how people review, recover and return.</strong></p></div>
-</section><section id="impact" class="ax-section">
-<div class="ax-heading"><p class="ax-kicker">13 / IMPACT</p><h2>What we measured,<br>and what comes next.</h2></div>
-<div class="im">
-<div class="im-col"><p class="im-label">Measured · Fall 2025</p>
-<div class="im-grid"><div><strong>27</strong><span>restaurants interviewed</span></div><div><strong>5</strong><span>restaurants in usability tests</span></div><div><strong>80%</strong><span>positive feedback on Iteration 1</span></div><div><strong>1</strong><span>pivot: data view to action view</span></div></div></div>
-<div class="im-col is-proj"><p class="im-label">Projected targets <em>not yet measured</em></p>
-<div class="im-grid"><div><strong>31%</strong><span>faster task completion</span></div><div><strong>40%</strong><span>less cognitive load</span></div><div><strong>88%</strong><span>user satisfaction</span></div><div><strong>6×</strong><span>fewer screen switches</span></div></div></div>
-</div></section>
-<section id="reflection" class="ax-section">
-<div class="ax-heading"><p class="ax-kicker">14 / WHAT I LEARNED</p><h2>What this project taught me<br>about designing tools.</h2></div>
-<div class="lx">
-<div class="lx-row">
-<p class="lx-label">What I did well</p>
-<ol class="lx-flow">
-<li class="lx-pill"><span class="lx-n">01</span><span class="lx-t"><b>Scoped for clarity, not completeness</b><small>One role, two management areas</small></span><svg class="lx-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></li>
-<li class="lx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
-<li class="lx-pill"><span class="lx-n">02</span><span class="lx-t"><b>Let research reshape the product</b><small>Testing turned a data view into an action view</small></span><svg class="lx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="11.5" cy="14" r="2.5"/><path d="m13.5 16 2 2"/></svg></li>
-<li class="lx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
-<li class="lx-pill"><span class="lx-n">03</span><span class="lx-t"><b>Designed for action, not information</b><small>From Define Action to a reviewable Agent</small></span><svg class="lx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 9 5 12 1.8-5.2L21 14Z"/><path d="M7.2 2.2 8 5.1"/><path d="m5.1 8-2.9-.8"/><path d="M14 4.1 12 6"/><path d="m6 12-1.9 2"/></svg></li>
-</ol>
-</div>
-<div class="lx-row">
-<p class="lx-label is-warm">What I’d do differently</p>
-<ol class="lx-flow is-warm">
-<li class="lx-pill"><span class="lx-n">01</span><span class="lx-t"><b>Validate earlier with real workflows</b><small>Test in a live dinner rush, not after hi-fi</small></span><svg class="lx-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></li>
-<li class="lx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
-<li class="lx-pill"><span class="lx-n">02</span><span class="lx-t"><b>Build for scale from the start</b><small>Components first, screens second</small></span><svg class="lx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></li>
-<li class="lx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
-<li class="lx-pill"><span class="lx-n">03</span><span class="lx-t"><b>Integrate deeper with existing tools</b><small>Work inside Toast and the delivery apps</small></span><svg class="lx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></li>
-</ol>
-</div>
-<div class="lx-next">
-<div class="lx-next-head"><p class="lx-label">Next · Test the 2026 design with managers</p></div>
-<ol class="lx-steps">
-<li><span class="lx-n">01</span><b>Can they spot the issue?</b><small>Time to find an exception</small></li>
-<li><span class="lx-n">02</span><b>Can they set it up correctly?</b><small>Errors in reminder rules</small></li>
-<li><span class="lx-n">03</span><b>Can they recover safely?</b><small>Repeated or lost actions</small></li>
-</ol>
-</div>
-</div>
+<!-- ============ APPROACH ============ -->
+<section class="cv-sec" id="approach" data-part="Approach">
+  <header class="cv-opener">
+    <p class="cv-label">Approach</p>
+    <h2 class="serif">One role. One screen.<br>Three questions.</h2>
+    <p class="cv-sub">Manager only. Orders and staff. Iteration 1, Fall 2025.</p>
+  </header>
+  <div class="ax-split">
+    <div class="ax-screen"><img src="/assets/axel/preview/v1-dashboard.webp" alt="Iteration 1 Today’s Summary" loading="lazy"></div>
+    <div class="cv-info ax-static"><div class="cv-info-v is-on">
+      <p class="cv-k">Today’s Summary</p>
+      <h3 class="serif">What needs attention, what explains it, where to look next.</h3>
+      <ol><li>Three numbers</li><li>Every order with status and time</li><li>Trends and live alerts</li></ol>
+    </div></div>
+  </div>
 </section>
-<section id="scope" class="ax-section lx-scope-sec">
-<div class="lx-scope">
-<div class="lx-tile"><span class="lx-dot is-done"></span><small>Delivered</small><b>Interactive prototype</b><span>Summary · Guided setup · Approvals · Recovery</span></div>
-<div class="lx-tile"><span class="lx-dot"></span><small>Not yet</small><b>Production</b><span>Live data · Execution rules · Usability results</span></div>
-<a class="lx-cta" href="https://www.figma.com/design/wBLuvKNVZ8In3RBwnFs7po/?node-id=1262-71082" target="_blank" rel="noopener">Open the full case study in Figma</a>
-</div>
+
+<section class="ax-band" aria-label="What testing showed">
+  <img src="/assets/axel/preview/band-service.webp" alt="" loading="lazy">
+  <div class="ax-band-stat"><strong>80%</strong><span>positive feedback · 5 restaurants</span></div>
+  <div class="ax-band-card"><p class="ax-band-k">What testing showed</p><ol>
+    <li>Easy to read.</li>
+    <li>No way to message customers.</li>
+    <li>Slow issue handling.</li>
+    <li>Seen in Axel, fixed in three other tools.</li></ol></div>
 </section>
-<footer class="ax-end"><span>Next case</span><a href="/tiktok">TikTok Design Test</a></footer></main><dialog class="ax-dialog" aria-label="Full-size design image"><div class="ax-dialog-tools"><button type="button" data-zoom aria-pressed="false">Zoom in</button><a data-original target="_blank" rel="noopener">Open original ↗</a><button type="button" data-close autofocus>Close ×</button></div><div class="ax-dialog-scroll"><img alt=""/></div></dialog><script src="/portfolio-2027.js?v=20261219-resume"></script><script src="/axel-editorial.js?v=20261015-dialog-cursor"></script><script src="/axel-v1x.js?v=20261211-wide"></script><script src="/case-dock.js?v=20261221-lang"></script><script src="/i18n-zh.js?v=20261219-resume"></script><script src="/axel-v3-zh.js?v=20261104-2"></script><script src="/i18n.js?v=20261221-rev"></script>
-</body></html>
+
+<!-- ============ WHY IT CHANGED ============ -->
+<section class="cv-sec" id="why" data-part="Why it changed">
+  <header class="cv-opener">
+    <p class="cv-label">Why it changed</p>
+    <h2 class="serif">“I need to know which fire<br>to put out right now.”</h2>
+    <p class="cv-sub">A manager in the usability test.</p>
+  </header>
+  <div class="cv-ba ax-ba" data-ba>
+    <div class="cv-ba-left">
+      <div class="cv-ba-stage">
+        <div class="cv-ba-img is-before" tabindex="0"><img src="/assets/axel/preview/v1-define-action.webp" alt="Before: Define Action form"></div>
+        <div class="cv-ba-img is-after" tabindex="0"><img src="/assets/axel/2026-09-08/proposal.png" alt="After: Agent proposal"></div>
+      </div>
+      <div class="cv-seg" role="tablist">
+        <button role="tab" aria-selected="true" data-v="before">2025</button>
+        <button role="tab" aria-selected="false" data-v="after">2026</button>
+        <i class="cv-seg-thumb" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="cv-info">
+      <div class="cv-info-v" data-v="before"><p class="cv-k">2025 · Define Action</p><h3 class="serif">The plan field was blank.</h3><ol><li>Insight</li><li>Team</li><li>Priority</li><li>Plan: written during service</li></ol></div>
+      <div class="cv-info-v" data-v="after"><p class="cv-k">2026 · Agent proposal</p><h3 class="serif">The Agent proposes. The manager approves.</h3><ol><li>Steps, owners, limits</li><li>Edit or handle manually</li><li>Approval per action</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN ============ -->
+<section class="cv-sec" id="design" data-part="Design">
+  <header class="cv-opener">
+    <p class="cv-label">Design · 2026</p>
+    <h2 class="serif">Same research.<br>A production-grade UI.</h2>
+  </header>
+  <div class="cs-pg"><div class="cs-pg-row">
+    <a class="cs-goalc" href="#s31"><div class="cs-goalc-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><h4>Spot</h4><p>Today’s Summary</p><small>We watch <b>Time to find an exception</b></small></div><figure class="cs-goalc-img"><img src="/assets/axel/preview/crop-kpi.webp" alt="" loading="lazy"></figure></a>
+    <a class="cs-goalc" href="#s32"><div class="cs-goalc-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><h4>Set up</h4><p>Guided setup</p><small>We watch <b>Errors in reminder rules</b></small></div><figure class="cs-goalc-img"><img src="/assets/axel/preview/crop-rule.webp" alt="" loading="lazy"></figure></a>
+    <a class="cs-goalc" href="#s33"><div class="cs-goalc-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4.5V9h-4.5"/></svg><h4>Recover</h4><p>Exception handling</p><small>We watch <b>Repeated or lost actions</b></small></div><figure class="cs-goalc-img"><img src="/assets/axel/2026-09-15-hd/partial-failure.png" alt="" loading="lazy"></figure></a>
+  </div></div>
+
+  <div class="cv-sub-sec" id="s31" data-sub="3.1" data-subname="Today’s Summary">
+    <p class="cv-eyebrow">3.1&nbsp; Today’s Summary</p>
+    <h3 class="serif cv-h3">Priority first.</h3>
+    <div class="ax-screen ax-wide"><img src="/assets/axel/preview/summary-2026.webp" alt="2026 Today’s Summary" loading="lazy"></div>
+  </div>
+
+  <div class="cv-sub-sec" id="s32" data-sub="3.2" data-subname="Guided setup">
+    <p class="cv-eyebrow">3.2&nbsp; Guided setup</p>
+    <h3 class="serif cv-h3">Start with a goal.<br>Review before applying.</h3>
+    <div class="cv-two ax-two" data-flow>
+      <div class="cv-center-col"><div class="ax-screen cv-flow-phone">
+        <img class="is-on" src="/assets/axel/2026-09-15-hd/setup-goal.png" alt="Goal">
+        <img src="/assets/axel/2026-09-15-hd/setup-preview.png" alt="Preview">
+        <img src="/assets/axel/2026-09-13/setup-confirm.png" alt="Confirm">
+        <img src="/assets/axel/2026-09-13/setup-applied.png" alt="Applied">
+        <div class="cv-err-screen" aria-hidden="true"><img alt=""></div>
+      </div></div>
+      <div class="cv-flow-right">
+        <ol class="cv-steps"><li><button class="cv-step is-on" data-i="0"><i>1</i><span>Goal</span></button></li><li><button class="cv-step" data-i="1"><i>2</i><span>Preview</span></button></li><li><button class="cv-step" data-i="2"><i>3</i><span>Confirm</span></button></li><li><button class="cv-step" data-i="3"><i>4</i><span>Applied, with Undo</span></button></li></ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="cv-sub-sec" id="s33" data-sub="3.3" data-subname="Exceptions">
+    <p class="cv-eyebrow">3.3&nbsp; Exceptions</p>
+    <h3 class="serif cv-h3">Keep what worked.<br>Retry what didn’t.</h3>
+    <div class="cv-two ax-two" data-flow>
+      <div class="cv-center-col"><div class="ax-screen cv-flow-phone">
+        <img class="is-on" src="/assets/axel/2026-09-08/agent-context.png" alt="Clarify">
+        <img src="/assets/axel/2026-09-08/proposal.png" alt="Review">
+        <img src="/assets/axel/2026-09-15-hd/partial-failure.png" alt="Recover">
+        <img src="/assets/axel/2026-09-13/resume.png" alt="Continue">
+        <div class="cv-err-screen" aria-hidden="true"><img alt=""></div>
+      </div></div>
+      <div class="cv-flow-right">
+        <ol class="cv-steps"><li><button class="cv-step is-on" data-i="0"><i>1</i><span>Clarify the cause</span></button></li><li><button class="cv-step" data-i="1"><i>2</i><span>Review the plan</span></button></li><li><button class="cv-step" data-i="2"><i>3</i><span>Retry only what failed</span></button></li><li><button class="cv-step" data-i="3"><i>4</i><span>Step away, resume later</span></button></li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUTCOME ============ -->
+<section class="cv-sec" id="outcome" data-part="Outcome">
+  <header class="cv-opener cs-out-head"><p class="cv-label">Outcome</p><h2 class="serif">Tested in 2025.<br>The 2026 design is next.</h2></header>
+  <div class="cs-out">
+    <article class="cs-card ax-stat"><small>Usability test · 5 restaurants</small><strong>80%</strong><p>positive feedback on Iteration 1</p></article>
+    <article class="cs-card cs-ba2">
+      <small>What changed</small>
+      <div class="cs-ba2-row"><span>Before</span><p>A data view. Clear to read.</p></div>
+      <div class="cs-ba2-row is-after"><span>After</span><p>An action view. The Agent proposes.</p></div>
+    </article>
+    <article class="cs-card cs-flow">
+      <small>What we’ll watch</small>
+      <div class="cs-flow-in"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.8V12l2.8 1.8"/></svg></i><span>Time to find<br>an exception</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4.5V9h-4.5"/></svg></i><span>Repeated or<br>lost actions</span></div></div>
+      <svg class="cs-flow-lines" viewBox="0 0 280 56" preserveAspectRatio="none" aria-hidden="true"><path d="M70 0C70 30 140 22 140 54M210 0C210 30 140 22 140 54" fill="none" stroke="#c7c7cc" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
+      <p class="cs-flow-out">More completed orders</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section class="cv-sec" id="reflection" data-part="Reflection">
+  <p class="cv-label">Reflection</p>
+  <h2 class="serif">What this project taught me.</h2>
+  <div class="cv-orbit" data-orbit>
+    <button class="cv-orb o1" data-r="0"><small><i class="cv-dot d1"></i>01</small><span class="serif">Scope</span><em>Open ↗</em></button>
+    <button class="cv-orb o2" data-r="1"><small><i class="cv-dot d2"></i>02</small><span class="serif">Pivot</span><em>Open ↗</em></button>
+    <button class="cv-orb o3" data-r="2"><small><i class="cv-dot d3"></i>03</small><span class="serif">Rush</span><em>Open ↗</em></button>
+    <button class="cv-orb o4" data-r="3"><small><i class="cv-dot d4"></i>04</small><span class="serif">Inside</span><em>Open ↗</em></button>
+    <i class="cv-blob bl1" aria-hidden="true"></i><i class="cv-blob bl2" aria-hidden="true"></i><i class="cv-blob bl3" aria-hidden="true"></i><i class="cv-blob bl4" aria-hidden="true"></i>
+    <div class="cv-guide" aria-hidden="true">
+      <svg viewBox="0 0 300 200">
+        <ellipse cx="80" cy="172" rx="40" ry="3" fill="#e6e7e3"/><ellipse cx="210" cy="172" rx="44" ry="3" fill="#e6e7e3"/>
+        <g class="g-stack"><rect x="176" y="134" width="68" height="36" rx="9" fill="#b7cda9"/><rect x="188" y="100" width="44" height="34" rx="9" fill="#f4cfae"/></g>
+        <path class="g-piece" d="M132 170c0-20 28-20 28 0z" fill="#ee9a5d"/>
+        <g class="g-spark"><path d="M186 46l-7-7M210 36v-10M234 46l7-7" stroke="#ee9a5d" stroke-width="3.5" stroke-linecap="round"/></g>
+        <rect x="56" y="160" width="14" height="12" rx="4" fill="#262728"/><rect x="88" y="160" width="14" height="12" rx="4" fill="#262728"/>
+        <g class="g-body"><rect x="38" y="82" width="82" height="82" rx="21" fill="#25282C"/>
+          <g class="g-eyes"><g class="g-open"><rect class="g-eye" x="61" y="104" width="9" height="15" rx="4.5" fill="#fff"/><rect class="g-eye" x="88" y="104" width="9" height="15" rx="4.5" fill="#fff"/></g>
+          <g class="g-happy"><path d="M61 114c2-5 8-5 10 0M87 114c2-5 8-5 10 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+          <circle cx="80" cy="134" r="3.2" fill="#fff"/></g></g>
+      </svg>
+      <p>Tap a thought</p>
+    </div>
+  </div>
+</section>
+<section class="mw" data-more-work="axel" aria-label="More work"></section>
+</main>
+
+<!-- reflection card -->
+<div class="cv-modal" hidden>
+  <div class="cv-modal-bg"></div>
+  <article class="cv-rcard" role="dialog" aria-modal="true" aria-labelledby="cv-rtitle">
+    <button class="cv-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="cv-rart" aria-hidden="true"></div>
+    <div class="cv-rtext">
+      <p class="cv-rtag"><i></i><span></span></p>
+      <h3 id="cv-rtitle"></h3>
+      <p class="cv-rbody"></p>
+      <p class="cv-rnum"></p>
+    </div>
+  </article>
+</div>
+
+
+<script src="/i18n-zh.js?v=20261219-resume" defer></script>
+<script src="/i18n-zh-cases.js?v=20261219" defer></script>
+<script src="/i18n-zh-axel.js?v=1" defer></script>
+
+
+
+<script src="/i18n.js?v=20261219-cases" defer></script>
+<script src="/case-dock.js?v=20261216-clean" defer></script>
+<script src="/site-cursor.js?v=20261221-magnet3" defer></script>
+<script>window.CHANCE_REFLECTION=[
+{k:'Scope',t:'Scope for clarity, not completeness.',b:'One role and two management areas kept every page focused on the next decision.'},
+{k:'Pivot',t:'Let research reshape the product.',b:'Testing turned a data view into an action view, and that changed what Axel was for.'},
+{k:'Rush',t:'Test in a real rush.',b:'Next time I would validate in a live dinner service, not after the high-fidelity design.'},
+{k:'Inside',t:'Work inside the tools they already use.',b:'Next time I would build into Toast and the delivery apps instead of beside them.'}];</script>
+<script src="/chance-preview-v2.js?v=10" defer></script>
+<script src="/chance-story-preview.js?v=9" defer></script>
+<script src="/more-work.js?v=5"></script>
+</body>
+</html>

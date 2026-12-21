@@ -1,0 +1,4 @@
+band-kitchen: Perry Merrity II, Unsplash (unsplash.com/photos/CkgbXDgHsdg), Unsplash License
+band-service: Eugeniya Belova, Unsplash (photo-1769955821416-9273532bb148), Unsplash License
+band-courier: Hugo Kruip, Unsplash (unsplash.com/photos/q47y5dcdG-U), Unsplash License
+v1-*: captured from the live /axel Iteration 1 prototype; summary-2026 rendered from assets/axel/2026-09-13/summary.svg
