@@ -30,6 +30,11 @@
       net: ['I couldn’t reach my notes. Check your connection and try again.', '我连不上我的笔记了，检查一下网络再试试。'],
     },
   };
+  // a page can point the guide at what is being read (see resume.js): its label becomes a question, the chips follow
+  let topic = null;
+  const asked = new Set();
+  const isNew = (p) => !asked.has(p[0]) && !asked.has(p[1]);
+  const idle = () => (topic ? topic.suggest.find(isNew) || topic.suggest[0] : copy.idle);
   let open = false, current = copy.idle, busy = false;
   const history = [];
   const mood = (s) => fx().set(actor, s);
@@ -55,15 +60,20 @@
       status.textContent = L(copy.hello);
     } else {
       chat.hidden = true; mood('Waiting'); fx().resetGaze(actor);
-      if (!busy) say(copy.idle, false);
+      if (!busy) say(idle(), false);
       if (focus) talk.focus({ preventScroll: true });
     }
   }
-  talk.addEventListener('click', () => setOpen(!open));
+  talk.addEventListener('click', () => {
+    if (open) return setOpen(false);
+    const q = topic && !busy ? L(idle()) : '';
+    setOpen(true);
+    if (q) ask(q); // the label was a question, so clicking it asks it
+  });
   actor.addEventListener('click', () => { if (!open) setOpen(true); else { squash(); mood('Happy'); setTimeout(() => open && mood('Curious'), 900); } });
   closeBtn.addEventListener('click', () => setOpen(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) setOpen(false); });
-  document.addEventListener('pointerdown', (e) => { if (open && !root.contains(e.target)) setOpen(false, { focus: false }); });
+  document.addEventListener('pointerdown', (e) => { if (open && !root.dataset.stay && !root.contains(e.target)) setOpen(false, { focus: false }); });
 
   // the guide looks at the pointer while you're near it
   cap.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') fx().gaze(actor, e.clientX, e.clientY); });
@@ -71,20 +81,21 @@
   cap.addEventListener('pointerleave', () => { fx().resetGaze(actor); if (!open) mood('Waiting'); });
 
   function renderSuggest() {
-    suggestBox.hidden = history.length > 0;
-    suggestBox.replaceChildren(...copy.suggest.map((pair) => {
+    const list = topic ? topic.suggest.filter(isNew).slice(0, history.length ? 2 : 3) : copy.suggest;
+    suggestBox.hidden = busy || !list.length || (!topic && history.length > 0);
+    suggestBox.replaceChildren(...list.map((pair) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'hf-chat-chip'; b.textContent = L(pair);
       b.addEventListener('click', () => ask(L(pair)));
       return b;
     }));
   }
   const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PAGES = ['chance', 'shopwise', 'axel', 'tiktok', 'honda', 'deloitte', 'work', 'about', 'lab', 'awakening', 'moodlog'];
+  const PAGES = ['chance', 'shopwise', 'axel', 'tiktok', 'honda', 'deloitte', 'work', 'about', 'resume', 'lab', 'awakening', 'moodlog'];
   const safeHref = (u) => { const m = /^\/([a-z0-9-]+)(?:\.html)?(#[\w-]+)?$/i.exec(u); return m ? PAGES.includes(m[1]) : false; };
   const safeExt = (u) => /^https:\/\/(www\.)?(jamiezihanzhou\.com|linkedin\.com|github\.com)\//i.test(u) || /^mailto:[^\s"]+$/i.test(u);
   const format = (t) => esc(t.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[([a-z-]+)\.html\](?!\()/gi, '[$1](/$1)'))
     .replace(/\[([^\]]{1,80})\]\(([^)\s]{1,200})\)/g, (m, label, href) => {
-      const raw = href.replace(/&amp;/g, '&');
+      const raw = /^r[eé]sum[eé]$/i.test(label) ? '/resume' : href.replace(/&amp;/g, '&');
       if (!safeHref(raw) && !safeExt(raw)) return label;
       const ext = /^https?:/i.test(raw);
       return `<a href="${ext ? raw : raw.replace(/\.html(?=#|$)/i, '')}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
@@ -101,12 +112,20 @@
     ? '先看 [Chance AI](/chance)：这是他现在在做的消费级 AI 产品，最能体现他怎么把 AI 回答变得好懂、能行动。想看系统和流程的话，再看 [Axel](/axel)。'
     : 'Start with [Chance AI](/chance). It’s his current consumer AI work and shows best how he makes AI answers easy to act on. For systems and workflows, see [Axel](/axel) next.' }), 1100));
 
+  async function send(limit) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), limit);
+    try {
+      const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-16) }), signal: ctl.signal });
+      return await res.json().catch(() => ({ error: 'busy' }));
+    } catch { return { error: 'net' }; } finally { clearTimeout(timer); }
+  }
+
   async function ask(q) {
     q = (q || '').trim().slice(0, 500);
     if (!q || busy) return;
     busy = true; input.value = ''; sendBtn.disabled = true; suggestBox.hidden = true;
     addMsg('user', esc(q));
-    history.push({ role: 'user', text: q });
+    history.push({ role: 'user', text: q }); asked.add(q);
     const dots = addMsg('wait', '<i></i><i></i><i></i>');
     root.classList.add('is-typing'); mood('Curious');
     let out;
@@ -114,10 +133,8 @@
       if (endpoint === 'mock') out = await mockAnswer(q);
       else if (!endpoint) out = { error: 'busy' };
       else {
-        const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
-        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-16) }), signal: ctl.signal });
-        clearTimeout(timer);
-        out = await res.json().catch(() => ({ error: 'busy' }));
+        out = await send(12000);
+        if (!out.text && out.error !== 'slow') out = await send(25000); // the model now and then stalls or refuses once
       }
     } catch { out = { error: 'net' }; }
     dots.remove();
@@ -126,8 +143,9 @@
       history.push({ role: 'model', text: out.text });
       addMsg('bot', format(out.text));
       mood('Happy'); say(copy.answered[history.length % copy.answered.length]);
+      if (topic) { renderSuggest(); log.scrollTop = log.scrollHeight; }
     } else {
-      history.pop();
+      history.pop(); asked.delete(q);
       addMsg('error', esc(L(copy.err[out && copy.err[out.error] ? out.error : 'busy'])));
       mood('Waiting'); say(copy.oops);
     }
@@ -144,7 +162,7 @@
       io.disconnect();
       setTimeout(() => {
         if (open) return;
-        root.dataset.peek = 'true'; mood('Happy'); say(copy.idle);
+        root.dataset.peek = 'true'; mood('Happy'); say(idle());
         setTimeout(() => { delete root.dataset.peek; if (!open) mood('Waiting'); }, 2600);
       }, 900);
     });
@@ -178,4 +196,12 @@
   };
   new MutationObserver(language).observe(document.documentElement, { attributes: true, attributeFilter: ['data-language'] });
   language(); renderSuggest();
+  root.askGuide = {
+    setTopic(next) {
+      if (next === topic) return;
+      topic = next;
+      if (!open && !busy) say(idle());
+      if (!busy) renderSuggest();
+    },
+  };
 })();
