@@ -41,7 +41,7 @@
   .rs-guide:not([data-open=true]) .aj-capsule{position:relative}
   .rs-guide:not([data-open=true]) .aj-capsule::before{content:"";position:absolute;inset:-6px 0 -6px -14px} /* no gap between paper and guide */
   .rs-guide:not([data-open=true]) .aj-avatar{transform:translateX(calc((1 - var(--out)) * -31px + var(--out) * 5px)) rotate(calc((1 - var(--out)) * 14deg)) scale(1.25)}
-  @keyframes rs-lean{0%,100%{translate:0 0}30%,65%{translate:9px 0}}
+  @keyframes rs-lean{0%,100%{translate:0 0}30%,65%{translate:calc((1 - var(--out)) * 9px) 0}}
   .rs-guide .aj-capsule{height:auto;min-height:44px}
   .rs-guide:not([data-open=true]) .aj-talk{width:148px;max-width:none;height:auto;min-height:36px;padding:0 0 0 16px;opacity:0;visibility:hidden;transform:translateX(-6px);overflow:visible;
     transition:opacity .25s ease,transform .35s cubic-bezier(.22,1,.36,1),visibility 0s .25s}
@@ -58,7 +58,7 @@
 @media (max-width:1180px){
   .rs-side{position:relative;padding:0 0 4px 14px;z-index:0}
   .rs-guide:not([data-open=true]) .aj-avatar{transform:translateY(calc((1 - var(--out)) * 20px))}
-  @keyframes rs-lean{0%,100%{translate:0 0}30%,65%{translate:0 -8px}}
+  @keyframes rs-lean{0%,100%{translate:0 0}30%,65%{translate:0 calc((1 - var(--out)) * -8px)}}
   .rs-guide{display:flex;width:100%}
   .rs-guide[data-open=true]{padding-bottom:20px}
   .rs-side:has(.rs-guide[data-open=true]){padding-left:0}
