@@ -1,143 +1,281 @@
 <!doctype html>
-<html id="sf-rounded-site" lang="en">
-  <head><script src="/hf-arrive.js"></script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="HondaConnect: a Team Bravo motorcycle HMI and companion app concept, with research and UI design contributions by Jamie Zhou."
-    />
-    <title>HondaConnect | Jamie Zhou</title>
-    <link rel="icon" href="favicon.svg?v=r2-20260911" type="image/svg+xml" />
-    <meta name="theme-color" content="#f7f8fa" />
-    <link rel="stylesheet" href="portfolio-2027.css?v=20261205-railtip" />
-  <link rel="stylesheet" href="honda.css?v=expanded-20260927">  <link rel="stylesheet" href="site-typography.css?v=20261004-sf1">
-<link rel="stylesheet" href="color-refinement.css?v=20261007-1">
+<html lang="en">
+<head><script src="/hf-arrive.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HondaConnect — Ride together. Eyes on the road. | Jamie Zhou</title>
+<meta name="description" content="HondaConnect: a team concept for the Honda Rebel 500 display and a companion app.">
+<link rel="canonical" href="https://jamiezihanzhou.com/honda">
+<link rel="icon" href="/favicon.svg?v=r2-20260911" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/case-dock.css?v=20261216-eyebrow">
+<link rel="stylesheet" href="/chance-preview-v2.css?v=20261221-glass">
+<link rel="stylesheet" href="/site-cursor.css?v=20261221-magnet">
 <link rel="stylesheet" href="/i18n.css?v=20261219-ball">
-<link rel="stylesheet" href="/case-dock.css?v=20261219-ball"><link rel="stylesheet" href="/polish.css?v=20261216-more"></head>
-  <body class="portfolio-redesign case-study-page" data-custom-case-hero data-page-view="honda" data-case-dock data-case-mono>
-    <div class="scroll-progress" aria-hidden="true"></div>
-    <div class="cursor-light" aria-hidden="true"></div>
+<link rel="stylesheet" href="/chance-story-preview.css?v=15">
+<link rel="stylesheet" href="/axel-preview.css?v=1">
+<link rel="stylesheet" href="/honda-preview.css?v=2">
+<link rel="stylesheet" href="/more-work.css?v=5">
+</head>
+<body data-case-dock data-cursor-magnet>
+<nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#background">Background</a><a href="#research">Research</a><a href="#approach">Approach</a><a href="#why">Why it changed</a><a href="#s31">Trip bar</a><a href="#s32">Alerts</a><a href="#s33">Pack Mode</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a></nav>
 
-    <header class="site-header">
-      <a class="brand" href="/" aria-label="Jamie Zhou home">
-        <span class="brand-mark"><img src="assets/identity/r2-ribbon.svg" alt="" aria-hidden="true" width="32" height="32"></span>
-        
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <span class="nav-indicator" aria-hidden="true"></span>
-        <a href="/">Work</a>
-        <a href="/lab">Gallery</a>
-        <a href="/about">About</a>
-      </nav>
-      <div class="site-utilities" aria-label="Portfolio utilities">
-        <button class="utility-action" type="button" data-contact-open>Contact</button>
-        <a
-          class="utility-action"
-          href="/resume"
-          aria-label="View Jamie Zhou resume"
-        >Resume</a>
-      </div>
-    </header>
 
-<main class="honda-page" id="main-content"><nav class="case-chapter-nav" aria-label="Project sections"><a href="#overview">Overview</a><a href="#research">Research</a><a href="#ecosystem">Experience concept</a><a href="#exploration">Exploration</a><a href="#decisions">Design decisions</a><a href="#interface">Final interface</a><a href="#pack-mode">Pack Mode</a></nav><header class="honda-intro" id="overview"><p class="eyebrow">HondaConnect / HMI + Companion App</p><h1>A more connected<br>way to ride.</h1><p class="honda-lede">A Team Bravo concept exploring how the Honda Rebel 500 display and a companion app can support new riders before, during, and after a ride.</p><div class="honda-ownership"><div><span>MY CONTRIBUTION</span><h2>Research & UI design contribution</h2><p>I primarily contributed to research and supported parts of the UI design. The work shown here is the team’s shared output.</p></div><div><span>PROJECT CONTEXT</span><p>Team Bravo · SCAD<br>SDES 495 + UXDG 315<br>Independent redesign concept</p></div></div></header><figure class="honda-hero"><img src="assets/honda/product.png" alt="Team-designed HondaConnect app and round HMI display"><figcaption>Connecting the companion app with the motorcycle display.</figcaption></figure><section class="honda-section" id="research"><p class="eyebrow">01 / Research</p><h2>Start with the riding context.</h2><p>The team visited dealerships to understand the physical display, riding posture, and handlebar controls. These observations informed a focus on essential information and short interactions.</p><figure class="honda-evidence"><a href="assets/honda/field.png" target="_blank" rel="noopener" aria-label="Open full-size image: Dealership visits and motorcycle display observations"><img src="assets/honda/field.png" alt="Dealership visits and motorcycle display observations" width="1920" height="1080" loading="lazy"></a><figcaption>Field context · Looking beyond the screen to the bike itself.<span>View full size ↗</span></figcaption></figure><figure class="honda-evidence"><a href="assets/honda/research.png" target="_blank" rel="noopener" aria-label="Open full-size image: Four team research takeaways for the HMI"><img src="assets/honda/research.png" alt="Four team research takeaways for the HMI" width="1920" height="1080" loading="lazy"></a><figcaption>Research synthesis · Physical controls, glanceability, navigation, and notification hierarchy.<span>View full size ↗</span></figcaption></figure><p class="honda-note">Study figures shown in the presentation refer to the team’s shared research.</p></section>
-<section class="honda-section" id="ecosystem"><p class="eyebrow">02 / Experience concept</p><h2>One journey, two interfaces.</h2><p>The companion app supports planning and rider connection, while the motorcycle HMI carries relevant information into the ride. Pack Mode, a community heatmap, Bike Bump, and assistance requests form the concept’s connected experience.</p><figure class="honda-evidence"><a href="assets/honda/ecosystem.png" target="_blank" rel="noopener" aria-label="Open full-size image: HondaConnect companion app and HMI journey"><img src="assets/honda/ecosystem.png" alt="HondaConnect companion app and HMI journey" width="1920" height="1080" loading="lazy"></a><figcaption>System concept · Continuity before, during, and after a ride.<span>View full size ↗</span></figcaption></figure><figure class="honda-evidence"><a href="assets/honda/features.png" target="_blank" rel="noopener" aria-label="Open full-size image: Pack Mode, community heatmap, Bike Bump and request assistance"><img src="assets/honda/features.png" alt="Pack Mode, community heatmap, Bike Bump and request assistance" width="1920" height="1080" loading="lazy"></a><figcaption>Feature scope · Each capability has a place in the app, the HMI, or both.<span>View full size ↗</span></figcaption></figure><figure class="honda-evidence"><a href="assets/honda/storyboards.png" target="_blank" rel="noopener" aria-label="Open full-size image: Four illustrated rider scenarios"><img src="assets/honda/storyboards.png" alt="Four illustrated rider scenarios" width="1920" height="1080" loading="lazy"></a><figcaption>Storyboards · Exploring assistance, everyday riding, connecting, and planning.<span>View full size ↗</span></figcaption></figure></section>
-<section class="honda-section" id="exploration"><p class="eyebrow">03 / Interface exploration</p><h2>Make the round display work as a system.</h2><p>The mid-fidelity exploration brought home, menu, navigation, vehicle status, and Pack Mode into the same circular format. Seeing the screens together made their information hierarchy and navigation relationships explicit.</p><figure class="honda-evidence"><a href="assets/honda/midfi.png" target="_blank" rel="noopener" aria-label="Open full-size image: Mid-fidelity round HMI screens for home menu navigation vehicle and pack"><img src="assets/honda/midfi.png" alt="Mid-fidelity round HMI screens for home menu navigation vehicle and pack" width="1920" height="1080" loading="lazy"></a><figcaption>Mid-fidelity exploration · A shared structure across the core screens.<span>View full size ↗</span></figcaption></figure></section>
-<section class="honda-section" id="decisions"><p class="eyebrow">04 / Design decisions</p><h2>Show what changed, and why.</h2><p>Two refinements explain how the team simplified the concept: returning map controls to a D-pad, and moving media into the trip window to give Pack Mode its own page.</p><figure class="honda-evidence"><a href="assets/honda/controls.png" target="_blank" rel="noopener" aria-label="Open full-size image: Before and after map control design from list menu to D-pad"><img src="assets/honda/controls.png" alt="Before and after map control design from list menu to D-pad" width="1920" height="1080" loading="lazy"></a><figcaption>Map controls · Replacing a TV-style list with a directional control pattern.<span>View full size ↗</span></figcaption></figure><figure class="honda-evidence"><a href="assets/honda/packdecision.png" target="_blank" rel="noopener" aria-label="Open full-size image: Before and after media and Pack Mode navigation"><img src="assets/honda/packdecision.png" alt="Before and after media and Pack Mode navigation" width="1920" height="1080" loading="lazy"></a><figcaption>Navigation structure · Media becomes a trip-window toggle; Pack Mode gains a dedicated destination.<span>View full size ↗</span></figcaption></figure></section>
-<section class="honda-section" id="interface"><p class="eyebrow">05 / Final interface</p><h2>Keep useful information within reach.</h2><p>The high-fidelity direction carries a trip information area across screens, with a separate visual treatment for incoming notifications. The following boards show the intended interface behavior rather than measured usability outcomes.</p><figure class="honda-evidence"><a href="assets/honda/interface.png" target="_blank" rel="noopener" aria-label="Open full-size image: High-fidelity persistent trip information area"><img src="assets/honda/interface.png" alt="High-fidelity persistent trip information area" width="1920" height="1080" loading="lazy"></a><figcaption>Trip window · Fuel, trip, navigation, and media information within a common region.<span>View full size ↗</span></figcaption></figure><figure class="honda-evidence"><a href="assets/honda/notifications.png" target="_blank" rel="noopener" aria-label="Open full-size image: High-fidelity incoming notifications and alert states"><img src="assets/honda/notifications.png" alt="High-fidelity incoming notifications and alert states" width="1920" height="1080" loading="lazy"></a><figcaption>Notification states · A distinct treatment for information that needs attention.<span>View full size ↗</span></figcaption></figure></section>
-<section class="honda-section" id="pack-mode"><p class="eyebrow">06 / Connected riding</p><h2>Bring the group into the ride.</h2><p>Active Pack Mode shows the number of riders in the group and a compass overlay indicating their direction. The D-pad can toggle the overlay while the route remains visible.</p><figure class="honda-evidence"><a href="assets/honda/pack.png" target="_blank" rel="noopener" aria-label="Open full-size image: Annotated final active Pack Mode interface and D-pad states"><img src="assets/honda/pack.png" alt="Annotated final active Pack Mode interface and D-pad states" width="1920" height="1080" loading="lazy"></a><figcaption>Final detail · Group awareness alongside navigation.<span>View full size ↗</span></figcaption></figure></section>
-<footer class="honda-end"><a href="/">Back to selected work ↗</a></footer></main>
+<main class="ax hd">
+<!-- ============ HERO ============ -->
+<section class="cv-hero" id="overview" data-part="Overview">
+  <h1 class="serif">Ride together.<br>Eyes on the road.</h1>
+  <p class="cv-hero-sub">HondaConnect · The Honda Rebel 500 display and a companion app, designed as one system for new riders.</p>
+  <dl class="cv-meta">
+    <div><dt>Role</dt><dd>Research · UI support</dd></div>
+    <div><dt>Type</dt><dd>Team concept</dd></div>
+    <div><dt>Team</dt><dd>Team Bravo · SCAD</dd></div>
+    <div><dt>Course</dt><dd>SDES 495 + UXDG 315</dd></div>
+  </dl>
+  <div class="cv-hero-stage hd-hero-stage">
+    <figure class="cv-float f1"><img src="/assets/honda/preview/n-fuel.webp" alt="Low fuel alert in the trip bar"><figcaption><b class="serif">Alerts</b><span>without leaving the screen</span></figcaption></figure>
+    <img class="hd-hero-product" src="/assets/honda/product.png" alt="HondaConnect round display and companion app">
+    <figure class="cv-float f3"><img src="/assets/honda/preview/pack-dpad.webp" alt="D-pad with Pack Mode on and off"><figcaption><b class="serif">Pack Mode</b><span>one press on the D-pad</span></figcaption></figure>
+  </div>
+</section>
 
-    <div id="contact" class="contact-modal" data-contact-modal hidden>
-      <button class="contact-modal__backdrop" type="button" data-contact-close aria-label="Close contact card"></button>
-      <section class="contact-modal__card" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
-        <button class="contact-modal__close" type="button" data-contact-close aria-label="Close contact card">×</button>
-        <p class="eyebrow">Contact</p>
-        <h2 id="contact-modal-title">Let’s talk about AI product design roles.</h2>
-        <p>
-          Jamie is focused on AI product design, research-led systems, and growth-oriented product teams.
-        </p>
-        <div class="contact-modal__links" aria-label="Contact actions">
-          <a href="mailto:jamiechou0721@outlook.com"><span>Email</span><em aria-hidden="true">&#8599;</em></a>
-          <a href="https://www.linkedin.com/in/jamie-zihan-chou/" target="_blank" rel="noreferrer"><span>LinkedIn</span><em aria-hidden="true">&#8599;</em></a>
-          <a href="https://github.com/jamiechou2004" target="_blank" rel="noopener noreferrer"><span>GitHub</span><em aria-hidden="true">&#8599;</em></a>
-          <a href="/resume"><span>Resume</span></a>
-        </div>
-      </section>
+<!-- ============ DELIVERED ============ -->
+<section class="cv-sec cv-delivered">
+  <h2 class="serif cv-center">What I delivered.</h2>
+  <div class="ax-deliv">
+    <article><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M17.5 17.5 24 24"/></svg><h3>Field research</h3><p>Dealership visits, rider interviews</p></article>
+    <article><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h18M5 12h12M5 18h7"/><circle cx="21" cy="20" r="3"/></svg><h3>Research synthesis</h3><p>130+ data points, 4 design rules</p></article>
+    <article><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="10"/><path d="M8 17h12"/></svg><h3>UI support</h3><p>Parts of the round display</p></article>
+  </div>
+  <ol class="ax-chain" aria-label="The story in four steps">
+    <li><i></i><small>Field</small><b>Look at the bike</b></li>
+    <li><i></i><small>Synthesis</small><b>4 rules</b></li>
+    <li><i></i><small>Concept</small><b>One ride, two screens</b></li>
+    <li class="is-on"><i></i><small>Critique</small><b>Fewer pages</b></li>
+  </ol>
+</section>
+
+<!-- ============ BACKGROUND ============ -->
+<section class="cv-sec" id="background" data-part="Background">
+  <header class="cv-opener">
+    <p class="cv-label">Background</p>
+    <h2 class="serif">The Rebel is a first bike.<br>Honda wants a second ride.</h2>
+  </header>
+  <div class="cs-goal">
+    <div class="cs-goal-big"><small>Business goal</small><strong>Ride on</strong><p>New Rebel riders keep riding, and keep riding <em>with Honda</em>.</p></div>
+    <div class="cs-goal-list"><h4>What keeps a new rider riding</h4>
+      <div class="cs-row"><div><span>Feeling safe</span><small>Help and alerts within reach</small></div><em class="cs-chip">Rider</em></div>
+      <div class="cs-row"><div><span>Riding with others</span><small>Find a group, stay with it</small></div><em class="cs-chip">Rider</em></div>
+      <div class="cs-row is-north"><div><span>Honda between rides</span><small>The app plans the next one</small></div><em class="cs-chip">The goal</em></div>
     </div>
+  </div>
+</section>
 
-    <aside class="agent-shell" aria-label="Jamie portfolio assistant">
-      <button
-        class="PixelPumpkinButton agent-launch"
-        data-agent-toggle
-        type="button"
-        aria-expanded="false"
-        aria-label="Open AI assistant"
-      >
-        <span class="PixelPumpkinButton__sprite" aria-hidden="true"></span>
-        <span class="PixelPumpkinButton__label">Ask Jamie</span>
-        <span class="PixelPumpkinButton__bubble" aria-hidden="true">
-          Ask about Jamie's work, fit, or case studies.
-        </span>
-      </button>
+<section class="ax-band" aria-label="What we learned">
+  <img src="/assets/honda/preview/band-road.webp" alt="" loading="lazy">
+  <div class="ax-band-stat"><strong>130+</strong><span>data points · 5 participants · 2 dealership visits</span></div>
+  <div class="ax-band-card"><p class="ax-band-k">What we learned</p><ol>
+    <li>Match the handlebar controls</li>
+    <li>Keep critical data large and central</li>
+    <li>Turn-by-turn, shallow menus</li>
+    <li>Alerts live in one status zone</li>
+  </ol></div>
+</section>
 
-      <section class="agent-panel" data-agent-panel hidden>
-        <header class="agent-header">
-          <span class="PixelPumpkinButton__panel-icon" aria-hidden="true"></span>
-          <div>
-            <p class="eyebrow">Portfolio assistant</p>
-            <h2>Ask Jamie</h2>
-          </div>
-          <button class="agent-close" data-agent-close type="button" aria-label="Close assistant">×</button>
-        </header>
+<!-- ============ RESEARCH ============ -->
+<section class="cv-sec" id="research" data-part="Research">
+  <header class="cv-opener">
+    <p class="cv-label">Research</p>
+    <h2 class="serif">Riders glance.<br>They don’t browse.</h2>
+  </header>
+  <div class="hd-photos">
+    <figure class="hd-photo"><img src="/assets/honda/preview/field-hd.webp" alt="Team Bravo at Savannah Harley-Davidson" loading="lazy"><figcaption>Savannah Harley-Davidson</figcaption></figure>
+    <figure class="hd-photo"><img src="/assets/honda/preview/field-rebel.webp" alt="The current Honda Rebel display" loading="lazy"><figcaption>The Rebel’s current display</figcaption></figure>
+  </div>
+</section>
 
-        <div class="agent-thread" data-agent-thread aria-live="polite">
-          <div class="agent-message agent-message-bot">
-            <span>Agent</span>
-            <p>
-              Ask me what to look at first. I can brief Jamie's product work, motion lab,
-              research strength, or fit for AI product design roles.
-            </p>
-          </div>
-        </div>
+<section class="ax-hmw"><p class="cv-label">Challenge</p><p class="serif">How might new riders stay with their group,<br>eyes on the road?</p></section>
 
-        <div class="agent-prompts" aria-label="Suggested prompts">
-          <button type="button" data-agent-prompt="What should a Google recruiter look at first?">Recruiter path</button>
-          <button type="button" data-agent-prompt="Summarize Jamie's AI product design strength.">AI product fit</button>
-          <button type="button" data-agent-prompt="Which project shows commercial value best?">Best commercial proof</button>
-        </div>
+<!-- ============ APPROACH ============ -->
+<section class="cv-sec" id="approach" data-part="Approach">
+  <header class="cv-opener">
+    <p class="cv-label">Approach</p>
+    <h2 class="serif">One ride.<br>Two screens.</h2>
+  </header>
+  <div class="hd-split">
+    <div class="hd-side"><p class="cv-k">Before and after the ride</p><h3 class="serif">The app plans.</h3><ol><li>Community Heatmap</li><li>Bike Bump</li><li>Plan a ride</li></ol></div>
+    <img class="hd-split-img" src="/assets/honda/product.png" alt="" loading="lazy">
+    <div class="hd-side"><p class="cv-k">During the ride</p><h3 class="serif">The display carries it.</h3><ol><li>Pack Mode</li><li>Alerts</li><li>Request Assistance</li></ol></div>
+  </div>
+  <div class="hd-boards">
+    <figure><img src="/assets/honda/preview/sb-unsafe.webp" alt="" loading="lazy"><figcaption>Feeling unsafe</figcaption></figure>
+    <figure><img src="/assets/honda/preview/sb-plan.webp" alt="" loading="lazy"><figcaption>Planning a ride</figcaption></figure>
+    <figure><img src="/assets/honda/preview/sb-life.webp" alt="" loading="lazy"><figcaption>Going about life</figcaption></figure>
+    <figure><img src="/assets/honda/preview/sb-bump.webp" alt="" loading="lazy"><figcaption>Bike Bump</figcaption></figure>
+  </div>
+</section>
 
-        <form class="agent-form" data-agent-form>
-          <label class="sr-only" for="agent-input">Ask Jamie's portfolio agent</label>
-          <input
-            id="agent-input"
-            data-agent-input
-            type="text"
-            autocomplete="off"
-            placeholder="Ask about Jamie's work, AI UX, or fit..."
-          />
-          <button type="submit"><span>Send</span></button>
-        </form>
-      </section>
-    </aside>
+<section class="ax-band" aria-label="Four features">
+  <img src="/assets/honda/preview/band-pack.webp" alt="" loading="lazy">
+  <div class="ax-band-stat"><strong>4</strong><span>features · one ride · two screens</span></div>
+  <div class="ax-band-card"><p class="ax-band-k">Where each one lives</p><ol>
+    <li>Pack Mode · display</li>
+    <li>Community Heatmap · app</li>
+    <li>Bike Bump · app to display</li>
+    <li>Request Assistance · both</li>
+  </ol></div>
+</section>
 
-    <div class="project-cursor-preview" data-project-cursor-preview aria-hidden="true">
-      <div class="project-cursor-preview__visual">
-        <img data-project-preview-image src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" hidden />
-        <span class="project-cursor-preview__mock" data-project-preview-mock aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
+<!-- ============ WHY ============ -->
+<section class="cv-sec" id="why" data-part="Why it changed">
+  <header class="cv-opener">
+    <p class="cv-label">Why it changed</p>
+    <h2 class="serif">Fewer pages.<br>Same thumb.</h2>
+  </header>
+  <div class="cv-ba hd-ba" data-ba>
+    <div class="cv-ba-left">
+      <div class="cv-ba-stage">
+        <div class="cv-ba-img is-before" tabindex="0"><img src="/assets/honda/preview/map-before.webp" alt="Before: list menu over the map"></div>
+        <div class="cv-ba-img is-after" tabindex="0"><img src="/assets/honda/preview/map-after.webp" alt="After: D-pad map controls"></div>
       </div>
-      <div class="project-cursor-preview__content">
-        <span data-project-preview-label>Case Study</span>
-        <strong data-project-preview-title>Axel SaaS</strong>
-        <p data-project-preview-description>Restaurant operation SaaS shaped from field research.</p>
+      <div class="cv-seg" role="tablist">
+        <button role="tab" aria-selected="true" data-v="before">Before</button>
+        <button role="tab" aria-selected="false" data-v="after">After</button>
+        <i class="cv-seg-thumb" aria-hidden="true"></i>
       </div>
     </div>
+    <div class="cv-info">
+      <div class="cv-info-v" data-v="before"><p class="cv-k">Map controls · rejected</p><h3 class="serif">A TV-style list.</h3><ol><li>Covers part of the map</li><li>Doesn’t match the handlebar</li></ol></div>
+      <div class="cv-info-v" data-v="after"><p class="cv-k">Map controls · shipped</p><h3 class="serif">Back to the D-pad.</h3><ol><li>Zoom, close, Pack on one pad</li><li>Same layout as the handlebar</li></ol></div>
+    </div>
+  </div>
+  <div class="cv-ba hd-ba hd-ba-wide" data-ba>
+    <div class="cv-ba-left">
+      <div class="cv-ba-stage">
+        <div class="cv-ba-img is-before" tabindex="0"><img src="/assets/honda/preview/nav-before.webp" alt="Before: media as its own page"></div>
+        <div class="cv-ba-img is-after" tabindex="0"><img src="/assets/honda/preview/nav-after.webp" alt="After: Pack page and media in the trip bar"></div>
+      </div>
+      <div class="cv-seg" role="tablist">
+        <button role="tab" aria-selected="true" data-v="before">Before</button>
+        <button role="tab" aria-selected="false" data-v="after">After</button>
+        <i class="cv-seg-thumb" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="cv-info">
+      <div class="cv-info-v" data-v="before"><p class="cv-k">Navigation · rejected</p><h3 class="serif">Media had a page.</h3><ol><li>One more stop in the menu</li><li>No room for Pack Mode</li></ol></div>
+      <div class="cv-info-v" data-v="after"><p class="cv-k">Navigation · shipped</p><h3 class="serif">Media became a toggle.</h3><ol><li>Pack Mode gets its own page</li><li>Trade-off: media is one toggle away</li></ol></div>
+    </div>
+  </div>
+</section>
 
-    <script src="portfolio-2027.js?v=20261221-names"></script>
-  <script src="/case-dock.js?v=20261221-lang"></script><script src="/i18n-zh.js?v=20261221-names"></script><script src="/i18n.js?v=20261221-rev"></script>
+<!-- ============ DESIGN ============ -->
+<section class="cv-sec" id="design" data-part="Design">
+  <header class="cv-opener">
+    <p class="cv-label">Design</p>
+    <h2 class="serif">One trip bar.<br>Everything else waits.</h2>
+  </header>
+  <div class="cv-sub-sec hd-mod" id="s31" data-sub="3.1" data-subname="Trip bar">
+    <div class="hd-mod-art"><img class="hd-main" src="/assets/honda/preview/hifi-fuel.webp" alt="Trip bar showing fuel and range" loading="lazy">
+      <div class="hd-row"><img src="/assets/honda/preview/hifi-nav.webp" alt="" loading="lazy"><img src="/assets/honda/preview/hifi-media.webp" alt="" loading="lazy"><img src="/assets/honda/preview/hifi-trip.webp" alt="" loading="lazy"><img src="/assets/honda/preview/hifi-compass.webp" alt="" loading="lazy"></div></div>
+    <div class="hd-mod-t"><p class="cv-eyebrow">3.1&nbsp; Trip bar</p><h3 class="serif cv-h3">Trip data, always on.</h3>
+      <dl><div><dt>Challenge</dt><dd>Trip info lived on its own page.</dd></div><div><dt>Response</dt><dd>One bar everywhere. One control scrolls it.</dd></div></dl></div>
+  </div>
+  <div class="cv-sub-sec hd-mod" id="s32" data-sub="3.2" data-subname="Alerts">
+    <div class="hd-mod-art"><img class="hd-main" src="/assets/honda/preview/n-call.webp" alt="Incoming call in the trip bar" loading="lazy">
+      <div class="hd-row"><img src="/assets/honda/preview/n-fuel.webp" alt="" loading="lazy"><img src="/assets/honda/preview/n-tire.webp" alt="" loading="lazy"><img src="/assets/honda/preview/n-emergency.webp" alt="" loading="lazy"><img src="/assets/honda/preview/n-location.webp" alt="" loading="lazy"></div></div>
+    <div class="hd-mod-t"><p class="cv-eyebrow">3.2&nbsp; Alerts</p><h3 class="serif cv-h3">Same bar, in orange.</h3>
+      <dl><div><dt>Challenge</dt><dd>Calls and warnings can’t take over the screen.</dd></div><div><dt>Response</dt><dd>They arrive in the trip bar. The ride stays in view.</dd></div></dl></div>
+  </div>
+  <div class="cv-sub-sec hd-mod" id="s33" data-sub="3.3" data-subname="Pack Mode">
+    <div class="hd-mod-art"><img class="hd-main" src="/assets/honda/preview/map-after.webp" alt="Active Pack Mode with compass overlay" loading="lazy">
+      <div class="hd-row hd-row-dpad"><img src="/assets/honda/preview/pack-dpad.webp" alt="D-pad, Pack on and off" loading="lazy"></div></div>
+    <div class="hd-mod-t"><p class="cv-eyebrow">3.3&nbsp; Pack Mode</p><h3 class="serif cv-h3">Your pack, on the map.</h3>
+      <dl><div><dt>Challenge</dt><dd>Know where the pack is without a phone.</dd></div><div><dt>Response</dt><dd>Rider count and a compass. The D-pad toggles it.</dd></div></dl></div>
+  </div>
+</section>
+
+<!-- ============ OUTCOME ============ -->
+<section class="cv-sec" id="outcome" data-part="Outcome">
+  <header class="cv-opener cs-out-head"><p class="cv-label">Outcome</p><h2 class="serif">A concept, not a launch.<br>Here’s what we’d test.</h2></header>
+  <div class="cs-out">
+    <article class="cs-card ax-stat"><small>Concept · app + display</small><strong>4</strong><p>features across one ride</p></article>
+    <article class="cs-card cs-ba2">
+      <small>What changed</small>
+      <div class="cs-ba2-row"><span>Before</span><p>List menu. Media page.</p></div>
+      <div class="cs-ba2-row is-after"><span>After</span><p>D-pad. Pack Mode page.</p></div>
+    </article>
+    <article class="cs-card cs-flow">
+      <small>What we’d watch</small>
+      <div class="cs-flow-in"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></i><span>Time looking<br>at the display</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="11" r="2.5"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M14 17c.6-1.8 1.8-2.8 3.3-2.8 1.6 0 2.8 1 3.2 2.8"/></svg></i><span>Group rides<br>per month</span></div></div>
+      <svg class="cs-flow-lines" viewBox="0 0 280 56" preserveAspectRatio="none" aria-hidden="true"><path d="M70 0C70 30 140 22 140 54M210 0C210 30 140 22 140 54" fill="none" stroke="#c7c7cc" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
+      <p class="cs-flow-out">New riders keep riding</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section class="cv-sec" id="reflection" data-part="Reflection">
+  <p class="cv-label">Reflection</p>
+  <h2 class="serif">What this project taught me.</h2>
+  <div class="cv-orbit" data-orbit>
+    <button class="cv-orb o1" data-r="0"><small><i class="cv-dot d1"></i>01</small><span class="serif">Context</span><em>Open ↗</em></button>
+    <button class="cv-orb o2" data-r="1"><small><i class="cv-dot d2"></i>02</small><span class="serif">Glance</span><em>Open ↗</em></button>
+    <button class="cv-orb o3" data-r="2"><small><i class="cv-dot d3"></i>03</small><span class="serif">Cut</span><em>Open ↗</em></button>
+    <button class="cv-orb o4" data-r="3"><small><i class="cv-dot d4"></i>04</small><span class="serif">Credit</span><em>Open ↗</em></button>
+    <i class="cv-blob bl1" aria-hidden="true"></i><i class="cv-blob bl2" aria-hidden="true"></i><i class="cv-blob bl3" aria-hidden="true"></i><i class="cv-blob bl4" aria-hidden="true"></i>
+    <div class="cv-guide" aria-hidden="true">
+      <svg viewBox="0 0 300 200">
+        <ellipse cx="80" cy="172" rx="40" ry="3" fill="#e6e7e3"/><ellipse cx="210" cy="172" rx="44" ry="3" fill="#e6e7e3"/>
+        <g class="g-stack"><rect x="176" y="134" width="68" height="36" rx="9" fill="#b7cda9"/><rect x="188" y="100" width="44" height="34" rx="9" fill="#f4cfae"/></g>
+        <path class="g-piece" d="M132 170c0-20 28-20 28 0z" fill="#ee9a5d"/>
+        <g class="g-spark"><path d="M186 46l-7-7M210 36v-10M234 46l7-7" stroke="#ee9a5d" stroke-width="3.5" stroke-linecap="round"/></g>
+        <rect x="56" y="160" width="14" height="12" rx="4" fill="#262728"/><rect x="88" y="160" width="14" height="12" rx="4" fill="#262728"/>
+        <g class="g-body"><rect x="38" y="82" width="82" height="82" rx="21" fill="#25282C"/>
+          <g class="g-eyes"><g class="g-open"><rect class="g-eye" x="61" y="104" width="9" height="15" rx="4.5" fill="#fff"/><rect class="g-eye" x="88" y="104" width="9" height="15" rx="4.5" fill="#fff"/></g>
+          <g class="g-happy"><path d="M61 114c2-5 8-5 10 0M87 114c2-5 8-5 10 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+          <circle cx="80" cy="134" r="3.2" fill="#fff"/></g></g>
+      </svg>
+      <p>Tap a thought</p>
+    </div>
+  </div>
+</section>
+<section class="mw" data-more-work="honda" aria-label="More work"></section>
+</main>
+
+<!-- reflection card -->
+<div class="cv-modal" hidden>
+  <div class="cv-modal-bg"></div>
+  <article class="cv-rcard" role="dialog" aria-modal="true" aria-labelledby="cv-rtitle">
+    <button class="cv-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="cv-rart" aria-hidden="true"></div>
+    <div class="cv-rtext">
+      <p class="cv-rtag"><i></i><span></span></p>
+      <h3 id="cv-rtitle"></h3>
+      <p class="cv-rbody"></p>
+      <p class="cv-rnum"></p>
+    </div>
+  </article>
+</div>
+
+
+<script src="/i18n-zh.js?v=20261219-resume" defer></script>
+<script src="/i18n-zh-cases.js?v=20261219" defer></script>
+<script src="/i18n-zh-honda.js?v=1" defer></script>
+
+
+
+<script src="/i18n.js?v=20261219-cases" defer></script>
+<script src="/case-dock.js?v=20261216-clean" defer></script>
+<script src="/site-cursor.js?v=20261221-magnet3" defer></script>
+<script>window.CHANCE_REFLECTION=[
+{k:'Context',t:'Start at the bike, not the screen.',b:'The dealership visits set the rules: the handlebar decides how the display is used.'},
+{k:'Glance',t:'Design for a one-second look.',b:'Every screen had to read at a glance, so most ideas became a line in the trip bar.'},
+{k:'Cut',t:'Removing a page made room.',b:'Folding media into the trip bar gave Pack Mode a home and made the menu shorter.'},
+{k:'Credit',t:'Name my part in a team.',b:'My part was research and pieces of the UI. Saying that clearly made the work easier to trust.'}];</script>
+<script src="/chance-preview-v2.js?v=10" defer></script>
+<script src="/chance-story-preview.js?v=9" defer></script>
+<script src="/more-work.js?v=5"></script>
 </body>
 </html>
