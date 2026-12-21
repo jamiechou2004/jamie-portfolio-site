@@ -197,3 +197,9 @@
 .ca-po.p3 .sun{box-shadow:0 46px 0 -12px #efeff2}
 .ca-grid i{background:#f4f4f6}
 .ca-bar i{background:#e8e8ec}
+
+/* v7: real photos (Unsplash) as the scattered tiles + Jamie's real When Art Speaks card */
+.ph{background:var(--img) center/cover no-repeat!important;border-radius:2px}
+.ph::after{display:none}
+.ca-shot{position:absolute;left:50%;top:22px;width:136px;margin-left:-76px;border-radius:16px;rotate:-4deg;box-shadow:0 0 0 1px rgba(17,17,17,.05),0 16px 32px rgba(17,17,17,.14);z-index:1;transition:rotate .6s var(--spring),translate .6s var(--spring)}
+.ca-card:hover .ca-shot{rotate:-1deg;translate:0 -4px}

@@ -15,6 +15,8 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
  "Campaign pages": "活动页面",
  "Platform pages for in-app campaigns, from banner to entry.": "App 内活动的平台页面，从 banner 到入口。",
  "Previous": "上一个", "Next card": "下一个",
+ "When Art Speaks": "When Art Speaks",
+ "App Store event art, live now, and the launch video: about 10k views.": "App Store 活动视觉（已上线），和配套视频：约 1 万播放。",
  "Signal": "信号", "Loop": "闭环", "Reins": "缰绳", "Next": "下一步",
  "Start from what people already use.": "从大家已经在用的东西开始。",
  "An answer ends a visit. A next step starts one.": "答案让人离开，下一步让人回来。",
