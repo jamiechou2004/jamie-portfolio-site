@@ -234,7 +234,7 @@
   addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(sync); }, { passive: true });
   addEventListener("resize", sync);
   // i18n may rewrite labels after load; refresh the pill text when the language changes.
-  new MutationObserver(() => { const i = index; index = -1; setIndex(i < 0 ? 0 : i); })
+  new MutationObserver(() => setTimeout(() => { const i = index; index = -1; setIndex(i < 0 ? 0 : i); }, 0))
     .observe(document.documentElement, { attributes: true, attributeFilter: ["data-language"] });
   sync();
 })();

@@ -15,18 +15,21 @@
  const originals=new WeakMap(), attributes=new WeakMap();
  const normalize=s=>s.replace(/\s+/g,' ').trim();
  const skip='script,style,svg,code,pre,iframe,[translate="no"],[data-language-switch]';
+ // Text copied from an already-translated node (e.g. a dock built after i18n ran) must still know its English.
+ const reverse=new Map();for(const k in dict)if(!reverse.has(dict[k]))reverse.set(dict[k],k);
+ function english(value){const k=normalize(value);return reverse.has(k)?value.replace(k,reverse.get(k)):value;}
  function translated(value){const k=normalize(value);if(!Object.hasOwn(dict,k))return value;return value.replace(k,dict[k])===value?dict[k]:value.replace(k,dict[k]);}
  function text(node){
    if(!node.parentElement||node.parentElement.closest(skip)||!node.nodeValue.trim())return;
    let saved=originals.get(node);const current=node.nodeValue;
-   if(!saved||current!==saved.en&&current!==saved.zh){saved={en:current,zh:translated(current)};originals.set(node,saved);}
+   if(!saved||current!==saved.en&&current!==saved.zh){const en=english(current);saved={en,zh:translated(en)};originals.set(node,saved);}
    const next=saved[language];if(current!==next)node.nodeValue=next;
  }
  function attr(el,name){
    if(!el.hasAttribute(name))return;
    let saved=attributes.get(el);if(!saved){saved={};attributes.set(el,saved);}
    const current=el.getAttribute(name);let pair=saved[name];
-   if(!pair||current!==pair.en&&current!==pair.zh)pair=saved[name]={en:current,zh:translated(current)};
+   if(!pair||current!==pair.en&&current!==pair.zh){const en=english(current);pair=saved[name]={en,zh:translated(en)};}
    if(current!==pair[language])el.setAttribute(name,pair[language]);
  }
  function visit(root){
