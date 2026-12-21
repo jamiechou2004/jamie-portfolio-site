@@ -85,7 +85,7 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
  "The recs count only works if it comes from visits, so the hard part was the rules, not the button.": "推荐数只有来自真实到店才有用，所以难的是规则，不是按钮。",
  "Four people show direction, not a rate.": "四个人只能说明方向，不是比例。",
  "Same person, same task, two versions. I reported counts, not percentages, and named the limits.": "同一个人、同一个任务、两个版本。我只报人数不报百分比，并写清了局限。",
- "Trade-offs": "取舍", "Every yes had a no.": "每个“要”背后都有一个“不要”。", "Here are thirteen.": "这里是 13 个。",
+ "Trade-offs": "取舍", "Instead of": "没有选", "I chose": "我选了", "Because": "因为", "Every yes had a no.": "每个“要”背后都有一个“不要”。", "Here are thirteen.": "这里是 13 个。",
  "Scope": "范围", "Content": "内容", "Action": "行动",
  "Discovery and booking": "发现和预订", "Only the decision": "只做决定这一步", "The feed already finds places. Must Eat and OpenTable book them.": "信息流已经能发现餐厅，Must Eat 和 OpenTable 负责预订。",
  "Change the video or the action rail": "改视频或右侧操作栏", "Leave the feed as it is": "信息流保持原样", "The sheet must not cost For You watch time.": "半屏不能拉低 For You 的观看时长。",

@@ -303,3 +303,22 @@
 .tk-page .cv-rcard[data-t="3"] circle[fill="#a98ad8"]{fill:#fe2c55}
 .tk-thumb{position:relative}
 .tk-thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(17,17,17,.08);pointer-events:none}
+
+/* trade-offs v2: one row per decision, read left to right */
+.tk-trades{display:block;max-width:1160px}
+.tk-tr-head,.tk-tr-group li{display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.4fr);gap:40px;align-items:baseline}
+.tk-tr-head span{font-size:13px;font-weight:600;color:var(--soft)}
+.tk-tr-group{position:relative;margin-top:56px}
+.tk-tr-g{position:absolute;left:0;top:0;margin:0;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;line-height:30px}
+.tk-tr-group ol{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.tk-tr-group li s{grid-column:2;font-size:16px;color:#a1a1a6;text-decoration-thickness:1px}
+.tk-tr-group li b{grid-column:3;font-weight:400;font-size:22px;line-height:1.3}
+.tk-tr-group li p{grid-column:4;margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+@media (max-width:960px){
+  .tk-tr-head{display:none}
+  .tk-tr-g{position:static;margin-bottom:18px}
+  .tk-tr-group li{grid-template-columns:1fr;gap:6px}
+  .tk-tr-group li s,.tk-tr-group li b,.tk-tr-group li p{grid-column:1}
+  .tk-tr-group ol{gap:28px}
+  .tk-tr-group li b{font-size:20px}
+}
