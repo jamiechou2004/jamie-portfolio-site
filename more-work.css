@@ -7,10 +7,11 @@
 .mw svg{display:block;width:100%;height:100%}
 .mw-in{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .mw-left{flex:1;min-width:0}
-.mw-eyebrow{margin:0;font-size:15px;font-weight:600;letter-spacing:-.005em}
+.mw-title{margin:0;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:clamp(32px,3.6vw,46px);line-height:1.15;letter-spacing:-.015em;color:var(--mw-ink)}
+html[data-language=zh] .mw-title{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;font-weight:600;letter-spacing:0}
 
 /* the stack */
-.mw-deck{position:relative;height:calc(var(--h) + 112px)}
+.mw-deck{position:relative;height:calc(var(--h) + 108px)}
 .mw-card{position:absolute;left:0;top:96px;width:var(--w);height:var(--h);padding:7px;border:0;border-radius:24px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;
   box-shadow:0 0 0 1px rgba(17,17,17,.06),0 18px 34px -22px rgba(17,17,17,.32);
   transform:translateX(calc(var(--i) * 30px)) rotate(var(--r));transform-origin:50% 80%;
@@ -156,3 +157,4 @@ html.mw-lock{overflow:hidden}
   .mw-x{top:16px;right:16px}
 }
 @media (prefers-reduced-motion:reduce){.mw-body svg,.mw-eyes{animation:none}.mw-card{transition:none}}
+.mw-deck:not(.is-open) .mw-card:not(:first-of-type) .mw-name{opacity:0}

@@ -46,7 +46,7 @@
   const NEXT = { chance: 'shopwise', shopwise: 'axel', axel: 'tiktok', tiktok: 'chance', honda: 'chance', deloitte: 'chance' };
   const TILT = [-4, 3.5, -2, 5, -3.5];
   const T = {
-    eyebrow: ['More work', '更多作品'], top: ['Back to top', '回到顶部'], wip: ['Still building', '还在做'],
+    eyebrow: ['More work.', '更多作品。'], top: ['Back to top', '回到顶部'], wip: ['Still building', '还在做'],
     lead: ['I’d open this next', '我推荐接着看这个'], open: ['View case study', '查看案例'], close: ['Close', '关闭'],
   };
   const zh = () => document.documentElement.dataset.language === 'zh' || /^zh/.test(document.documentElement.lang);
@@ -67,7 +67,7 @@
     root.setAttribute('translate', 'no');
     root.innerHTML = `<div class="mw-in">
       <div class="mw-left">
-        <p class="mw-eyebrow">${t('eyebrow')}</p>
+        <h2 class="mw-title">${t('eyebrow')}</h2>
         <div class="mw-deck" style="--n:${ids.length}">
           <div class="mw-guide" aria-hidden="true"><div class="mw-body">${GUIDE}</div><div class="mw-say"><small>${t('lead')}</small><span>${esc(zh() ? P[recId].sayZh : P[recId].say)}</span></div></div>
           ${ids.map((id, i) => { const p = P[id]; return `<button type="button" class="mw-card" data-id="${id}" style="--i:${i};--col:${i % 2};--row:${Math.floor(i / 2)};--r:${TILT[i % TILT.length]}deg;z-index:${ids.length - i + 1}" aria-label="${esc(p.name)}">
