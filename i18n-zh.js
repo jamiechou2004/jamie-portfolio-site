@@ -134,7 +134,6 @@ window.JAMIE_ZH = {
   "Stay tuned.": "敬请期待。",
   "Let’s talk about AI product design roles.": "聊聊 AI 产品设计的机会。",
   "Let's talk about AI product design roles.": "聊聊 AI 产品设计的机会。",
-  "Jamie is focused on UX/Product Design, AI Product Design, and growth-oriented product teams building intelligent consumer or complex workflow systems.": "我关注 UX／产品设计与 AI 产品设计，希望加入面向增长、打造智能消费产品或复杂工作流系统的团队。",
   "Jamie is focused on AI product design, research-led systems, and growth-oriented product teams.": "我关注 AI 产品设计、以研究为基础的系统设计，以及面向增长的产品团队。",
   "A little about me": "关于我",
   "Hello,": "你好，",
