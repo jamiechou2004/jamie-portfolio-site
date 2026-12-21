@@ -102,6 +102,21 @@ body .gallery-page .gx-card.lc .gallery-heading h2 {
 .lc-tt:hover .lc-p1 { transform: rotate(-10deg) translate(-10px, -8px); }
 .lc-tt:hover .lc-p2 { transform: rotate(8deg) translate(10px, 6px); }
 
+/* Roughly (GRDS 323) */
+.lc-rough .lc-ghost { color: #fff5d3; right: 330px; }
+.lp-end.lc-rough .lc-ghost { right: auto; }
+.lc-phone {
+  width: 190px; border-radius: 30px; overflow: hidden; background: #fffdf7;
+  box-shadow: 0 46px 70px -30px rgba(23, 40, 110, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.lc-phone img { display: block; width: 100%; height: auto; }
+.lc-ph-back { right: 64px; top: 40px; transform: rotate(7deg); }
+.lc-ph-front { right: 236px; top: 22px; transform: rotate(-4deg); }
+.lc-icon { right: 420px; top: 262px; width: 124px; height: 124px; filter: drop-shadow(0 26px 22px rgba(23, 40, 110, 0.35)); transform: rotate(-10deg); }
+.lc-rough:hover .lc-ph-back { transform: rotate(10deg) translate(10px, -8px); }
+.lc-rough:hover .lc-ph-front { transform: rotate(-2deg) translateY(-14px); }
+.lc-rough:hover .lc-icon { transform: rotate(-16deg) translate(-12px, -10px); }
+
 /* Narrower screens: art on top (stage scaled, centred), copy below */
 @media (max-width: 1100px) {
   .gallery-page .gx-card.lc { height: auto; }
