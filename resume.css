@@ -24,7 +24,7 @@
 .rs-stage .rs-paper{position:relative;z-index:1} /* the guide comes from behind it */
 .rs-guide{--out:0}
 .rs-guide:is(:hover,:has(:focus-visible),[data-peek=true],[data-near=true]):not([data-tuck]),.rs-guide[data-open=true]{--out:1}
-.rs-guide:not([data-open=true]) .aj-avatar{transition:transform .5s cubic-bezier(.3,1.45,.5,1)}
+.rs-guide:not([data-open=true]) .aj-avatar{transition:transform .5s cubic-bezier(.3,1.2,.5,1)}
 .rs-guide[data-tuck] .aj-avatar{transition:transform .2s cubic-bezier(.5,0,.8,.4)}
 .rs-guide:not([data-open=true]) .aj-avatar::after{opacity:var(--out);animation:none}
 .rs-guide .aj-block{display:none}
@@ -45,7 +45,7 @@
   .rs-guide .aj-capsule{height:auto;min-height:44px}
   .rs-guide:not([data-open=true]) .aj-talk{width:148px;max-width:none;height:auto;min-height:36px;padding:0 0 0 16px;opacity:0;visibility:hidden;transform:translateX(-6px);overflow:visible;
     transition:opacity .25s ease,transform .35s cubic-bezier(.22,1,.36,1),visibility 0s .25s}
-  .rs-guide:not([data-open=true]):is(:hover,:has(:focus-visible),[data-peek=true],[data-near=true]):not([data-tuck]) .aj-talk{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .rs-guide:not([data-open=true]):is(:hover,:has(:focus-visible),[data-peek=true],[data-near=true]):not([data-tuck]) .aj-talk{opacity:1;visibility:visible;transform:none;transition-delay:.22s}
   .rs-guide:not([data-open=true]) .aj-text{font-size:14px;line-height:19px;font-weight:600;color:var(--text-strong,#111)}
   .rs-side:has(.rs-guide[data-open=true]){left:calc(100% + 28px);width:372px;pointer-events:auto}
   .rs-guide[data-open=true]{position:sticky;top:76px}
