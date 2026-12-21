@@ -349,7 +349,7 @@
   const zoom = () => (document.documentElement.currentCSSZoom || 1);
   const place = t => {
     const z = zoom(), sr = seg.getBoundingClientRect(), r = t.getBoundingClientRect();
-    thumb.style.setProperty('--tx', (r.left - sr.left) / z + 'px');
+    thumb.style.setProperty('--tx', (r.left - sr.left) / z - seg.clientLeft + 'px');
     thumb.style.setProperty('--tw', r.width / z + 'px');
   };
   const pick = (i, focus) => {
