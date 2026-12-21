@@ -135,3 +135,48 @@
 .ca-banner::after{content:"";position:absolute}
 .ca-grid i{background:#f2eee9}
 .ca-bar i{background:#e6e1db}
+
+/* v5: Chance's own fresh mist (from the cover poster: sky blue → lilac → peach) + one blue accent */
+.t-one{background:radial-gradient(70% 70% at 0% 0%,#cfe1f9 0,transparent 70%),radial-gradient(60% 60% at 100% 10%,#ddd6f6 0,transparent 70%),radial-gradient(60% 55% at 90% 100%,#fbe4d8 0,transparent 70%),#eef3fb}
+.ca-ask b{background:#2f4df0}
+.ca-ring{stroke:#2f4df0}
+.ca-rc svg circle:first-child,.ca-rc-top i{stroke:#e8edf7}
+.ca-rc-top i{background:#e8edf7}
+.ca-rc-bars i{background:linear-gradient(90deg,#111 var(--w),#e8edf7 0)}
+.ca-rc,.ca-win,.ca-po{box-shadow:0 16px 34px rgba(40,60,120,.12)}
+.ca-p{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.95)}
+.ca-p i{background:#dfe6f3!important}
+.ca-p:nth-child(5n+2) i{background:#111!important}
+.ca-p:nth-child(7n+4) i,.ca-p:nth-child(4n+1) i{background:#2f4df0!important}
+.ca-po.p1 .arc{background:#e3eaf7}
+.ca-po.p3 .sun{background:#2f4df0;box-shadow:0 46px 0 -12px #e3eaf7}
+.ca-grid i{background:#eef2f9}
+.ca-bar i{background:#e3e8f1}
+.ca-cta{background:#2f4df0}
+
+/* v6: Chance site feel: white stage with a faint + grid, small fresh "photos" scattered (grass, sky, leaves); objects black/white, one violet accent */
+.t-one{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M11 8v6M8 11h6' stroke='%23ecdde3' stroke-width='1'/%3E%3C/svg%3E") 0 0/22px 22px,
+  #fdf6f8}
+.ph{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);rotate:var(--r);box-shadow:0 6px 14px rgba(40,30,40,.12);z-index:0;animation:ca-float 7s ease-in-out infinite}
+.ph::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/120px;mix-blend-mode:multiply;opacity:.5}
+.ph-grass{background:linear-gradient(#9cbf8f 0 38%,#5f8f4f 38%,#3f6d35);animation-delay:-2s}
+.ph-sky{background:radial-gradient(40% 30% at 70% 70%,#fff 0,transparent 70%),linear-gradient(#2f6fd8,#7fb0ee);animation-delay:-4s}
+.ph-sky::after{opacity:.18}
+.ph-leaf{background:radial-gradient(circle at 34% 70%,#e2672f 0 4px,transparent 5px),radial-gradient(circle at 72% 56%,#e2672f 0 3.5px,transparent 4.5px),radial-gradient(circle at 18% 66%,#7fa83a 0 30%,transparent 31%),radial-gradient(circle at 52% 58%,#9bbd45 0 32%,transparent 33%),radial-gradient(circle at 86% 70%,#6f9a33 0 30%,transparent 31%),linear-gradient(transparent 70%,#5f8a2b 70%),linear-gradient(#2f6fd8,#6fa6ec);animation-delay:-1s}
+.ca-ask,.ca-tiles,.ca-rc,.ca-lane,.ca-fifty,.ca-po,.ca-win{z-index:1}
+.ca-ask b,.ca-ring{background:#573ba7;stroke:#573ba7}
+.ca-ring{background:none}
+.ca-rc svg circle:first-child{stroke:#f1e8ec}
+.ca-rc-top i{background:#f1e8ec}
+.ca-rc-bars i{background:linear-gradient(90deg,#111 var(--w),#f1e8ec 0)}
+.ca-rc,.ca-win,.ca-po{box-shadow:0 14px 30px rgba(60,30,50,.10)}
+.ca-p{background:rgba(255,255,255,.85);border-color:#fff}
+.ca-p i{background:#efe6ea!important}
+.ca-p:nth-child(5n+2) i{background:#111!important}
+.ca-p:nth-child(7n+4) i,.ca-p:nth-child(4n+1) i{background:#573ba7!important}
+.ca-po.p1 .arc{background:#efe6ea}
+.ca-po.p3 .sun{background:#573ba7;box-shadow:0 46px 0 -12px #efe6ea}
+.ca-grid i{background:#f6eff2}
+.ca-bar i{background:#eee3e8}
+.ca-cta{background:#573ba7}
