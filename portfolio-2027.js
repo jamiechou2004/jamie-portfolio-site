@@ -28,7 +28,7 @@
         <h2 id="contact-modal-title">Let's talk about AI product design roles.</h2>
         <p>Jamie is focused on AI product design, research-led systems, and growth-oriented product teams.</p>
         <div class="contact-modal__links" aria-label="Contact actions">
-          <a href="mailto:Jamiechou2004@outlook.com"><span>Email</span><em aria-hidden="true">&#8599;</em></a>
+          <a href="mailto:jamiechou0721@outlook.com"><span>Email</span><em aria-hidden="true">&#8599;</em></a>
           <a href="https://www.linkedin.com/in/jamie-zihan-chou/" target="_blank" rel="noreferrer"><span>LinkedIn</span><em aria-hidden="true">&#8599;</em></a>
           <a href="https://github.com/jamiechou2004" target="_blank" rel="noopener noreferrer"><span>GitHub</span><em aria-hidden="true">&#8599;</em></a>
           <a href="/resume"><span>Resume</span></a>
@@ -499,7 +499,7 @@
 
   const openContact = (trigger) => {
     if (!contactModal) {
-      window.location.href = "mailto:Jamiechou2004@outlook.com";
+      window.location.href = "mailto:jamiechou0721@outlook.com";
       return;
     }
     lastContactTrigger = trigger?.closest?.(".mobile-menu-panel")
@@ -682,7 +682,7 @@
           <a href="/work">Work</a>
           <a href="/lab">Gallery</a>
           <a href="/about">About</a>
-          <a href="mailto:Jamiechou2004@outlook.com">Email</a>
+          <a href="mailto:jamiechou0721@outlook.com">Email</a>
           <a href="https://www.linkedin.com/in/jamie-zihan-chou/" target="_blank" rel="noreferrer">LinkedIn</a>
           <a href="https://github.com/jamiechou2004" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
