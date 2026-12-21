@@ -10,3 +10,17 @@
   addEventListener('resize', tick);
   tick();
 })();
+
+/* Why it changed: Before/After drives the live prototype (today's page vs the half sheet). */
+(() => {
+  const ba = document.querySelector('[data-tk-ba]'); if (!ba) return;
+  const live = ba.querySelector('.tk-live');
+  const go = (scr) => { const b = live.querySelector(`.kp-seg [data-go="${scr}"]`); if (b) b.click(); };
+  const set = (v) => {
+    ba.dataset.state = v;
+    ba.querySelectorAll('.cv-seg button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
+    go(v === 'after' ? 'half' : 'today');
+  };
+  ba.querySelectorAll('.cv-seg button').forEach(b => b.addEventListener('click', () => set(b.dataset.v)));
+  requestAnimationFrame(() => set('before'));
+})();
