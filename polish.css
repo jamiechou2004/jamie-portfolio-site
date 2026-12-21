@@ -179,3 +179,21 @@ html body .hp-closing .pixel-sprout svg{width:20px;height:20px}
 html body .about-editorial .ab-close a.ab-text-link,html body .about-editorial .ab-close a.ab-text-link:is(:hover,:focus-visible,:active,:visited){background:#111!important;color:#fff!important}
 @media(hover:hover) and (pointer:fine){html body .about-editorial .ab-close a.ab-text-link:hover{background:#2b2b2b!important}}
 html body .about-editorial .ab-close a.ab-text-link:active{background:#000!important}
+
+/* ---------- Side nav: floating rounded panel instead of a square full-height bar (2026-12-21) ----------
+   Inset 10px from the window edges; the right edge stays where it was so page content doesn't move. */
+@media (min-width:821px){
+  body .portfolio-rail{
+    top:10px!important;bottom:10px!important;left:10px!important;
+    width:calc(var(--portfolio-rail-width) - 10px)!important;
+    min-width:calc(var(--portfolio-rail-width) - 10px)!important;
+    height:calc(100dvh - 20px)!important;
+    border:1px solid var(--border-subtle,rgba(33,37,41,.1))!important;
+    border-radius:22px!important;
+    padding-left:8px!important;padding-right:10px!important;
+  }
+  body .portfolio-rail.is-collapsed{padding-left:7px!important;padding-right:7px!important}
+}
+@media (min-width:1760px){
+  body .portfolio-rail{height:calc(100dvh / var(--z) - 20px)!important}
+}

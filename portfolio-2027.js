@@ -751,7 +751,7 @@ for(const a of document.querySelectorAll('.portfolio-rail__link')){
 // Unavailable work remains visible without offering a navigation action.
 for(const link of document.querySelectorAll('a[href]')){
  if((link.getAttribute('href')||'').startsWith('#'))continue;
- if(/\/(deloitte|honda)(\.html)?$/.test(new URL(link.href,location.href).pathname)){
+ if(/\/(deloitte)(\.html)?$/.test(new URL(link.href,location.href).pathname)){
   const label=document.createElement('span');
   for(const attr of link.attributes)if(!['href','target','download','tabindex','role'].includes(attr.name))label.setAttribute(attr.name,attr.value);
   label.innerHTML=link.innerHTML;label.setAttribute('aria-disabled','true');label.classList.add('portfolio-unavailable');label.removeAttribute('title');label.dataset.workInProgress='';label.setAttribute('aria-label',(/\/honda(\.html)?$/.test(new URL(link.href,location.href).pathname)?'HondaConnect':'Deloitte x SCADpro')+' — Still working on it');link.replaceWith(label);
