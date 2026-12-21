@@ -19,7 +19,7 @@
       meta: ['B2B SaaS', 'Systems design'], metaZh: ['B2B SaaS', '系统设计'],
       title: 'Bringing restaurant orders, priorities, and daily decisions into one workspace.', titleZh: '把餐厅的订单、优先级和日常决策放进一个工作台。',
       say: 'A busy restaurant, run from one screen.', sayZh: '一块屏幕管好一家忙碌的餐厅。' },
-    tiktok: { name: 'TikTok Design Test', href: '/tiktok', logo: '/assets/tiktok-test/web/tt-icon.png', img: '/assets/tiktok-test/cover/poster.jpg?v=2', video: '/assets/tiktok-test/cover/tiktok-cover.mp4?v=2',
+    tiktok: { name: 'TikTok Design Test', short: 'TikTok', href: '/tiktok', logo: '/assets/tiktok-test/web/tt-icon.png', img: '/assets/tiktok-test/cover/poster.jpg?v=2', video: '/assets/tiktok-test/cover/tiktok-cover.mp4?v=2',
       meta: ['Design challenge', 'Research to validation'], metaZh: ['设计挑战', '从研究到验证'],
       title: 'A place page that keeps the restaurant decision inside TikTok.', titleZh: '一个让人在 TikTok 里就决定去哪吃的地点页。',
       say: 'From a food video to “let’s go there”.', sayZh: '从一条美食视频到「就去这家」。' },
@@ -27,10 +27,20 @@
       meta: ['Automotive HMI', 'Team project'], metaZh: ['车载 HMI', '团队项目'],
       title: 'A motorcycle HMI and companion app concept for riders.', titleZh: '为骑手设计的摩托车 HMI 和配套 App 概念。',
       say: 'Still building this one. Want an early look?', sayZh: '这个还在做，想先偷看一眼吗？' },
-    deloitte: { name: 'Deloitte x SCADpro', href: '/deloitte', logo: '/assets/logos/deloitte.png', img: '/assets/deloitte/2026-09-11/instagram.png', wip: true,
+    deloitte: { name: 'Deloitte x SCADpro', short: 'Deloitte', href: '/deloitte', logo: '/assets/logos/deloitte.png', img: '/assets/deloitte/2026-09-11/instagram.png', wip: true,
       meta: ['Campaign strategy', 'Public health'], metaZh: ['传播策略', '公共健康'],
       title: 'V-safe campaign strategy and public health communication.', titleZh: 'V-safe 推广策略与公共健康传播。',
       say: 'Still building this one. Want an early look?', sayZh: '这个还在做，想先偷看一眼吗？' },
+  };
+  const SPARK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.4L20.5 10.6l-6.3 2.2L12 19.2l-2.2-6.4L3.5 10.6l6.3-2.2z"/></svg>';
+  const PIN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+  const ART = {
+    chance: `<span class="g g1"><b>Your skin today</b><i class="bar" style="--w:78%"></i><i class="bar" style="--w:54%"></i><span class="chip">${SPARK}Next step</span></span><span class="orb"></span>`,
+    shopwise: `<span class="g g1"><small>Living room</small><b>$2,180 <em>of $3,000</em></b><i class="track"><i style="--w:72%"></i></i></span><span class="g g2"><i class="sw"></i><i class="sw"></i><i class="sw"></i></span>`,
+    axel: `<span class="g g1"><span class="row"><i class="dot o"></i><b>1 delivery at risk</b></span><span class="row dim"><i class="dot k"></i><i class="bar" style="--w:70%"></i></span><span class="row dim"><i class="dot k"></i><i class="bar" style="--w:52%"></i></span></span><span class="chip">${SPARK}Ask Agent</span>`,
+    tiktok: `<span class="g g1"><span class="row"><span class="pin">${PIN}</span><b>Good Harvest</b></span><i class="bar" style="--w:62%"></i><span class="cta">Guide me there</span></span>`,
+    honda: `<span class="dial"><b>45</b><small>mph</small></span><span class="g g1"><small>Ride invite</small><b>Erin J. +2</b></span>`,
+    deloitte: `<span class="g g1"><small>v-safe</small><b>Sign up in<br>3 minutes</b><i class="bar" style="--w:70%"></i></span><span class="leaf"></span>`,
   };
   const ORDER = ['chance', 'shopwise', 'axel', 'tiktok', 'honda', 'deloitte'];
   const NEXT = { chance: 'shopwise', shopwise: 'axel', axel: 'tiktok', tiktok: 'chance', honda: 'chance', deloitte: 'chance' };
@@ -57,17 +67,16 @@
     root.setAttribute('translate', 'no');
     root.innerHTML = `<div class="mw-in">
       <div class="mw-left">
-        <p class="mw-eyebrow">${t('eyebrow')}</p>
+        <div class="mw-head"><p class="mw-eyebrow">${t('eyebrow')}</p><a class="mw-top" href="#"><span class="mw-top-icon">${UP}</span><span>${t('top')}</span></a></div>
         <div class="mw-deck" style="--n:${ids.length}">
           <div class="mw-guide" aria-hidden="true"><div class="mw-body">${GUIDE}</div><div class="mw-say"><small>${t('lead')}</small><span>${esc(zh() ? P[recId].sayZh : P[recId].say)}</span></div></div>
           ${ids.map((id, i) => { const p = P[id]; return `<button type="button" class="mw-card" data-id="${id}" style="--i:${i};--col:${i % 2};--row:${Math.floor(i / 2)};--r:${TILT[i % TILT.length]}deg;z-index:${ids.length - i + 1}" aria-label="${esc(p.name)}">
-            <span class="mw-img"><img src="${p.img}"${p.fit ? ` style="object-fit:${p.fit};background:#fff"` : ''} alt="" loading="lazy" decoding="async"></span>
-            <span class="mw-cap"><img src="${p.logo}" alt="" width="18" height="18"><b>${esc(p.name)}</b></span>
+            <span class="mw-name"><img src="${p.logo}" alt="" width="22" height="22">${p.short ? `<span class="mw-long">${esc(p.name)}</span><span class="mw-short">${esc(p.short)}</span>` : esc(p.name)}</span>
+            <span class="mw-img mw-art art-${id}" aria-hidden="true"><span class="mw-art-in">${ART[id]}</span><span class="mw-plus"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span>
           </button>`; }).join('')}
           <div class="mw-hands" aria-hidden="true"><i></i><i></i></div>
         </div>
       </div>
-      <a class="mw-top" href="#"><span class="mw-top-icon">${UP}</span><span>${t('top')}</span></a>
     </div>`;
     wire(root, recId);
   }
