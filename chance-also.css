@@ -203,3 +203,6 @@
 .ph::after{display:none}
 .ca-shot{position:absolute;left:50%;top:22px;width:136px;margin-left:-76px;border-radius:16px;rotate:-4deg;box-shadow:0 0 0 1px rgba(17,17,17,.05),0 16px 32px rgba(17,17,17,.14);z-index:1;transition:rotate .6s var(--spring),translate .6s var(--spring)}
 .ca-card:hover .ca-shot{rotate:-1deg;translate:0 -4px}
+/* v8: Join = small black pill with arrow (Jamie: change the flat purple bar) */
+.ca-cta{width:max-content;margin:6px auto 12px;height:26px;padding:0 12px 0 14px;border-radius:999px;background:#111;display:flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.01em}
+.ca-cta::after{content:"";width:5px;height:5px;border:solid #fff;border-width:1.5px 1.5px 0 0;rotate:45deg;translate:-1px 0}
