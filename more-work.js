@@ -112,7 +112,7 @@
       root.classList.remove('mw-guide-on');
       t1 = setTimeout(() => { root.classList.add('mw-jump'); place(c); void guide.offsetWidth; root.classList.remove('mw-jump'); root.classList.add('mw-guide-on'); }, 200);
     };
-    const hide = () => { clearTimeout(t1); on = null; root.classList.remove('mw-guide-on'); };
+    const hide = () => { clearTimeout(t1); clearTimeout(t2); on = null; root.classList.remove('mw-guide-on'); };
     const open = v => { deck.classList.toggle('is-open', v); if (!v) { hot(null); hide(); } };
     if (!touch) {
       deck.addEventListener('pointerenter', () => open(true));
