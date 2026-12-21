@@ -26,11 +26,11 @@
     honda: { name: 'HondaConnect', href: '/honda', logo: '/assets/logos/honda.png', img: '/assets/honda/cover/poster.jpg', video: '/assets/honda/cover/honda-cover.mp4', wip: true, fit: 'contain',
       meta: ['Automotive HMI', 'Team project'], metaZh: ['车载 HMI', '团队项目'],
       title: 'A motorcycle HMI and companion app concept for riders.', titleZh: '为骑手设计的摩托车 HMI 和配套 App 概念。',
-      say: 'Still building this one. Want an early look?', sayZh: '这个还在做，想先偷看一眼吗？' },
+      say: 'Still building this one. Coming soon.', sayZh: '这个还在做，很快就来。' },
     deloitte: { name: 'Deloitte x SCADpro', short: 'Deloitte', href: '/deloitte', logo: '/assets/logos/deloitte.png', img: '/assets/deloitte/2026-09-11/instagram.png', wip: true,
       meta: ['Campaign strategy', 'Public health'], metaZh: ['传播策略', '公共健康'],
       title: 'V-safe campaign strategy and public health communication.', titleZh: 'V-safe 推广策略与公共健康传播。',
-      say: 'Still building this one. Want an early look?', sayZh: '这个还在做，想先偷看一眼吗？' },
+      say: 'Still building this one. Coming soon.', sayZh: '这个还在做，很快就来。' },
   };
   const SPARK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.4L20.5 10.6l-6.3 2.2L12 19.2l-2.2-6.4L3.5 10.6l6.3-2.2z"/></svg>';
   const PIN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
@@ -42,6 +42,7 @@
     honda: `<span class="dial"><b>45</b><small>mph</small></span><span class="g g1"><small>Ride invite</small><b>Erin J. +2</b></span>`,
     deloitte: `<span class="g g1"><small>v-safe</small><b>Sign up in<br>3 minutes</b><i class="bar" style="--w:70%"></i></span><span class="leaf"></span>`,
   };
+  const PLUS = '<span class="mw-plus"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>';
   const ORDER = ['chance', 'shopwise', 'axel', 'tiktok', 'honda', 'deloitte'];
   const NEXT = { chance: 'shopwise', shopwise: 'axel', axel: 'tiktok', tiktok: 'chance', honda: 'chance', deloitte: 'chance' };
   const TILT = [-4, 3.5, -2, 5, -3.5];
@@ -70,9 +71,9 @@
         <h2 class="mw-title">${t('eyebrow')}</h2>
         <div class="mw-deck" style="--n:${ids.length}">
           <div class="mw-guide" aria-hidden="true"><div class="mw-body">${GUIDE}</div><div class="mw-say"><small>${t('lead')}</small><span>${esc(zh() ? P[recId].sayZh : P[recId].say)}</span></div></div>
-          ${ids.map((id, i) => { const p = P[id]; return `<button type="button" class="mw-card" data-id="${id}" style="--i:${i};--col:${i % 2};--row:${Math.floor(i / 2)};--r:${TILT[i % TILT.length]}deg;z-index:${ids.length - i + 1}" aria-label="${esc(p.name)}">
+          ${ids.map((id, i) => { const p = P[id]; return `<button type="button" class="mw-card${p.wip ? ' is-wip' : ''}" data-id="${id}"${p.wip ? ` aria-disabled="true" data-cursor-label="${t('wip')}"` : ''} style="--i:${i};--col:${i % 2};--row:${Math.floor(i / 2)};--r:${TILT[i % TILT.length]}deg;z-index:${ids.length - i + 1}" aria-label="${esc(p.name)}">
             <span class="mw-name"><img src="${p.logo}" alt="" width="22" height="22">${esc(p.short || p.name)}</span>
-            <span class="mw-img mw-art art-${id}" aria-hidden="true"><span class="mw-art-in">${ART[id]}</span><span class="mw-plus"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span>
+            <span class="mw-img mw-art art-${id}" aria-hidden="true"><span class="mw-art-in">${ART[id]}</span>${p.wip ? `<span class="mw-wip">${t('wip')}</span>` : ''}${p.wip ? '' : PLUS}</span>
           </button>`; }).join('')}
           <div class="mw-hands" aria-hidden="true"><i></i><i></i></div>
         </div>
@@ -126,6 +127,7 @@
       c.addEventListener('click', () => {
         // phones: first tap spreads the stack (the guide pops up on the card it recommends), the next tap opens a card
         if (touch && !deck.classList.contains('is-open')) { open(true); setTimeout(() => show(cards[0]), 450); return; }
+        if (c.classList.contains('is-wip')) return; // unfinished projects can't be opened yet
         grow(c);
       });
     });
