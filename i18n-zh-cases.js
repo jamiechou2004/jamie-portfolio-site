@@ -368,4 +368,7 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
   "Replace sits on the selected item, with Keep right beside it.": "“替换”就放在选中的商品上，“保留”就在旁边。",
   "A tester liked a piece but had no way to add it.": "一位测试者看中了一件家具，却不知道怎么加进方案。",
   "Add to plan sits on the item itself.": "“加入方案”直接放在商品上。",
+  "Finding · The fun part": "发现 · 最有意思的部分",
+  "The joy is watching the room come together.": "真正的乐趣，是看着房间一点点成形。",
+  "Start from a style, then see each piece in your room before you keep it.": "从一种风格开始，每件家具先放进你的房间里看，再决定留不留。",
 });

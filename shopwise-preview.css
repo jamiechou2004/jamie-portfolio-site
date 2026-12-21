@@ -570,3 +570,4 @@
 .tf-ic{background:none;border-radius:0;padding:0}
 .tf-ic+.tf-ic{margin-top:20px}
 @media (max-width:900px){.tf-info{padding:28px 24px}}
+.sw2-answer,.sw2-fh,.tf-info p{text-wrap:pretty}
