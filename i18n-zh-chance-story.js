@@ -19,7 +19,7 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
  "Up": "上升",
 "Leading signal": "先行指标",
 "What we’d watch next": "接下来要看的数据",
-"No launch data yet. These are the signals I set to judge it.": "还没有上线后的数据。这是我定下的判断标准。",
+"Both went up. Directional only: hard to attribute to this change alone.": "两者都有上升，但只能看出方向，很难完全归因于这次改动。",
  "Screen time": "停留时长",
  "Did they stay with the result?": "用户有没有停下来看结果？",
  "DAU & retention": "DAU 与留存",
