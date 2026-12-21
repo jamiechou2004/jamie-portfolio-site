@@ -1,0 +1,99 @@
+/* Deloitte × SCADpro preview: Chance/Axel template + campaign posters, trade-off pairs, chat panel stepper */
+/* 4.3 trade-off: two options side by side with pros/cons (Jamie's reference) */
+.tc{margin-top:96px}
+.tc-head{text-align:center;margin-bottom:40px}
+.tc-head .oc-k{margin:0}
+.tc-head h4{margin:10px 0 0;font-size:clamp(28px,2.8vw,38px);font-weight:600;letter-spacing:-.025em;line-height:1.12;color:var(--ink,#111)}
+.tc-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:880px;margin:0 auto}
+.tc-tag{margin:0;font-size:13px;font-weight:500;color:#8a8a8e;display:flex;align-items:center;gap:8px}
+.tc-tag b{font-weight:600;color:#b36636}
+.tc-opt h5{margin:6px 0 16px;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--ink,#111)}
+.tc-list{list-style:none;margin:0;padding:0}
+.tc-list li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;color:#3a3a3c;text-wrap:pretty}
+.tc-list li+li{margin-top:12px}
+.tc-ic{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tc-ok{stroke:#2f8a4f}.tc-no{stroke:#c8452d}
+.tc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tc-opt,.tc-list li{text-align:left}
+.tc-opt.is-chosen h5{color:#111}
+.dl .tc{margin-top:64px}
+.dl .tc-grid{gap:72px;max-width:900px}
+
+/* hero: poster card is portrait */
+.dl .cv-hero-stage .dl-f-poster{width:210px;top:90px}
+.dl .cv-hero-stage .f3{width:340px;top:230px}
+
+/* goal: soft green instead of Chance orange */
+.dl .dl-goal-big{background:linear-gradient(140deg,#e9f3ec 0%,#fff 70%)}
+.dl .dl-goal-big p em{color:#3f7a5c}
+
+/* research: three audiences, poster + one word */
+.dl-people{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:1160px;margin:0 auto}
+.dl-people figure{margin:0 0 26px;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(17,17,17,.06),0 20px 48px -30px rgba(17,17,17,.3)}
+.dl-people img{display:block;width:100%;height:auto}
+.dl-people small{font-size:13px;color:var(--soft)}
+.dl-people h3{margin:6px 0 0;font-weight:400;font-size:30px;line-height:1.2}
+.dl-people p{margin:8px 0 0;font-size:16px;color:var(--muted)}
+
+/* campaign: four places on one line */
+.dl-places{list-style:none;margin:96px auto 0;padding:0;max-width:1160px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.dl-places li{display:flex;flex-direction:column;gap:6px;padding-top:22px;position:relative}
+.dl-places li::before{content:"";position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:#111}
+.dl-places b{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:22px}
+.dl-places span{font-size:14px;color:var(--muted)}
+.dl-wide{max-width:1160px;margin:72px auto 0}
+.dl-wide img{display:block;width:100%;height:auto}
+
+/* AI helper stepper: the chat panel is the "phone" */
+.dl .dl-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dl .cv-flow-phone.dl-panel{width:400px;height:572px;border:0;border-radius:28px;background:transparent;overflow:visible;position:relative;filter:drop-shadow(0 26px 40px rgba(17,17,17,.14)) drop-shadow(0 0 1px rgba(17,17,17,.18))}
+.dl .cv-flow-phone.dl-panel img{object-fit:contain;border-radius:0;background:transparent}
+.dl .dl-console{max-width:1000px;margin:0 auto}
+
+@media (max-width:960px){
+  .dl-people{gap:24px}
+  .dl-places{grid-template-columns:1fr 1fr;row-gap:40px}
+  .dl .dl-two{grid-template-columns:1fr}
+  .dl .cv-hero-stage .dl-f-poster{width:130px;top:170px}
+  .dl .cv-hero-stage .f3{width:220px;top:250px}
+}
+@media (max-width:600px){
+  .dl-people{grid-template-columns:1fr;gap:48px;max-width:340px}
+  .dl .tc-grid{gap:48px}
+  .dl-places{margin-top:64px}
+  .dl-wide{margin-top:48px}
+  .dl .cv-flow-phone.dl-panel{width:300px;height:429px}
+  .dl .cv-hero-stage .dl-f-poster{display:none}
+  .dl .cv-hero-stage .f3{width:200px;top:150px;right:0}
+}
+/* readability on bright photos */
+.dl .ax-band::before{background:rgba(0,0,0,.46)}
+.dl .ax-band-card{background:rgba(20,20,22,.28)}
+.dl #s21{margin-top:140px}
+.dl .cs-flow-out{white-space:nowrap}
+@media (max-width:700px){.dl .tc{margin-top:56px}.dl .tc-grid{grid-template-columns:1fr;gap:44px}}
+@media (max-width:600px){
+  .dl .ax-hero-screen img{object-position:0 0}
+  .dl .ax-band-stat strong{font-size:76px;white-space:nowrap}
+}
+
+/* campaign wall: real creatives drifting in two rows, no device chrome */
+.dl-wall{margin:88px 0 0;display:grid;gap:22px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.dl-row{overflow:hidden;padding:18px 0}
+.dl-track{display:flex;gap:22px;width:max-content;animation:dl-drift 80s linear infinite}
+.dl-row.is-rev .dl-track{animation-direction:reverse;animation-duration:95s}
+.dl-wall:hover .dl-track{animation-play-state:paused}
+.dl-track img{display:block;height:340px;width:auto;border-radius:18px;box-shadow:0 0 0 1px rgba(17,17,17,.06),0 14px 30px -18px rgba(17,17,17,.28)}
+.dl-row.is-rev .dl-track img{height:300px;border-radius:14px}
+@keyframes dl-drift{to{transform:translateX(calc(-50% - 11px))}}
+@media (prefers-reduced-motion:reduce){.dl-track{animation:none}.dl-row{overflow-x:auto}}
+@media (max-width:600px){
+  .dl-wall{margin-top:56px;gap:12px}
+  .dl-track{gap:14px}
+  .dl-track img{height:230px;border-radius:14px}
+  .dl-row.is-rev .dl-track img{height:200px;border-radius:12px}
+  @keyframes dl-drift{to{transform:translateX(calc(-50% - 7px))}}
+}
+/* hero poster float: clean art, square-ish */
+.dl .cv-hero-stage .dl-f-poster{width:240px}
+.dl-wall{width:100vw;margin-left:calc(50% - 50vw);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
