@@ -1,9 +1,8 @@
 /* Language: one round glass ball with an SF-style globe (Phosphor Globe). Tap toggles English / 中文.
    Round on purpose: the capsule shape is reserved for the case dock. */
 .language-switch{position:fixed;right:24px;top:12px;z-index:110}
-.language-ball{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;color:#111;cursor:pointer;
- background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
- box-shadow:0 0 0 .5px rgba(20,22,26,.10),0 10px 30px -8px rgba(20,22,26,.22),inset 0 1px 0 rgba(255,255,255,.7);
+.language-ball{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;color:#111;cursor:pointer;
+ background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.32));-webkit-backdrop-filter:blur(18px) saturate(170%) brightness(1.06);backdrop-filter:blur(18px) saturate(170%) brightness(1.06);border:1.5px solid rgba(255,255,255,.72);box-shadow:0 0 0 .5px rgba(20,22,26,.08),inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 2px rgba(255,255,255,.35),0 10px 28px -12px rgba(20,22,26,.28);
  -webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 .language-ball:hover{transform:scale(1.06)}
 .language-ball:active{transform:scale(.94)}

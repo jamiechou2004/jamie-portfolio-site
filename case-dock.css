@@ -11,7 +11,8 @@ body[data-case-dock] .ax-page{width:min(1120px,calc(100% - 96px));margin-inline:
 body[data-case-dock] main{padding-bottom:120px}
 
 /* Glass material shared by floating controls */
-.case-glass{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 0 0 .5px rgba(20,22,26,.10),0 10px 30px -8px rgba(20,22,26,.22),inset 0 1px 0 rgba(255,255,255,.7)}
+/* Liquid glass (2026-12-21): see-through white, bright white rim; selected part = solid white lozenge */
+.case-glass{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.32));-webkit-backdrop-filter:blur(18px) saturate(170%) brightness(1.06);backdrop-filter:blur(18px) saturate(170%) brightness(1.06);border:1.5px solid rgba(255,255,255,.72);box-shadow:0 0 0 .5px rgba(20,22,26,.08),inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 2px rgba(255,255,255,.35),0 10px 28px -12px rgba(20,22,26,.28)}
 
 /* Top-left: back (language ball sits beside the dock, see i18n.css) */
 .case-back{position:fixed;top:18px;left:20px;z-index:120;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#111;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
@@ -23,6 +24,8 @@ body[data-case-dock] main{padding-bottom:120px}
    the current one is the same black pill as the button below it. */
 .case-dock{position:fixed;left:50%;bottom:22px;z-index:130;width:316px;max-width:calc(100vw - 24px);padding:5px;border-radius:28px;transform:translateX(-50%);display:flex;flex-direction:column;transition:width .42s cubic-bezier(.2,.9,.25,1),transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
 .case-dock.is-open{width:500px}
+/* open menu holds a list of text: thicker glass so it stays readable over dark sections */
+.case-dock.is-open{background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.78))}
 .case-dock.is-hidden{transform:translate(-50%,140%);opacity:0;pointer-events:none}
 .case-dock button,.case-dock a{font:inherit;border:0;background:none;color:#111;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .case-dock__menu{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.2,.9,.25,1)}
@@ -32,20 +35,20 @@ body[data-case-dock] main{padding-bottom:120px}
 .case-dock.is-open .case-dock__menu ol{opacity:1;transform:none;transition-delay:.12s,.08s}
 .case-dock__row{display:flex;align-items:center;gap:2px}
 .case-dock__step{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;transition:background .15s,opacity .15s}
-.case-dock__step:hover{background:rgba(17,17,17,.06)}
+.case-dock__step:hover{background:rgba(255,255,255,.5)}
 .case-dock__step:disabled{opacity:.25;cursor:default;background:none}
 .case-dock__step svg{width:18px;height:18px}
 /* shared pill: menu items and the current button */
 .case-pill{position:relative;display:flex;align-items:center;gap:10px;height:40px;padding:0 14px 0 6px;border-radius:999px;color:#111;overflow:hidden;transition:background .15s,color .15s}
 .case-pill__num{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:rgba(17,17,17,.06);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
 .case-pill__label{flex:1;min-width:0;text-align:left;font-size:14px;font-weight:550;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-a.case-pill:hover{background:rgba(17,17,17,.06)}
-.case-pill.is-current,.case-dock__current{background:#111!important;color:#fff!important}
-.case-pill.is-current .case-pill__num,.case-dock__current .case-pill__num{background:rgba(255,255,255,.16)}
+a.case-pill:hover{background:rgba(255,255,255,.55)}
+.case-pill.is-current,.case-dock__current{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,252,250,.9))!important;color:#111!important;box-shadow:0 0 0 1px #fff,0 1px 2px rgba(20,22,26,.06),0 6px 16px -6px rgba(20,22,26,.18)}
+.case-pill.is-current .case-pill__num,.case-dock__current .case-pill__num{background:rgba(17,17,17,.06)}
 .case-dock__current{flex:1}
 .case-dock__chev{width:14px;height:14px;flex:none;opacity:.7;transition:transform .3s}
 .case-dock.is-open .case-dock__chev{transform:rotate(180deg)}
-.case-dock__bar{position:absolute;left:0;bottom:0;height:2px;width:var(--case-progress,0%);background:rgba(255,255,255,.5);transition:width .2s linear}
+.case-dock__bar{position:absolute;left:0;bottom:0;height:2px;width:var(--case-progress,0%);background:rgba(17,17,17,.16);transition:width .2s linear}
 .case-pill__label.is-swap{animation:case-dock-swap .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes case-dock-swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .case-dock :focus-visible,.case-back:focus-visible{outline:2px solid #111;outline-offset:2px}
