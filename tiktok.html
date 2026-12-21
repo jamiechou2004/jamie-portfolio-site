@@ -16,7 +16,8 @@
 <link rel="stylesheet" href="/i18n.css?v=20261219-ball">
 <link rel="stylesheet" href="/chance-story-preview.css?v=15">
 <link rel="stylesheet" href="/axel-preview.css?v=1">
-<link rel="stylesheet" href="/tiktok-preview.css?v=1">
+<link rel="stylesheet" href="/tiktok-proto.css?v=20261105-1">
+<link rel="stylesheet" href="/tiktok-preview.css?v=3">
 <link rel="stylesheet" href="/more-work.css?v=5">
 </head>
 <body class="tk-page" data-case-dock data-cursor-magnet>
@@ -35,9 +36,9 @@
     <div><dt>Tested with</dt><dd>4 Atlanta diners</dd></div>
   </dl>
   <div class="cv-hero-stage tk-hero-stage">
-    <figure class="cv-float f1"><img src="/assets/tiktok-test/preview/dishes-detail.webp" alt="Dish detail with price, serves and reviews"><figcaption><b class="serif">Dishes</b><span>what to order, what it costs</span></figcaption></figure>
+    <figure class="cv-float f1"><img src="/assets/tiktok-test/preview/play-3.webp" alt="Dish detail with price, serves and reviews"><figcaption><b class="serif">Dishes</b><span>what to order, what it costs</span></figcaption></figure>
     <img class="tk-hero-phone" src="/assets/tiktok-test/preview/entry-half.webp" alt="The place page opens as a half sheet over the playing video">
-    <figure class="cv-float f3"><img src="/assets/tiktok-test/preview/like-ok.webp" alt="A dish recommended after a check-in"><figcaption><b class="serif">Recs</b><span>only from people who went</span></figcaption></figure>
+    <figure class="cv-float f3"><img src="/assets/tiktok-test/preview/float-recs.webp" alt="A dish recommended after a check-in"><figcaption><b class="serif">Recs</b><span>only from people who went</span></figcaption></figure>
   </div>
 </section>
 
@@ -140,11 +141,11 @@
     <p class="cv-label">Why it changed</p>
     <h2 class="serif">Keep the video.<br>Count only real visits.</h2>
   </header>
-  <div class="cv-ba tk-ba" data-ba>
+  <div class="cv-ba tk-ba" data-tk-ba>
     <div class="cv-ba-left">
-      <div class="cv-ba-stage">
-        <div class="cv-ba-img is-before" tabindex="0"><img src="/assets/tiktok-test/preview/entry-today.webp" alt="Before: the place page replaces the video"></div>
-        <div class="cv-ba-img is-after" tabindex="0"><img src="/assets/tiktok-test/preview/entry-half.webp" alt="After: half sheet over the playing video"></div>
+      <div class="tk-live" data-proto="entry" data-cursor-label="Tap · Scroll">
+        <div class="kp-seg" hidden><button type="button" data-go="today"></button><button type="button" data-go="video"></button><button type="button" data-go="half"></button><button type="button" data-go="full"></button></div>
+        <div data-proto-phone></div>
       </div>
       <div class="cv-seg" role="tablist">
         <button role="tab" aria-selected="true" data-v="before">Before</button>
@@ -174,17 +175,17 @@
     <h2 class="serif">Three questions.<br>One place page.</h2>
   </header>
   <div class="cv-sub-sec tk-mod" id="s31" data-sub="3.1" data-subname="Dishes">
-    <div class="tk-phones"><img class="tk-ph is-main" src="/assets/tiktok-test/preview/dishes-place.webp" alt="Dishes and combos above reviews" loading="lazy"><img class="tk-ph" src="/assets/tiktok-test/preview/dishes-menu.webp" alt="Full menu with category chips" loading="lazy"><img class="tk-ph" src="/assets/tiktok-test/preview/dishes-detail.webp" alt="Dish detail" loading="lazy"></div>
+    <div class="tk-phones"><div class="tk-live is-main" data-proto="dishes" data-cursor-label="Tap · Scroll"><div class="kp-seg" hidden><button type="button" data-go="place"></button><button type="button" data-go="menu"></button><button type="button" data-go="detail"></button></div><div data-proto-phone></div></div><img class="tk-ph" src="/assets/tiktok-test/preview/dishes-menu.webp" alt="Full menu with category chips" loading="lazy"><img class="tk-ph" src="/assets/tiktok-test/preview/dishes-detail.webp" alt="Dish detail" loading="lazy"></div>
     <div class="tk-mod-t"><p class="cv-eyebrow">3.1&nbsp; Dishes</p><h3 class="serif cv-h3">Know what to order.</h3>
       <dl><div><dt>Challenge</dt><dd>Diners looked for the menu before reviews.</dd></div><div><dt>Response</dt><dd>Top dishes, combos and prices sit above reviews.</dd></div></dl></div>
   </div>
   <div class="cv-sub-sec tk-mod" id="s32" data-sub="3.2" data-subname="Getting there">
-    <div class="tk-phones"><img class="tk-ph is-main" src="/assets/tiktok-test/preview/find-find.webp" alt="Find it: photo steps to the door" loading="lazy"><img class="tk-ph" src="/assets/tiktok-test/preview/find-place.webp" alt="Drive time, wait and Find it under the address" loading="lazy"></div>
+    <div class="tk-phones"><div class="tk-live is-main" data-proto="find" data-cursor-label="Tap · Scroll"><div class="kp-seg" hidden><button type="button" data-go="place"></button><button type="button" data-go="find"></button></div><div data-proto-phone></div></div><img class="tk-ph" src="/assets/tiktok-test/preview/find-find.webp" alt="Find it: photo steps to the door" loading="lazy"></div>
     <div class="tk-mod-t"><p class="cv-eyebrow">3.2&nbsp; Getting there</p><h3 class="serif cv-h3">Go in one tap.</h3>
       <dl><div><dt>Challenge</dt><dd>Once decided, diners copied the address out.</dd></div><div><dt>Response</dt><dd>Guide me there and Get a ride, pinned on every screen.</dd></div><div><dt>Trade-off</dt><dd>No own navigation. Maps takes over for the drive.</dd></div></dl></div>
   </div>
   <div class="cv-sub-sec tk-mod" id="s33" data-sub="3.3" data-subname="Trusted recs">
-    <div class="tk-phones"><img class="tk-ph is-main" src="/assets/tiktok-test/preview/like-ok.webp" alt="Recommended after a check-in" loading="lazy"><img class="tk-ph" src="/assets/tiktok-test/preview/like-far.webp" alt="Too far: save it instead" loading="lazy"><img class="tk-ph" src="/assets/tiktok-test/preview/ask-pick.webp" alt="After the meal: pick the dishes you had" loading="lazy"></div>
+    <div class="tk-phones"><div class="tk-live is-main" data-proto="like" data-cursor-label="Tap like"><div class="kp-seg is-where" hidden><button type="button" data-where="here" aria-pressed="true"></button><button type="button" data-where="far" aria-pressed="false"></button></div><button type="button" data-act="reset" hidden></button><div data-proto-phone></div></div><img class="tk-ph" src="/assets/tiktok-test/preview/like-far.webp" alt="Too far: save it instead" loading="lazy"><img class="tk-ph" src="/assets/tiktok-test/preview/ask-pick.webp" alt="After the meal: pick the dishes you had" loading="lazy"></div>
     <div class="tk-mod-t"><p class="cv-eyebrow">3.3&nbsp; Trusted recs</p><h3 class="serif cv-h3">Only people who went.</h3>
       <dl><div><dt>Challenge</dt><dd>A count anyone can add isn’t trusted.</dd></div><div><dt>Response</dt><dd>A like counts after a check-in. Three dishes per visit.</dd></div><div><dt>Trade-off</dt><dd>A check-in proves the visit, not the bite.</dd></div></dl></div>
   </div>
@@ -295,7 +296,8 @@
 {k:'Test',t:'Four people show direction, not a rate.',b:'Same person, same task, two versions. I reported counts, not percentages, and named the limits.'}];</script>
 <script src="/chance-preview-v2.js?v=10" defer></script>
 <script src="/chance-story-preview.js?v=9" defer></script>
-<script src="/tiktok-preview.js?v=1" defer></script>
+<script src="/tiktok-proto.js?v=20261221-941" defer></script>
+<script src="/tiktok-preview.js?v=2" defer></script>
 <script src="/more-work.js?v=20261221-tiktok"></script>
 </body>
 </html>
