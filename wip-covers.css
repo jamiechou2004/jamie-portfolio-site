@@ -1,5 +1,5 @@
 /* Unfinished case studies: hand-drawn "still building" covers with the guide in a hard hat. */
-.wk-grid .hp-cover:is(.wk-honda,.wk-deloitte){position:relative;display:block;background:#fff!important;overflow:hidden}
+.wk-grid .hp-cover:is(.wk-deloitte){position:relative;display:block;background:#fff!important;overflow:hidden}
 .wip-art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wip-pill{position:absolute;left:clamp(14px,2.2vw,24px);top:clamp(14px,2.2vw,24px);display:inline-flex;align-items:center;gap:7px;padding:8px 14px 8px 11px;border-radius:999px;background:#111;color:#fff;font:600 13px/1 var(--ds-font,inherit);letter-spacing:-.01em}
 .wip-pill svg{width:16px;height:16px}

@@ -23,7 +23,7 @@
       meta: ['Design challenge', 'Research to validation'], metaZh: ['设计挑战', '从研究到验证'],
       title: 'A place page that keeps the restaurant decision inside TikTok.', titleZh: '一个让人在 TikTok 里就决定去哪吃的地点页。',
       say: 'From a food video to “let’s go there”.', sayZh: '从一条美食视频到「就去这家」。' },
-    honda: { name: 'HondaConnect', href: '/honda', logo: '/assets/logos/honda.png', img: '/assets/honda/cover/poster.jpg', video: '/assets/honda/cover/honda-cover.mp4', wip: true, fit: 'contain',
+    honda: { name: 'HondaConnect', href: '/honda', logo: '/assets/logos/honda.png', img: '/assets/honda/cover/poster.jpg', video: '/assets/honda/cover/honda-cover.mp4', fit: 'contain',
       meta: ['Automotive HMI', 'Team project'], metaZh: ['车载 HMI', '团队项目'],
       title: 'A motorcycle HMI and companion app concept for riders.', titleZh: '为骑手设计的摩托车 HMI 和配套 App 概念。',
       say: 'Still building this one. Coming soon.', sayZh: '这个还在做，很快就来。' },
