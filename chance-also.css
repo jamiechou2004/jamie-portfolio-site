@@ -16,63 +16,91 @@
 .ca-card p{margin:8px 24px 0;font-size:18px;line-height:1.45;color:var(--ink);text-wrap:pretty}
 .ca-art{height:230px;position:relative;display:grid;place-items:center;overflow:hidden}
 
-/* agents: a prompt becomes two agents */
-.ca-agents{align-content:center;gap:22px}
-.ca-prompt{width:150px;border-radius:14px;box-shadow:0 0 0 1px rgba(17,17,17,.1);padding:14px 16px;display:grid;gap:7px;position:relative}
-.ca-prompt i{height:5px;border-radius:3px;background:#d8d8dc;width:100%}
-.ca-prompt i.s{width:62%}
-.ca-prompt b{position:absolute;right:16px;bottom:11px;width:2px;height:11px;background:#ee9a5d;animation:ca-blink 1.1s steps(1) infinite}
-.ca-tiles{display:flex;gap:16px;justify-content:center}
-.ca-tiles span{width:58px;height:58px;border-radius:17px;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .5s var(--spring)}
-.ca-tiles svg{width:28px;height:28px}
-.ca-card:hover .ca-tiles span:first-child{transform:translateY(-4px) rotate(-6deg)}
-.ca-card:hover .ca-tiles span:last-child{transform:translateY(-4px) rotate(6deg)}
+.ca-art{height:260px;margin:8px 8px 0;border-radius:22px;isolation:isolate}
+/* soft tinted stages (same family as the Reflection tints) */
+.t-peach{background:radial-gradient(120% 90% at 20% 0%,#fbe6d4 0,transparent 60%),radial-gradient(90% 80% at 100% 100%,#f6c9a6 0,transparent 65%),#fdf3ea}
+.t-lilac{background:radial-gradient(110% 90% at 0% 100%,#e4d8f6 0,transparent 60%),radial-gradient(80% 70% at 100% 0%,#d6c6f0 0,transparent 65%),#f6f2fb}
+.t-sage{background:radial-gradient(110% 90% at 100% 0%,#d9ead1 0,transparent 60%),radial-gradient(90% 80% at 0% 100%,#c8e0bd 0,transparent 65%),#f2f7ef}
+.t-sand{background:radial-gradient(120% 90% at 50% 0%,#f1ece2 0,transparent 60%),radial-gradient(80% 70% at 100% 100%,#e6dccb 0,transparent 65%),#f8f6f1}
+.t-sky{background:radial-gradient(110% 90% at 0% 0%,#dde8f7 0,transparent 60%),radial-gradient(90% 80% at 100% 100%,#cbdcf2 0,transparent 65%),#f2f6fc}
+.ca-glass{position:absolute;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px #fff,0 8px 22px rgba(60,40,20,.08);border-radius:16px}
+@keyframes ca-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+/* 1 agents: a typed prompt, two agents, photos popping out */
+.ca-ask{left:22px;right:22px;top:24px;padding:13px 16px;font-size:14px;line-height:1.3;color:#111;min-height:20px;z-index:3}
+.ca-ask b{display:inline-block;width:2px;height:15px;margin-left:2px;vertical-align:-2px;background:#e7925f;animation:ca-blink 1s steps(1) infinite}
 @keyframes ca-blink{50%{opacity:0}}
+.ca-tiles{position:absolute;left:24px;bottom:26px;display:flex;gap:12px;z-index:2}
+.ca-tiles span{width:56px;height:56px;border-radius:17px;background:#111;color:#fff;display:grid;place-items:center;box-shadow:0 10px 20px rgba(17,17,17,.18)}
+.ca-tiles svg{width:27px;height:27px}
+.ca-snap{position:absolute;width:86px;height:104px;border-radius:12px;background:#fff;padding:6px 6px 20px;box-sizing:border-box;box-shadow:0 12px 26px rgba(80,40,10,.16);animation:ca-float 5s ease-in-out infinite}
+.ca-snap i{display:block;width:100%;height:100%;border-radius:8px}
+.ca-snap.s1{right:70px;bottom:30px;rotate:-8deg}
+.ca-snap.s1 i{background:radial-gradient(circle at 50% 36%,#7a4a2e 0 13px,transparent 14px),radial-gradient(ellipse at 50% 100%,#e7925f 0 30px,transparent 31px),linear-gradient(#f7d7bd,#f3bf98)}
+.ca-snap.s2{right:22px;bottom:52px;rotate:7deg;animation-delay:-2.5s}
+.ca-snap.s2 i{background:radial-gradient(circle at 28% 40%,#3b2a22 0 8px,transparent 9px),radial-gradient(circle at 72% 34%,#2b2b2b 0 8px,transparent 9px),radial-gradient(30% 34% at 28% 100%,#f2f2f2 99%,transparent),radial-gradient(32% 40% at 72% 100%,#111 99%,transparent),linear-gradient(#bfe0b4,#7fb26f)}
 
-/* share: a result card going out */
-.ca-sc{position:absolute;left:50%;top:50%;width:118px;height:156px;margin:-78px 0 0 -59px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.08),0 10px 24px rgba(17,17,17,.08);padding:16px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:7px;transform:rotate(-5deg);transition:transform .6s var(--spring)}
-.ca-sc.back{transform:translate(26px,8px) rotate(8deg);box-shadow:0 0 0 1px rgba(17,17,17,.07)}
-.ca-sc em{width:34px;height:34px;border-radius:50%;background:#ee9a5d;margin-bottom:6px}
-.ca-sc i{height:5px;border-radius:3px;background:#d8d8dc}
-.ca-sc i.s{width:70%}.ca-sc i.xs{width:45%}
-.ca-sc b{position:absolute;right:-12px;bottom:-12px;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
-.ca-sc b svg{width:19px;height:19px}
-.ca-card:hover .ca-sc:not(.back){transform:translate(-10px,-6px) rotate(-9deg)}
-.ca-card:hover .ca-sc.back{transform:translate(34px,10px) rotate(11deg)}
+/* 2 share: a result card goes out to friends, a toast comes back */
+.ca-rc{position:absolute;left:50%;top:30px;width:176px;margin-left:-108px;padding:16px;border-radius:20px;background:#fff;box-shadow:0 16px 34px rgba(70,40,120,.14);rotate:-4deg;box-sizing:border-box;animation:ca-float 6s ease-in-out infinite}
+.ca-rc-top{display:flex;align-items:center;gap:10px}
+.ca-rc-top svg{width:44px;height:44px;flex:none}
+.ca-rc-top b{display:block;font-weight:400;font-size:13px;color:#111;margin-bottom:6px}
+.ca-rc-top i{display:block;width:54px;height:5px;border-radius:3px;background:#e4e0ec}
+.ca-rc-bars{display:grid;gap:7px;margin-top:14px}
+.ca-rc-bars i{height:6px;border-radius:3px;background:linear-gradient(90deg,#111 var(--w),#ece6f5 0)}
+.ca-ring{animation:ca-ring 3.6s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes ca-ring{0%{stroke-dasharray:0 100}40%,100%{stroke-dasharray:72 100}}
+.ca-fly{position:absolute;width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 6px 14px rgba(70,40,120,.18)}
+.ca-fly.f1{right:30px;top:36px;background:linear-gradient(135deg,#f6c9a6,#e7925f)}
+.ca-fly.f2{right:52px;top:96px;width:24px;height:24px;background:linear-gradient(135deg,#c8e0bd,#4f8a69)}
+.ca-fly.f3{right:22px;top:126px;width:26px;height:26px;background:linear-gradient(135deg,#d6c6f0,#9a7fd1)}
+.ca-toast{left:20px;bottom:22px;display:flex;align-items:center;gap:9px;padding:10px 14px 10px 10px;font-size:13px;color:#111;border-radius:14px}
+.ca-toast em{width:22px;height:22px;border-radius:50%;background:#111;display:grid;place-items:center}
+.ca-toast em::after{content:"";width:8px;height:5px;border:solid #fff;border-width:0 0 2px 2px;rotate:-45deg;translate:0 -1px}
 
-/* cold start: 50 personas */
-.ca-dots{display:grid;grid-template-columns:repeat(10,15px);gap:8px}
-.ca-dots i{width:15px;height:15px;border-radius:50%;background:#e2e2e6;transition:transform .45s var(--spring)}
-.ca-dots i.k{background:var(--ink)}.ca-dots i.m{background:#a9a9ae}.ca-dots i.a{background:#ee9a5d}
-.ca-card:hover .ca-dots i{transform:scale(1.18)}
+/* 3 cold start: persona accounts drifting by, the count in front */
+.ca-crowd{display:block}
+.ca-lane{position:absolute;left:0;display:flex;gap:10px;width:max-content;animation:ca-lane 26s linear infinite}
+.ca-lane.l1{top:22px}.ca-lane.l2{top:88px;animation-direction:reverse;animation-duration:32s}.ca-lane.l3{display:none}
+@keyframes ca-lane{to{translate:-50% 0}}
+.ca-p{display:flex;align-items:center;gap:8px;padding:8px 13px 8px 8px;border-radius:16px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 16px rgba(40,70,40,.07);white-space:nowrap}
+.ca-p i{width:36px;height:36px;border-radius:50%;flex:none}
+.ca-p span{display:grid;gap:2px;font-size:12.5px;color:#111;line-height:1.2}
+.ca-p small{all:unset;font-size:11px;color:#6e6e73}
+.ca-fifty{position:absolute;left:22px;bottom:14px;font-weight:400;font-size:76px;line-height:1;color:#111;letter-spacing:-.03em}
 
-/* posters + video */
-.ca-posters span{position:absolute;left:50%;top:50%;width:96px;height:132px;margin:-66px 0 0 -48px;border-radius:12px;box-shadow:0 0 0 1px rgba(17,17,17,.08);background:#fff;transition:transform .6s var(--spring)}
-.ca-posters .p1{transform:translateX(-62px) rotate(-9deg);background:radial-gradient(circle at 50% 60%,#ee9a5d 0 22px,transparent 23px),#fff}
-.ca-posters .p3{transform:translateX(62px) rotate(9deg);background:radial-gradient(circle at 50% 100%,#111 0 34px,transparent 35px),#fff}
-.ca-posters .p2{background:var(--ink);color:#fff;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding:14px;box-sizing:border-box;box-shadow:0 12px 26px rgba(17,17,17,.16)}
-.ca-posters .p2 b{font-weight:400;font-size:15px;line-height:1.15}
-.ca-posters .p2 i{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;align-self:flex-end}
-.ca-posters .p2 i svg{width:16px;height:16px}
-.ca-card:hover .p1{transform:translateX(-72px) rotate(-13deg)}
-.ca-card:hover .p3{transform:translateX(72px) rotate(13deg)}
+/* 4 Speak with Art: a poster set + the video */
+.ca-po{position:absolute;left:50%;top:26px;width:106px;height:146px;margin-left:-53px;border-radius:12px;overflow:hidden;box-shadow:0 14px 28px rgba(70,50,20,.16);transition:transform .6s var(--spring)}
+.ca-po.p1{transform:translateX(-70px) rotate(-10deg) translateY(10px);background:#e7925f}
+.ca-po.p1 .arc{position:absolute;left:18px;right:18px;bottom:-30px;height:110px;border-radius:60px 60px 0 0;background:#fbe6d4}
+.ca-po.p3{transform:translateX(70px) rotate(10deg) translateY(10px);background:#4f8a69}
+.ca-po.p3 .sun{position:absolute;left:50%;top:36px;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:#f1e3c5;box-shadow:0 46px 0 -12px #2f5f45}
+.ca-po.p2{z-index:2;background:#111;color:#fff;padding:14px;box-sizing:border-box}
+.ca-po.p2 b{position:relative;z-index:1;font-weight:400;font-size:16px;line-height:1.12}
+.ca-po.p2 .frame{position:absolute;left:14px;right:14px;bottom:14px;height:62px;border-radius:6px;background:radial-gradient(circle at 70% 40%,#e7925f 0 14px,transparent 15px),linear-gradient(160deg,#3a3a3c,#1d1d1f)}
+.ca-card:hover .ca-po.p1{transform:translateX(-82px) rotate(-14deg) translateY(6px)}
+.ca-card:hover .ca-po.p3{transform:translateX(82px) rotate(14deg) translateY(6px)}
+.ca-views{left:50%;bottom:20px;translate:-50% 0;display:flex;align-items:center;gap:8px;padding:9px 14px 9px 9px;font-size:13px;color:#111;border-radius:14px;z-index:3}
+.ca-views svg{width:22px;height:22px;padding:4px;box-sizing:border-box;border-radius:50%;background:#111;color:#fff}
+
+/* 5 campaign: a page with a countdown, a tap on the entry */
+.ca-win{position:absolute;left:50%;top:24px;width:196px;margin-left:-98px;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 16px 34px rgba(30,60,110,.14);animation:ca-float 6s ease-in-out infinite}
+.ca-bar{display:flex;gap:5px;padding:9px 11px}
+.ca-bar i{width:7px;height:7px;border-radius:50%;background:#dfe3ea}
+.ca-banner{margin:0 10px;height:84px;border-radius:10px;background:radial-gradient(circle at 85% 20%,#e7925f 0 22px,transparent 23px),linear-gradient(135deg,#1d1d1f,#3a3a3c);padding:12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.ca-banner span{font-size:15px}
+.ca-count{display:flex;gap:4px}
+.ca-count i{font-style:normal;font-size:11px;font-weight:600;padding:3px 5px;border-radius:5px;background:rgba(255,255,255,.16);font-variant-numeric:tabular-nums}
+.ca-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:9px 10px 6px}
+.ca-grid i{height:30px;border-radius:7px;background:#eef2f8}
+.ca-cta{margin:4px 10px 11px;height:28px;border-radius:8px;background:#111;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
+.ca-tap{position:absolute;left:calc(50% + 44px);top:196px;width:34px;height:34px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15));animation:ca-tap 2.4s ease-in-out infinite}
+@keyframes ca-tap{0%,100%{translate:0 0;scale:1}45%{translate:-8px -6px;scale:1}55%{translate:-8px -6px;scale:.86}65%{translate:-8px -6px;scale:1}}
 
 @media (max-width:700px){
   .ca-nav{display:none}
   .ca-row{margin:28px -24px 0;padding:6px 24px 30px;scroll-padding:0 24px;gap:14px}
-  .ca-row>.ca-card{flex:0 0 78%;box-shadow:0 0 0 1px rgba(17,17,17,.07)}
+  .ca-row>.ca-card{flex:0 0 82%;box-shadow:0 0 0 1px rgba(17,17,17,.07)}
   .ca-ctx{font-size:16px}
 }
-@media (prefers-reduced-motion:reduce){.ca-prompt b{animation:none}.ca-card,.ca-card *{transition:none!important}}
-
-/* campaign page */
-.ca-win{width:178px;border-radius:14px;box-shadow:0 0 0 1px rgba(17,17,17,.1),0 10px 24px rgba(17,17,17,.06);background:#fff;overflow:hidden;transition:transform .6s var(--spring)}
-.ca-bar{display:flex;gap:5px;padding:9px 11px}
-.ca-bar i{width:7px;height:7px;border-radius:50%;background:#d8d8dc}
-.ca-banner{margin:0 10px;height:72px;border-radius:9px;background:var(--ink);position:relative;padding:14px 12px;box-sizing:border-box;display:grid;gap:6px;align-content:end}
-.ca-banner b{position:absolute;right:12px;top:12px;width:26px;height:26px;border-radius:50%;background:#ee9a5d}
-.ca-banner i{height:5px;border-radius:3px;background:rgba(255,255,255,.85);width:58%}
-.ca-banner i.s{width:36%;background:rgba(255,255,255,.45)}
-.ca-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px}
-.ca-grid i{height:34px;border-radius:7px;background:#ececef}
-.ca-card:hover .ca-win{transform:translateY(-6px) rotate(-2deg)}
+@media (prefers-reduced-motion:reduce){.ca-art *,.ca-card{animation:none!important;transition:none!important}}
