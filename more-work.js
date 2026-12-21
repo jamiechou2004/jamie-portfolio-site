@@ -1,28 +1,29 @@
-/* "More work" row at the end of a case page (Dec 2026).
-   jon.design "Work featured in" pattern on a white site: dark cards in a horizontal row,
-   the active card turns white and shows a small ↗. The guide peeks over the active card
-   and says one line about it; it starts on the project it recommends next.
-   Mount: <section class="mw" data-more-work="chance" data-mw-serif></section> */
+/* "More work" at the end of a case page (Dec 2026, v2).
+   Sits in the page footer next to "Back to top". Left: the other projects gathered as a small
+   stack of white cards. Hover (or tap) spreads them out, with a small caption under the one you
+   point at. Click a card and it grows into a large preview with a "View case study" button.
+   The guide peeks over the stack and recommends one.
+   Mount: <section class="mw" data-more-work="chance"></section> */
 (() => {
   'use strict';
   const P = {
-    chance: { name: 'Chance AI', href: '/chance', logo: '/assets/logos/chance.png', img: '/assets/chance/cover/poster.png?v=3',
+    chance: { name: 'Chance AI', href: '/chance', logo: '/assets/logos/chance.png', img: '/assets/chance/cover/poster.png?v=3', video: '/assets/chance/cover/chance-cover.mp4?v=3',
       meta: ['Consumer AI', 'Interaction design'], metaZh: ['消费级 AI', '交互设计'],
       title: 'Making AI answers easier to understand, act on, and continue.', titleZh: '让 AI 的回答更好懂、能行动、能接着用。',
       say: 'AI answers that tell you what to do next.', sayZh: '让 AI 回答直接告诉你下一步做什么。' },
-    shopwise: { name: 'Shopwise', href: '/shopwise', logo: '/assets/shopwise/logo.webp', img: '/assets/shopwise/how-it-works-poster.webp?v=2',
+    shopwise: { name: 'Shopwise', href: '/shopwise', logo: '/assets/shopwise/logo.webp', img: '/assets/shopwise/how-it-works-poster.webp?v=2', video: '/assets/shopwise/how-it-works.mp4?v=2',
       meta: ['Consumer app', 'AI-assisted shopping'], metaZh: ['消费级 App', 'AI 辅助购物'],
       title: 'Helping people furnish a whole home within budget, from room plan to delivery.', titleZh: '帮人在预算内布置整个家，从房间规划到送货上门。',
       say: 'AI that helps you furnish a home on budget.', sayZh: '用 AI 在预算内布置整个家。' },
-    axel: { name: 'Axel', href: '/axel', logo: '/assets/logos/axel-mark.png', img: '/assets/axel/cover/poster.jpg?v=3',
+    axel: { name: 'Axel', href: '/axel', logo: '/assets/logos/axel-mark.png', img: '/assets/axel/cover/poster.jpg?v=3', video: '/assets/axel/cover/axel-cover.mp4?v=3',
       meta: ['B2B SaaS', 'Systems design'], metaZh: ['B2B SaaS', '系统设计'],
       title: 'Bringing restaurant orders, priorities, and daily decisions into one workspace.', titleZh: '把餐厅的订单、优先级和日常决策放进一个工作台。',
       say: 'A busy restaurant, run from one screen.', sayZh: '一块屏幕管好一家忙碌的餐厅。' },
-    tiktok: { name: 'TikTok Design Test', href: '/tiktok', logo: '/assets/tiktok-test/web/tt-icon.png', img: '/assets/tiktok-test/cover/poster.jpg?v=2',
+    tiktok: { name: 'TikTok Design Test', href: '/tiktok', logo: '/assets/tiktok-test/web/tt-icon.png', img: '/assets/tiktok-test/cover/poster.jpg?v=2', video: '/assets/tiktok-test/cover/tiktok-cover.mp4?v=2',
       meta: ['Design challenge', 'Research to validation'], metaZh: ['设计挑战', '从研究到验证'],
       title: 'A place page that keeps the restaurant decision inside TikTok.', titleZh: '一个让人在 TikTok 里就决定去哪吃的地点页。',
       say: 'From a food video to “let’s go there”.', sayZh: '从一条美食视频到「就去这家」。' },
-    honda: { name: 'HondaConnect', href: '/honda', icon: 'gauge', img: '/assets/honda/cover/poster.jpg', wip: true,
+    honda: { name: 'HondaConnect', href: '/honda', logo: '/assets/logos/honda.png', img: '/assets/honda/cover/poster.jpg', video: '/assets/honda/cover/honda-cover.mp4', wip: true, fit: 'contain',
       meta: ['Automotive HMI', 'Team project'], metaZh: ['车载 HMI', '团队项目'],
       title: 'A motorcycle HMI and companion app concept for riders.', titleZh: '为骑手设计的摩托车 HMI 和配套 App 概念。',
       say: 'Still building this one. Want an early look?', sayZh: '这个还在做，想先偷看一眼吗？' },
@@ -33,148 +34,128 @@
   };
   const ORDER = ['chance', 'shopwise', 'axel', 'tiktok', 'honda', 'deloitte'];
   const NEXT = { chance: 'shopwise', shopwise: 'axel', axel: 'tiktok', tiktok: 'chance', honda: 'chance', deloitte: 'chance' };
-  const ICON = {
-    gauge: '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/></svg>',
-    arrow: '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>',
-    prev: '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>',
-    next: '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>',
-  };
+  const TILT = [-4, 3.5, -2, 5, -3.5];
   const T = {
-    eyebrow: ['More work', '更多作品'], head: ['Pick your next one.', '挑下一个看看。'],
-    all: ['All work', '全部作品'], top: ['Back to top', '回到顶部'], wip: ['Still building', '还在做'],
-    lead: ['I’d open this next', '我推荐接着看这个'], prev: ['Previous', '上一个'], nextBtn: ['Next', '下一个'],
+    eyebrow: ['More work', '更多作品'], top: ['Back to top', '回到顶部'], wip: ['Still building', '还在做'],
+    lead: ['I’d open this next', '我推荐接着看这个'], open: ['View case study', '查看案例'], close: ['Close', '关闭'],
   };
   const zh = () => document.documentElement.dataset.language === 'zh' || /^zh/.test(document.documentElement.lang);
   const t = k => T[k][zh() ? 1 : 0];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-  function card(id, rec) {
-    const p = P[id], z = zh();
-    const logo = p.logo ? `<img src="${p.logo}" alt="" width="32" height="32" loading="lazy">` : `<span class="mw-ic">${ICON[p.icon]}</span>`;
-    const meta = (p.wip ? [`<em>${t('wip')}</em>`] : []).concat((z ? p.metaZh : p.meta).map(esc)).map(m => `<span>${m}</span>`).join('');
-    return `<a class="mw-card${rec ? ' is-rec' : ''}" href="${p.href}" data-id="${id}">
-      <span class="mw-top"><span class="mw-logo">${logo}</span><b>${esc(p.name)}</b><span class="mw-go" aria-hidden="true">${ICON.arrow}</span></span>
-      <span class="mw-img"><img src="${p.img}" alt="" loading="lazy" decoding="async"></span>
-      <span class="mw-meta">${meta}</span>
-      <span class="mw-title">${esc(z ? p.titleZh : p.title)}</span>
-    </a>`;
-  }
-
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const UP = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.5v-9M4.25 7.25 8 3.5l3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   const GUIDE = `<svg viewBox="0 0 82 66" aria-hidden="true"><rect x="0" y="0" width="82" height="82" rx="21" fill="#25282C"/>
     <g class="mw-eyes"><rect x="23" y="20" width="9" height="15" rx="4.5" fill="#fff"/><rect x="50" y="20" width="9" height="15" rx="4.5" fill="#fff"/></g>
     <path d="M36 46c2.6 3 7.4 3 10 0" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>`;
+  const metaOf = p => (p.wip ? [`<em>${t('wip')}</em>`] : []).concat((zh() ? p.metaZh : p.meta).map(esc)).map(m => `<span>${m}</span>`).join('');
 
   function mount(root) {
     const here = root.dataset.moreWork, recId = root.dataset.recommend || NEXT[here] || 'chance';
     const ids = [recId, ...ORDER.filter(id => id !== here && id !== recId)];
-    const serif = root.hasAttribute('data-mw-serif') ? ' class="serif"' : '';
     root.setAttribute('translate', 'no');
     root.innerHTML = `<div class="mw-in">
-      <header class="mw-head">
-        <div><p class="mw-eyebrow">${t('eyebrow')}</p><h2${serif}>${t('head')}</h2></div>
-        <div class="mw-nav"><a class="mw-all" href="/work">${t('all')}</a>
-          <button type="button" class="mw-arrow" data-dir="-1" aria-label="${t('prev')}">${ICON.prev}</button>
-          <button type="button" class="mw-arrow" data-dir="1" aria-label="${t('nextBtn')}">${ICON.next}</button></div>
-      </header>
-      <div class="mw-row">
-        <div class="mw-guide" aria-hidden="true"><div class="mw-say"><small></small><span></span></div><div class="mw-body">${GUIDE}</div></div>
-        <div class="mw-hands" aria-hidden="true"><i></i><i></i></div>
-        ${ids.map(id => card(id, id === recId)).join('')}
+      <div class="mw-left">
+        <p class="mw-eyebrow">${t('eyebrow')}</p>
+        <div class="mw-deck" style="--n:${ids.length}">
+          <div class="mw-guide" aria-hidden="true"><div class="mw-body">${GUIDE}</div><div class="mw-say"><small>${t('lead')}</small><span>${esc(zh() ? P[recId].sayZh : P[recId].say)}</span></div></div>
+          ${ids.map((id, i) => { const p = P[id]; return `<button type="button" class="mw-card" data-id="${id}" style="--i:${i};--col:${i % 2};--row:${Math.floor(i / 2)};--r:${TILT[i % TILT.length]}deg;z-index:${ids.length - i + 1}" aria-label="${esc(p.name)}">
+            <span class="mw-img"><img src="${p.img}"${p.fit ? ` style="object-fit:${p.fit};background:#fff"` : ''} alt="" loading="lazy" decoding="async"></span>
+            <span class="mw-cap"><img src="${p.logo}" alt="" width="18" height="18"><b>${esc(p.name)}</b></span>
+          </button>`; }).join('')}
+          <div class="mw-hands" aria-hidden="true"><i></i><i></i></div>
+        </div>
       </div>
-      <a class="mw-top-link" href="#">${t('top')}</a>
+      <a class="mw-top" href="#"><span class="mw-top-icon">${UP}</span><span>${t('top')}</span></a>
     </div>`;
     wire(root, recId);
   }
 
   function wire(root, recId) {
-    const row = root.querySelector('.mw-row'), guide = root.querySelector('.mw-guide'), hands = root.querySelector('.mw-hands');
-    const say = guide.querySelector('.mw-say'), sayLead = say.querySelector('small'), sayText = say.querySelector('span');
-    const cards = [...row.querySelectorAll('.mw-card')];
-    const [prev, next] = root.querySelectorAll('.mw-arrow');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const deck = root.querySelector('.mw-deck'), cards = [...deck.querySelectorAll('.mw-card')];
+    const say = deck.querySelector('.mw-say'), lead = say.querySelector('small'), line = say.querySelector('span');
     const touch = matchMedia('(hover: none)').matches;
-    let active = null, timer = 0, typeT = 0;
-
-    const place = c => {
-      const x = c.offsetLeft + 24, y = c.offsetTop;
-      guide.style.transform = hands.style.transform = `translate(${x}px, ${y}px)`;
+    let tt = 0;
+    const speak = id => {
+      const p = P[id], txt = zh() ? p.sayZh : p.say;
+      if (line.textContent === txt && lead.hidden === (id !== recId)) return;
+      say.classList.remove('is-in'); clearTimeout(tt);
+      tt = setTimeout(() => { lead.hidden = id !== recId; line.textContent = txt; say.classList.add('is-in'); }, reduce() ? 0 : 160);
     };
-    // keep the bubble on screen: near the right edge it opens to the left of the guide
-    const flip = () => {
-      if (!active) return;
-      say.classList.remove('is-flip');
-      const r = say.getBoundingClientRect();
-      if (r.right > Math.min(innerWidth, row.getBoundingClientRect().right) - 12) say.classList.add('is-flip');
-    };
-    const speak = c => {
-      const p = P[c.dataset.id], rec = c.dataset.id === recId;
-      sayLead.textContent = rec ? t('lead') : '';
-      sayLead.hidden = !rec;
-      sayText.textContent = zh() ? p.sayZh : p.say;
-      say.classList.remove('is-in'); clearTimeout(typeT); flip();
-      if (reduce) { say.classList.add('is-in'); return; }
-      say.classList.add('is-typing');
-      typeT = setTimeout(() => { say.classList.remove('is-typing'); say.classList.add('is-in'); }, 520);
-    };
-    const activate = (c, instant) => {
-      if (!c || c === active) return;
-      const first = !active;
-      if (active) active.classList.remove('is-active');
-      active = c; c.classList.add('is-active');
-      clearTimeout(timer);
-      if (first || instant || reduce) { place(c); speak(c); return; }
-      // duck behind the old card, hop over, pop up behind the new one
-      root.classList.add('is-ducking');
-      timer = setTimeout(() => {
-        root.classList.add('is-jump'); place(c); void guide.offsetWidth; root.classList.remove('is-jump');
-        root.classList.remove('is-ducking'); speak(c);
-      }, 230);
-    };
-
-    const rec = cards[0];
-    activate(rec, true);
+    say.classList.add('is-in');
+    const hot = c => cards.forEach(x => x.classList.toggle('is-hot', x === c));
+    const open = v => { deck.classList.toggle('is-open', v); if (!v) { hot(null); speak(recId); } };
     if (!touch) {
-      cards.forEach(c => c.addEventListener('pointerenter', () => activate(c)));
+      deck.addEventListener('pointerenter', () => open(true));
+      deck.addEventListener('pointerleave', () => open(false));
+      cards.forEach(c => c.addEventListener('pointerenter', () => { hot(c); speak(c.dataset.id); }));
     }
-    cards.forEach(c => c.addEventListener('focus', () => activate(c)));
+    if (!touch) deck.addEventListener('focusin', () => deck.classList.add('is-open'));
+    deck.addEventListener('focusout', e => { if (!deck.contains(e.relatedTarget) && !deck.matches(':hover')) open(false); });
+    cards.forEach(c => {
+      c.addEventListener('focus', () => { hot(c); speak(c.dataset.id); });
+      c.addEventListener('click', () => {
+        // phones: first tap spreads the stack, the next tap on a card opens it
+        if (touch && !deck.classList.contains('is-open')) { open(true); return; }
+        grow(c);
+      });
+    });
+    if (touch) document.addEventListener('click', e => { if (!deck.contains(e.target) && !e.target.closest('.mw-layer')) open(false); }, { capture: true });
+    root.querySelector('.mw-top').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce() ? 'auto' : 'smooth' }); });
+  }
 
-    // phones: the card snapped at the start of the row is the active one
-    const pick = () => {
-      const start = row.getBoundingClientRect().left + parseFloat(getComputedStyle(row).scrollPaddingLeft || 0);
-      let best = cards[0], d = 1e9;
-      cards.forEach(c => { const dd = Math.abs(c.getBoundingClientRect().left - start); if (dd < d) { d = dd; best = c; } });
-      return best;
+  // the card grows from where it sits into a large preview
+  function grow(card) {
+    const p = P[card.dataset.id], from = card.querySelector('.mw-img').getBoundingClientRect();
+    const layer = document.createElement('div');
+    layer.className = 'mw-layer'; layer.setAttribute('translate', 'no');
+    layer.innerHTML = `<div class="mw-scrim"></div>
+      <article class="mw-big" role="dialog" aria-modal="true" aria-label="${esc(p.name)}">
+        <button type="button" class="mw-x" aria-label="${t('close')}">${X}</button>
+        <div class="mw-big-media">${p.video ? `<video src="${p.video}" poster="${p.img}" muted playsinline autoplay loop preload="metadata"></video>` : `<img src="${p.img}" alt="">`}</div>
+        <div class="mw-big-text">
+          <p class="mw-big-name"><img src="${p.logo}" alt="" width="28" height="28"><b>${esc(p.name)}</b></p>
+          <h3>${esc(zh() ? p.titleZh : p.title)}</h3>
+          <p class="mw-big-meta">${metaOf(p)}</p>
+          <a class="mw-pill" href="${p.href}"><span>${t('open')}</span>${ARROW}</a>
+        </div>
+      </article>`;
+    document.body.append(layer);
+    document.documentElement.classList.add('mw-lock');
+    const big = layer.querySelector('.mw-big'), media = layer.querySelector('.mw-big-media');
+    const flip = (a, b) => { const box = big.getBoundingClientRect(); return { o: `${b.left - box.left}px ${b.top - box.top}px`, tf: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width})` }; };
+    if (!reduce()) {
+      const f = flip(from, media.getBoundingClientRect());
+      big.animate([{ transformOrigin: f.o, transform: f.tf, borderRadius: '60px' }, { transformOrigin: f.o, transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.22,1,.36,1)' });
+      layer.querySelector('.mw-big-text').animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 0, transform: 'translateY(12px)', offset: .4 }, { opacity: 1, transform: 'none' }], { duration: 640, easing: 'ease-out' });
+      layer.querySelector('.mw-x').animate([{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1 }], { duration: 600 });
+    }
+    card.classList.add('is-lifted');
+    requestAnimationFrame(() => layer.classList.add('is-in'));
+    const close = () => {
+      if (layer.dataset.closing) return; layer.dataset.closing = '1';
+      layer.classList.remove('is-in');
+      const done = () => { layer.remove(); card.classList.remove('is-lifted'); document.documentElement.classList.remove('mw-lock'); card.focus({ preventScroll: true }); removeEventListener('keydown', key); };
+      if (reduce()) return done();
+      const f = flip(card.querySelector('.mw-img').getBoundingClientRect(), media.getBoundingClientRect());
+      layer.querySelector('.mw-big-text').style.opacity = 0; layer.querySelector('.mw-x').style.opacity = 0;
+      big.animate([{ transformOrigin: f.o, transform: 'none' }, { transformOrigin: f.o, transform: f.tf }], { duration: 400, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).onfinish = done;
     };
-    let st = 0;
-    const sync = () => {
-      prev.disabled = row.scrollLeft < 4;
-      next.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
-    };
-    // after a swipe or an arrow click, the guide follows if its card left the view
-    const inView = c => { const r = c.getBoundingClientRect(), v = row.getBoundingClientRect(); return r.left >= v.left - 2 && r.right <= Math.min(v.right, innerWidth) + 2; };
-    row.addEventListener('scroll', () => {
-      sync();
-      clearTimeout(st); st = setTimeout(() => { if (touch || !inView(active)) activate(pick()); else flip(); }, 140);
-    }, { passive: true });
-    const step = () => cards[0].getBoundingClientRect().width + 20;
-    [prev, next].forEach(b => b.addEventListener('click', () => row.scrollBy({ left: step() * +b.dataset.dir })));
-    root.querySelector('.mw-top-link').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
-    if (root._ac) root._ac.abort();
-    root._ac = new AbortController();
-    addEventListener('resize', () => { sync(); if (active) place(active); }, { signal: root._ac.signal });
-    sync();
-
+    const key = e => { if (e.key === 'Escape') close(); };
+    addEventListener('keydown', key);
+    layer.querySelector('.mw-scrim').addEventListener('click', close);
+    layer.querySelector('.mw-x').addEventListener('click', close);
+    layer.querySelector('.mw-pill').focus({ preventScroll: true });
   }
 
   const boot = () => {
     const roots = [...document.querySelectorAll('[data-more-work]')];
     roots.forEach(mount);
-    // language ball: re-render in the other language, keep the same scroll spot
     let lang = document.documentElement.dataset.language;
     new MutationObserver(() => {
       if (document.documentElement.dataset.language === lang) return;
-      lang = document.documentElement.dataset.language;
-      roots.forEach(root => { const left = root.querySelector('.mw-row').scrollLeft; mount(root); root.querySelector('.mw-row').scrollLeft = left; });
+      lang = document.documentElement.dataset.language; roots.forEach(mount);
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-language', 'lang'] });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
