@@ -67,46 +67,65 @@
     root.setAttribute('translate', 'no');
     root.innerHTML = `<div class="mw-in">
       <div class="mw-left">
-        <div class="mw-head"><p class="mw-eyebrow">${t('eyebrow')}</p><a class="mw-top" href="#"><span class="mw-top-icon">${UP}</span><span>${t('top')}</span></a></div>
+        <p class="mw-eyebrow">${t('eyebrow')}</p>
         <div class="mw-deck" style="--n:${ids.length}">
           <div class="mw-guide" aria-hidden="true"><div class="mw-body">${GUIDE}</div><div class="mw-say"><small>${t('lead')}</small><span>${esc(zh() ? P[recId].sayZh : P[recId].say)}</span></div></div>
           ${ids.map((id, i) => { const p = P[id]; return `<button type="button" class="mw-card" data-id="${id}" style="--i:${i};--col:${i % 2};--row:${Math.floor(i / 2)};--r:${TILT[i % TILT.length]}deg;z-index:${ids.length - i + 1}" aria-label="${esc(p.name)}">
-            <span class="mw-name"><img src="${p.logo}" alt="" width="22" height="22">${p.short ? `<span class="mw-long">${esc(p.name)}</span><span class="mw-short">${esc(p.short)}</span>` : esc(p.name)}</span>
+            <span class="mw-name"><img src="${p.logo}" alt="" width="22" height="22">${esc(p.short || p.name)}</span>
             <span class="mw-img mw-art art-${id}" aria-hidden="true"><span class="mw-art-in">${ART[id]}</span><span class="mw-plus"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span>
           </button>`; }).join('')}
           <div class="mw-hands" aria-hidden="true"><i></i><i></i></div>
         </div>
       </div>
+      <a class="mw-top" href="#"><span class="mw-top-icon">${UP}</span><span>${t('top')}</span></a>
     </div>`;
     wire(root, recId);
   }
 
   function wire(root, recId) {
     const deck = root.querySelector('.mw-deck'), cards = [...deck.querySelectorAll('.mw-card')];
+    const guide = deck.querySelector('.mw-guide'), hands = deck.querySelector('.mw-hands');
     const say = deck.querySelector('.mw-say'), lead = say.querySelector('small'), line = say.querySelector('span');
-    const touch = matchMedia('(hover: none)').matches;
-    let tt = 0;
-    const speak = id => {
-      const p = P[id], txt = zh() ? p.sayZh : p.say;
-      if (line.textContent === txt && lead.hidden === (id !== recId)) return;
-      say.classList.remove('is-in'); clearTimeout(tt);
-      tt = setTimeout(() => { lead.hidden = id !== recId; line.textContent = txt; say.classList.add('is-in'); }, reduce() ? 0 : 160);
-    };
-    say.classList.add('is-in');
+    const touch = matchMedia('(hover: none)').matches, narrow = matchMedia('(max-width: 700px)');
+    let on = null, t1 = 0, t2 = 0;
     const hot = c => cards.forEach(x => x.classList.toggle('is-hot', x === c));
-    const open = v => { deck.classList.toggle('is-open', v); if (!v) { hot(null); speak(recId); } };
+    // where card c sits once the stack is spread out
+    const spot = c => {
+      const i = +c.style.getPropertyValue('--i'), w = c.offsetWidth, g = parseFloat(getComputedStyle(root).getPropertyValue('--gap')) || 16;
+      if (narrow.matches) return [(i % 2) * (w + g), Math.floor(i / 2) * (c.offsetHeight + g), i % 2 === 1];
+      return [i * (w + g), -8, i >= cards.length - 2];
+    };
+    const place = c => {
+      const [x, y, flip] = spot(c), z = +c.style.zIndex;
+      guide.style.transform = hands.style.transform = `translate(${x}px, ${y}px)`;
+      guide.style.zIndex = z - 1; hands.style.zIndex = z + 1;
+      say.classList.toggle('is-flip', flip);
+      lead.hidden = c.dataset.id !== recId;
+      line.textContent = zh() ? P[c.dataset.id].sayZh : P[c.dataset.id].say;
+    };
+    // the guide only comes up behind the card you point at, and ducks away when you leave
+    const show = c => {
+      clearTimeout(t1); clearTimeout(t2);
+      if (on === c) return;
+      const was = on; on = c;
+      if (!was || reduce()) { root.classList.add('mw-jump'); place(c); void guide.offsetWidth; root.classList.remove('mw-jump'); root.classList.add('mw-guide-on'); return; }
+      root.classList.remove('mw-guide-on');
+      t1 = setTimeout(() => { root.classList.add('mw-jump'); place(c); void guide.offsetWidth; root.classList.remove('mw-jump'); root.classList.add('mw-guide-on'); }, 200);
+    };
+    const hide = () => { clearTimeout(t1); on = null; root.classList.remove('mw-guide-on'); };
+    const open = v => { deck.classList.toggle('is-open', v); if (!v) { hot(null); hide(); } };
     if (!touch) {
       deck.addEventListener('pointerenter', () => open(true));
       deck.addEventListener('pointerleave', () => open(false));
-      cards.forEach(c => c.addEventListener('pointerenter', () => { hot(c); speak(c.dataset.id); }));
+      cards.forEach(c => c.addEventListener('pointerenter', () => { hot(c); clearTimeout(t2); t2 = setTimeout(() => show(c), 120); }));
+      deck.addEventListener('focusin', () => deck.classList.add('is-open'));
     }
-    if (!touch) deck.addEventListener('focusin', () => deck.classList.add('is-open'));
     deck.addEventListener('focusout', e => { if (!deck.contains(e.relatedTarget) && !deck.matches(':hover')) open(false); });
     cards.forEach(c => {
-      c.addEventListener('focus', () => { hot(c); speak(c.dataset.id); });
+      if (!touch) c.addEventListener('focus', () => { hot(c); show(c); });
       c.addEventListener('click', () => {
-        // phones: first tap spreads the stack, the next tap on a card opens it
-        if (touch && !deck.classList.contains('is-open')) { open(true); return; }
+        // phones: first tap spreads the stack (the guide pops up on the card it recommends), the next tap opens a card
+        if (touch && !deck.classList.contains('is-open')) { open(true); setTimeout(() => show(cards[0]), 450); return; }
         grow(c);
       });
     });

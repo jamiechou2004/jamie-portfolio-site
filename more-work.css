@@ -1,15 +1,16 @@
 /* "More work" at the end of case pages (Dec 2026, v2). See more-work.js.
    White cards gathered in a small stack next to "Back to top"; spread on hover; a click grows one. */
-.mw{--mw-ink:#111;--mw-muted:#6e6e73;--mw-ease:cubic-bezier(.22,1,.36,1);--gap:16px;--w:calc((min(1160px, 100vw - 48px) - 4 * var(--gap)) / 5);--vh:calc(var(--w) * .72);--h:calc(var(--vh) + 50px);
+.mw{--mw-ink:#111;--mw-muted:#6e6e73;--mw-ease:cubic-bezier(.22,1,.36,1);--gap:16px;--w:calc((min(1160px, 100vw - 48px) - 180px - 4 * var(--gap)) / 5);--vh:calc(var(--w) * .72);--h:calc(var(--vh) + 50px);
   width:min(1160px,calc(100% - 48px));margin:0 auto;padding:150px 0 72px;color:var(--mw-ink);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif}
 .mw *{box-sizing:border-box}
 .mw svg{display:block;width:100%;height:100%}
-.mw-head{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.mw-in{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.mw-left{flex:1;min-width:0}
 .mw-eyebrow{margin:0;font-size:15px;font-weight:600;letter-spacing:-.005em}
 
 /* the stack */
-.mw-deck{position:relative;height:calc(var(--h) + 120px)}
+.mw-deck{position:relative;height:calc(var(--h) + 112px)}
 .mw-card{position:absolute;left:0;top:96px;width:var(--w);height:var(--h);padding:7px;border:0;border-radius:24px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;
   box-shadow:0 0 0 1px rgba(17,17,17,.06),0 18px 34px -22px rgba(17,17,17,.32);
   transform:translateX(calc(var(--i) * 30px)) rotate(var(--r));transform-origin:50% 80%;
@@ -17,7 +18,6 @@
 .mw-card:first-of-type{transform:rotate(-1.5deg)}
 .mw-img{display:block;width:100%;height:var(--vh);flex:none;border-radius:17px;overflow:hidden;background:#f5f5f7}
 .mw-name{display:flex;align-items:center;gap:9px;height:43px;padding:0 8px 7px;font-size:15px;line-height:20px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;flex:none}
-.mw-short{display:none}
 .mw-name img{width:22px;height:22px;border-radius:6px;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(17,17,17,.06)}
 .mw-plus{position:absolute;top:.7em;right:.7em;z-index:2;width:2.6em;height:2.6em;min-width:26px;min-height:26px;padding:.6em;border-radius:50%;background:#111;color:#fff;font-size:calc(100cqw / 22);
   opacity:0;transform:scale(.6);transition:opacity .25s,transform .4s cubic-bezier(.34,1.56,.64,1)}
@@ -84,9 +84,13 @@
 .mw-card:focus-visible{outline:2px solid #111;outline-offset:4px}
 
 /* the guide peeks over the front card; the bubble is the small text beside the stack */
-.mw-guide{position:absolute;left:44px;top:96px;z-index:var(--n);pointer-events:none}
-.mw-hands{position:absolute;left:44px;top:96px;z-index:calc(var(--n) + 3);pointer-events:none}
-.mw-body{position:absolute;left:0;top:-48px;width:70px;height:56px;transform:rotate(-1.5deg)}
+.mw-guide{position:absolute;left:24px;top:96px;pointer-events:none;transition:transform .45s var(--mw-ease)}
+.mw-hands{position:absolute;left:24px;top:96px;pointer-events:none;transition:transform .45s var(--mw-ease)}
+.mw-body{position:absolute;left:0;top:-48px;width:70px;height:56px;translate:0 60px;transition:translate .22s ease-in}
+.mw-guide-on .mw-body{translate:0 0;transition:translate .42s cubic-bezier(.34,1.56,.64,1)}
+.mw-hands i{opacity:0;translate:0 6px;transition:opacity .15s,translate .2s}
+.mw-guide-on .mw-hands i{opacity:1;translate:0 0;transition:opacity .2s .12s,translate .3s .12s}
+.mw-jump .mw-guide,.mw-jump .mw-hands,.mw-jump .mw-body{transition:none!important}
 .mw-body svg{animation:mw-bob 2.8s ease-in-out infinite}
 .mw-eyes{transform-box:fill-box;transform-origin:center;animation:mw-blink 4.6s infinite}
 .mw-hands i{position:absolute;top:-6px;width:15px;height:11px;border-radius:5px;background:#25282C;box-shadow:0 0 0 2.5px #fff}
@@ -95,14 +99,15 @@
 @keyframes mw-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 .mw-say{position:absolute;left:82px;bottom:18px;width:max-content;max-width:300px;padding:10px 14px 11px;border-radius:18px 18px 18px 6px;background:#111;color:#fff;
   font-size:14.5px;line-height:1.38;letter-spacing:-.005em;opacity:0;transform:translateY(5px) scale(.96);transform-origin:0 100%;transition:opacity .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}
-.mw-say.is-in{opacity:1;transform:none}
+.mw-guide-on .mw-say{opacity:1;transform:none;transition-delay:.15s}
+.mw-say.is-flip{left:auto;right:12px;border-radius:18px 18px 6px 18px;transform-origin:100% 100%}
 .mw-say small{display:block;margin-bottom:1px;font-size:12.5px;color:rgba(255,255,255,.6)}
 .mw-say small[hidden]{display:none}
 
-/* back to top */
-.mw-top{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--mw-ink);text-decoration:none;min-height:44px}
-.mw-top-icon{width:44px;height:44px;padding:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.08);transition:transform .25s,background .25s,color .25s}
-.mw-top:hover .mw-top-icon{background:#111;color:#fff;transform:translateY(-2px)}
+/* back to top: its own column on the right */
+.mw-top{flex:none;display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:34px;font-size:15px;font-weight:500;color:var(--mw-ink);text-decoration:none}
+.mw-top-icon{width:64px;height:64px;padding:21px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.08);transition:transform .25s,background .25s,color .25s}
+.mw-top:hover .mw-top-icon{background:#111;color:#fff;transform:translateY(-3px)}
 
 /* the grown card */
 html.mw-lock{overflow:hidden}
@@ -132,11 +137,13 @@ html.mw-lock{overflow:hidden}
 
 @media (max-width:700px){
   .mw{--gap:12px;--w:calc((100vw - 48px - 12px) / 2);width:calc(100% - 48px);padding:100px 0 56px}
-  .mw-top>span:last-child{display:none}
+  .mw-in{flex-direction:column;align-items:flex-start;gap:8px}
+  .mw-left{width:100%}
+  .mw-top{flex-direction:row;margin:0}
+  .mw-top-icon{width:48px;height:48px;padding:15px}
   .mw-deck{transition:height .5s var(--mw-ease)}
   .mw-card{transform:translateX(calc(var(--i) * 18px)) rotate(var(--r))}
   .mw-name{font-size:14px}
-  .mw-long{display:none}.mw-short{display:inline}
   /* on phones the stack opens into a two-column grid */
   .mw-deck.is-open{height:calc(96px + 3 * var(--h) + 2 * var(--gap) + 24px)}
   .mw-deck.is-open .mw-card,.mw-deck.is-open .mw-card.is-hot{transform:translate(calc(var(--col) * (var(--w) + var(--gap))), calc(var(--row) * (var(--h) + var(--gap))));box-shadow:0 0 0 1px rgba(17,17,17,.06),0 18px 34px -22px rgba(17,17,17,.32)}
