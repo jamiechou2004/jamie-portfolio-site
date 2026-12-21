@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/shopwise.css?v=20261208-1">
 <link rel="stylesheet" href="/case-dock.css?v=20261216-eyebrow">
 <link rel="stylesheet" href="/chance-preview-v2.css?v=13">
-<link rel="stylesheet" href="/shopwise-preview.css?v=26">
+<link rel="stylesheet" href="/shopwise-preview.css?v=28">
 <link rel="stylesheet" href="/site-cursor.css?v=20261217b">
 <link rel="stylesheet" href="/i18n.css?v=20261219-ball">
 <link rel="stylesheet" href="/more-work.css?v=6">
@@ -263,28 +263,29 @@
         <p class="oc-k">The bigger trade-off</p>
         <h4>One order, not a checkout per store</h4>
       </header>
-      <div class="tc-grid">
-        <section class="tc-opt">
-          <figure class="tc-shot"><img src="/assets/shopwise/wf-costs.webp" alt="Wireframe: hand off to each retailer to pay" width="585" height="1266" loading="lazy"></figure>
-          <p class="tc-tag">Option A · Wireframe</p>
-          <h5>Checkout at each store</h5>
-          <ul class="tc-list">
-            <li><svg class="tc-ic tc-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.3l3 3 6-6.3"/></svg><span class="sr">Pro: </span><span>Stores handle their own payment and delivery.</span></li>
-            <li><svg class="tc-ic tc-no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span class="sr">Con: </span><span>Split prices lost testers. They manage one total.</span></li>
-            <li><svg class="tc-ic tc-no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span class="sr">Con: </span><span>Separate deliveries, fees and terms per store.</span></li>
-            <li><svg class="tc-ic tc-no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span class="sr">Con: </span><span>No single order to track after paying.</span></li>
-          </ul>
-        </section>
-        <section class="tc-opt is-chosen">
+      <div class="tc-tabs">
+        <div class="tf-seg tc-seg" role="tablist" aria-label="Compare with the wireframe"><i class="tf-seg-thumb" aria-hidden="true"></i><button type="button" role="tab" id="tc-tab-0" aria-controls="tc-panel-0" aria-selected="false" tabindex="-1">Before</button><button type="button" role="tab" id="tc-tab-1" aria-controls="tc-panel-1" aria-selected="true" tabindex="0">Final</button></div>
+        <section class="tc-opt is-chosen is-on" role="tabpanel" id="tc-panel-1" aria-labelledby="tc-tab-1">
           <figure class="tc-shot"><img src="/assets/shopwise/final/1389-683.webp" alt="Final: one order, buying from 3 stores" width="585" height="1266" loading="lazy"></figure>
-          <p class="tc-tag">Option B · Final <b>Chosen</b></p>
+          <div class="tc-card"><p class="tc-tag">Option B · Final <b>Chosen</b></p>
           <h5>One Shopwise order</h5>
           <ul class="tc-list">
             <li><svg class="tc-ic tc-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.3l3 3 6-6.3"/></svg><span class="sr">Pro: </span><span>One total, against one budget.</span></li>
             <li><svg class="tc-ic tc-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.3l3 3 6-6.3"/></svg><span class="sr">Pro: </span><span>Stores ship to a hub, then one delivery and assembly.</span></li>
             <li><svg class="tc-ic tc-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.3l3 3 6-6.3"/></svg><span class="sr">Pro: </span><span>One order number, tracked in the GM console.</span></li>
             <li><svg class="tc-ic tc-no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span class="sr">Con: </span><span>Shopwise has to run the hub, delivery and assembly.</span></li>
-          </ul>
+          </ul></div>
+        </section>
+        <section class="tc-opt" role="tabpanel" id="tc-panel-0" aria-labelledby="tc-tab-0" hidden>
+          <figure class="tc-shot"><img src="/assets/shopwise/wf-costs.webp" alt="Wireframe: hand off to each retailer to pay" width="585" height="1266" loading="lazy"></figure>
+          <div class="tc-card"><p class="tc-tag">Option A · Wireframe</p>
+          <h5>Checkout at each store</h5>
+          <ul class="tc-list">
+            <li><svg class="tc-ic tc-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.3l3 3 6-6.3"/></svg><span class="sr">Pro: </span><span>Stores handle their own payment and delivery.</span></li>
+            <li><svg class="tc-ic tc-no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span class="sr">Con: </span><span>Split prices lost testers. They manage one total.</span></li>
+            <li><svg class="tc-ic tc-no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span class="sr">Con: </span><span>Separate deliveries, fees and terms per store.</span></li>
+            <li><svg class="tc-ic tc-no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg><span class="sr">Con: </span><span>No single order to track after paying.</span></li>
+          </ul></div>
         </section>
       </div>
     </article>
@@ -487,12 +488,12 @@
 </div>
 
 <script src="/i18n-zh.js?v=20261221-names" defer></script>
-<script src="/i18n-zh-cases.js?v=20261221c" defer></script>
+<script src="/i18n-zh-cases.js?v=20261221d" defer></script>
 <script src="/i18n.js?v=20261221-rev" defer></script>
 <script src="/case-dock.js?v=20261221-lang" defer></script>
 <script src="/site-cursor.js?v=20261218" defer></script>
 <script src="/shopwise.js?v=20261128-7" defer></script>
-<script src="/shopwise-preview.js?v=13" defer></script>
+<script src="/shopwise-preview.js?v=14" defer></script>
 <script src="/more-work.js?v=20261221-names"></script>
 </body>
 </html>
