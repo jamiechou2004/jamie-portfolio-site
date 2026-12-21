@@ -815,7 +815,7 @@ window.JAMIE_ZH = {
   "Deloitte x SCADpro — Still working on it": "Deloitte x SCADpro — 整理中",
   "Still working on it": "整理中",
   "Still building": "施工中",
-  "TikTok Design Test": "TikTok 设计测试",
+  "TikTok Local Dining": "TikTok 本地餐饮",
   "HondaConnect — Still working on it": "HondaConnect — 整理中",
   "View image": "查看图片",
   "Fit width": "适应宽度",

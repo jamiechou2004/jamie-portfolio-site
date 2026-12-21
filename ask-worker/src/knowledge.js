@@ -36,7 +36,7 @@ Helps people furnish a whole home within budget, from room plan to delivery. iPh
 ### Axel (page: /axel.html) — restaurant operations workspace, team lead
 B2B SaaS for independent restaurants. As team lead he planned interviews and led field visits: 27 restaurants (Savannah, Seattle, Anchorage). Managers had to connect orders, delivery channels and staff across tools. Designed Today's Summary (one screen: what needs attention), a unified order feed across POS and delivery apps, issue resolution, staff roles and permissions, and a goal-based Agent flow ("Define Action") with guided setup, preview, confirmation, partial-failure recovery and human handoff.
 
-### TikTok Design Test (page: /tiktok.html) — product design challenge, 2026
+### TikTok Local Dining (page: /tiktok.html) — product design challenge, 2026
 TikTok Local Services / dining. Insight: TikTok wins restaurant discovery, but the decision happens in Google Maps, Yelp or Rednote. Talked with four Atlanta diners. Design: the place page opens as a half sheet over the still-playing video; dishes before reviews; per-person price; "Guide me there" and "Get a ride" on every screen; a step-by-step guide to the door; dish recommendations that only count from diners verified as having visited (check-in). Validated with a working prototype; P3: "I didn't hesitate, I went straight to directions."
 
 ### HondaConnect (page: /honda.html) — team concept, still building

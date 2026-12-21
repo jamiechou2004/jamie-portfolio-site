@@ -95,7 +95,7 @@
     ["chance.html", "Chance AI"],
     ["shopwise.html", "Shopwise"],
     ["axel.html", "Axel SaaS"],
-    ["tiktok.html", "TikTok Design Test"],
+    ["tiktok.html", "TikTok Local Dining"],
     ["honda.html", "HondaConnect"],
     ["deloitte.html", "Deloitte x SCADpro"],
   ].filter(([href]) => !isHomePreview || href !== "deloitte.html");

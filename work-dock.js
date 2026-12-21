@@ -12,7 +12,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const N = articles.length;
   const nameOf = art => art.querySelector('.hp-caption h3')?.firstChild.textContent.trim() || '';
-  const shortName = n => n.replace(/\s+Design Test$/i, '').replace(/\s+设计测试$/, '');
+  const shortName = n => n.replace(/\s+(Design Test|Local Dining)$/i, '').replace(/\s+(设计测试|本地餐饮)$/, '');
 
   const root = document.createElement('div');
   root.className = 'wd';
