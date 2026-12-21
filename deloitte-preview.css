@@ -97,3 +97,12 @@
 /* hero poster float: clean art, square-ish */
 .dl .cv-hero-stage .dl-f-poster{width:240px}
 .dl-wall{width:100vw;margin-left:calc(50% - 50vw);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+
+/* 2.1 live site recording */
+.dl .dl-demo{max-width:1160px;margin:0 auto;aspect-ratio:1440/900}
+.dl .dl-demo video{display:block;width:100%;height:100%;object-fit:cover}
+.dl .dl-journey{grid-template-columns:repeat(3,1fr);margin-top:56px}
+.dl-try{max-width:1160px;margin:40px auto 0;font-size:16px}
+.dl-try a{color:#111;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.dl #s22{margin-top:140px}
+@media (max-width:600px){.dl .dl-journey{grid-template-columns:1fr;row-gap:28px;margin-top:40px}.dl #s22{margin-top:96px}}
