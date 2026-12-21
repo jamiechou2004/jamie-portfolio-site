@@ -571,3 +571,23 @@
 .tf-ic+.tf-ic{margin-top:20px}
 @media (max-width:900px){.tf-info{padding:28px 24px}}
 .sw2-answer,.sw2-fh,.tf-info p{text-wrap:pretty}
+
+/* 4.3 trade-off: two options side by side with pros/cons (Jamie's reference) */
+.tc{margin-top:96px}
+.tc-head{text-align:center;margin-bottom:40px}
+.tc-head .oc-k{margin:0}
+.tc-head h4{margin:10px 0 0;font-size:clamp(28px,2.8vw,38px);font-weight:600;letter-spacing:-.025em;line-height:1.12;color:var(--ink,#111)}
+.tc-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:880px;margin:0 auto}
+.tc-shot{margin:0 0 24px;display:flex;justify-content:center}
+.tc-shot img{display:block;width:240px;border-radius:24px;border:1px solid rgba(17,17,17,.08);background:#fff}
+.tc-tag{margin:0;font-size:13px;font-weight:500;color:#8a8a8e;display:flex;align-items:center;gap:8px}
+.tc-tag b{font-weight:600;color:#b36636}
+.tc-opt h5{margin:6px 0 16px;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--ink,#111)}
+.tc-list{list-style:none;margin:0;padding:0}
+.tc-list li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;color:#3a3a3c;text-wrap:pretty}
+.tc-list li+li{margin-top:12px}
+.tc-ic{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tc-ok{stroke:#2f8a4f}.tc-no{stroke:#c8452d}
+.tc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:700px){.tc{margin-top:72px}.tc-grid{grid-template-columns:1fr;gap:56px}.tc-shot img{width:62%}}
+.tc-opt,.tc-list li{text-align:left}
