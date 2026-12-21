@@ -275,6 +275,15 @@
 {k:'Cut',t:'Removing a page made room.',b:'Folding media into the trip bar gave Pack Mode a home and made the menu shorter.'},
 {k:'Credit',t:'Name my part in a team.',b:'My part was research and pieces of the UI. Saying that clearly made the work easier to trust.'}];</script>
 <script src="/chance-preview-v2.js?v=10" defer></script>
+<script>
+/* Round screens don't scroll: the screen itself switches Before/After, and the cursor says so. */
+addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.hd-ba').forEach(ba=>{
+  const fix=()=>ba.querySelectorAll('.cv-ba-img').forEach(p=>{const want=ba.dataset.state==='after'?'See Before':'See After';
+    if(p.dataset.cursorLabel!==want){p.dataset.cursorLabel=want;delete p.dataset.cursorIcon;window.siteCursorRefresh?.()}});
+  new MutationObserver(fix).observe(ba,{subtree:true,attributes:true,attributeFilter:['data-cursor-label','data-state']});fix();
+  ba.querySelector('.cv-ba-stage').addEventListener('click',()=>{const v=ba.dataset.state==='after'?'before':'after';ba.querySelector('.cv-seg button[data-v="'+v+'"]').click()});
+})});
+</script>
 <script src="/chance-story-preview.js?v=9" defer></script>
 <script src="/more-work.js?v=20261221-honda"></script>
 </body>
