@@ -20,3 +20,12 @@
 .pc-scroll b{position:absolute;left:50%;top:3px;width:3px;height:5px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:pc-wheel 1.2s cubic-bezier(.4,0,.2,1) infinite}
 @keyframes pc-wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(7px);opacity:0}100%{transform:translateY(0);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pc-scroll b{animation:none}}
+
+/* Magnetic pointer (body[data-cursor-magnet]): glow = soft rounded plate behind a link/icon, lift = button grows, dot hides */
+.portfolio-cursor[data-magnet="glow"]{background:#ebebed;border-color:transparent;box-shadow:none;mix-blend-mode:multiply;transition:width .22s cubic-bezier(.2,.8,.2,1),height .22s cubic-bezier(.2,.8,.2,1),border-radius .22s,background .2s,scale .12s}
+.portfolio-cursor[data-magnet="out"]{background:#ebebed;border-color:transparent;box-shadow:none;mix-blend-mode:multiply}
+.portfolio-cursor[data-magnet="lift"]{opacity:0;transition:width .22s,height .22s,opacity .15s}
+.portfolio-cursor[data-magnet="glow"][data-pressed="true"]{scale:.96}
+.pc-lifted{box-shadow:0 10px 24px rgba(17,17,17,.14),0 0 0 1px rgba(17,17,17,.06)!important;z-index:2}
+@media (prefers-reduced-motion:reduce){.portfolio-cursor[data-magnet]{transition:none!important}}
+body[data-cursor-magnet] .portfolio-cursor{transition:width .24s cubic-bezier(.2,.8,.2,1),height .24s cubic-bezier(.2,.8,.2,1),border-radius .24s,background-color .3s,opacity .18s,scale .12s}

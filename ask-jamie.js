@@ -137,8 +137,8 @@
   form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
   input.addEventListener('input', () => { sendBtn.disabled = busy || !input.value.trim(); });
 
-  // a one-time hello the first time the heading is on screen (desktop only; touch screens always show the label)
-  if (hover.matches && !reduce.matches && 'IntersectionObserver' in window) {
+  // a one-time hello the first time the heading is on screen; after that only the guide shows (hover reveals the label)
+  if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       io.disconnect();
@@ -149,6 +149,23 @@
       }, 900);
     });
     io.observe(root);
+  }
+
+  // idle: now and then the floating guide plays with a little block, right where it stands
+  if (!reduce.matches) {
+    let hovering = false, playTimer = null;
+    root.addEventListener('pointerenter', () => { hovering = true; });
+    root.addEventListener('pointerleave', () => { hovering = false; });
+    const play = () => {
+      playTimer = setTimeout(play, 7000 + Math.random() * 5000);
+      if (open || busy || hovering || document.hidden || root.dataset.peek) return;
+      const r = root.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      root.classList.remove('is-playing'); void root.offsetWidth; root.classList.add('is-playing');
+      mood('Happy');
+      setTimeout(() => { root.classList.remove('is-playing'); if (!open && !hovering) mood('Waiting'); }, 1900);
+    };
+    playTimer = setTimeout(play, 5200);
   }
 
   const language = () => {
