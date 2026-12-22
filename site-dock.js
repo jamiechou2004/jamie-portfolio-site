@@ -1,5 +1,7 @@
 /* Site dock (Dec 2026): bottom glass navigation that replaces the left rail outside case pages.
    The guide pops up from behind it and introduces whatever you point at.
+   Case pages keep their section dock; there this one folds down to "Work" beside it and unfolds into the full dock,
+   so every other project is one move away from inside a case.
    Opt-in while Jamie tries it: add ?nav=dock to any page to turn it on in this browser, ?nav=old to go back. Loaded in <head> so the old rail never flashes. Styles: site-dock.css. */
 (() => {
   const root = document.documentElement;
@@ -37,6 +39,8 @@
   // What the guide says about each thing. The logo carries no word, so he is the one who says it is home.
   const SAY = {
     home: ['Back home', '回到首页'],
+    others: ['Other projects are here', '其他项目都在这里'],
+    reading: ['You’re reading this one', '正在看这一个'],
     here: ['You’re home', '你就在首页'],
     work: ['Pick a project', '挑一个项目看看'],
     about: ['The person behind it', '认识一下 Jamie'],
@@ -55,16 +59,17 @@
     const body = document.body;
     const file = root.dataset.page || location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
     const here = body.dataset.pageView === 'lab-project' ? 'lab' : file === 'index' ? 'home' : file;
+    const inCase = body.hasAttribute('data-case-dock');
     const link = ([key, en]) => `
       <a class="sd-link" data-say="${key}" href="/${key}"${key === here ? ' aria-current="page"' : ''}${key === 'work' ? ' data-panel="work"' : ''}>
         <span class="sd-grow"><span data-key="${key}">${en}</span>${key === 'work' ? icon('caret', 'sd-caret') : ''}</span></a>`;
     const card = ([key, name, soon]) => {
       const inner = `<img src="${BASE}assets/nav/${key}.webp" alt="" width="560" height="350" decoding="async">${name}`;
-      return soon ? `<span class="sd-card" data-say="${key}" aria-disabled="true">${inner}</span>` : `<a class="sd-card" data-say="${key}" href="/${key}">${inner}</a>`;
+      return soon ? `<span class="sd-card" data-say="${key}" aria-disabled="true">${inner}</span>` : `<a class="sd-card" data-say="${key}" href="/${key}"${key === here ? ' aria-current="page"' : ''}>${inner}</a>`;
     };
 
     const wrap = document.createElement('nav');
-    wrap.className = 'sd-wrap';
+    wrap.className = inCase ? 'sd-wrap is-case' : 'sd-wrap';
     wrap.setAttribute('aria-label', 'Primary');
     wrap.setAttribute('translate', 'no'); // labels switch language below, not through i18n.js
     wrap.innerHTML = `
@@ -90,6 +95,7 @@
     const grow = [...wrap.querySelectorAll('.sd-grow')];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canHover = matchMedia('(hover: hover) and (min-width: 821px)');
+    const work = wrap.querySelector('.sd-link[data-panel=work]');
     let closed = 0;
     let openPane = '';
     let timer = 0;
@@ -97,10 +103,17 @@
 
     const paneWidth = () => (openPane === 'work' ? Math.max(660, closed) : closed);
     const setWidth = () => {
+      if (talking) place(talking);
+      if (inCase) return;
       wrap.style.setProperty('--sd-w', `${paneWidth()}px`);
       root.style.setProperty('--sd-wpx', `${paneWidth() / 2}px`);
     };
     const measure = () => {
+      if (inCase) {
+        closed = work.offsetWidth;
+        root.style.setProperty('--sd-fold', `${closed}px`);
+        return;
+      }
       closed = Math.ceil([...row.children].reduce((sum, el) => sum + el.offsetWidth + parseFloat(getComputedStyle(el).marginLeft), 0)
         + 2 * parseFloat(getComputedStyle(row).paddingLeft));
       setWidth();
@@ -108,23 +121,46 @@
 
     // The guide. x is measured from the dock's centre, so it stays right while the dock changes width.
     // Offsets, not client rects: they ignore the page zoom used on large screens.
+    // How far the unfolded dock reaches out to the left of the word Work, so the word stays under the pointer.
+    const shift = () => Math.round((wrap.querySelector('.sd-work').offsetWidth - closed - 382) / 2);
+    const spot = (el) => {
+      const pane = el.closest('.sd-work');
+      const middle = el.offsetLeft + el.offsetWidth / 2;
+      if (pane) return middle - pane.offsetWidth / 2;
+      if (!inCase) return middle - row.offsetWidth / 2;
+      // A folded dock is still moving when he pops up, so aim for where the word ends up.
+      if (!openPane) return 0;
+      const half = wrap.querySelector('.sd-work').offsetWidth / 2;
+      if (el === mail) return half - 6 - el.offsetWidth / 2;
+      if (el.matches('.sd-home')) return middle - half;
+      return shift() + middle - work.offsetLeft - half;
+    };
+    const line = (el) => {
+      const key = el.dataset.say;
+      if (key === 'home' && here === 'home') return 'here';
+      if (key === here && inCase) return 'reading';
+      return key === 'work' && inCase ? 'others' : key;
+    };
+    const place = (el) => {
+      const x = spot(el);
+      peek.firstElementChild.style.setProperty('--x', `${x}px`);
+      peek.classList.toggle('is-left', x > 60);
+    };
     const talk = (el) => {
       if (el === talking) return;
       talking = el;
       peek.classList.toggle('is-up', !!el);
       if (!el) return;
-      const pane = el.closest('.sd-work');
-      const x = el.offsetLeft + el.offsetWidth / 2 - (pane ? pane.offsetWidth : row.offsetWidth) / 2;
-      peek.firstElementChild.style.setProperty('--x', `${x}px`);
-      peek.classList.toggle('is-left', x > 60);
+      place(el);
       peek.classList.toggle('has-hat', el.dataset.say === 'deloitte');
-      say.textContent = SAY[el.dataset.say === here && here === 'home' ? 'here' : el.dataset.say][root.lang.startsWith('zh') ? 1 : 0];
+      say.textContent = SAY[line(el)][root.lang.startsWith('zh') ? 1 : 0];
     };
 
     const open = (name) => {
       clearTimeout(timer);
       if (name === openPane) return;
       openPane = name;
+      if (name && inCase) document.querySelector('.case-dock.is-open .case-dock__current')?.click();
       mail.setAttribute('aria-expanded', String(name === 'mail'));
       wrap.classList.toggle('is-work', name === 'work');
       dock.classList.toggle('is-open', !!name);
@@ -143,7 +179,7 @@
       clearTimeout(timer);
       const trigger = event.target.closest('[data-panel]');
       if (trigger) open(trigger.dataset.panel);
-      else if (event.target.closest('.sd-link, .sd-home')) after(140, () => open(''));
+      else if (!inCase && event.target.closest('.sd-link, .sd-home')) after(140, () => open(''));
       const el = event.target.closest('[data-say]');
       if (el) talk(el);
     });
@@ -157,6 +193,14 @@
       });
     });
     row.addEventListener('pointerleave', () => grow.forEach((el) => el.style.removeProperty('--s')));
+    // No hover on touch: in a case the first tap on Work unfolds the projects, the next one goes to /work.
+    if (inCase) work.addEventListener('click', (event) => {
+      if (canHover.matches || openPane === 'work') return;
+      event.preventDefault();
+      stopDemo();
+      talk(null);
+      open('work');
+    });
     mail.addEventListener('click', (event) => {
       stopDemo();
       // A mouse click follows a hover that already opened it, so only touch and keyboard toggle.
@@ -185,8 +229,8 @@
     document.fonts?.ready.then(measure);
 
     if (reduced) return;
-    const current = wrap.querySelector('[aria-current]');
-    if (!store.get(DEMO) && here !== 'work' && canHover.matches) {
+    const current = inCase ? work : wrap.querySelector('[aria-current]');
+    if (!inCase && !store.get(DEMO) && here !== 'work' && canHover.matches) {
       // First visit: Work opens once by itself and closes again, to show that it can. Skipped on /work, which lists the projects.
       demo = setTimeout(async () => {
         await Promise.all([...wrap.querySelectorAll('.sd-card img')].map((img) => img.decode().catch(() => {})));
@@ -198,7 +242,7 @@
       }, 1800);
     } else if (current) {
       // Every later page: the guide looks out over the current spot for a moment, then ducks away.
-      demo = setTimeout(() => { talk(current); demo = setTimeout(() => talk(null), 1900); }, 700);
+      demo = setTimeout(() => { talk(current); demo = setTimeout(() => talk(null), inCase ? 2600 : 1900); }, 700);
     }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
