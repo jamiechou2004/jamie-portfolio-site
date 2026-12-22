@@ -134,15 +134,22 @@
               const oy = W.getComputedStyle(p).overflowY;
               if (/(auto|scroll)/.test(oy) && p.scrollHeight > p.clientHeight) {
                 const pr = p.getBoundingClientRect();
-                p.scrollBy({ top: end ? r.bottom - pr.bottom : r.top - pr.top, behavior });
+                const y = p.scrollTop + (end ? r.bottom - pr.bottom : r.top - pr.top);
+                p.scrollTo({ top: Math.max(0, Math.min(y, p.scrollHeight - p.clientHeight)), behavior });
                 return;
               }
             }
-            W.scrollBy({ top: end ? r.bottom - W.innerHeight : r.top, behavior });
+            /* Nothing to scroll: the content already fits. Never scroll the app's own window here:
+               iOS Safari accepts a negative offset in an iframe and pushes the whole screen down. */
           };
           const f = W.HTMLElement.prototype.focus;
           W.HTMLElement.prototype.focus = function (o) { return f.call(this, Object.assign({}, o, { preventScroll: true })); };
         }
+        /* The app fills its window exactly, so the window itself must always sit at 0
+           (iOS also shifts it when the keyboard opens for the chat field). */
+        const home = () => { if (W.scrollY && D.documentElement.scrollHeight <= W.innerHeight + 1) W.scrollTo(0, 0); };
+        W.addEventListener('scroll', home, { passive: true });
+        D.addEventListener('focusout', () => setTimeout(home, 60), true);
         D.addEventListener('pointerdown', lock, true);
         D.addEventListener('keydown', lock, true);
         D.addEventListener('touchmove', unlock, { passive: true, capture: true });
