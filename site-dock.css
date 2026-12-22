@@ -1,0 +1,128 @@
+/* Site dock (Dec 2026): bottom glass navigation that replaces the left rail on Home, Work, About, Gallery and Résumé.
+   Same place and material as the case-page dock. Only active on <html data-nav="dock">, set by site-dock.js.
+   data-dock-style picks its character:
+   guide  = the guide pops up from behind the dock and introduces whatever you point at
+   pocket = project cards stick out of the dock like cards in a pocket, and fan out
+   draw   = the hero's hand-drawn circle and underline mark where you are and where you point */
+.sd-wrap{display:none}
+html[data-nav=dock]{--portfolio-rail-width:0px!important}
+html[data-nav=dock] body{padding-left:0!important}
+html[data-nav=dock] body :is(.portfolio-rail,.rail-tip,.site-header,.mobile-menu-panel){display:none!important}
+
+html[data-nav=dock] .sd-wrap{position:fixed;left:50%;bottom:22px;z-index:130;display:block;width:var(--sd-w,auto);max-width:calc(100vw - 24px);transform:translateX(-50%);margin-left:-29px;color:#111;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",system-ui,sans-serif;transition:width .45s cubic-bezier(.2,.9,.25,1)}
+.sd-wrap *{box-sizing:border-box}
+.site-dock{position:relative;z-index:1;display:flex;flex-direction:column-reverse;border-radius:29px;overflow:hidden;transition:background-color .3s;
+  background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:0 0 0 .5px rgba(20,22,26,.10),0 10px 30px -8px rgba(20,22,26,.22),inset 0 1px 0 rgba(255,255,255,.7)}
+.site-dock.is-open{background:rgba(255,255,255,.92)}
+.sd-wrap :is(a,button){font:inherit;color:inherit;text-decoration:none;background:none;border:0;margin:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sd-wrap :focus-visible{outline:2px solid #111;outline-offset:-3px;border-radius:12px}
+
+.sd-row{display:flex;align-items:center;justify-content:center;flex:none;height:56px;padding:0 6px;white-space:nowrap}
+.sd-home{display:grid;place-items:center;width:46px;height:44px}
+.sd-home img{display:block;width:29px;height:30px}
+.sd-wrap .sd-link{position:relative;display:flex;align-items:center;height:44px;padding:0 16px;font-size:15px;font-weight:550;letter-spacing:-.01em;color:#66686e;transition:color .2s}
+.sd-wrap .sd-link:is(:hover,[aria-current]),.sd-wrap.is-work .sd-link[data-panel=work]{color:#111}
+.sd-wrap .sd-link[aria-current]{font-weight:680}
+.sd-link[aria-current]::after{content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#111}
+.sd-grow{display:flex;align-items:center;gap:5px;transform:scale(var(--s,1));transform-origin:50% 80%;transition:transform .18s ease-out}
+.sd-caret{width:12px;height:12px;flex:none;transition:transform .35s cubic-bezier(.2,.9,.25,1)}
+.is-work .sd-caret{transform:rotate(180deg)}
+.sd-wrap .sd-mail{display:grid;place-items:center;width:44px;height:44px;margin-left:6px;border-radius:50%;background:#111;color:#fff}
+.sd-wrap .sd-mail:focus-visible{outline-offset:2px;border-radius:50%}
+.sd-mail svg{width:20px;height:20px}
+
+/* the dock grows upward into its own panel */
+.sd-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s cubic-bezier(.2,.9,.25,1),visibility 0s .45s}
+.is-open .sd-panel{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s cubic-bezier(.2,.9,.25,1),visibility 0s}
+.sd-clip{overflow:hidden;min-height:0}
+.sd-pane{display:none;margin:0 auto;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .4s cubic-bezier(.2,.9,.25,1)}
+.sd-pane.is-current{display:block}
+.is-open .sd-pane{opacity:1;transform:none;transition-delay:.08s}
+.sd-work{position:relative;width:660px;padding:18px 18px 8px}
+.sd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 12px}
+.sd-wrap .sd-card{display:block;font-size:14px;font-weight:600;line-height:20px;letter-spacing:-.01em}
+.sd-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.sd-wrap :is(.sd-card,.sd-pcard)[aria-disabled]{color:#77797f;cursor:default}
+.sd-mailpane{width:100%;padding:12px 12px 2px}
+.sd-wrap .sd-mailpane a{display:flex;align-items:center;gap:14px;height:46px;padding:0 12px;font-size:15px;font-weight:550}
+.sd-wrap .sd-mailpane a:hover{color:#6e6e73}
+.sd-mailpane svg{width:21px;height:21px}
+
+/* ---- guide: ducks behind the dock, pops up over the word or cover you point at ---- */
+.sd-peek{position:absolute;left:50%;bottom:100%;width:0;height:96px;pointer-events:none;clip-path:inset(-20px -420px 0 -420px)}
+.sd-peek__at{position:absolute;left:0;bottom:0;transform:translateX(var(--x,0px));transition:transform .5s cubic-bezier(.3,1.25,.5,1)}
+.sd-peek__up{position:absolute;left:-23px;bottom:-3px;width:46px;height:52px;transform:translateY(64px);transition:transform .32s cubic-bezier(.4,0,.8,.4)}
+.is-up .sd-peek__up{transform:none;transition:transform .5s cubic-bezier(.34,1.5,.55,1)}
+.sd-peek__up svg{display:block;width:100%;height:100%;overflow:visible}
+.sd-eyes{animation:sd-blink 4.2s infinite;transform-origin:20px 23.5px}
+@keyframes sd-blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.sd-hat{opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.has-hat .sd-hat{opacity:1;transform:none}
+.sd-say{position:absolute;left:32px;bottom:10px;padding:8px 13px;border-radius:14px 14px 14px 4px;background:#fff;color:#111;font-size:14px;font-weight:550;line-height:18px;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 0 0 .5px rgba(20,22,26,.1),0 8px 22px -8px rgba(20,22,26,.24);opacity:0;transform:translate(-8px,6px) scale(.92);transform-origin:0 100%;transition:opacity .15s,transform .3s cubic-bezier(.34,1.4,.64,1)}
+.is-up .sd-say{opacity:1;transform:none;transition-delay:.12s}
+.is-left .sd-say{left:auto;right:32px;border-radius:14px 14px 4px 14px;transform-origin:100% 100%}
+
+/* ---- pocket: six covers stick out behind the dock, then fan out ---- */
+.sd-pocket{position:absolute;left:40px;right:40px;bottom:100%;height:20px;clip-path:inset(-320px -420px 0 -420px)}
+.is-work .sd-pocket{height:226px;left:-150px;right:-150px}
+.sd-wrap .sd-pcard{position:absolute;left:50%;bottom:48px;width:148px;margin-left:-74px;padding:6px;border-radius:20px;background:#fff;font-size:13px;font-weight:600;line-height:18px;letter-spacing:-.01em;text-align:center;
+  box-shadow:0 0 0 .5px rgba(20,22,26,.1),0 10px 26px -10px rgba(20,22,26,.3);transform-origin:50% 100%;
+  transform:translate(calc(var(--o)*42px),calc(100% + 30px + var(--d)*1.2px)) rotate(calc(var(--o)*2deg));transition:transform .5s cubic-bezier(.25,1.2,.4,1);transition-delay:calc(var(--i)*14ms)}
+.sd-pcard img{display:block;width:100%;height:106px;object-fit:cover;border-radius:15px;margin-bottom:6px}
+.sd-pcard span{display:block;padding-bottom:4px;white-space:nowrap}
+.sd-wrap.is-work .sd-pcard{transform:translate(calc(var(--o)*126px),calc(var(--d)*4px)) rotate(calc(var(--o)*3deg))}
+@media(min-width:821px){.sd-wrap.is-work .sd-pcard:is(:hover,:focus-visible){z-index:2;transform:translate(calc(var(--o)*126px),calc(var(--d)*4px - 18px)) scale(1.08);transition-delay:0s}}
+
+/* ---- draw: same marks as the hero headline ---- */
+.sd-ink{position:absolute;pointer-events:none;overflow:visible;fill:none;stroke-linecap:round}
+.sd-ink path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .28s ease-in,opacity 0s .28s}
+.sd-ring{left:3px;top:4px;width:calc(100% - 6px);height:36px;stroke:#ee9a5d;stroke-width:2.2}
+.sd-wave{left:16px;bottom:4px;width:calc(100% - 32px);height:7px;stroke:#8bb174;stroke-width:2.6}
+.sd-name{position:relative;display:inline-block}
+.sd-name .sd-wave{left:-2px;bottom:-6px;width:calc(100% + 4px)}
+html[data-dock-style=draw] .sd-link[aria-current]::after{display:none}
+html[data-dock-style=draw] .sd-wrap .sd-link{padding:0 20px}
+html[data-dock-style=draw] .sd-grid{gap:22px 12px}
+html[data-dock-style=draw] .sd-work{padding-bottom:14px}
+.sd-link[aria-current] .sd-ring path{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .7s .25s cubic-bezier(.5,0,.2,1),opacity 0s .25s}
+:is(.sd-link:not([aria-current]):is(:hover,:focus-visible),.is-work .sd-link[data-panel=work]:not([aria-current]),.sd-card:is(:hover,:focus-visible)) .sd-wave path{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .38s ease-out,opacity 0s}
+
+/* language ball sits beside the dock, as on case pages */
+@media(min-width:821px){
+  html[data-nav=dock] body .language-switch{top:auto;right:auto;bottom:22px;left:calc(50% + var(--sd-wpx,240px) - 29px + 8px);z-index:129;transition:left .45s cubic-bezier(.2,.9,.25,1)}
+  html[data-nav=dock] body .language-ball{width:56px;height:56px}
+  html[data-nav=dock] body .language-tip{top:auto;bottom:calc(100% + 8px)}
+  /* homepage project switcher moves to the stage's left corner, clear of the centred dock */
+  html[data-nav=dock] .wd-dock{left:22px;transform:none}
+}
+
+/* the dock already carries every link: the footer keeps only the name and line */
+html[data-nav=dock] body .site-footer nav{display:none!important}
+html[data-nav=dock] body .site-footer{padding-bottom:112px!important}
+
+@media(hover:none),(max-width:820px){.sd-caret{display:none}}
+@media(max-width:820px){
+  html[data-nav=dock] .sd-wrap{bottom:14px;margin-left:0}
+  html[data-nav=dock] body .language-switch{right:14px}
+  /* on phones this pill floats at the bottom, where the dock is now; the switcher above names the project too */
+  html[data-nav=dock] .project-pill{display:none!important}
+  .is-work .sd-pocket{left:0;right:0;height:310px}
+  .sd-wrap .sd-pcard{bottom:10px}
+  .sd-wrap .sd-pcard{transform:translate(calc(var(--o)*32px),calc(100% - 6px + var(--d)*1.2px)) rotate(calc(var(--o)*2deg))}
+  .sd-wrap .sd-pcard{width:118px;margin-left:-59px}
+  .sd-pcard img{height:88px}
+  .sd-wrap.is-work .sd-pcard{transform:translate(calc(var(--c)*120px),calc(var(--r)*-138px)) rotate(calc(var(--c)*2deg))}
+}
+@media(max-width:480px){
+  .sd-row{padding:0 5px}
+  .sd-home{width:40px}
+  .sd-wrap .sd-link,html[data-dock-style=draw] .sd-wrap .sd-link{padding:0 10px;font-size:14.5px}
+  .sd-wrap .sd-mail{margin-left:4px}
+  .sd-ring{left:0;width:100%}
+  .sd-wave{left:8px;width:calc(100% - 16px)}
+}
+@media(prefers-reduced-motion:reduce){.sd-wrap,.sd-wrap *{transition:none!important;animation:none!important}}
+@media print{.sd-wrap{display:none!important}}
