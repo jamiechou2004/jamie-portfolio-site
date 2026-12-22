@@ -11,6 +11,7 @@
 
 .rg-move-vis .rg-phone.is-big { width: 330px; border-radius: 42px; }
 .rg-move-vis .rg-phone.is-pledge { width: 219px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07); }
+.rg-move:hover .rg-move-vis .rg-phone.is-pledge { transform: none; }
 .rg-move-vis .rg-phone.is-modes { align-self: center; margin-bottom: 44px; width: 400px; height: 242px; border-radius: 30px; }
 .rg-phone.is-modes img { margin-top: -546px; }
 .rg-move.is-flip { flex-direction: row-reverse; }
