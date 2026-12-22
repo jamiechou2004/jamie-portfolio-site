@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="/chance-story-preview.css?v=15">
 <link rel="stylesheet" href="/chance-also.css?v=11">
 <link rel="stylesheet" href="/more-work.css?v=8">
+<link rel="stylesheet" href="/ai-blocks.css?v=1">
 </head>
 <body data-case-dock data-cursor-magnet>
 <nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#background">Background</a><a href="#loop">The loop</a><a href="#approach">Approach</a><a href="#s31">Response structure</a><a href="#s32">Follow-up</a><a href="#s33">Input &amp; recovery</a><a href="#s34">Response cards</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a><a href="#also">Also at Chance</a></nav>
@@ -221,8 +222,23 @@
   <!-- 3.3 -->
   <div class="cv-sub-sec" id="s33" data-sub="3.3" data-subname="Input & recovery">
     <p class="cv-eyebrow">3.3&nbsp; Input &amp; recovery</p>
-    <h3 class="serif cv-h3">Make the request clear.<br>Make interruptions understandable.</h3>
-    <div class="cv-two" data-flow>
+    <h3 class="serif cv-h3"><span class="ai-limit">AI can’t read skin from the wrong photo.</span><span class="ai-so">So it says what it saw, and what it needs.</span></h3>
+    <div class="cv-two aw" data-parts>
+      <div class="cv-center-col">
+        <div class="aw-stage">
+          <div class="cv-iphone"><div class="cv-screen"><img src="/assets/chance/v2/s33-wrong-photo.webp" alt="A photo of a cactus, sent to Skin Check"></div></div>
+          <div class="aw-card" translate="no">
+            <img class="aw-art" src="/assets/chance/v2/s33-wrong-art.webp" alt="">
+            <p class="aw-t">Please use a skin photo</p>
+            <p><span data-p="0">This looks like a plant.</span> <span data-p="1">For Skin Check, upload a clear photo of your face or skin area.</span></p>
+            <span class="aw-btn" data-p="2">Snap Again</span>
+          </div>
+        </div>
+      </div>
+      <ol class="cv-steps"><li><button class="cv-step is-on" type="button"><i>1</i><span>What it saw<small>A plant, not skin.</small></span></button></li><li><button class="cv-step" type="button"><i>2</i><span>What it needs<small>A clear photo of your face or skin.</small></span></button></li><li><button class="cv-step" type="button"><i>3</i><span>What to do now<small>One button, straight back to the camera.</small></span></button></li></ol>
+    </div>
+    <h3 class="serif cv-h3">Make the request clear.</h3>
+    <div class="cv-two aw-flow" data-flow>
       <div class="cv-center-col">
         <div class="cv-iphone"><div class="cv-screen cv-flow-phone">
           <img class="is-on" src="/assets/chance/v2/s33-1.webp" alt="Result and follow-up entry">
@@ -237,7 +253,6 @@
         <ol class="cv-steps" aria-label="Input flow steps"><li><button class="cv-step is-on" data-i="0"><i>1</i><span>Result + follow-up entry</span></button></li><li><button class="cv-step" data-i="1"><i>2</i><span>Camera or library</span></button></li><li><button class="cv-step" data-i="2"><i>3</i><span>Focus the composer</span></button></li><li><button class="cv-step" data-i="3"><i>4</i><span>Select images</span></button></li><li><button class="cv-step" data-i="4"><i>5</i><span>Preview and send</span></button></li></ol>
         <div class="cv-panel">
           <p class="cv-k">If something goes wrong</p>
-          <button class="cv-err" data-err="invalid"><img src="/assets/chance/v2/err-invalid.webp" alt=""><span><b>Invalid input</b><small>Preview this state</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
           <button class="cv-err" data-err="long"><img src="/assets/chance/v2/err-long.webp" alt=""><span><b>Long processing</b><small>Preview this state</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
           <button class="cv-err" data-err="failed"><img src="/assets/chance/v2/err-failed.webp" alt=""><span><b>Generation failure</b><small>Preview this state</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
         </div>
@@ -412,6 +427,8 @@
 <script src="/i18n-zh-chance-story.js?v=3" defer></script>
 <script src="/chance-also.js?v=5"></script>
 <script src="/i18n-zh-chance-also.js?v=6" defer></script>
+<script src="/i18n-zh-ai-blocks.js?v=1" defer></script>
+<script src="/ai-blocks.js?v=1" defer></script>
 <script src="/i18n.js?v=20261221-rev" defer></script>
 <script src="/case-dock.js?v=20261221-lang" defer></script>
 <script src="/site-cursor.js?v=20261221-magnet3" defer></script>
