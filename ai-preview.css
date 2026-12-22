@@ -1,0 +1,33 @@
+/* Previews for the AI-interaction additions (Chance 3.3 lead, Shopwise 4.4 lead). */
+.aw-stage{position:relative;display:flex;justify-content:center;width:100%;max-width:420px;padding-bottom:28px}
+.aw-stage .cv-screen img{width:100%;height:100%;object-fit:cover;display:block}
+.aw-card{position:absolute;z-index:6;left:0;right:0;bottom:84px;display:grid;grid-template-columns:104px 1fr;gap:4px 14px;align-items:center;padding:24px 24px 24px 14px;border-radius:32px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.05),0 24px 60px -24px rgba(20,22,26,.35)}
+.aw-art{grid-row:1/4;width:104px;height:auto}
+.aw-card p{margin:0;font-size:15px;line-height:1.4;color:#6e6e73;transition:opacity .4s var(--ease)}
+.aw-card .aw-t{font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.aw-btn{justify-self:start;margin-top:10px;padding:10px 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;transition:opacity .4s var(--ease)}
+.aw-card span[data-p]{transition:opacity .4s var(--ease),color .4s}
+.aw-card [data-p]{opacity:.45}
+.aw-card [data-p].is-lit{opacity:1;color:var(--ink)}
+.aw-card .aw-btn.is-lit{color:#fff}
+.aw .cv-steps{margin:0}
+.aw .cv-step span small,.ag .cv-step span small{font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+.aw .cv-step,.ag .cv-step{align-items:flex-start;padding:14px 12px}
+.aw .cv-step i,.ag .cv-step i{margin-top:-2px}
+.aw+.cv-h3{margin-top:110px}
+.aw-flow .cv-steps{margin-bottom:0}
+.aw-flow .cv-panel{margin-top:36px}
+/* Shopwise: the guess */
+.ag{margin-bottom:96px}
+.ag .ag-text{max-width:380px}
+.ag .ag-text h4{text-wrap:balance;margin:0 0 20px;font-size:clamp(28px,2.8vw,38px);font-weight:600;letter-spacing:-.025em;line-height:1.12;color:var(--ink)}
+@media (max-width:900px){.ag{flex-direction:column;gap:36px;margin-bottom:72px}.ag .ag-text{max-width:none;width:100%}}
+@media (max-width:600px){
+  .aw-stage{max-width:342px}
+  .aw-card{grid-template-columns:76px 1fr;padding:18px 18px 18px 10px;gap:3px 10px;border-radius:26px;bottom:70px}
+  .aw-art{width:76px}.aw-card p{font-size:14px}.aw-card .aw-t{font-size:16px}
+  .aw+.cv-h3{margin-top:80px}
+}
+.aw~.cv-h3,#s33>.cv-h3{text-wrap:balance}
+.aw-card .aw-btn{opacity:1;transition:box-shadow .4s var(--ease)}
+.aw-card .aw-btn.is-lit{box-shadow:0 0 0 5px rgba(17,17,17,.1)}
