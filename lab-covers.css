@@ -117,6 +117,18 @@ body .gallery-page .gx-card.lc .gallery-heading h2 {
 .lc-rough:hover .lc-ph-front { transform: rotate(-2deg) translateY(-14px); }
 .lc-rough:hover .lc-icon { transform: rotate(-16deg) translate(-12px, -10px); }
 
+/* Quizlet Redesign (UXDG 370). Phones are cut above the tab bar. */
+.lc-quiz .lc-ghost { color: #ecebff; right: 400px; font-size: 230px; }
+.lp-end.lc-quiz .lc-ghost { font-size: 260px; }
+.lp-end.lc-quiz .lc-ghost { right: auto; }
+.lc-quiz .lc-phone { height: 366px; background: #f4f4ff; box-shadow: 0 46px 70px -30px rgba(67, 63, 217, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.06); }
+.lc-quiz .lc-ph-back { right: 60px; top: 56px; }
+.lc-quiz .lc-ph-front { right: 226px; top: 40px; }
+.lc-gecko { right: 366px; top: 206px; width: 168px; filter: drop-shadow(0 24px 18px rgba(20, 70, 50, 0.28)); transform: rotate(-6deg); }
+.lc-quiz:hover .lc-ph-back { transform: rotate(10deg) translate(10px, -8px); }
+.lc-quiz:hover .lc-ph-front { transform: rotate(-2deg) translateY(-14px); }
+.lc-quiz:hover .lc-gecko { transform: rotate(-12deg) translate(-12px, -12px); }
+
 /* Narrower screens: art on top (stage scaled, centred), copy below */
 @media (max-width: 1100px) {
   .gallery-page .gx-card.lc { height: auto; }
@@ -125,6 +137,8 @@ body .gallery-page .gx-card.lc .gallery-heading h2 {
   .lc-copy { max-width: none; padding: 0 40px 36px; }
 }
 @media (max-width: 720px) {
+  .lc-quiz .lc-stage .lc-ghost { font-size: 140px; right: 398px; top: 40px; }
+  .lp-end.lc-quiz .lc-ghost { font-size: 160px; }
   .gallery-page .gx-card.lc { border-radius: 26px; }
   .lc-art { height: 270px; }
   .lc-stage { transform: translateX(-50%) scale(0.56); }
