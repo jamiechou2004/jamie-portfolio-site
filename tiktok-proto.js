@@ -133,7 +133,7 @@
     </div>`;
   };
   const scrToday = () => `<div class="kp-scr kp-today" data-scr="today">
-      <div class="kp-todayhead" data-zone="1">${status('9:01', true)}<div class="kp-topbar is-light"><span class="kp-cir">${I.back}</span><span class="kp-flex"></span><span class="kp-cir">${I.save}</span><span class="kp-cir">${I.share}</span><span class="kp-cir">${I.more}</span></div></div>
+      <div class="kp-todayhead" data-zone="1">${status('9:41', true)}<div class="kp-topbar is-light"><span class="kp-cir">${I.back}</span><span class="kp-flex"></span><span class="kp-cir">${I.save}</span><span class="kp-cir">${I.share}</span><span class="kp-cir">${I.more}</span></div></div>
       <div class="kp-scroll"><div class="kp-todaybody">
         <b class="kp-big">Good Harvest</b>
         <p class="kp-small"><span class="kp-r">${I.star}</span><b>4.6 Excellent</b> <span class="is-mute">(18) ›</span></p>
@@ -144,7 +144,7 @@
     </div>`;
   const scrFind = () => `<div class="kp-scr kp-find" data-scr="find">
       <div class="kp-scroll">
-        <div class="kp-storehero" data-zone="2">${img('store', '', 'Good Harvest storefront')}${status('1:09')}<div class="kp-topbar is-float"><button type="button" class="kp-cir" data-act="back" aria-label="Back">${I.back}</button><span class="kp-flex"></span><span class="kp-cir">${I.share}</span></div></div>
+        <div class="kp-storehero" data-zone="2">${img('store', '', 'Good Harvest storefront')}${status('9:41')}<div class="kp-topbar is-float"><button type="button" class="kp-cir" data-act="back" aria-label="Back">${I.back}</button><span class="kp-flex"></span><span class="kp-cir">${I.share}</span></div></div>
         <div class="kp-findcard"><b>Good Harvest</b><p class="kp-small">5150 Buford Hwy NE C-120, Doraville, GA 30340 <span class="kp-teal">${I.pin}</span></p><p class="kp-small is-mute kp-sb"><span>Directions from the restaurant</span><span>Report</span></p></div>
         <ol class="kp-steps" data-zone="3">
           <li><p>Take Exit 32 (Chamblee Tucker Rd) off I-285, head toward Buford Hwy</p>${img('step1', '', 'Exit 32 sign on I-285')}</li>

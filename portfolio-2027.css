@@ -5692,3 +5692,29 @@ html.portfolio-cursor-active *{cursor:none!important;}
 .portfolio-cursor{width:12px;height:12px}
 .portfolio-cursor[data-interactive="true"][data-has-label="false"]{width:16px;height:16px}
 .portfolio-cursor[data-pressed="true"][data-has-label="false"]{width:10px;height:10px}
+
+/* Collapsed rail: floating name pill (replaces the ::after label the scrolling TOC clipped). */
+.portfolio-rail.is-collapsed .portfolio-rail__link::after { content: none !important; }
+.rail-tip {
+  position: fixed;
+  left: var(--tip-x, 82px);
+  top: var(--tip-y, 0);
+  z-index: 400;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font: 500 13px/1.2 var(--ds-font, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  transform: translate(-4px, -50%) scale(0.96);
+  transform-origin: left center;
+  transition: opacity 140ms ease, transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rail-tip.is-on { opacity: 1; transform: translate(0, -50%) scale(1); }
+.rail-tip.is-glide { transition: opacity 140ms ease, transform 180ms ease, top 160ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .rail-tip, .rail-tip.is-glide { transition: opacity 80ms linear; transform: translate(0, -50%); } }
+@media (hover: none) { .rail-tip { display: none; } }

@@ -1,3 +1,5 @@
+// Clean URLs: show /work instead of /work.html in the address bar (old links keep working).
+(() => { const p = location.pathname; if (location.protocol === 'file:' || !/\.html$/i.test(p)) return; const c = p.replace(/(?:^|\/)(?:index|homepage)\.html$/i, '/').replace(/\.html$/i, ''); try { history.replaceState(history.state, '', c + location.search + location.hash); } catch {} })();
 // Load the shared palette after page-specific styles.
 (() => { if (!document.querySelector('[data-portfolio-tokens]')) { const palette = document.createElement('link'); palette.rel = 'stylesheet'; palette.href = new URL('portfolio-tokens.css?v=20260913-1', document.currentScript.src).href; palette.dataset.portfolioTokens = ''; document.head.append(palette); } })();
 (() => {
@@ -26,10 +28,10 @@
         <h2 id="contact-modal-title">Let's talk about AI product design roles.</h2>
         <p>Jamie is focused on AI product design, research-led systems, and growth-oriented product teams.</p>
         <div class="contact-modal__links" aria-label="Contact actions">
-          <a href="mailto:Jamiechou2004@outlook.com"><span>Email</span><em aria-hidden="true">&#8599;</em></a>
+          <a href="mailto:jamiechou0721@outlook.com"><span>Email</span><em aria-hidden="true">&#8599;</em></a>
           <a href="https://www.linkedin.com/in/jamie-zihan-chou/" target="_blank" rel="noreferrer"><span>LinkedIn</span><em aria-hidden="true">&#8599;</em></a>
           <a href="https://github.com/jamiechou2004" target="_blank" rel="noopener noreferrer"><span>GitHub</span><em aria-hidden="true">&#8599;</em></a>
-          <a href="https://drive.google.com/file/d/1mmD8iWq6h50B5IozDPuJcVBEg_1GVpnI/view?usp=sharing" target="_blank" rel="noopener noreferrer"><span>Resume</span><em aria-hidden="true">&#8599;</em></a>
+          <a href="/resume"><span>Resume</span></a>
         </div>
       </section>`;
     body.append(modal);
@@ -46,13 +48,20 @@
     "about.html",
     "axel.html",
     "chance.html",
+    "shopwise.html",
     "deloitte.html",
   ]);
 
+  // Clean URLs (Dec 2026): pages live at /work, /chance … ; /work.html still works.
+  // Internal keys stay "work.html"; cleanHref() turns them into the public path.
   const pageName = (url) => {
     const pathname = new URL(url, window.location.href).pathname;
-    return pathname.split("/").filter(Boolean).pop() || "homepage.html";
+    const last = pathname.split("/").filter(Boolean).pop() || "homepage.html";
+    const name = last.includes(".") ? last : `${last}.html`;
+    return name === "index.html" ? "homepage.html" : name;
   };
+  const cleanHref = (href) =>
+    href === "homepage.html" ? "/" : /^[a-z0-9-]+\.html(#.*)?$/i.test(href) ? `/${href.replace(/\.html/, "")}` : href;
 
   const currentPage = pageName(window.location.href);
   const isCasePage = body.classList.contains("case-study-page");
@@ -78,21 +87,22 @@
   rail.setAttribute("aria-label", isCasePage ? "Case study navigation" : "Portfolio navigation");
 
   const primaryLinks = [
-    ["homepage.html", "Work"],
+    ["work.html", "Work"],
     ["about.html", "About"],
     ["lab.html", "Gallery"],
   ];
   const projectLinks = [
-    ["axel.html", "Axel SaaS"],
     ["chance.html", "Chance AI"],
-    ["tiktok.html", "TikTok Design Test"],
+    ["shopwise.html", "Shopwise"],
+    ["axel.html", "Axel SaaS"],
+    ["tiktok.html", "TikTok Local Dining"],
     ["honda.html", "HondaConnect"],
     ["deloitte.html", "Deloitte x SCADpro"],
   ].filter(([href]) => !isHomePreview || href !== "deloitte.html");
   const chapterSourceLinks = Array.from(document.querySelectorAll(".case-chapter-nav a[href^='#']"));
 
   const railLink = ({ href, label, index, current = false, caseSection = "" }) => `
-    <a class="portfolio-rail__link${current ? " is-current" : ""}" href="${href}" data-label="${label}"${
+    <a class="portfolio-rail__link${current ? " is-current" : ""}" href="${cleanHref(href)}" data-label="${label}"${
       caseSection ? ` data-case-rail-link="${caseSection}"` : ""
     }${current ? ' aria-current="page"' : ""}>
       <span class="portfolio-rail__label">${label}</span>
@@ -107,7 +117,7 @@
 
   const railHeader = `
     <div class="portfolio-rail__header">
-      <a class="portfolio-rail__brand" href="${"homepage.html"}" aria-label="${
+      <a class="portfolio-rail__brand" href="/" aria-label="${
         isCasePage ? "Back to selected work" : "Jamie Zhou home"
       }">
         ${
@@ -144,7 +154,7 @@
     rail.innerHTML = `${railHeader}
       <div class="portfolio-rail__section portfolio-rail__section--primary">
         <nav class="portfolio-rail__nav" aria-label="Primary portfolio pages">${topLinks}
-          <a class="portfolio-rail__link" href="https://drive.google.com/file/d/1mmD8iWq6h50B5IozDPuJcVBEg_1GVpnI/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="View Jamie Zhou resume in Google Drive (opens in a new tab)" data-label="Resume">
+          <a class="portfolio-rail__link" href="/resume" aria-label="View Jamie Zhou resume" data-label="Resume"${/^resume(\.html)?$/.test(currentPage) ? ' aria-current="page"' : ""}>
             <span class="portfolio-rail__label">Resume</span><span class="portfolio-rail__index" aria-hidden="true">04</span>
           </a>
         </nav>
@@ -272,11 +282,11 @@
     const imageLink = target?.matches('.chance-page a[href$=".png"]');
     const sectionLink = target?.matches('.chance-page [data-cursor-action="explore"]');
     const inProgress = target?.matches('[data-work-in-progress]');
-    portfolioCursorLabel.textContent = inProgress ? (document.documentElement.dataset.language==='zh'?'整理中':'Still working on it') : sectionLink ? 'Explore ↓' : imageLink ? 'View image' : cover ? 'View work ↗' : '';
+    portfolioCursorLabel.textContent = inProgress ? (document.documentElement.dataset.language==='zh'?'整理中':'Still working on it') : sectionLink ? 'Explore ↓' : imageLink ? 'View image' : cover ? ((document.documentElement.dataset.language==='zh' && target.dataset.cursorLabelZh) || target.dataset.cursorLabel || 'View work ↗') : '';
     portfolioCursor.dataset.hasLabel = String(Boolean(inProgress || sectionLink || imageLink || cover));
     portfolioCursor.dataset.interactive = String(Boolean(target && !inProgress));
     portfolioCursor.style.width = inProgress ? "200px" : "";
-    portfolioCursor.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0) translate(-50%,-50%)`;
+    portfolioCursor.style.transform = `translate3d(${event.clientX/(document.documentElement.currentCSSZoom||1)}px,${event.clientY/(document.documentElement.currentCSSZoom||1)}px,0) translate(-50%,-50%)`;
     document.documentElement.classList.add('portfolio-cursor-active');
   };
   window.addEventListener('pointermove', updateCursor, {passive:true});
@@ -457,7 +467,7 @@
 
     canonicalLinks.forEach(([href, label]) => {
       const link = document.createElement("a");
-      link.href = href;
+      link.href = cleanHref(href);
       link.textContent = label;
       if (currentPage === href) link.setAttribute("aria-current", "page");
       panel.append(link);
@@ -470,10 +480,8 @@
     panel.append(contactButton);
 
     const resume = document.createElement("a");
-    resume.href = "https://drive.google.com/file/d/1mmD8iWq6h50B5IozDPuJcVBEg_1GVpnI/view?usp=sharing";
+    resume.href = "/resume";
     resume.textContent = "Resume";
-    resume.target = "_blank";
-    resume.rel = "noopener noreferrer";
     resume.setAttribute("aria-label", "View Jamie Zhou resume in Google Drive (opens in a new tab)");
     panel.append(resume);
 
@@ -491,7 +499,7 @@
 
   const openContact = (trigger) => {
     if (!contactModal) {
-      window.location.href = "mailto:Jamiechou2004@outlook.com";
+      window.location.href = "mailto:jamiechou0721@outlook.com";
       return;
     }
     lastContactTrigger = trigger?.closest?.(".mobile-menu-panel")
@@ -671,10 +679,10 @@
           <p>AI-native product designer · Research, growth, systems, motion</p>
         </div>
         <nav aria-label="Footer navigation">
-          <a href="work.html">Work</a>
-          <a href="lab.html">Gallery</a>
-          <a href="about.html">About</a>
-          <a href="mailto:Jamiechou2004@outlook.com">Email</a>
+          <a href="/work">Work</a>
+          <a href="/lab">Gallery</a>
+          <a href="/about">About</a>
+          <a href="mailto:jamiechou0721@outlook.com">Email</a>
           <a href="https://www.linkedin.com/in/jamie-zihan-chou/" target="_blank" rel="noreferrer">LinkedIn</a>
           <a href="https://github.com/jamiechou2004" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
@@ -682,7 +690,7 @@
     body.append(footer);
   }
   if (isHomePreview) {
-    document.querySelectorAll('a[href="homepage.html"]').forEach(link => {
+    document.querySelectorAll('a[href="/"]').forEach(link => {
       link.href = window.location.pathname;
     });
   }
@@ -724,7 +732,7 @@
 // Approved compact navigation, September 2026.
 document.addEventListener('DOMContentLoaded',()=>{
 const shapes={
- 'homepage.html':'<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M8 5V3h8v2M3 10h18M10 10v3h4v-3"/>',
+ 'work.html':'<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M8 5V3h8v2M3 10h18M10 10v3h4v-3"/>',
  'about.html':'<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',
  'lab.html':'<path d="M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3M7 15h10"/><path d="M10 18h.01M14 17h.01"/>',
  'resume':'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/>',
@@ -733,19 +741,21 @@ const shapes={
  'email':'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>'
 };
 for(const a of document.querySelectorAll('.portfolio-rail__link')){
- const href=a.getAttribute('href')||'';let key=href.split('/').pop();if(a.dataset.label==='Resume'||href.includes('Resume'))key='resume';if(href.includes('linkedin'))key='linkedin';if(href.includes('github.com'))key='github';if(a.hasAttribute('data-contact-open'))key='email';
+ const href=a.getAttribute('href')||'';let key=href.split('#')[0].split('/').pop();if(key&&!key.includes('.'))key+='.html';if(a.dataset.label==='Resume'||/resume/i.test(href))key='resume';if(href.includes('linkedin'))key='linkedin';if(href.includes('github.com'))key='github';if(a.hasAttribute('data-contact-open'))key='email';
  const icon=document.createElement('span');icon.className='np-icon';icon.setAttribute('aria-hidden','true');
- icon.innerHTML=shapes[key]?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${shapes[key]}</svg>`:({ 'axel.html':'01','chance.html':'02','tiktok.html':'03','honda.html':'04','deloitte.html':'05'}[key]||a.querySelector('.portfolio-rail__index')?.textContent.trim()||'•');a.prepend(icon);
- if(['axel.html','chance.html','tiktok.html','honda.html','deloitte.html'].includes(key)||href.startsWith('#')){a.classList.add('np-project');icon.classList.add('np-project-number');}
+ icon.innerHTML=shapes[key]?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${shapes[key]}</svg>`:({ 'chance.html':'01','shopwise.html':'02','axel.html':'03','tiktok.html':'04','honda.html':'05','deloitte.html':'06'}[key]||a.querySelector('.portfolio-rail__index')?.textContent.trim()||'•');a.prepend(icon);
+ if(['chance.html','shopwise.html','axel.html','tiktok.html','honda.html','deloitte.html'].includes(key)||href.startsWith('#')){a.classList.add('np-project');icon.classList.add('np-project-number');}
  if(!a.hasAttribute('aria-label'))a.setAttribute('aria-label',a.dataset.label||a.textContent.trim());
 
 }
 // Unavailable work remains visible without offering a navigation action.
 for(const link of document.querySelectorAll('a[href]')){
- if(['/deloitte.html','/honda.html'].some(page=>new URL(link.href,location.href).pathname.endsWith(page))){
+ if((link.getAttribute('href')||'').startsWith('#'))continue;
+ if(/\/(deloitte)(\.html)?$/.test(new URL(link.href,location.href).pathname)){
   const label=document.createElement('span');
   for(const attr of link.attributes)if(!['href','target','download','tabindex','role'].includes(attr.name))label.setAttribute(attr.name,attr.value);
-  label.innerHTML=link.innerHTML;label.setAttribute('aria-disabled','true');label.classList.add('portfolio-unavailable');label.removeAttribute('title');label.dataset.workInProgress='';label.setAttribute('aria-label',(new URL(link.href,location.href).pathname.endsWith('/honda.html')?'HondaConnect':'Deloitte x SCADpro')+' — Still working on it');link.replaceWith(label);
+  label.innerHTML=link.innerHTML;label.setAttribute('aria-disabled','true');label.classList.add('portfolio-unavailable');label.removeAttribute('title');label.dataset.workInProgress='';label.setAttribute('aria-label',(/\/honda(\.html)?$/.test(new URL(link.href,location.href).pathname)?'HondaConnect':'Deloitte x SCADpro')+' — Still working on it');link.replaceWith(label);
+  const railLabel=label.querySelector('.portfolio-rail__label');if(railLabel&&!railLabel.querySelector('.np-wip'))railLabel.insertAdjacentHTML('beforeend','<svg class="np-wip" width="20" height="20" style="display:inline-block;margin-left:6px;vertical-align:-3px;flex:none" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="13" y="32" width="5" height="5" rx="1.6" fill="#262728"/><rect x="22" y="32" width="5" height="5" rx="1.6" fill="#262728"/><rect x="7" y="11" width="26" height="24" rx="7" fill="#2a2b2c"/><rect x="14" y="21" width="2.6" height="5" rx="1.3" fill="#fff"/><rect x="23.4" y="21" width="2.6" height="5" rx="1.3" fill="#fff"/><path d="M9 14C9 3 31 3 31 14Z" fill="#ee9a5d"/><rect x="5" y="12.5" width="30" height="4" rx="2" fill="#e3874a"/></svg>');
  }
 }
 });
@@ -781,4 +791,56 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
   document.head.append(script);
+});
+
+// Collapsed rail: one floating name pill for whichever item is hovered or focused.
+// It lives on <body> so the scrollable table of contents can't clip it, and it glides
+// between items instead of blinking, so scanning 01–14 reads like a preview.
+document.addEventListener('DOMContentLoaded', () => {
+  const rail = document.querySelector('.portfolio-rail');
+  if (!rail) return;
+  const tip = document.createElement('div');
+  tip.className = 'rail-tip';
+  tip.setAttribute('aria-hidden', 'true');
+  document.body.append(tip);
+  let showTimer = 0, hideTimer = 0, current = null;
+  const place = (link) => {
+    const r = link.getBoundingClientRect(), rr = rail.getBoundingClientRect();
+    const z = (document.documentElement.currentCSSZoom||1);
+    tip.style.setProperty('--tip-x', `${rr.right / z + 10}px`);
+    tip.style.setProperty('--tip-y', `${(r.top + r.height / 2) / z}px`);
+  };
+  const show = (link) => {
+    if (!rail.classList.contains('is-collapsed')) return;
+    const label = link.dataset.label || link.getAttribute('aria-label');
+    if (!label) return;
+    clearTimeout(hideTimer);
+    const visible = tip.classList.contains('is-on');
+    current = link;
+    tip.textContent = label;
+    place(link);
+    tip.classList.toggle('is-glide', visible);
+    clearTimeout(showTimer);
+    if (visible) return;
+    showTimer = setTimeout(() => current === link && tip.classList.add('is-on'), 160);
+  };
+  const hide = () => {
+    clearTimeout(showTimer);
+    hideTimer = setTimeout(() => { current = null; tip.classList.remove('is-on', 'is-glide'); }, 80);
+  };
+  rail.addEventListener('pointerover', (e) => {
+    const link = e.target.closest('.portfolio-rail__link');
+    if (link && e.pointerType !== 'touch') show(link);
+  });
+  rail.addEventListener('pointerout', (e) => {
+    const link = e.target.closest('.portfolio-rail__link');
+    if (link && !link.contains(e.relatedTarget)) hide();
+  });
+  rail.addEventListener('focusin', (e) => {
+    const link = e.target.closest('.portfolio-rail__link');
+    if (link && link.matches(':focus-visible')) { show(link); tip.classList.add('is-on'); }
+  });
+  rail.addEventListener('focusout', hide);
+  rail.querySelector('.portfolio-rail__section--case')?.addEventListener('scroll', () => current && place(current), { passive: true });
+  rail.querySelector('.portfolio-rail__toggle')?.addEventListener('click', () => { current = null; tip.classList.remove('is-on', 'is-glide'); });
 });

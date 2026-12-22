@@ -1,0 +1,164 @@
+/* Chance story preview: data → goal → loop → design → iteration → outcome */
+.cs-wrap{width:min(1160px,calc(100% - 48px));margin:0 auto}
+.cs-ph{color:#b0b0b5}
+.cs-ph-note{display:inline-block;font-size:12px;color:#b06a3a;background:#fbefe6;border-radius:6px;padding:2px 8px;margin-top:10px}
+
+.cs-card h4,.cs-card .cs-q,.cs-center .name,.cs-tab-body p,.cs-prob p{text-wrap:balance}
+/* 1. Why Skin Care: folder-tab cards (flat left edge) */
+.cs-why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.cs-tab{display:flex;flex-direction:column}
+.cs-tab-head{position:relative;align-self:flex-start;background:var(--bg);border-radius:20px 20px 0 0;padding:14px 22px 4px 28px;font-size:14px;font-weight:500;color:var(--c);letter-spacing:.01em}
+.cs-tab-head::after{content:"";position:absolute;right:-20px;bottom:0;width:20px;height:20px;background:radial-gradient(circle at 100% 0,transparent 19.5px,var(--bg) 20px)}
+.cs-tab-body{flex:1;background:var(--bg);border-radius:0 28px 28px 28px;padding:22px 28px 30px;display:flex;flex-direction:column}
+.cs-tab-body strong{font-size:clamp(52px,5.2vw,72px);line-height:1;font-weight:600;letter-spacing:-.04em;color:#111;margin:6px 0 40px}
+.cs-tab-body p{margin:auto 0 0;font-size:17px;line-height:1.45;color:#3a3a3c;max-width:300px}
+/* 2. Goal cards */
+.cs-goal{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;margin-top:20px;align-items:stretch}
+.cs-goal-big{border-radius:28px;padding:34px;background:linear-gradient(140deg,#fff1e6 0%,#fff 70%);box-shadow:0 0 0 1px rgba(17,17,17,.05),0 14px 40px rgba(17,17,17,.05);display:flex;flex-direction:column;justify-content:space-between;min-height:260px}
+.cs-goal-big small{font-size:14px;color:#6e6e73}
+.cs-goal-big strong{display:block;font-size:clamp(64px,8vw,104px);line-height:1;letter-spacing:-.04em;font-weight:600;margin:24px 0 18px}
+.cs-goal-big p{margin:0;font-size:17px;line-height:1.5;color:#3a3a3c}
+.cs-goal-big p em{font-style:normal;color:#c4692f}
+.cs-goal-list{border-radius:28px;padding:30px 30px 18px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.05),0 14px 40px rgba(17,17,17,.05)}
+.cs-goal-list h4{margin:0 0 18px;font-size:14px;font-weight:500;color:#6e6e73}
+.cs-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.cs-row span{font-size:17px}
+.cs-row small{display:block;font-size:13px;color:#8a8a8e;margin-top:3px}
+.cs-chip{font-style:normal;font-size:13px;color:#8a8a8e;white-space:nowrap}
+.cs-row.is-north span{font-weight:600}
+.cs-row.is-north .cs-chip{color:#111;font-weight:500}
+
+/* 3. Loop ring */
+.cs-loop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.cs-ring{position:relative;width:min(100%,460px);margin:0 auto}
+.cs-ring svg{display:block;width:100%;height:auto;overflow:visible}
+.cs-seg{cursor:pointer;outline:none}
+.cs-seg .base{stroke:#ededef}
+.cs-seg .fill{transition:stroke-dashoffset .5s var(--ease)}
+.cs-head{transition:fill .3s}
+.cs-seg .lbl{font:500 15px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;fill:#a1a1a6;transition:fill .4s}
+.cs-seg.on .lbl{fill:#111}
+.cs-seg:focus-visible .base{stroke:#cfcfd4}
+.cs-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52%;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+.cs-center .num{font-size:13px;color:#6e6e73;display:flex;align-items:center;gap:8px;margin:0}
+.cs-center .num i{width:8px;height:8px;border-radius:50%;background:var(--c);transition:background .4s}
+.cs-center .name{font-family:"Libre Baskerville",Georgia,serif;font-size:clamp(22px,2.3vw,28px);line-height:1.2;margin:12px 0 10px}
+.cs-center .who{font-size:14px;color:#6e6e73;margin:0;line-height:1.45}
+.cs-center .name,.cs-center .who{transition:opacity .3s,transform .4s var(--ease)}
+.cs-center.swap .name,.cs-center.swap .who{opacity:0;transform:translateY(6px)}
+.cs-hint{text-align:center;font-size:13px;color:#a1a1a6;margin:4px 0 0}
+.cs-shot{position:relative;height:470px}
+.cs-phone{position:absolute;inset:0}
+.cs-phone img{position:absolute;left:50%;top:50%;max-width:min(340px,100%);max-height:100%;border-radius:24px;box-shadow:0 0 0 1px rgba(17,17,17,.05),0 22px 50px rgba(17,17,17,.09);opacity:0;transform:translate(-50%,calc(-50% + 14px)) scale(.98);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.cs-phone img.full{height:100%;width:auto;max-width:none}
+.cs-phone .on{opacity:1;transform:translate(-50%,-50%)}
+.cs-phone .cs-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:12px;align-items:center;color:#8a8a8e;font-size:14px;opacity:0;transition:opacity .5s}
+.cs-phone .cs-empty svg{width:34px;height:34px;color:#c7c7cc}
+.cs-phone .cs-empty.on{opacity:1}
+
+/* 4. Problem → Goal */
+.cs-pg{margin-top:56px}
+.cs-pg-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cs-prob{border-radius:24px;padding:26px 26px 30px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.05)}
+.cs-prob b{display:block;font-size:64px;line-height:1;font-weight:600;letter-spacing:-.04em;color:rgba(17,17,17,.06);margin-bottom:18px}
+.cs-prob p{margin:0;font-size:17px;line-height:1.45}
+.cs-arrow{display:flex;justify-content:center;padding:18px 0;color:#c7c7cc}
+.cs-pg-row+.cs-pg-row{margin-top:20px}
+.cs-goalc{border-radius:24px;padding:24px 0 0 24px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.05),0 14px 34px rgba(17,17,17,.06);color:inherit;text-decoration:none;display:grid;grid-template-columns:1fr 1fr;gap:16px;height:230px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.cs-goalc:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(17,17,17,.05),0 20px 44px rgba(17,17,17,.09)}
+.cs-goalc-t{display:flex;flex-direction:column;padding-bottom:24px;min-width:0}
+.cs-goalc svg{width:24px;height:24px;color:#111}
+.cs-goalc h4{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:22px;margin:18px 0 6px}
+.cs-goalc p{margin:0;font-size:14px;line-height:1.4;color:#6e6e73}
+.cs-goalc small{margin-top:auto;font-size:13px;color:#8a8a8e;display:flex;flex-wrap:wrap;gap:0 6px}
+.cs-goalc small b{font-weight:500;color:#111}
+.cs-goalc-img{margin:0;border-radius:18px 0 0 0;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.06)}
+.cs-goalc-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0;transition:transform .6s var(--ease)}
+.cs-goalc:hover .cs-goalc-img img{transform:scale(1.04)}
+
+/* 5. Iteration: one row, the open step widens to show its detail */
+.cs-iter{display:flex;gap:30px;height:240px;padding:4px 0 24px}
+.cs-step{position:relative;flex:1 1 0;min-width:0;display:flex;gap:16px;padding:16px;border-radius:26px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.05),0 12px 30px rgba(17,17,17,.05);cursor:pointer;border:0;font:inherit;color:inherit;text-align:left;transition:flex-grow .6s var(--ease),background .4s,box-shadow .4s}
+.cs-step.on{flex-grow:2;background:#f1f7f3;box-shadow:0 0 0 1px rgba(63,122,92,.10)}
+.cs-step:not(:last-child)::after{content:"";position:absolute;right:-25px;top:50%;width:20px;border-top:1.4px dashed #b7cbbd}
+.cs-step:not(:last-child)::before{content:"";position:absolute;right:-26px;top:calc(50% - 3.5px);width:6px;height:6px;border-top:1.4px solid #b7cbbd;border-right:1.4px solid #b7cbbd;transform:rotate(45deg)}
+.cs-dur{flex:none;width:30px;border-radius:15px;background:#e6f1ea;color:#3f7a5c;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.02em;white-space:nowrap;transition:background .4s,color .4s}
+.cs-step.on .cs-dur{background:#3f7a5c;color:#fff}
+.cs-step-in{min-width:0;display:flex;flex-direction:column;padding:2px 0}
+.cs-step-in i{width:38px;height:38px;border-radius:50%;background:#f3f3f5;display:flex;align-items:center;justify-content:center;flex:none;transition:background .4s}
+.cs-step.on .cs-step-in i{background:#fff}
+.cs-step-in i svg{width:18px;height:18px}
+.cs-step-in h4{margin:16px 0 0;font-size:18px;font-weight:500;line-height:1.25}
+.cs-step-in h4 small{display:block;font-size:12px;font-weight:400;color:#8a8a8e;margin-bottom:4px}
+.cs-step-in p{margin:auto 0 0;font-size:15px;line-height:1.5;color:#3a3a3c;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .5s var(--ease);min-width:240px}
+.cs-step.on .cs-step-in p{opacity:1;transform:none;transition-delay:.2s}
+
+/* 6. Outcome: plain static cards */
+.cs-out{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cs-card{height:420px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.05),0 16px 40px rgba(17,17,17,.06);padding:30px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.cs-card small{font-size:13px;color:#8a8a8e}
+.cs-card .cs-q{font-family:"Libre Baskerville",Georgia,serif;font-size:27px;line-height:1.3;margin:18px 0 0;color:#111}
+.cs-card .cs-foot{margin-top:auto;font-size:14px;line-height:1.5;color:#6e6e73}
+.cs-card .cs-foot b{font-weight:500;color:#111}
+.cs-card.is-img{padding:0}
+.cs-card.is-img img{display:block;width:100%;height:292px;object-fit:cover;object-position:50% 0}
+.cs-card.is-img div{padding:24px 30px 28px;display:flex;flex-direction:column;flex:1}
+.cs-card.is-img h4{margin:6px 0 0;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:26px;line-height:1.2}
+.cs-metric{margin-top:26px;display:grid;gap:18px}
+.cs-metric div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.cs-metric span{font-size:19px;font-weight:500;color:#111}
+.cs-metric em{font-style:normal;font-size:13px;color:#8a8a8e}
+.cs-metric .north{padding-top:18px}
+.cs-metric .north span{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:30px}
+/* Outcome v3 */
+.cs-out .cs-card{height:350px;padding:30px}
+.cs-art{padding:0!important;background:linear-gradient(150deg,#f9e6d6 0%,#f4eef8 55%,#e7eefb 100%)}
+.cs-art-stage{flex:1;display:flex;align-items:center;justify-content:center}
+.cs-week{position:relative;width:170px;height:170px}
+.cs-week i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 4px 14px rgba(17,17,17,.04);transform:rotate(calc(var(--k)*51.43deg - 90deg)) translate(70px) rotate(calc(90deg - var(--k)*51.43deg));animation:cs-day 7s var(--ease) infinite;animation-delay:calc(var(--k)*.7s)}
+.cs-week::after{content:"7";display:flex;align-items:center;justify-content:center;font:400 34px "Libre Baskerville",Georgia,serif;color:#111;position:absolute;inset:44px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px #fff,0 10px 30px rgba(17,17,17,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@keyframes cs-day{0%,4%{background:rgba(255,255,255,.7);transform:rotate(calc(var(--k)*51.43deg - 90deg)) translate(70px) rotate(calc(90deg - var(--k)*51.43deg)) scale(1)}10%,70%{background:#111;transform:rotate(calc(var(--k)*51.43deg - 90deg)) translate(70px) rotate(calc(90deg - var(--k)*51.43deg)) scale(1.15)}80%,100%{background:rgba(255,255,255,.7);transform:rotate(calc(var(--k)*51.43deg - 90deg)) translate(70px) rotate(calc(90deg - var(--k)*51.43deg)) scale(1)}}
+.cs-art-t{padding:0 30px 28px}
+.cs-art-t small{color:#6e6e73}
+.cs-art-t h4{margin:6px 0 0;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:26px;line-height:1.2}
+.cs-ba2-row{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:baseline}
+.cs-ba2-row span{font-size:13px;color:#8a8a8e}
+.cs-ba2-row p{margin:0;font-size:17px;line-height:1.45;color:#8a8a8e}
+.cs-ba2 .cs-ba2-row:first-of-type{margin-top:auto}
+.cs-ba2-row.is-after{margin-top:26px;margin-bottom:auto}
+.cs-ba2-row.is-after span{color:#111;font-weight:500}
+.cs-ba2-row.is-after p{font-family:"Libre Baskerville",Georgia,serif;font-size:26px;line-height:1.3;color:#111}
+.cs-flow-in{display:grid;grid-template-columns:1fr 1fr;margin-top:auto;text-align:center}
+.cs-flow-in div{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cs-flow-in i{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(17,17,17,.1);display:flex;align-items:center;justify-content:center}
+.cs-flow-in svg{width:20px;height:20px;color:#111}
+.cs-flow-in span{font-size:15px;line-height:1.3;font-weight:500}
+.cs-flow-lines{display:block;width:100%;height:46px;margin:12px 0 6px}
+.cs-flow-out{margin:0;text-align:center;font-family:"Libre Baskerville",Georgia,serif;font-size:26px;line-height:1.2}
+.cs-flow .cs-foot{margin:18px 0 auto;text-align:center}
+@media (prefers-reduced-motion:reduce){.cs-week i{animation:none}}
+@media (max-width:860px){
+  .cs-why,.cs-goal,.cs-pg-row{grid-template-columns:1fr}
+  .cs-goalc{height:200px}
+  .cs-loop{grid-template-columns:1fr;gap:28px}
+  .cs-shot{height:400px}
+  .cs-seg .lbl{display:none}
+  .cs-center .who{font-size:13px}
+  .cs-iter{flex-direction:column;height:auto;gap:12px}
+  .cs-step{flex:none;padding:14px}
+  .cs-dur{writing-mode:horizontal-tb;transform:none;width:auto;height:24px;padding:0 10px;position:absolute;right:14px;top:14px}
+  .cs-step-in h4{margin-top:12px}
+  .cs-step::after,.cs-step::before{display:none}
+  .cs-step-in p{display:none;min-width:0;margin-top:14px}
+  .cs-step.on .cs-step-in p{display:block}
+  .cs-arrow{padding:10px 0}
+  .cs-out{grid-template-columns:1fr}
+  .cs-out .cs-card{height:auto;min-height:320px}
+  .cs-art-stage{min-height:240px}
+  .cs-ba2-row.is-after p{font-size:22px}
+  .cs-card.is-img img{height:260px}
+}
+
+.cs-back{fill:none;stroke:#c7c7cc;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cs-back-t{font:500 13px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;fill:#a1a1a6}
+@media (max-width:860px){.cs-back-t{display:none}}

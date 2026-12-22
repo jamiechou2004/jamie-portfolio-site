@@ -1,0 +1,350 @@
+/* TikTok Local Dining preview: Chance/Axel case template (rules copied from honda-preview.css so the two pages stay independent) */
+
+/* hero: product render centred, glass cards at the sides */
+.tk .tk-hero-stage{height:620px;max-width:1160px}
+.tk .tk-hero-product{position:absolute;left:50%;top:0;height:600px;width:auto;transform:translateX(-50%)}
+.tk .cv-hero-stage .f1{left:0;top:110px;width:240px;z-index:2}
+.tk .cv-hero-stage .f3{right:0;top:300px;width:280px;z-index:2}
+.tk .cv-float img{display:block;width:100%;height:auto;background:#fff}
+
+/* research: two field photos, label inside the photo */
+.tk-photos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tk-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:813/558}
+.tk-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.tk-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0) 45%)}
+.tk-photo figcaption{position:absolute;left:28px;bottom:24px;z-index:1;color:#fff;font-family:"Libre Baskerville",Georgia,serif;font-size:20px}
+
+/* approach: app | product | display */
+.tk-split{display:grid;grid-template-columns:1fr minmax(0,1.1fr) 1fr;gap:48px;align-items:center}
+.tk-split-img{width:100%;height:auto;display:block}
+.tk-side h3{margin:8px 0 0;font-weight:400;font-size:28px;line-height:1.25}
+.tk-side ol{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.tk-side li{font-size:16px;color:var(--muted)}
+.tk-side:last-child{text-align:right}
+.tk-boards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:120px}
+.tk-boards figure{margin:0}
+.tk-boards img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.tk-boards figcaption{margin-top:14px;font-family:"Libre Baskerville",Georgia,serif;font-size:18px}
+
+/* before/after with round screens */
+.tk .tk-ba{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.tk .tk-ba + .tk-ba{margin-top:120px}
+.tk .tk-ba .cv-ba-left{padding-bottom:72px}
+.tk .tk-ba .cv-seg{top:auto;bottom:0}
+.tk .tk-ba .cv-ba-stage{width:100%;max-width:560px;height:480px}
+.tk .tk-ba .cv-ba-img{width:100%;height:100%;border:0;box-shadow:none;background:none;border-radius:0;display:flex;align-items:center;justify-content:center}
+.tk .tk-ba .cv-ba-img img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.tk .tk-ba-wide .cv-ba-stage{max-width:640px;height:340px}
+
+/* design modules: big screen + row, Challenge / Response */
+.tk-mod{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:72px;align-items:center}
+.tk-mod-art{display:flex;flex-direction:column;align-items:center;gap:28px}
+.tk-main{display:block;width:min(440px,100%);height:auto}
+.tk-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%;max-width:560px}
+.tk-row img{display:block;width:100%;height:auto}
+.tk-row-dpad{grid-template-columns:1fr;max-width:300px}
+.tk-mod-t dl{margin:32px 0 0;display:grid;gap:22px}
+.tk-mod-t dt{font-size:13px;font-weight:600;color:var(--soft);letter-spacing:.02em}
+.tk-mod-t dd{margin:6px 0 0;font-size:18px;line-height:1.45}
+
+@media (max-width:960px){
+  .tk .tk-hero-stage{height:460px}
+  .tk .tk-hero-product{height:440px}
+  .tk .cv-hero-stage .f1{width:170px;top:180px}
+  .tk .cv-hero-stage .f3{width:200px;top:260px}
+  .tk-split{grid-template-columns:1fr}
+  .tk-side:last-child{text-align:left}
+  .tk-boards{grid-template-columns:1fr 1fr}
+  .tk .tk-ba,.tk-mod{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:600px){
+  .tk .tk-hero-stage{height:360px}
+  .tk .tk-hero-product{height:340px}
+  .tk .cv-hero-stage .f1{width:130px;top:210px;left:-6px}
+  .tk .cv-hero-stage .f3{width:150px;top:250px;right:-6px}
+  .tk-photos{grid-template-columns:1fr;gap:16px}
+  .tk-photo{border-radius:20px}
+  .tk-photo figcaption{left:20px;bottom:16px;font-size:17px}
+  .tk-boards{margin-top:72px;gap:16px}
+  .tk .tk-ba .cv-ba-stage{height:300px}
+  .tk .tk-ba-wide .cv-ba-stage{height:200px}
+  .tk .tk-ba + .tk-ba{margin-top:72px}
+  .tk-row{gap:10px}
+  .tk-mod-t dd{font-size:16px}
+}
+
+/* photo band: keep the scrim above the photo */
+.tk .ax-band>img{z-index:0}
+.tk .ax-band::before{z-index:1}
+.tk .ax-band>div{z-index:2}
+.tk .cs-goal-big em{color:#fe2c55}
+
+/* before/after with round screens: cross-fade in place, no stacked deck */
+.tk .tk-ba .cv-ba-img{left:0!important;top:0!important;overflow:hidden!important;background:none!important;transform:none!important;filter:none!important;cursor:default}
+.tk .tk-ba .cv-ba-img.is-after{opacity:0;z-index:1}
+.tk .tk-ba .cv-ba-img.is-before{opacity:1;z-index:2}
+.tk .tk-ba[data-state="after"] .is-before{opacity:0;z-index:1}
+.tk .tk-ba[data-state="after"] .is-after{opacity:1;z-index:2}
+.tk .tk-ba .cv-ba-img img{width:auto!important;max-width:100%;max-height:100%;margin:auto}
+.tk .tk-ba .cv-ba-stage{height:440px}
+.tk .tk-ba-wide .cv-ba-stage{height:300px}
+@media (max-width:600px){.tk .tk-ba .cv-ba-stage{height:300px}.tk .tk-ba-wide .cv-ba-stage{height:170px}}
+
+/* story timeline: one line edge to edge, steps spread evenly (first left, last right) */
+.tk .ax-chain{position:relative;display:flex;justify-content:space-between;max-width:1160px}
+.tk .ax-chain::before{content:"";position:absolute;left:7px;right:7px;top:6px;height:2px;background:#111}
+.tk .ax-chain li{flex:0 0 auto;padding:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.tk .ax-chain li::after{display:none}
+.tk .ax-chain li:first-child{align-items:flex-start;text-align:left}
+.tk .ax-chain li:last-child{align-items:flex-end;text-align:right}
+@media (max-width:960px){
+  .tk .ax-chain{flex-direction:column;gap:32px;padding-left:34px}
+  .tk .ax-chain::before{left:6px;right:auto;top:7px;bottom:7px;width:2px;height:auto}
+  .tk .ax-chain li,.tk .ax-chain li:first-child,.tk .ax-chain li:last-child{align-items:flex-start;text-align:left;position:relative}
+  .tk .ax-chain li i{position:absolute;left:-34px;top:2px}
+  .tk .ax-chain small{margin-top:0}
+}
+/* even spacing: dots at 0, 1/3, 2/3, 100% */
+@media (min-width:961px){
+  .tk .ax-chain{display:block;height:84px}
+  .tk .ax-chain li{position:absolute;top:0;transform:translateX(-50%)}
+  .tk .ax-chain li:nth-child(1){left:0;transform:none}
+  .tk .ax-chain li:nth-child(2){left:33.333%}
+  .tk .ax-chain li:nth-child(3){left:66.667%}
+  .tk .ax-chain li:nth-child(4){left:auto;right:0;transform:none}
+}
+@media (max-width:960px){
+  .tk .ax-chain::before{display:none}
+  .tk .ax-chain li:not(:last-child)::before{content:"";position:absolute;left:-28px;top:16px;bottom:-34px;width:2px;background:#111}
+}
+
+/* own copies of the quiet delivered row + story chain (axel-preview.css changed these for Axel) */
+.tk .ax-deliv{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;max-width:1160px;margin:64px auto 0}
+.tk .ax-deliv svg{width:28px;height:28px;color:#111;display:block;margin-bottom:22px}
+.tk .ax-deliv h3{margin:0;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:24px;line-height:1.3}
+.tk .ax-deliv p{margin:10px 0 0;font-size:15px;color:var(--muted)}
+.tk .ax-chain{list-style:none;margin:96px 0 0;padding:0}
+.tk .ax-chain li i{display:block;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #111;position:relative;z-index:1}
+.tk .ax-chain li.is-on i{background:#111}
+.tk .ax-chain small{display:block;margin-top:20px;font-size:13px;color:var(--soft)}
+.tk .ax-chain b{display:block;margin-top:4px;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:22px;line-height:1.3;white-space:nowrap}
+@media (max-width:600px){
+  .tk .ax-deliv{grid-template-columns:1fr;gap:36px;margin-top:40px}
+  .tk .ax-deliv svg{margin-bottom:14px}
+  .tk .ax-deliv h3{font-size:21px}
+  .tk .ax-chain{margin-top:64px}
+  .tk .ax-chain b{font-size:19px}
+}
+@media (max-width:960px){.tk .ax-chain small{margin-top:0}}
+.tk .ax-hmw p.serif{max-width:1120px}
+
+/* ===== TikTok-only blocks ===== */
+/* Photos: Unsplash band-film = photo-1532635217 (phone filming a dish), band-street = photo-1771878891217 (Sichuan restaurant signs at night) */
+.tk{--tk-red:#fe2c55}
+.tk img.tk-phone,.tk .tk-ph,.tk .tk-hero-phone{filter:drop-shadow(0 30px 40px rgba(17,17,17,.16))}
+
+/* hero: phone centred, glass cards at the sides */
+.tk .tk-hero-stage{height:640px}
+.tk .tk-hero-phone{position:absolute;left:50%;top:0;height:640px;width:auto;transform:translateX(-50%)}
+.tk .cv-hero-stage .f1{left:40px;top:90px;width:220px}
+.tk .cv-hero-stage .f3{right:40px;top:250px;width:220px}
+.tk .cv-float img{aspect-ratio:720/760;object-fit:cover;object-position:50% 0}
+.tk .cv-hero-stage .f3 img{object-position:50% 100%}
+
+/* research: today's phone between the two halves of the journey */
+.tk .tk-split{grid-template-columns:1fr 300px 1fr;gap:72px}
+.tk .tk-split-img{width:300px}
+.tk-words{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;max-width:1160px;margin:140px auto 0}
+.tk-words b{display:block;font-weight:400;font-size:clamp(34px,3.4vw,48px);line-height:1.1}
+.tk-words p{margin:14px 0 0;font-size:16px;color:var(--muted)}
+.tk-quote{margin:120px auto 0;max-width:900px;text-align:center}
+.tk-quote blockquote{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.35}
+.tk-quote figcaption{margin-top:18px;font-size:14px;color:var(--soft)}
+
+/* approach: the stage strip + three needs */
+.tk-stage{display:grid;grid-template-columns:1fr 1.25fr 1fr;max-width:1160px;margin:0 auto;border-radius:28px;box-shadow:inset 0 0 0 1px rgba(17,17,17,.08)}
+.tk-stage>div{padding:34px 32px;color:#8a8a8e}
+.tk-stage small{display:block;font-size:13px}
+.tk-stage b{display:block;margin-top:10px;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:24px;line-height:1.3}
+.tk-stage p{margin:8px 0 0;font-size:15px}
+.tk-stage .is-on{background:#111;color:#fff;border-radius:28px}
+.tk-stage .is-on small,.tk-stage .is-on p{color:rgba(255,255,255,.6)}
+.tk-needs{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;max-width:1160px;margin:120px auto 0}
+.tk-needs small{font-size:13px;color:var(--soft)}
+.tk-needs h3{margin:10px 0 0;font-weight:400;font-size:28px;line-height:1.25}
+.tk-ev{margin:16px 0 0;font-size:16px;line-height:1.5;color:var(--muted)}
+.tk-sys{margin:18px 0 0;font-size:15px;font-weight:600;color:#111}
+
+/* why: before/after with phones */
+.tk .tk-ba .cv-ba-stage{height:700px!important;max-width:520px}
+.tk .tk-ba .cv-ba-img{box-shadow:none!important;border:0!important}
+.tk .tk-ba .cv-ba-img img{max-height:700px}
+.tk-opts{max-width:1160px;margin:140px auto 0}
+.tk-opts-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.tk-opts article{padding:34px 32px;border-radius:28px;box-shadow:0 0 0 1px rgba(17,17,17,.08);color:#8a8a8e}
+.tk-opts article h3{margin:0;font-weight:400;font-size:30px;color:#8a8a8e}
+.tk-opts article p{margin:8px 0 0;font-size:16px}
+.tk-opts article small{display:block;margin-top:14px;font-size:14px}
+.tk-opts article.is-on{background:#111;box-shadow:none;color:rgba(255,255,255,.7)}
+.tk-opts article.is-on h3{color:#fff}
+.tk-meter{display:block;margin-top:28px;height:6px;border-radius:3px;background:#ececee;position:relative;overflow:hidden}
+.tk-meter::after{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--n) * 20%);border-radius:3px;background:#b9b9be}
+.tk-opts .is-on .tk-meter{background:rgba(255,255,255,.16)}
+.tk-opts .is-on .tk-meter::after{background:var(--tk-red)}
+
+/* design modules: phones left, Challenge / Response right */
+.tk-mod{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:80px;align-items:center}
+.tk-mod + .tk-mod{margin-top:140px}
+.tk-phones{display:flex;align-items:flex-end;justify-content:center;gap:22px}
+.tk-ph{display:block;width:30%;height:auto}
+.tk-ph.is-main{width:40%}
+.tk-mod-t dl{margin:32px 0 0;display:grid;gap:22px}
+.tk-mod-t dt{font-size:13px;font-weight:600;color:var(--soft);letter-spacing:.02em}
+.tk-mod-t dd{margin:6px 0 0;font-size:18px;line-height:1.45}
+
+/* outcome extras */
+.tk-fixes{max-width:1160px;margin:96px auto 0}
+.tk-fixes-row{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:22px}
+.tk-fixes small{display:block;font-size:13px;color:var(--soft)}
+.tk-fixes b{display:block;margin-top:8px;font-weight:400;font-size:21px;line-height:1.3}
+.tk-try{text-align:center;margin:96px 0 0}
+.tk-btn{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;background:#111;color:#fff;font-size:16px;font-weight:600;text-decoration:none}
+.tk .cs-goal-big em{color:var(--tk-red)}
+
+@media (max-width:960px){
+  .tk .tk-hero-stage{height:520px}
+  .tk .tk-hero-phone{height:520px}
+  .tk .cv-hero-stage .f1{left:0;width:170px;top:120px}
+  .tk .cv-hero-stage .f3{right:0;width:170px;top:260px}
+  .tk .tk-split{grid-template-columns:1fr;gap:40px}
+  .tk .tk-split-img{margin:0 auto;width:260px}
+  .tk-words,.tk-needs{grid-template-columns:1fr;gap:36px;margin-top:80px}
+  .tk-stage{grid-template-columns:1fr}
+  .tk-opts-row{grid-template-columns:1fr}
+  .tk-mod{grid-template-columns:1fr;gap:40px}
+  .tk-mod + .tk-mod{margin-top:96px}
+  .tk-fixes-row{grid-template-columns:1fr 1fr;gap:28px}
+}
+@media (max-width:600px){
+  .tk .tk-hero-stage{height:440px}
+  .tk .tk-hero-phone{height:440px}
+  .tk .cv-hero-stage .f1{width:118px;top:170px;left:-8px}
+  .tk .cv-hero-stage .f3{width:118px;top:250px;right:-8px}
+  .tk .tk-ba .cv-ba-stage{height:460px}
+  .tk .tk-ba .cv-ba-img img{max-height:460px}
+  .tk-phones{gap:10px}
+  .tk-quote,.tk-opts{margin-top:80px}
+  .tk-stage>div{padding:24px 24px}
+  .tk-fixes-row{grid-template-columns:1fr}
+  .tk-mod-t dd{font-size:16px}
+}
+
+/* ===== round 2: TikTok colours, playback story, trade-offs ===== */
+.tk{--tk-cyan:#25f4ee;--tk-cyan-ink:#00b8b2}
+.tk .cs-goal-big{background:linear-gradient(140deg,#e3fbfa 0%,#fff 55%,#fff0f3 100%)}
+
+/* story under What I delivered = a video progress bar */
+.tk-play{position:relative;max-width:1160px;margin:96px auto 0;--th:0px}
+.tk-play ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.tk-play li{display:flex;flex-direction:column}
+.tk-thumb{display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#111;opacity:.32;filter:grayscale(1);transform:scale(.97);transition:opacity .5s,filter .5s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.tk-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.tk-play li.is-on .tk-thumb{opacity:1;filter:none;transform:none}
+.tk-play small{display:block;margin-top:24px;font-size:13px;color:var(--soft)}
+.tk-play b{display:block;margin-top:4px;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:22px;line-height:1.3}
+.tk-track{position:absolute;left:0;right:0;height:4px;border-radius:2px;background:#ececee;top:0;pointer-events:none}
+.tk-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:linear-gradient(90deg,var(--tk-cyan),var(--tk-red))}
+.tk-fill::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.12),0 4px 10px rgba(17,17,17,.25)}
+
+/* trade-offs: four groups, rejected option struck through, then the pick */
+.tk-trades{display:grid;grid-template-columns:repeat(4,1fr);gap:48px;max-width:1160px;margin:0 auto}
+.tk-tg-h{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:14px;font-weight:600}
+.tk-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.tk-dot.is-c,.tk-page .d1{background:var(--tk-cyan-ink,#00b8b2)}
+.tk-dot.is-r,.tk-page .d2{background:#fe2c55}
+.tk-dot.is-k,.tk-page .d3{background:#111}
+.tk-dot.is-g,.tk-page .d4{background:linear-gradient(135deg,#25f4ee,#fe2c55)}
+.tk-tg ol{list-style:none;margin:0;padding:0;display:grid;gap:40px}
+.tk-tg li{padding-top:24px}
+.tk-tg s{display:block;font-size:14px;color:#a1a1a6;text-decoration-thickness:1px}
+.tk-tg b{display:block;margin-top:6px;font-weight:400;font-size:21px;line-height:1.3}
+.tk-tg p{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+
+/* reflection: TikTok colours instead of orange / purple / green */
+.tk-page .bl1{background:radial-gradient(circle at 35% 35%,#d8fdfb,#25f4ee)}
+.tk-page .bl2{background:radial-gradient(circle at 35% 35%,#ffd6de,#fe2c55)}
+.tk-page .bl3{background:radial-gradient(circle at 35% 35%,#8a8a8e,#111)}
+.tk-page .bl4{background:radial-gradient(circle at 30% 30%,#25f4ee,#fe2c55)}
+.tk-page .cv-rtag i{background:#00b8b2}
+.tk-page .cv-rcard[data-t="2"] .cv-rtag i{background:#fe2c55}
+.tk-page .cv-rcard[data-t="3"] .cv-rtag i{background:#111}
+.tk-page .cv-rcard[data-t="4"] .cv-rtag i{background:linear-gradient(135deg,#25f4ee,#fe2c55)}
+.tk-page .cv-rcard[data-t="1"] stop:first-child{stop-color:#e3fdfc}.tk-page .cv-rcard[data-t="1"] stop:last-child{stop-color:#25f4ee}
+.tk-page .cv-rcard[data-t="2"] stop:first-child{stop-color:#fff0f3}.tk-page .cv-rcard[data-t="2"] stop:last-child{stop-color:#fe2c55}
+.tk-page .cv-rcard[data-t="3"] stop:first-child{stop-color:#111}.tk-page .cv-rcard[data-t="3"] stop:nth-child(2){stop-color:#8a8a8e}.tk-page .cv-rcard[data-t="3"] stop:last-child{stop-color:#f2f2f3}
+.tk-page .cv-rcard[data-t="4"] stop:first-child{stop-color:#25f4ee}.tk-page .cv-rcard[data-t="4"] stop:last-child{stop-color:#fe2c55}
+
+@media (max-width:960px){
+  .tk-trades{grid-template-columns:1fr 1fr;gap:56px 32px}
+}
+@media (max-width:600px){
+  .tk-play{margin-top:64px}
+  .tk-play ol{gap:8px}
+  .tk-thumb{border-radius:12px}
+  .tk-play small{margin-top:14px;font-size:11px}
+  .tk-play b{font-size:14px}
+  .tk-trades{grid-template-columns:1fr;gap:56px}
+  .tk-tg ol{gap:28px}
+}
+.tk-page .cv-rcard{background:#e6fbfa}
+.tk-page .cv-rcard[data-t="2"]{background:#fff0f3}
+.tk-page .cv-rcard[data-t="3"]{background:#f2f2f3}
+.tk-page .cv-rcard[data-t="4"]{background:linear-gradient(120deg,#e6fbfa,#fff0f3)}
+.tk-page .cv-rcard[data-t="3"] circle[fill="#a98ad8"]{fill:#fe2c55}
+.tk-thumb{position:relative}
+.tk-thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(17,17,17,.08);pointer-events:none}
+
+/* trade-offs v2: one row per decision, read left to right */
+.tk-trades{display:block;max-width:1160px}
+.tk-tr-head,.tk-tr-group li{display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.4fr);gap:40px;align-items:baseline}
+.tk-tr-head span{font-size:13px;font-weight:600;color:var(--soft)}
+.tk-tr-group{position:relative;margin-top:56px}
+.tk-tr-g{position:absolute;left:0;top:0;margin:0;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;line-height:30px}
+.tk-tr-group ol{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.tk-tr-group li s{grid-column:2;font-size:16px;color:#a1a1a6;text-decoration-thickness:1px}
+.tk-tr-group li b{grid-column:3;font-weight:400;font-size:22px;line-height:1.3}
+.tk-tr-group li p{grid-column:4;margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+@media (max-width:960px){
+  .tk-tr-head{display:none}
+  .tk-tr-g{position:static;margin-bottom:18px}
+  .tk-tr-group li{grid-template-columns:1fr;gap:6px}
+  .tk-tr-group li s,.tk-tr-group li b,.tk-tr-group li p{grid-column:1}
+  .tk-tr-group ol{gap:28px}
+  .tk-tr-group li b{font-size:20px}
+}
+
+/* ===== live prototypes + one standard iPhone frame ===== */
+.tk .tk-live{position:relative;display:flex;justify-content:center}
+.tk .kp-phone{width:330px;height:714px;padding:10px;border-radius:56px;background:#0c0c0d;
+  box-shadow:inset 0 0 0 1px #3a3a3c,inset 0 0 0 2.5px #0c0c0d,inset 0 0 0 3.5px #232325,0 0 0 1px rgba(17,17,17,.06),0 44px 80px -44px rgba(17,17,17,.5)}
+.tk .kp-screen{border-radius:46px}
+.tk .kp-screen::after{content:"";position:absolute;top:11px;left:50%;width:98px;height:29px;margin-left:-49px;border-radius:20px;background:#000;z-index:60;pointer-events:none}
+.tk .kp-phone::after{content:"";position:absolute;left:50%;bottom:17px;width:118px;height:5px;margin-left:-59px;border-radius:3px;background:rgba(17,17,17,.9);z-index:70;pointer-events:none}
+.tk .kp-status{padding:17px 30px 9px}
+.tk .kp-cta{padding-bottom:26px!important}
+/* why: live phone + glass toggle under it */
+.tk .tk-ba .cv-ba-left{padding-bottom:76px}
+.tk .tk-ba .cv-seg{top:auto;bottom:0}
+/* design modules: live phone is the main one */
+.tk .tk-phones .tk-live.is-main{flex:0 0 auto}
+.tk .tk-phones .tk-live.is-main .kp-phone{width:300px;height:649px}
+.tk .tk-phones .tk-live.is-main .kp-screen{border-radius:43px}
+.tk .tk-phones .tk-ph{width:26%}
+@media (max-width:600px){
+  .tk .tk-ba .kp-phone{width:300px;height:649px}
+  .tk .tk-phones{flex-wrap:wrap}
+  .tk .tk-phones .tk-live.is-main{flex-basis:100%;order:-1;margin-bottom:14px}
+  .tk .tk-phones .tk-ph{width:40%}
+}
+.tk .tk-live>.kp-seg,.tk .tk-live>[data-act="reset"]{display:none!important}
+.tk .cv-hero-stage .f1 img,.tk .cv-hero-stage .f3 img{object-position:50% 0}

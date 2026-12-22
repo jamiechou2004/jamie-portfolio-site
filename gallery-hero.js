@@ -23,18 +23,19 @@
     fold: ['Fold the guide away', '收起小向导'],
   };
   const items = [
-    { verb: ['Play', '玩一玩'], name: ['The Awakening Loop', 'The Awakening Loop'], state: 'Happy', say: ['Let’s play!', '一起玩吧！'], intro: 'awakening.html', play: 'https://the-awakening-loop.vercel.app/', playLabel: ['Play the game', '直接玩游戏'] },
-    { verb: ['Reflect', '想一想'], name: ['MoodLog', 'MoodLog'], state: 'Celebrating', say: ['Time to slow down.', '慢下来想一想。'], intro: 'moodlog.html', play: 'experiments/moodlog/', playLabel: ['Try the app', '直接试用'] },
+    { verb: ['Play', '玩一玩'], name: ['The Awakening Loop', 'The Awakening Loop'], state: 'Happy', say: ['Let’s play!', '一起玩吧！'], intro: '/awakening', play: 'https://the-awakening-loop.vercel.app/', playLabel: ['Play the game', '直接玩游戏'] },
+    { verb: ['Reflect', '想一想'], name: ['MoodLog', 'MoodLog'], state: 'Celebrating', say: ['Time to slow down.', '慢下来想一想。'], intro: '/moodlog', play: 'experiments/moodlog/', playLabel: ['Try the app', '直接试用'] },
+    { verb: ['Notice', '留意一下'], name: ['Roughly', 'Roughly'], state: 'Curious', say: ['Eat, notice, adjust.', '吃、留意、微调。'], intro: '/roughly', play: 'https://www.figma.com/proto/tTyNUZIMWo7Iwmslau64RO/Roughly?page-id=825%3A3737&node-id=825-3738&starting-point-node-id=825%3A3738&scaling=scale-down&content-scaling=fixed', playLabel: ['Try the prototype', '直接试原型'] },
   ];
 
   let step = 'idle', active = -1, current = copy.idle, sayTicket = 0, widthAnim = null, tapAnim = null, taps = 0, lastTap = 0, tapTimer = null;
 
   const squash = () => { if (!reduce.matches) cap.animate([{ transform: 'scale(1)' }, { transform: 'scale(.95,.9)', offset: .25 }, { transform: 'scale(1.015,1.02)', offset: .65 }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.22,.8,.3,1)' }); };
   const morph = (change) => {
-    const from = dock.getBoundingClientRect().width;
+    const from = dock.getBoundingClientRect().width / (document.documentElement.currentCSSZoom||1);
     if (widthAnim) widthAnim.cancel();
     change();
-    const to = dock.getBoundingClientRect().width;
+    const to = dock.getBoundingClientRect().width / (document.documentElement.currentCSSZoom||1);
     if (reduce.matches || Math.abs(from - to) < 1) return;
     widthAnim = dock.animate([{ width: `${from}px` }, { width: `${to}px` }], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
     widthAnim.finished.then(() => { widthAnim = null; }).catch(() => {});

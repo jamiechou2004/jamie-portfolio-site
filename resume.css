@@ -1,0 +1,68 @@
+/* In-site résumé page (2026-12-18) */
+.resume-page{max-width:880px;margin:0 auto;padding:clamp(28px,5vw,56px) 20px 120px;display:flex;flex-direction:column;align-items:center;gap:clamp(24px,3.5vw,40px)}
+.resume-page .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rs-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.rs-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#111;color:#fff;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .18s ease,background-color .18s ease,color .18s ease}
+.rs-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rs-btn:hover{transform:translateY(-1px)}
+.rs-btn:active{transform:scale(.97)}
+.rs-btn--quiet{background:transparent;color:#111}
+.rs-btn--quiet:hover{background:#111;color:#fff}
+.rs-btn.is-done{background:#111;color:#fff}
+.rs-paper{margin:0;width:100%;max-width:800px}
+.rs-paper a{display:block;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(17,17,17,.06),0 24px 60px -18px rgba(17,17,17,.18);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
+.rs-paper a:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(17,17,17,.06),0 32px 70px -18px rgba(17,17,17,.22)}
+.rs-paper img{display:block;width:100%;height:auto}
+@media (max-width:560px){.rs-btn{padding:0 16px 0 13px;font-size:13px}.rs-paper a{border-radius:10px}}
+@media (prefers-reduced-motion:reduce){.rs-btn,.rs-paper a{transition:none}}
+@media (max-width:900px){.resume-page{padding-top:max(96px, calc(env(safe-area-inset-top) + 88px))}}
+@media (max-width:420px){.rs-actions{gap:4px}.rs-btn{height:40px;padding:0 12px 0 10px;gap:6px}.rs-btn svg{width:16px;height:16px}}
+
+/* The Ask guide next to the résumé (2026-12-21). It hides behind the paper with half its face showing, and steps
+   out next to the part being read with a question about it; opened, the paper slides over and the chat stays beside it while you keep reading. */
+.rs-stage{position:relative;width:100%;max-width:800px;isolation:isolate}
+.rs-stage .rs-paper{position:relative;z-index:1} /* the guide comes from behind it */
+.rs-guide{--out:0}
+.rs-guide:is(:hover,:has(:focus-visible),[data-peek=true],[data-near=true]):not([data-tuck]),.rs-guide[data-open=true]{--out:1}
+.rs-guide:not([data-open=true]) .aj-avatar{transition:transform .5s cubic-bezier(.3,1.2,.5,1)}
+.rs-guide[data-tuck] .aj-avatar{transition:transform .2s cubic-bezier(.5,0,.8,.4)}
+.rs-guide:not([data-open=true]) .aj-avatar::after{opacity:var(--out);animation:none}
+.rs-guide .aj-block{display:none}
+.rs-guide.is-playing .aj-avatar .gg-character{animation:rs-lean 1.9s ease-in-out both}
+.rs-guide .aj-text{white-space:normal;text-align:left;text-wrap:balance}
+
+@media (min-width:1181px){
+  .resume-page{max-width:1240px;align-items:flex-start;container-type:inline-size}
+  .rs-actions,.rs-stage{--side:200px;--pw:min(800px,100cqw - var(--side));--pl:min((100cqw - var(--pw)) / 2,100cqw - var(--side) - var(--pw));
+    box-sizing:border-box;width:var(--pw);max-width:none;margin-left:var(--pl);transition:width .5s cubic-bezier(.22,1,.36,1),margin-left .5s cubic-bezier(.22,1,.36,1)}
+  .resume-page:has(.rs-guide[data-open=true]) :is(.rs-actions,.rs-stage){--side:400px;--pl:calc((100cqw - var(--side) - var(--pw)) / 2)}
+  .rs-side{position:absolute;left:calc(100% + 14px);top:0;bottom:0;width:186px;z-index:0;pointer-events:none}
+  .rs-guide{position:absolute;top:var(--at,3%);left:0;pointer-events:auto}
+  .rs-guide:not([data-open=true]) .aj-capsule{position:relative}
+  .rs-guide:not([data-open=true]) .aj-capsule::before{content:"";position:absolute;inset:-6px 0 -6px -14px} /* no gap between paper and guide */
+  .rs-guide:not([data-open=true]) .aj-avatar{transform:translateX(calc((1 - var(--out)) * -31px + var(--out) * 5px)) rotate(calc((1 - var(--out)) * 14deg)) scale(1.25)}
+  @keyframes rs-lean{0%,100%{translate:0 0}30%,65%{translate:calc((1 - var(--out)) * 9px) 0}}
+  .rs-guide .aj-capsule{height:auto;min-height:44px}
+  .rs-guide:not([data-open=true]) .aj-talk{width:148px;max-width:none;height:auto;min-height:36px;padding:0 0 0 16px;opacity:0;visibility:hidden;transform:translateX(-6px);overflow:visible;
+    transition:opacity .25s ease,transform .35s cubic-bezier(.22,1,.36,1),visibility 0s .25s}
+  .rs-guide:not([data-open=true]):is(:hover,:has(:focus-visible),[data-peek=true],[data-near=true]):not([data-tuck]) .aj-talk{opacity:1;visibility:visible;transform:none;transition-delay:.22s}
+  .rs-guide:not([data-open=true]) .aj-text{font-size:14px;line-height:19px;font-weight:600;color:var(--text-strong,#111)}
+  .rs-side:has(.rs-guide[data-open=true]){left:calc(100% + 28px);width:372px;pointer-events:auto}
+  .rs-guide[data-open=true]{position:sticky;top:76px}
+  .rs-guide .aj-chat{width:372px}
+  .rs-guide .aj-chat .hf-chat-log{max-height:max(160px,calc(100vh / var(--z,1) - 380px))}
+}
+.rs-guide .aj-chat .hf-chat-chip{height:auto;min-height:36px;padding:8px 14px;line-height:19px;text-align:left}
+
+/* narrower screens: the guide pops up from behind the paper's top edge, and the chat opens between the buttons and the paper */
+@media (max-width:1180px){
+  .rs-side{position:relative;padding:0 0 4px 14px;z-index:0}
+  .rs-guide:not([data-open=true]) .aj-avatar{transform:translateY(calc((1 - var(--out)) * 20px))}
+  @keyframes rs-lean{0%,100%{translate:0 0}30%,65%{translate:0 calc((1 - var(--out)) * -8px)}}
+  .rs-guide{display:flex;width:100%}
+  .rs-guide[data-open=true]{padding-bottom:20px}
+  .rs-side:has(.rs-guide[data-open=true]){padding-left:0}
+  .rs-guide .aj-chat{position:static;width:100%;margin-top:12px}
+}
+@media (max-width:560px){.resume-page{gap:14px}}
+@media (prefers-reduced-motion:reduce){.rs-actions,.rs-stage,.rs-guide,.rs-guide .aj-talk,.rs-guide .aj-avatar{transition:none!important}.rs-guide.is-playing .aj-avatar .gg-character{animation:none}}

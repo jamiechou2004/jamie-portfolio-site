@@ -1,0 +1,31 @@
+/* Site-wide black cursor, standalone copy for pages that don't load portfolio-2027.css.
+   Matches the approved states there: 12px dot, 16px on links, black pill with a label. */
+.portfolio-cursor{position:fixed;top:0;left:0;z-index:20001;display:none;width:12px;height:12px;align-items:center;justify-content:center;padding:0;border-radius:999px;background:#202226;color:#fafaf8;border:1px solid #ffffff38;box-shadow:0 2px 4px #14161a18;overflow:hidden;pointer-events:none;transform:translate3d(-100px,-100px,0) translate(-50%,-50%);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;transition:width .24s cubic-bezier(.2,.8,.2,1),height .24s cubic-bezier(.2,.8,.2,1),scale .12s;will-change:transform,width,height}
+.portfolio-cursor span{opacity:0;white-space:nowrap;font-size:17px;font-weight:550;line-height:1;transition:opacity .12s}
+.portfolio-cursor[data-interactive="true"][data-has-label="false"]{width:16px;height:16px}
+.portfolio-cursor[data-has-label="true"]{width:172px;height:48px}
+.portfolio-cursor[data-has-label="true"] span{opacity:1;transition:opacity .16s .06s}
+.portfolio-cursor[data-pressed="true"][data-has-label="false"]{width:10px;height:10px}
+.portfolio-cursor[data-pressed="true"][data-has-label="true"]{scale:.95}
+@media (hover:hover) and (pointer:fine){
+  html.portfolio-cursor-active *{cursor:none!important}
+  html.portfolio-cursor-active :is(input,textarea,select,[contenteditable="true"]){cursor:auto!important}
+  html.portfolio-cursor-active .portfolio-cursor{display:flex}
+}
+@media (hover:none),(pointer:coarse){.portfolio-cursor{display:none!important}}
+@media (prefers-reduced-motion:reduce){.portfolio-cursor{transition:none!important}}
+/* Scroll hint: a tiny mouse with a wheel dot rolling down, inside the black pill */
+.portfolio-cursor span{display:inline-flex;align-items:center;gap:10px}
+.pc-scroll{position:relative;display:inline-block;width:14px;height:21px;border:2px solid currentColor;border-radius:8px;box-sizing:border-box}
+.pc-scroll b{position:absolute;left:50%;top:3px;width:3px;height:5px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:pc-wheel 1.2s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes pc-wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(7px);opacity:0}100%{transform:translateY(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pc-scroll b{animation:none}}
+
+/* Magnetic pointer (body[data-cursor-magnet]): glow = soft rounded plate behind a link/icon, lift = button grows, dot hides */
+.portfolio-cursor[data-magnet="glow"]{background:#ebebed;border-color:transparent;box-shadow:none;mix-blend-mode:multiply;transition:width .22s cubic-bezier(.2,.8,.2,1),height .22s cubic-bezier(.2,.8,.2,1),border-radius .22s,background .2s,scale .12s}
+.portfolio-cursor[data-magnet="out"]{background:#ebebed;border-color:transparent;box-shadow:none;mix-blend-mode:multiply}
+.portfolio-cursor[data-magnet="lift"]{opacity:0;transition:width .22s,height .22s,opacity .15s}
+.portfolio-cursor[data-magnet="glow"][data-pressed="true"]{scale:.96}
+.pc-lifted{box-shadow:0 10px 24px rgba(17,17,17,.14),0 0 0 1px rgba(17,17,17,.06)!important;z-index:2}
+@media (prefers-reduced-motion:reduce){.portfolio-cursor[data-magnet]{transition:none!important}}
+body[data-cursor-magnet] .portfolio-cursor{transition:width .24s cubic-bezier(.2,.8,.2,1),height .24s cubic-bezier(.2,.8,.2,1),border-radius .24s,background-color .3s,opacity .18s,scale .12s}

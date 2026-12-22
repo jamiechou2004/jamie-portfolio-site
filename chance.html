@@ -1,49 +1,422 @@
-<!DOCTYPE html>
-
-<html id="sf-rounded-site" lang="en">
-<head><script src="hf-arrive.js"></script>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="Jamie Zhou’s Chance AI case study: structuring AI answers, contextual follow-up, and multimodal input states, illustrated through Skin Care." name="description"/>
-<meta content="#0b0c0e" name="theme-color"/>
+<!doctype html>
+<html lang="en">
+<head><script src="/hf-arrive.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jamie Zhou’s Chance AI case study: structuring AI answers, contextual follow-up, and multimodal input states, illustrated through Skin Care.">
 <title>Chance AI — From answers to next steps | Jamie Zhou</title>
-<link href="/favicon.svg?v=r2-20260911" rel="icon" type="image/svg+xml"/>
-<link href="/portfolio-2027.css?v=cursor-small-20260927" rel="stylesheet"/>
-<link href="/chance-case.css?v=2" rel="stylesheet"/>
-<link href="/chance-narrative.css?v=20260913-source" rel="stylesheet"/><link href="/chance-prd.css?v=white-dialog-cursor-20260928" rel="stylesheet"/><link rel="stylesheet" href="/chance-reflection.css?v=20260913-1"/><style>.delivery-summary{margin:30px 0 36px;padding:24px 0;border-top:1px solid #d7dcda;border-bottom:1px solid #d7dcda}.delivery-summary>p{font-size:11px;letter-spacing:.14em;color:#506875;margin:0 0 18px}.delivery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.delivery-grid h3{font-size:17px;line-height:1.35;margin:0 0 8px;color:#202526}.delivery-grid p{font-size:14px;line-height:1.65;color:#617079;margin:0;max-width:38ch}@media(max-width:650px){.delivery-grid{grid-template-columns:1fr;gap:20px}.delivery-summary{margin:24px 0}.delivery-grid p{max-width:none}}</style><style>
-.delivery-feature{position:relative;display:grid;grid-template-columns:minmax(185px,.85fr) 3fr;gap:40px;margin:36px 0 44px;padding:34px;border:1px solid #dce3e5;border-radius:24px;background:linear-gradient(120deg,#e7eef1,#edf1f0 55%,#e6ecef);overflow:hidden}.delivery-intro>p{margin:0 0 22px;font-size:10px;font-weight:600;letter-spacing:.17em;color:#486275}.delivery-intro h2{font-size:clamp(22px,2.1vw,31px);line-height:1.15;letter-spacing:-.045em;margin:0 0 17px;font-weight:650;color:#20282b}.delivery-intro>span{display:block;font-size:12px;line-height:1.6;color:#617079;max-width:24ch}.delivery-feature .delivery-grid{gap:26px;align-items:start}.delivery-label{display:flex;gap:10px;align-items:baseline;margin:18px 0 9px}.delivery-label>span{font-size:10px;font-weight:600;color:#6f8797;font-variant-numeric:tabular-nums}.delivery-feature .delivery-grid h3{font-size:16px;line-height:1.3;letter-spacing:-.025em;margin:0}.delivery-feature .delivery-grid p{font-size:14px;line-height:1.7;color:#586970}.delivery-visual{height:126px;position:relative;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(255,255,255,.4);overflow:hidden}.dv-sheet{width:96px;height:100px;background:#fcfdfc;border:1px solid #d9e1e4;border-radius:9px;box-shadow:0 7px 16px #3549590c;transform:rotate(-5deg);padding:14px}.dv-sheet i,.dv-sheet b,.dv-sheet span,.dv-sheet em{display:block;border-radius:2px;background:#dbe3e6;height:4px;margin-bottom:8px}.dv-sheet i{width:27px;background:#849cab;height:3px}.dv-sheet b{width:58px;background:#506c80;height:9px}.dv-sheet span{width:60px}.dv-sheet span+span{width:40px}.dv-sheet em{height:12px;background:#dce7ed;width:44px;margin-top:10px}.dv-priority{position:absolute;right:9%;bottom:17px;background:#45667c;border:1px solid #fff9;color:white;padding:7px 10px;border-radius:7px;font-size:9px;letter-spacing:.01em;box-shadow:0 5px 12px #38546915}.dv-answer{position:absolute;top:23px;left:18%;width:96px;height:42px;padding:13px;background:#fdfefd;border:1px solid #d9e1e4;border-radius:9px}.dv-answer i{display:block;height:4px;width:65px;background:#c6d4dc;border-radius:3px;margin-bottom:7px}.dv-answer i+i{width:42px}.dv-question{position:absolute;right:9%;bottom:20px;z-index:1;display:flex;align-items:center;gap:14px;background:#dce8ef;border:1px solid #c7d6df;color:#3c5b70;border-radius:9px;padding:11px;font-size:10px}.dv-question span{display:grid;place-items:center;width:17px;height:17px;background:#4a6c83;color:white;border-radius:50%;font-size:13px}.dv-thread{position:absolute;top:63px;left:27%;height:30px;width:30px;border-left:1px solid #8ca4b2;border-bottom:1px solid #8ca4b2;border-radius:0 0 0 10px}.dv-states{flex-direction:column;gap:7px}.dv-state{display:flex;align-items:center;gap:12px;padding:7px 11px;background:#fdfefd;border:1px solid #d9e1e4;border-radius:7px;width:116px}.dv-state:nth-child(2){transform:translateX(12px);background:#e3ebf0}.dv-state span{font-size:12px;color:#4a6c83;width:14px;text-align:center;line-height:1}.dv-state i{width:55px;height:4px;background:#bdcdd7;border-radius:3px}@media(max-width:1100px){.delivery-feature{grid-template-columns:1fr;gap:24px}.delivery-intro h2{font-size:27px}.delivery-intro h2 br{display:none}.delivery-intro h2 br:after{content:' '}.delivery-intro>span{max-width:none}.delivery-intro>p{margin-bottom:12px}}@media(max-width:650px){.delivery-feature{padding:24px 20px;border-radius:19px;gap:25px}.delivery-intro h2{font-size:26px;max-width:20ch}.delivery-feature .delivery-grid{grid-template-columns:1fr;gap:27px}.delivery-feature article{display:grid;grid-template-columns:92px 1fr;column-gap:16px}.delivery-visual{grid-row:1 / 3;height:105px}.delivery-label{margin:0 0 8px;gap:7px}.delivery-feature .delivery-grid h3{font-size:16px}.delivery-feature .delivery-grid p{font-size:13px}.dv-sheet{transform:rotate(-5deg) scale(.75)}.dv-priority{font-size:7px;padding:5px;right:2px;bottom:12px}.dv-answer{left:6%;width:70px;padding:10px;top:14px}.dv-answer i{width:48px}.dv-question{font-size:7px;gap:4px;right:3%;padding:7px;bottom:17px}.dv-thread{left:18%;top:55px}.dv-state{width:72px;padding:7px;gap:7px}.dv-state i{width:29px}.dv-state:nth-child(2){transform:translateX(4px)}}
-</style><style>
-/* Klein-blue accent direction; visual proposal, not a verified brand token. */
-.delivery-feature{background:linear-gradient(115deg,#e9edff,#f0f2fc 52%,#e7edff);border-color:#dce2f6}.delivery-intro>p,.delivery-label>span{color:#002fa7}.delivery-intro h2{color:#002fa7}.delivery-visual{background:#ffffff8c}.dv-priority,.dv-question span{background:#002fa7}.dv-sheet b{background:#002fa7}.dv-sheet i{background:#4e70c9}.dv-sheet em{background:#d8e2ff}.dv-question{background:#e4ebff;color:#002fa7;border-color:#bdcdf5}.dv-answer i,.dv-state i{background:#a9bce8}.dv-thread{border-color:#6a86d0}.dv-state span{color:#002fa7}.dv-state:nth-child(2){background:#e2eaff}
-</style><style>.chance-page .delivery-intro h2{color:#002fa7}</style><style>.delivery-feature .generated-visual{height:156px;padding:0;background:transparent;border-radius:14px}.delivery-feature .generated-visual img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:normal}@media(max-width:650px){.delivery-feature .generated-visual{height:105px;width:92px}.delivery-feature .generated-visual img{object-fit:contain}}</style><link rel="stylesheet" href="chance-klein-preview.css?v=modules2"><style>.chance-page .cp-sent-results .cp-image{aspect-ratio:auto;max-height:none}.chance-page .cp-sent-results .cp-image img{margin-top:0;width:100%;height:auto}</style>  <link rel="stylesheet" href="site-typography.css?v=20261004-sf1">
-<style>.cp-meta .cp-project-status{color:#002fa7;font-weight:600;margin-bottom:8px}</style>
-<link rel="stylesheet" href="color-refinement.css?v=20261007-1">
-<link rel="stylesheet" href="pixel-details.css?v=20261008-1">
-<link rel="stylesheet" href="/i18n.css?v=20261019-globe">
-<link rel="stylesheet" href="/toc-feedback.css?v=20261019-1">
-<link rel="stylesheet" href="/chance-boards.css?v=20261105-1">
-<link rel="stylesheet" href="/case-sections.css?v=20261128-1"></head>
-<body class="case-study-page chance-case" data-custom-case-hero="">
-<div aria-hidden="true" class="scroll-progress"></div>
-<header class="site-header">
-<a aria-label="Jamie Zhou home" class="brand" href="/homepage.html"><span class="brand-mark"><img alt="" aria-hidden="true" height="32" src="/assets/identity/r2-ribbon.svg" width="32"/></span></a>
-<nav aria-label="Case navigation" class="site-nav">
-<a href="/homepage.html">Work</a><a href="#overview">Overview</a><a href="#followup">Follow-up</a><a data-contact-open="" href="mailto:Jamiechou2004@outlook.com">Contact</a>
-</nav>
-</header>
-<main class="chance-page" id="main-content"><section aria-labelledby="case-title" class="cp-hero" id="overview"><div class="cp-top"><span class="cp-brand"><img src="/assets/chance/brand/chance-wordmark.png" alt="Chance AI" width="2138" height="729"/></span><span>CONSUMER AI / SKIN CARE</span></div><div class="cp-intro"><h1 id="case-title">Understand the result.<br/>Know what to do next.</h1><div class="cp-meta"><strong class="cp-project-status">Shipped in Chance AI</strong><strong>Product Designer</strong>Jun 2026–Sep 2026<br/>With product &amp; engineering</div></div><section class="delivery-summary delivery-feature" aria-labelledby="delivery-title"><div class="delivery-intro"><p>WHAT I DELIVERED</p><h2 id="delivery-title">An answer. <br>A next step. <br>A connected experience.</h2><span>Three connected layers of the Skin Care experience.</span></div><div class="delivery-grid">
-<article><div class="delivery-visual generated-visual" aria-hidden="true"><img src="assets/delivery-20260923/chance-response-transparent.png" alt="" width="1254" height="1254" loading="eager"></div><div class="delivery-label"><span>01</span><h3>Response structure</h3></div><p>I organized the analysis around the care priority, its explanation, and the next action.</p></article>
-<article><div class="delivery-visual generated-visual" aria-hidden="true"><img src="assets/delivery-20260923/chance-followup-transparent.png" alt="" width="1254" height="1254" loading="eager"></div><div class="delivery-label"><span>02</span><h3>Contextual follow-up</h3></div><p>I connected suggested questions, free text, and image input to the existing analysis.</p></article>
-<article><div class="delivery-visual generated-visual" aria-hidden="true"><img src="assets/delivery-20260923/chance-states-transparent.png" alt="" width="1254" height="1254" loading="eager"></div><div class="delivery-label"><span>03</span><h3>Interaction states</h3></div><p>I defined selection, waiting, and failure states with product and engineering, and followed implementation review.</p></article>
-</div></section><div class="cp-stage"><figure class="cp-primary"><p class="cp-eyebrow">01 / UNDERSTAND &amp; ACT</p><a class="cp-image" href="/assets/chance/2026-09-10/result-full.png" rel="noopener" target="_blank"><img alt="Skin Care result: care priority and Start Today’s Care action" fetchpriority="high" loading="eager" src="/assets/chance/2026-09-10/result-full.png"/></a><figcaption>Result detail · View complete UI ↗</figcaption></figure><figure class="cp-secondary"><p class="cp-eyebrow">02 / CONTINUE</p><a class="cp-image" href="/assets/chance/2026-09-10/followup-draft.png" rel="noopener" target="_blank"><img alt="Suggested question filled in for review before sending" loading="lazy" src="/assets/chance/2026-09-10/followup-draft.png"/></a><figcaption>A suggested question.<br/>Reviewed before sending.</figcaption></figure></div><div class="cp-tail"><span>From image analysis to contextual follow-up.</span><a href="#context">Explore the design ↓</a></div><span id="contribution"></span></section><nav aria-label="Case study chapters" class="case-chapter-nav"><a href="#overview">01 Overview</a><a href="#context">02 Problem</a><a href="#architecture">03 Design direction</a><a href="#structure">04 Response structure</a><a href="#followup">05 Follow-up</a><a href="#interaction">06 Input &amp; recovery</a><a href="#lego">07 Response cards</a><a href="#reflection">08 Reflection</a><a href="#design-boards">09 Full case study</a></nav><section class="cc-section" id="context"><div class="cp-head"><p class="cc-kicker">02 / THE PROBLEM</p><h2>The analysis was ready.<br/>The next step wasn’t.</h2><p>After a skin analysis, people still need to understand the concern and decide what to do next.</p></div><div class="cp-split"><figure class="cp-frame cp-old"><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-13072.png" rel="noopener" target="_blank"><img alt="Original Skin Care prototype before response restructuring" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13072.png"/></a><figcaption>Original result · Before redesign</figcaption></figure><div class="cp-notes"><article><small>01 / PRIORITY</small><h3>What matters first?</h3><p>The analysis needed a clearer hierarchy of care concerns.</p></article><article><small>02 / EXPLANATION</small><h3>Why this advice?</h3><p>Recommendations needed an understandable basis.</p></article><article><small>03 / ACTION</small><h3>What happens next?</h3><p>The result needed a clearer path into care and follow-up.</p></article></div></div></section><section class="cc-section" id="architecture"><div class="cp-head"><p class="cc-kicker">03 / DESIGN DIRECTION</p><h2>From one analysis to ongoing care.</h2></div><div class="cp-path"><article><span>INFORMATION → UNDERSTANDING</span><strong>Find the priority</strong><a aria-label="Explore response structure" class="cp-image" data-cursor-action="explore" href="#structure" style="--crop:-150%"><img alt="Care priority detail" loading="lazy" src="/assets/chance/2026-09-10/result-full.png"/></a><span class="cp-path-hint">Explore ↓</span></article><article><span>ADVICE → ACTION</span><strong>Plan today’s care</strong><a aria-label="Explore the care plan" class="cp-image" data-cursor-action="explore" href="#care-plan" style="--crop:-540%"><img alt="Daily care routine detail" loading="lazy" src="/assets/chance/2026-09-10/result-full.png"/></a><span class="cp-path-hint">Explore ↓</span></article><article><span>RESULT → FOLLOW-UP</span><strong>Continue in context</strong><a aria-label="Explore contextual follow-up" class="cp-image" data-cursor-action="explore" href="#followup" style="--crop:-51%"><img alt="Suggested questions detail" loading="lazy" src="/assets/chance/2026-09-10/followup-draft.png"/></a><span class="cp-path-hint">Explore ↓</span></article></div><p class="cp-lego-note">The goal: make the result understandable, actionable, and open to the next question.</p></section><section class="cc-section" data-compare="before" id="structure"><div class="cp-head"><p class="cc-kicker">04 / RESPONSE STRUCTURE</p><h2>Ordered by the next decision.</h2><p>I turned separate content categories into the sequence of questions people actually ask.</p></div><div aria-label="Compare the original and redesigned result" class="cp-compare-controls" role="group"><button aria-pressed="true" data-compare-button="before" type="button">Before</button><button aria-pressed="false" data-compare-button="after" type="button">After</button></div><div class="cp-pair"><figure class="cp-frame"><p class="cp-eyebrow">BEFORE / CONTENT CATEGORIES</p><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-13072.png" rel="noopener" target="_blank"><img alt="Before: original parallel result content" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13072.png"/></a><figcaption>Status, explanation, advice, routine, products.</figcaption></figure><figure class="cp-frame"><p class="cp-eyebrow">AFTER / DECISION SEQUENCE</p><a class="cp-image cp-after" href="/assets/chance/2026-09-10/result-full.png" rel="noopener" target="_blank"><img alt="After: result organized around current state, explanation and action" loading="lazy" src="/assets/chance/2026-09-10/result-full.png"/></a><figcaption>A care priority followed by explanation and action.</figcaption></figure></div><ol class="cp-steps"><li><span>01</span>What is happening?</li><li><span>02</span>Why?</li><li><span>03</span>What comes first?</li><li><span>04</span>What can I do today?</li><li><span>05</span>Do I need support?</li></ol></section><section class="cc-section" id="followup"><div class="cp-head"><p class="cc-kicker">05 / CONTEXTUAL FOLLOW-UP</p><h2>Help people start.<br/>Leave room for their own question.</h2><p>Two entry points build on the same analysis. People can add images to their question.</p></div><div class="cp-pair cp-follow"><figure class="cp-frame"><p class="cp-eyebrow">01 / SUGGESTED QUESTION</p><a class="cp-image" href="/assets/chance/2026-09-10/followup-draft.png" rel="noopener" target="_blank"><img alt="Recommended prompt inserted into the composer" loading="lazy" src="/assets/chance/2026-09-10/followup-draft.png"/></a><figcaption>Tap a suggestion → review the filled question → send.</figcaption></figure><figure class="cp-frame"><p class="cp-eyebrow">02 / YOUR OWN QUESTION</p><a class="cp-image" href="/assets/chance/2026-09-10/multimodal-compose.png" rel="noopener" target="_blank"><img alt="User-authored question with optional image attachments" loading="lazy" src="/assets/chance/2026-09-10/multimodal-compose.png"/></a><figcaption>Write your question → optionally add images → send.</figcaption></figure></div><div class="cp-follow-close"><div class="cp-shared"><strong>Two entry points. One shared context.</strong><p>The next question continues the existing analysis.</p></div><details class="cp-details"><summary>See what happens after sending</summary><div class="cp-pair cp-sent-results"><figure><a class="cp-image" href="/assets/chance/2026-09-23-followup/suggested-answer.png" rel="noopener" target="_blank"><img alt="Answer to a suggested follow-up question, with explanation and a care priority" loading="lazy" src="/assets/chance/2026-09-23-followup/suggested-answer.png"/></a><figcaption>Suggested question · Answer and care priority</figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-23-followup/image-question-answer.png" rel="noopener" target="_blank"><img alt="Answer to a custom question with attached images, followed by care steps" loading="lazy" src="/assets/chance/2026-09-23-followup/image-question-answer.png"/></a><figcaption>Custom question with images · Answer and care steps</figcaption></figure></div></details></div></section><section class="cc-section" id="interaction"><div class="cp-head"><p class="cc-kicker">06 / INPUT &amp; RECOVERY</p><h2>Make the request clear.<br/>Make interruptions understandable.</h2></div><div aria-labelledby="input-group-title" class="cp-input-group"><div class="cp-shared" id="multimodal"><h3 class="cs-visually-hidden" id="input-group-title">Select → Review → Send</h3></div><div class="cp-state-grid cp-status" id="boundaries"><figure><a class="cp-image" href="/assets/chance/2026-09-10/selection-ten.png" rel="noopener" target="_blank"><img alt="Selection limit" loading="lazy" src="/assets/chance/2026-09-10/selection-ten.png"/></a><figcaption><span class="cs-step">Select</span><strong>Selection limit</strong></figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10/upload-pending.png" rel="noopener" target="_blank"><img alt="Upload in progress" loading="lazy" src="/assets/chance/2026-09-10/upload-pending.png"/></a><figcaption><span class="cs-step">Review</span><strong>Upload in progress</strong></figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10/upload-failed.png" rel="noopener" target="_blank"><img alt="Upload failed" loading="lazy" src="/assets/chance/2026-09-10/upload-failed.png"/></a><figcaption><span class="cs-step">Send</span><strong>Upload failed</strong></figcaption></figure></div><details class="cp-details"><summary>Explore the complete image input flow</summary><div class="cp-gallery"><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-13504-imgImg66071.png" rel="noopener" target="_blank"><img alt="01 / Current result and follow-up entry" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13504-imgImg66071.png"/></a><figcaption>01 / Current result and follow-up entry</figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-13504-imgImg66811.png" rel="noopener" target="_blank"><img alt="02 / Camera and library options" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13504-imgImg66811.png"/></a><figcaption>02 / Camera and library options</figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-13504-imgFrame2147232981.png" rel="noopener" target="_blank"><img alt="03 / Focus the text composer" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13504-imgFrame2147232981.png"/></a><figcaption>03 / Focus the text composer</figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-13504-imgImg66331.png" rel="noopener" target="_blank"><img alt="04 / Select images" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13504-imgImg66331.png"/></a><figcaption>04 / Select images</figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-13504-imgImg66341.png" rel="noopener" target="_blank"><img alt="05 / Preview and adjust selected images" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13504-imgImg66341.png"/></a><figcaption>05 / Preview and adjust selected images</figcaption></figure></div></details></div><div aria-labelledby="recovery-group-title" class="cp-recovery-group"><div class="cp-shared" id="recovery"><h3 id="recovery-group-title">Explain the interruption. Show a way forward.</h3></div><div class="cp-state-grid"><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-14308.png" rel="noopener" target="_blank"><img alt="Invalid input" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-14308.png"/></a><figcaption><strong>Invalid input</strong></figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-14332.png" rel="noopener" target="_blank"><img alt="Long processing" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-14332.png"/></a><figcaption><strong>Long processing</strong></figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-14349.png" rel="noopener" target="_blank"><img alt="Generation failure" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-14349.png"/></a><figcaption><strong>Generation failure</strong></figcaption></figure></div></div></section><section class="cc-section" id="lego"><div class="cp-head"><p class="cc-kicker">07 / LEGO — RESPONSE CARDS</p><h2>One response.<br/>Composable parts.</h2><p>Lego is the team’s internal name for its composable response-card system. Skin Care brings different cards together; some can also support other agents.</p></div><div class="cp-lego"><figure><a class="cp-image" href="/assets/chance/2026-09-10/result-full.png" rel="noopener" style="--crop:-148%" target="_blank"><img alt="Care summary card within the original Skin Care response" loading="lazy" src="/assets/chance/2026-09-10/result-full.png"/></a><figcaption>Care summary</figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10/result-full.png" rel="noopener" style="--crop:-349%" target="_blank"><img alt="Skin pattern card within the original Skin Care response" loading="lazy" src="/assets/chance/2026-09-10/result-full.png"/></a><figcaption>Skin pattern</figcaption></figure><figure id="care-plan"><a class="cp-image" href="/assets/chance/2026-09-10/result-full.png" rel="noopener" style="--crop:-521%" target="_blank"><img alt="Care routine card within the original Skin Care response" loading="lazy" src="/assets/chance/2026-09-10/result-full.png"/></a><figcaption>Care routine</figcaption></figure></div><div class="cp-rules"><span>Shared context</span><span>Card composition</span><span>Scenario-specific content</span></div><p class="cp-lego-note">A Schedule response card can support check-in scenarios. The cards above show the current Skin Care example.</p></section><section aria-labelledby="reflection-title" class="cc-section re-section" id="reflection">
-<div class="re-intro"><p class="cc-kicker">08 / REFLECTION</p><h2 id="reflection-title">Think beyond<br/>the individual card.</h2><p>Skin Care changed how I approach AI experiences: design the relationships, not just the screens.</p></div>
-<article class="re-feature"><div class="re-feature-copy"><span aria-hidden="true" class="re-icon re-modules"></span><p class="cc-kicker">01 / MODULARITY</p><h3>Small parts.<br/>Shared rules.<br/>Room to grow.</h3><p>I learned to define how response cards share context and combine before considering reuse across agents.</p></div><div aria-label="Response, action and follow-up modules combine through shared context and composition rules to form a connected experience." class="re-composition" role="img"><div class="re-modules-row"><div><span class="re-dot"></span><b>Response</b><i></i><i></i></div><div><span class="re-dot"></span><b>Action</b><i></i><i></i></div><div><span class="re-dot"></span><b>Follow-up</b><i></i><i></i></div></div><div class="re-shared"><span>Shared context · Composition rules</span></div><p>One connected experience.</p><small>A design principle for reuse.</small></div></article>
-<div class="re-lessons"><article><span aria-hidden="true" class="re-icon re-path"></span><p class="cc-kicker">02 / SYSTEM THINKING</p><h3>The in-between states matter, too.</h3><p>Waiting and failure belong to the same experience as the answer.</p><small>Next iteration: preserve the question and images for retry.</small></article><article><span aria-hidden="true" class="re-icon re-control"></span><p class="cc-kicker">03 / USER CONTROL</p><h3>Keep the choice human.</h3><p>AI suggests. The system explains its state. The user decides whether to act or continue.</p></article><article id="delivery"><span aria-hidden="true" class="re-icon re-evidence"></span><p class="cc-kicker">04 / EVIDENCE</p><h3>Shipping is only the beginning.</h3><p>Shipping a feature doesn’t prove it works. Whether people understand it and keep using it still needs testing.</p></article></div>
-<div class="re-next"><div><p class="cc-kicker">PUTTING IT INTO PRACTICE</p><h3>Next time,<br/>start here.</h3></div><ol><li><span>01</span><div><h4>Align on constraints earlier</h4><p>Agree on image limits, waiting, and recovery before high-fidelity design.</p></div></li><li><span>02</span><div><h4>Test understanding</h4><p>Ask people to identify the care priority and explain their next step.</p></div></li><li><span>03</span><div><h4>Test continued use</h4><p>Observe follow-up, action, and return behavior.</p></div></li></ol></div>
-</section><section class="cc-section" id="design-boards"><div class="cc-section-heading"><p class="cc-kicker">09 / FULL CASE STUDY</p><h2>Explore the full story.</h2><p>Original presentation boards with detailed design decisions, UI flows, and explorations.</p></div><div class="cc-board-list"><details><summary>01 / Overview and contribution</summary><figure class="cc-evidence-figure cc-original-board"><a href="/assets/chance/2026-09-10-complete/2091-12487.png" rel="noopener" target="_blank"><img alt="Overview and contribution / Original Chinese design board" height="3200" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-12487.png" width="1731"/></a><figcaption>Overview and contribution / Original Chinese design board · Scroll to explore · Open full size ↗</figcaption></figure></details><details><summary>02 / Understanding and decisions</summary><figure class="cc-evidence-figure cc-original-board"><a href="/assets/chance/2026-09-10-complete/2091-12639.png" rel="noopener" target="_blank"><img alt="Understanding and decisions / Original Chinese design board" height="3200" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-12639.png" width="1329"/></a><figcaption>Understanding and decisions / Original Chinese design board · Scroll to explore · Open full size ↗</figcaption></figure></details><details><summary>03 / Product architecture</summary><figure class="cc-evidence-figure cc-original-board"><a href="/assets/chance/2026-09-10-complete/2091-12936.png" rel="noopener" target="_blank"><img alt="Product architecture / Original Chinese design board" height="3200" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-12936.png" width="1543"/></a><figcaption>Product architecture / Original Chinese design board · Scroll to explore · Open full size ↗</figcaption></figure></details><details><summary>04 / Before and after</summary><figure class="cc-evidence-figure cc-original-board"><a href="/assets/chance/2026-09-10-complete/2091-12993.png" rel="noopener" target="_blank"><img alt="Before and after / Original Chinese design board" height="3200" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-12993.png" width="1731"/></a><figcaption>Before and after / Original Chinese design board · Scroll to explore · Open full size ↗</figcaption></figure></details><details><summary>05 / Follow-up intent and reference study</summary><figure class="cc-evidence-figure cc-original-board"><a href="/assets/chance/2026-09-10-complete/2091-13417.png" rel="noopener" target="_blank"><img alt="Follow-up intent and reference study / Original Chinese design board" height="3200" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13417.png" width="1377"/></a><figcaption>Follow-up intent and reference study / Original Chinese design board · Scroll to explore · Open full size ↗</figcaption></figure></details><details><summary>06 / Suggested questions</summary><figure class="cc-evidence-figure cc-original-board"><a href="/assets/chance/2026-09-10-complete/2091-13471.png" rel="noopener" target="_blank"><img alt="Suggested questions / Original Chinese design board" height="2500" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13471.png" width="1920"/></a><figcaption>Suggested questions / Original Chinese design board · Scroll to explore · Open full size ↗</figcaption></figure></details><details><summary>07 / Multimodal flow</summary><figure class="cc-evidence-figure cc-original-board"><a href="/assets/chance/2026-09-10-complete/2091-13504.png" rel="noopener" target="_blank"><img alt="Multimodal flow / Original Chinese design board" height="3200" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13504.png" width="1377"/></a><figcaption>Multimodal flow / Original Chinese design board · Scroll to explore · Open full size ↗</figcaption></figure></details><details><summary>08 / Input boundaries</summary><figure class="cc-evidence-figure cc-original-board"><a href="/assets/chance/2026-09-10-complete/2091-14078.png" rel="noopener" target="_blank"><img alt="Input boundaries / Original Chinese design board" height="3200" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-14078.png" width="1731"/></a><figcaption>Input boundaries / Original Chinese design board · Scroll to explore · Open full size ↗</figcaption></figure></details><details><summary>09 / AI states and recovery</summary><figure class="cc-evidence-figure cc-original-board"><a href="/assets/chance/2026-09-10-complete/2091-14168.png" rel="noopener" target="_blank"><img alt="AI states and recovery / Original Chinese design board" height="3200" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-14168.png" width="1731"/></a><figcaption>AI states and recovery / Original Chinese design board · Scroll to explore · Open full size ↗</figcaption></figure></details><details><summary>10 / Reflection</summary><figure class="cc-evidence-figure cc-original-board"><a href="/assets/chance/2026-09-10-complete/2091-13881.png" rel="noopener" target="_blank"><img alt="Reflection / Original Chinese design board" height="2843" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13881.png" width="1920"/></a><figcaption>Reflection / Original Chinese design board · Scroll to explore · Open full size ↗</figcaption></figure></details></div><details class="cc-secondary"><summary>Detailed contribution notes</summary><section aria-labelledby="contribution-detail-title" class="cc-contribution-archive" id="contribution-detail"><div class="cc-section-heading"><p class="cc-kicker">MY CONTRIBUTION</p><h2 id="contribution-detail-title">From an open question<br/>to decisions ready for delivery.</h2><p>Chance is a consumer AI social product. My work connected the response, the next question, and the system states surrounding them.</p></div><div class="cc-work-rows"><article><h3>01 / Frame the problem</h3><div><p class="cc-label">PROBLEM</p><p>People still had to find the priority and decide what to do after reading the analysis.</p></div><div><p class="cc-label">MY RESPONSE</p><p>I mapped the result and follow-up journey to locate gaps in information order and action priority.</p></div></article><article><h3>02 / Structure the response</h3><div><p class="cc-label">PROBLEM</p><p>Long AI output left people to sort the information themselves.</p></div><div><p class="cc-label">MY RESPONSE</p><p>I organized the answer around current state, priority concerns, and care steps.</p></div></article><article><h3>03 / Align constraints</h3><div><p class="cc-label">PROBLEM</p><p>More images and longer answers introduce latency, model variability, and token costs.</p></div><div><p class="cc-label">MY RESPONSE</p><p>I worked with product and engineering to define response scope and a 10-image input limit.</p></div></article><article><h3>04 / Enable contextual follow-up</h3><div><p class="cc-label">PROBLEM</p><p>After seeing a result, people have more specific questions, but no easy way to ask them in context.</p></div><div><p class="cc-label">MY RESPONSE</p><p>I connected suggested questions, free text, and additional images to the existing analysis context.</p></div></article><article><h3>05 / Follow through on delivery</h3><div><p class="cc-label">PROBLEM</p><p>Selection, generation, and failure all need explicit feedback.</p></div><div><p class="cc-label">MY RESPONSE</p><p>I defined the state coverage and followed implementation and design review.</p></div></article></div></section></details><details class="cp-details"><summary>Additional interface states &amp; reference study</summary><div class="cp-gallery"><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-13417-imgImg66691.png" rel="noopener" target="_blank"><img alt="ChatGPT reference captured in the original design study" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13417-imgImg66691.png"/></a><figcaption>ChatGPT reference captured in the original design study</figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-13417-imgImg66721.png" rel="noopener" target="_blank"><img alt="ChatGPT reference captured in the original design study" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13417-imgImg66721.png"/></a><figcaption>ChatGPT reference captured in the original design study</figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-13417-imgImg66731.png" rel="noopener" target="_blank"><img alt="ChatGPT reference captured in the original design study" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13417-imgImg66731.png"/></a><figcaption>ChatGPT reference captured in the original design study</figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-13417-imgPerplexityAi04Db1242C8Bc78480C85Db4618Ad97Dda21.png" rel="noopener" target="_blank"><img alt="Perplexity reference captured in the original design study" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13417-imgPerplexityAi04Db1242C8Bc78480C85Db4618Ad97Dda21.png"/></a><figcaption>Perplexity reference captured in the original design study</figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-13417-imgPerplexityAi05180Ff144519D4800A4698Cf81137F09A1.png" rel="noopener" target="_blank"><img alt="Perplexity reference captured in the original design study" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13417-imgPerplexityAi05180Ff144519D4800A4698Cf81137F09A1.png"/></a><figcaption>Perplexity reference captured in the original design study</figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-13417-imgPerplexityAiRelatedQuestions74Ee4A32C86C42088092164Cae8B30Ba1.png" rel="noopener" target="_blank"><img alt="Perplexity reference captured in the original design study" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-13417-imgPerplexityAiRelatedQuestions74Ee4A32C86C42088092164Cae8B30Ba1.png"/></a><figcaption>Perplexity reference captured in the original design study</figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10/selection-nine.png" rel="noopener" target="_blank"><img alt="Photo picker showing nine selected images" loading="lazy" src="/assets/chance/2026-09-10/selection-nine.png"/></a><figcaption>Photo picker showing nine selected images</figcaption></figure><figure><a class="cp-image" href="/assets/chance/2026-09-10-complete/2091-14295.png" rel="noopener" target="_blank"><img alt="Before / Technical identifier exposed to the user" loading="lazy" src="/assets/chance/2026-09-10-complete/2091-14295.png"/></a><figcaption>Before / Technical identifier exposed to the user</figcaption></figure></div></details></section><footer class="cc-footer"><p>Next / Complex systems</p><a href="/axel.html">Explore Axel <span aria-hidden="true">↗</span></a><a class="cc-text-link" href="/homepage.html">Back to selected work</a></footer></main>
-<script src="/portfolio-2027.js?v=20261105-rail"></script>
-<dialog aria-label="Complete original UI" class="cp-full-dialog"><button class="cp-close" type="button">Close ×</button><img alt="Complete original UI"/></dialog><script src="/chance-prd.js?v=dialog-cursor-20260928"></script><script src="pixel-details.js?v=20261008-1"></script>
-<script src="/chance-boards.js?v=20261105-1"></script>
-<script src="/i18n-zh.js?v=20261105-rail"></script><script src="/i18n.js?v=20261019-globe"></script>
+<link rel="icon" href="/favicon.svg?v=r2-20260911" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/case-dock.css?v=20261216-eyebrow">
+<link rel="stylesheet" href="/chance-preview-v2.css?v=20261221-glass">
+<link rel="stylesheet" href="/site-cursor.css?v=20261221-magnet">
+<link rel="stylesheet" href="/i18n.css?v=20261219-ball">
+<link rel="stylesheet" href="/chance-story-preview.css?v=15">
+<link rel="stylesheet" href="/chance-also.css?v=11">
+<link rel="stylesheet" href="/more-work.css?v=8">
+</head>
+<body data-case-dock data-cursor-magnet>
+<nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#background">Background</a><a href="#loop">The loop</a><a href="#approach">Approach</a><a href="#s31">Response structure</a><a href="#s32">Follow-up</a><a href="#s33">Input &amp; recovery</a><a href="#s34">Response cards</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a><a href="#also">Also at Chance</a></nav>
+
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="cv-hero" id="overview" data-part="Overview">
+  <h1 class="serif">Understand the result.<br>Know what to do next.</h1>
+  <p class="cv-hero-sub">Chance AI · Skin care. I redesigned how the analysis explains itself and what to do next.</p>
+  <dl class="cv-meta">
+    <div><dt>Role</dt><dd>Product Designer</dd></div>
+    <div><dt>Status</dt><dd>Shipped in Chance AI</dd></div>
+    <div><dt>Timeline</dt><dd>Jun–Sep 2026</dd></div>
+    <div><dt>Team</dt><dd>Product &amp; engineering</dd></div>
+  </dl>
+  <div class="cv-hero-stage">
+    <figure class="cv-float f1"><img src="/assets/chance/v2/crop-skin.webp" alt="Skin snapshot rows"><figcaption><b class="serif">Know my skin</b><span>at a glance</span></figcaption></figure>
+    <figure class="cv-float f2"><img src="/assets/chance/v2/crop-product.webp" alt="Recommended product card"></figure>
+    <div class="cv-phone cv-hero-phone"><img src="/assets/chance/v2/hero-phone.webp" alt="Chance AI skin analysis result screen"></div>
+    <figure class="cv-float f3"><img src="/assets/chance/v2/crop-routine.webp" alt="Skin diary and daily routine"><figcaption><b class="serif">Daily care</b><span>Routine and check-in</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ DELIVERED ============ -->
+<section class="cv-sec cv-delivered">
+  <h2 class="serif cv-center">What I delivered.</h2>
+  <p class="cv-sub cv-center">Three connected layers of the Skin Care experience.</p>
+  <div class="cv-glass-row">
+    <article class="cv-glass">
+      <div class="cv-stage-img"><img src="/assets/chance/v2/card-structure.webp" alt="Care summary card"></div>
+      <h3 class="serif"><i>Response structure</i></h3>
+      <p class="cv-small">Priority, why, next action</p>
+      <p class="serif cv-body">I organized the analysis around the care priority, its explanation, and the next action.</p>
+    </article>
+    <article class="cv-glass">
+      <div class="cv-stage-img"><img src="/assets/chance/v2/card-followup.webp" alt="Suggested follow-up questions"></div>
+      <h3 class="serif"><i>Contextual follow-up</i></h3>
+      <p class="cv-small">Suggested, typed, or with images</p>
+      <p class="serif cv-body">I connected suggested questions, free text, and image input to the existing analysis.</p>
+    </article>
+    <article class="cv-glass">
+      <div class="cv-stage-img"><img src="/assets/chance/v2/card-states.webp" alt="Selecting nine photos"></div>
+      <h3 class="serif"><i>Interaction states</i></h3>
+      <p class="cv-small">Selecting, waiting, failing</p>
+      <p class="serif cv-body">I defined selection, waiting, and failure states with product and engineering.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ BACKGROUND ============ -->
+<section class="cv-sec" id="background" data-part="Background">
+  <header class="cv-opener">
+    <p class="cv-label">Background</p>
+    <h2 class="serif">Our most-used feature<br>ended at the result.</h2>
+  </header>
+  <div class="cs-why">
+    <article class="cs-tab" style="--c:#c4692f;--bg:#fbefe6"><span class="cs-tab-head">Signal</span><div class="cs-tab-body"><strong>#1</strong><p>Skin Care was the most-used feature in Chance AI.</p></div></article>
+    <article class="cs-tab" style="--c:#7c5cc4;--bg:#f0ebf9"><span class="cs-tab-head">Gap</span><div class="cs-tab-body"><strong>0</strong><p>Next steps after the result. It was the last screen.</p></div></article>
+    <article class="cs-tab" style="--c:#3f7a5c;--bg:#e6f1ea"><span class="cs-tab-head">Goal</span><div class="cs-tab-body"><strong>Daily</strong><p>Turn one analysis into a daily habit.</p></div></article>
+  </div>
+  <div class="cs-goal">
+    <div class="cs-goal-big"><small>What we wanted</small><strong>DAU</strong><p>People coming back <em>every day</em>, not just once.</p></div>
+    <div class="cs-goal-list"><h4>What we watched</h4>
+      <div class="cs-row"><div><span>Check-in completion</span><small>Did people finish today’s routine?</small></div><em class="cs-chip">Up</em></div>
+      <div class="cs-row"><div><span>Screen time</span><small>Did they stay with the result?</small></div><em class="cs-chip">Up</em></div>
+      <div class="cs-row is-north"><div><span>DAU &amp; retention</span><small>If both go up, people come back</small></div><em class="cs-chip">The goal</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOOP ============ -->
+<section class="cv-sec" id="loop" data-part="The loop">
+  <header class="cv-opener">
+    <p class="cv-label">The loop</p>
+    <h2 class="serif">One analysis became<br>a reason to come back.</h2>
+  </header>
+  <div class="cs-loop">
+    <div><div class="cs-ring" data-cs-ring data-cursor-label="Tap a step" data-cursor-label-zh="点一步"><svg viewBox="-40 -40 480 480" width="480" height="480" aria-label="Daily care loop"></svg>
+      <div class="cs-center"><p class="num"><i></i><span></span></p><p class="name"></p><p class="who"></p></div></div></div>
+    <div class="cs-shot"><div class="cs-phone" data-cs-phone></div></div>
+  </div>
+</section>
+
+<!-- ============ APPROACH ============ -->
+<section class="cv-sec" id="approach" data-part="Approach">
+  <header class="cv-opener">
+    <p class="cv-label">Approach</p>
+    <h2 class="serif">Reorder the answer<br>around the next decision.</h2>
+    <p class="cv-sub">Same analysis, new order: the priority first, then why, then what to do today.</p>
+  </header>
+  <div class="cv-ba" data-ba>
+    <div class="cv-ba-left">
+      <div class="cv-ba-stage" aria-label="Before and after screens. Scroll to read, swipe sideways to switch.">
+        <div class="cv-ba-img is-before" tabindex="0"><img src="/assets/chance/v2/before-v2.webp" alt="Before: original result"></div>
+        <div class="cv-ba-img is-after" tabindex="0"><img src="/assets/chance/v2/result-long.webp" alt="After: redesigned result"></div>
+      </div>
+      <div class="cv-seg" role="tablist">
+        <button role="tab" aria-selected="true" data-v="before">Before</button>
+        <button role="tab" aria-selected="false" data-v="after">After</button>
+        <i class="cv-seg-thumb" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="cv-info">
+      <div class="cv-info-v" data-v="before">
+        <p class="cv-k">Before</p>
+        <h3 class="serif">Everything at once.</h3>
+        <p class="cv-info-sub">Status, explanation, advice, routine and products sat side by side, with no order.</p>
+        <ol><li>No clear priority</li><li>Advice without a reason</li><li>No obvious next step</li></ol>
+      </div>
+      <div class="cv-info-v" data-v="after">
+        <p class="cv-k">After</p>
+        <h3 class="serif">Ordered by the next decision.</h3>
+        <p class="cv-info-sub">The care priority comes first, then why it matters, then what to do today.</p>
+        <ol><li>What is happening</li><li>Why it matters</li><li>What to do today</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN ============ -->
+<section class="cv-sec" id="design" data-part="Design">
+  <header class="cv-opener">
+    <p class="cv-label">Design</p>
+    <h2 class="serif">Four moves that make<br>the result usable.</h2>
+    <p class="cv-sub">Response structure, follow-up, input and recovery, response cards.</p>
+  </header>
+  <div class="cs-pg">
+    <div class="cs-pg-row">
+      <div class="cs-prob"><b>01</b><p>People saw a score, not what it meant.</p></div>
+      <div class="cs-prob"><b>02</b><p>The result ended there. No next step.</p></div>
+      <div class="cs-prob"><b>03</b><p>Questions had nowhere to go.</p></div>
+    </div>
+    <div class="cs-pg-row">
+      <a class="cs-goalc" href="#s31"><div class="cs-goalc-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><h4>Understand</h4><p>Response structure</p><small>We watched <b>Screen time</b></small></div><figure class="cs-goalc-img"><img src="/assets/chance/v2/card-structure.webp" alt="Care summary card" loading="lazy"></figure></a>
+      <a class="cs-goalc" href="#s34"><div class="cs-goalc-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><h4>Act daily</h4><p>Today’s care and routine</p><small>We watched <b>Check-in completion</b></small></div><figure class="cs-goalc-img"><img src="/assets/chance/preview/s34-routine.webp" alt="Daily routine checklist" loading="lazy"></figure></a>
+      <a class="cs-goalc" href="#s32"><div class="cs-goalc-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5V7a3 3 0 013-3h10a3 3 0 013 3v7a3 3 0 01-3 3H8z"/><path d="M8.5 9.5h7M8.5 13h4.5"/></svg><h4>Keep asking</h4><p>Follow-up and recovery</p><small>We watched <b>Screen time</b></small></div><figure class="cs-goalc-img"><img src="/assets/chance/v2/card-followup.webp" alt="Suggested follow-up questions" loading="lazy"></figure></a>
+    </div>
+  </div>
+
+  <!-- 3.1 -->
+  <div class="cv-sub-sec" id="s31" data-sub="3.1" data-subname="Response structure">
+    <p class="cv-eyebrow">3.1&nbsp; Response structure</p>
+    <h3 class="serif cv-h3">Ordered by the next decision.</h3>
+    <div class="cv-ba" data-ba>
+      <div class="cv-ba-left">
+        <div class="cv-ba-stage" aria-label="Before and after screens. Scroll to read, swipe sideways to switch.">
+          <div class="cv-ba-img is-before" tabindex="0" data-start=".33"><img src="/assets/chance/v2/before-v2.webp" alt="Before: categories side by side"></div>
+          <div class="cv-ba-img is-after" tabindex="0" data-start=".2"><img src="/assets/chance/v2/result-long.webp" alt="After: priority then action"></div>
+        </div>
+        <div class="cv-seg" role="tablist">
+          <button role="tab" aria-selected="true" data-v="before">Before</button>
+          <button role="tab" aria-selected="false" data-v="after">After</button>
+          <i class="cv-seg-thumb" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div class="cv-info">
+        <div class="cv-info-v" data-v="before">
+          <p class="cv-k">Before</p>
+          <h3 class="serif">Categories, side by side.</h3>
+          <p class="cv-info-sub">Score, concerns and products sat in parallel. Nothing said what came first.</p>
+          <ol><li>Status</li><li>Explanation</li><li>Advice</li><li>Routine</li><li>Products</li></ol>
+        </div>
+        <div class="cv-info-v" data-v="after">
+          <p class="cv-k">After</p>
+          <h3 class="serif">Priority, then action.</h3>
+          <p class="cv-info-sub">Each block answers the next question a person asks.</p>
+          <ol><li>What is happening?</li><li>Why?</li><li>What comes first?</li><li>What can I do today?</li><li>Do I need support?</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.2 -->
+  <div class="cv-sub-sec" id="s32" data-sub="3.2" data-subname="Follow-up">
+    <p class="cv-eyebrow">3.2&nbsp; Follow-up</p>
+    <h3 class="serif cv-h3">Help people start.<br>Leave room for their own question.</h3>
+    <div class="cv-two" data-followup>
+      <div class="cv-center-col">
+        <div class="cv-iphone"><button class="cv-screen cv-fu-phone" aria-label="Send the suggested question">
+          <img class="cv-fu-draft" src="/assets/chance/v2/s32-draft.webp" alt="Suggested question filled into the composer">
+          <img class="cv-fu-answer" src="/assets/chance/v2/s32-answer.webp" alt="Answer continues the same analysis">
+          <span class="cv-fu-undo" role="button" tabindex="-1" aria-label="Back to the draft">
+            <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button></div>
+      </div>
+      <div class="cv-info">
+        <div class="cv-info-v is-on" data-step="draft">
+          <p class="cv-k">Step 1 · Draft</p>
+          <h3 class="serif">A suggestion fills the box. You decide to send.</h3>
+          <p class="cv-info-sub">Tap the phone to send.</p>
+        </div>
+        <div class="cv-info-v" data-step="answer">
+          <p class="cv-k">Step 2 · Answer</p>
+          <h3 class="serif">The answer continues the same analysis.</h3>
+          <p class="cv-info-sub">Tap ↺ on the screen to go back to the draft.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.3 -->
+  <div class="cv-sub-sec" id="s33" data-sub="3.3" data-subname="Input & recovery">
+    <p class="cv-eyebrow">3.3&nbsp; Input &amp; recovery</p>
+    <h3 class="serif cv-h3">Make the request clear.<br>Make interruptions understandable.</h3>
+    <div class="cv-two" data-flow>
+      <div class="cv-center-col">
+        <div class="cv-iphone"><div class="cv-screen cv-flow-phone">
+          <img class="is-on" src="/assets/chance/v2/s33-1.webp" alt="Result and follow-up entry">
+          <img src="/assets/chance/v2/s33-2.webp" alt="Camera or library">
+          <img src="/assets/chance/v2/s33-3.webp" alt="Focus the composer">
+          <img src="/assets/chance/v2/s33-4.webp" alt="Select images">
+          <img src="/assets/chance/v2/s33-5.webp" alt="Preview and send">
+          <div class="cv-err-screen" aria-hidden="true"><img alt=""></div>
+        </div></div>
+              </div>
+      <div class="cv-flow-right">
+        <ol class="cv-steps" aria-label="Input flow steps"><li><button class="cv-step is-on" data-i="0"><i>1</i><span>Result + follow-up entry</span></button></li><li><button class="cv-step" data-i="1"><i>2</i><span>Camera or library</span></button></li><li><button class="cv-step" data-i="2"><i>3</i><span>Focus the composer</span></button></li><li><button class="cv-step" data-i="3"><i>4</i><span>Select images</span></button></li><li><button class="cv-step" data-i="4"><i>5</i><span>Preview and send</span></button></li></ol>
+        <div class="cv-panel">
+          <p class="cv-k">If something goes wrong</p>
+          <button class="cv-err" data-err="invalid"><img src="/assets/chance/v2/err-invalid.webp" alt=""><span><b>Invalid input</b><small>Preview this state</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
+          <button class="cv-err" data-err="long"><img src="/assets/chance/v2/err-long.webp" alt=""><span><b>Long processing</b><small>Preview this state</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
+          <button class="cv-err" data-err="failed"><img src="/assets/chance/v2/err-failed.webp" alt=""><span><b>Generation failure</b><small>Preview this state</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.4 -->
+  <div class="cv-sub-sec" id="s34" data-sub="3.4" data-subname="Response cards">
+    <p class="cv-eyebrow">3.4&nbsp; Response cards</p>
+    <h3 class="serif cv-h3">One response.<br>Composable parts.</h3>
+    <div class="cv-cards" data-carousel>
+      <div class="cv-car">
+        <div class="cv-car-track">
+          <img src="/assets/chance/v2/s34-summary.webp" alt="Care summary card">
+          <img src="/assets/chance/v2/s34-pattern.webp" alt="Skin pattern card">
+          <img src="/assets/chance/v2/s34-routine.webp" alt="Care routine card">
+        </div>
+        <button class="cv-car-btn prev" aria-label="Previous card"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="cv-car-btn next" aria-label="Next card"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="cv-rows">
+        <button class="cv-row is-on" data-i="0"><i>A</i><span><b>Care summary</b><small>Priority, score and today’s action in one block.</small></span></button>
+        <button class="cv-row" data-i="1"><i>B</i><span><b>Skin pattern</b><small>How the skin reads across hydration, calm and texture.</small></span></button>
+        <button class="cv-row" data-i="2"><i>C</i><span><b>Care routine</b><small>A daily routine people can follow and check in on.</small></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUTCOME ============ -->
+<section class="cv-sec" id="outcome" data-part="Outcome">
+  <header class="cv-opener cs-out-head"><p class="cv-label">Outcome</p><h2 class="serif">The loop shipped.</h2></header>
+  <div class="cs-out">
+    <article class="cs-card cs-art" aria-label="Shipped in Chance AI">
+      <div class="cs-art-stage" aria-hidden="true"><div class="cs-week"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i></div></div>
+      <div class="cs-art-t"><small>Live in the app</small><h4>Shipped in Chance AI</h4></div>
+    </article>
+    <article class="cs-card cs-ba2">
+      <small>Internal team test</small>
+      <div class="cs-ba2-row"><span>Before</span><p>Few could say what to do after an analysis.</p></div>
+      <div class="cs-ba2-row is-after"><span>After</span><p>Most understood their skin and the next step.</p></div>
+    </article>
+    <article class="cs-card cs-flow">
+      <small>What we watched</small>
+      <div class="cs-flow-in"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.5 12.2l2.4 2.4L15.5 10"/></svg></i><span>Check-in<br>completion</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.8V12l2.8 1.8"/></svg></i><span>Screen<br>time</span></div></div>
+      <svg class="cs-flow-lines" viewBox="0 0 280 56" preserveAspectRatio="none" aria-hidden="true"><path d="M70 0C70 30 140 22 140 54M210 0C210 30 140 22 140 54" fill="none" stroke="#c7c7cc" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
+      <p class="cs-flow-out">DAU &amp; retention</p>
+      <p class="cs-foot">Both went up. Directional only: hard to attribute to this change alone.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section class="cv-sec" id="reflection" data-part="Reflection">
+  <p class="cv-label">Reflection</p>
+  <h2 class="serif">What this internship taught me.</h2>
+  <div class="cv-orbit" data-orbit>
+    <button class="cv-orb o1" data-r="0"><small><i class="cv-dot d1"></i>01</small><span class="serif">Ownership</span><em>Open ↗</em></button>
+    <button class="cv-orb o2" data-r="1"><small><i class="cv-dot d2"></i>02</small><span class="serif">Data</span><em>Open ↗</em></button>
+    <button class="cv-orb o3" data-r="2"><small><i class="cv-dot d3"></i>03</small><span class="serif">Harness</span><em>Open ↗</em></button>
+    <button class="cv-orb o4" data-r="3"><small><i class="cv-dot d4"></i>04</small><span class="serif">Taste</span><em>Open ↗</em></button>
+    <i class="cv-blob bl1" aria-hidden="true"></i><i class="cv-blob bl2" aria-hidden="true"></i><i class="cv-blob bl3" aria-hidden="true"></i><i class="cv-blob bl4" aria-hidden="true"></i>
+    <div class="cv-guide" aria-hidden="true">
+      <svg viewBox="0 0 300 200">
+        <ellipse cx="80" cy="172" rx="40" ry="3" fill="#e6e7e3"/><ellipse cx="210" cy="172" rx="44" ry="3" fill="#e6e7e3"/>
+        <g class="g-stack"><rect x="176" y="134" width="68" height="36" rx="9" fill="#b7cda9"/><rect x="188" y="100" width="44" height="34" rx="9" fill="#f4cfae"/></g>
+        <path class="g-piece" d="M132 170c0-20 28-20 28 0z" fill="#ee9a5d"/>
+        <g class="g-spark"><path d="M186 46l-7-7M210 36v-10M234 46l7-7" stroke="#ee9a5d" stroke-width="3.5" stroke-linecap="round"/></g>
+        <rect x="56" y="160" width="14" height="12" rx="4" fill="#262728"/><rect x="88" y="160" width="14" height="12" rx="4" fill="#262728"/>
+        <g class="g-body"><rect x="38" y="82" width="82" height="82" rx="21" fill="#25282C"/>
+          <g class="g-eyes"><g class="g-open"><rect class="g-eye" x="61" y="104" width="9" height="15" rx="4.5" fill="#fff"/><rect class="g-eye" x="88" y="104" width="9" height="15" rx="4.5" fill="#fff"/></g>
+          <g class="g-happy"><path d="M61 114c2-5 8-5 10 0M87 114c2-5 8-5 10 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+          <circle cx="80" cy="134" r="3.2" fill="#fff"/></g></g>
+      </svg>
+      <p>Tap a thought</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALSO AT CHANCE ============ -->
+<section class="cv-sec ca" id="also" data-part="Also at Chance" data-magnet-zone>
+  <p class="cv-label">Also at Chance</p>
+  <h2 class="serif">Beyond Skin Care.</h2>
+  <div class="ca-head">
+    <p class="ca-ctx">Chance grew from angel round to Pre‑A while I was there.</p>
+    <div class="ca-nav">
+      <button class="ca-arrow" data-dir="-1" aria-label="Previous" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+      <button class="ca-arrow" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="ca-row">
+    <article class="ca-card">
+      <div class="ca-art ca-agents t-one" aria-hidden="true">
+        <i class="ph" style="--img:url(/assets/chance/also/soccer.jpg);--x:calc(100% - 84px);--y:112px;--r:7deg;--s:66px"></i><i class="ph" style="--img:url(/assets/chance/also/sky.jpg);--x:16px;--y:150px;--r:-8deg;--s:54px"></i>
+        <div class="ca-glass ca-ask"><span class="ca-type" data-lines="Me with a World Cup star|A film-style portrait of me" data-lines-zh="我和世界杯球星合影|给我拍一张胶片风人像" translate="no"></span><b></b></div>
+        <div class="ca-tiles">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 016.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0120 8.5v8a2.5 2.5 0 01-2.5 2.5h-11A2.5 2.5 0 014 16.5z"/><circle cx="12" cy="12.4" r="3.6"/></svg></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 3.5v4.7M15.4 10.7l4.4-1.3M14.1 14.7l2.6 3.9M9.9 14.7l-2.6 3.9M8.6 10.7L4.2 9.4"/></svg></span>
+        </div>
+      </div>
+      <small>Two AI agents</small>
+      <p class="serif">Photo and World Cup star photo agents, from prompt to in-app.</p>
+    </article>
+    <article class="ca-card">
+      <div class="ca-art ca-share t-one" aria-hidden="true">
+        <i class="ph" style="--img:url(/assets/chance/also/oranges.jpg);--x:18px;--y:160px;--r:-6deg;--s:64px"></i>
+        <div class="ca-rc">
+          <div class="ca-rc-top"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#ece6f5" stroke-width="5"/><circle class="ca-ring" cx="22" cy="22" r="18" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="72 100" transform="rotate(-90 22 22)"/></svg><div><b class="serif">My skin today</b><i></i></div></div>
+          <b class="ca-share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 7.5L12 4l4 3.5M6 11.5v6A2.5 2.5 0 008.5 20h7a2.5 2.5 0 002.5-2.5v-6"/></svg></b><div class="ca-rc-bars"><i style="--w:82%"></i><i style="--w:58%"></i><i style="--w:70%"></i></div>
+        </div>
+      </div>
+      <small>Share cards</small>
+      <p class="serif">Result cards made to be shared, and to bring people back.</p>
+    </article>
+    <article class="ca-card">
+      <div class="ca-art ca-crowd t-one" aria-hidden="true">
+        <i class="ph" style="--img:url(/assets/chance/also/hills.jpg);--x:calc(100% - 96px);--y:160px;--r:6deg;--s:70px"></i>
+        <div class="ca-lane l1"></div>
+        <div class="ca-lane l2"></div>
+        <div class="ca-lane l3"></div>
+        <b class="ca-fifty serif">50</b>
+      </div>
+      <small>Feed cold start</small>
+      <p class="serif">50 AI persona accounts. I wrote every persona, bio and look.</p>
+    </article>
+    <article class="ca-card">
+      <div class="ca-art ca-event t-one" aria-hidden="true">
+        <i class="ph" style="--img:url(/assets/chance/also/sky.jpg);--x:calc(100% - 82px);--y:150px;--r:8deg;--s:58px"></i>
+        <img class="ca-shot" src="/assets/chance/also/when-art-speaks.webp" alt="">
+      </div>
+      <small>When Art Speaks</small>
+      <p class="serif">App Store event art, live now, and the launch video: about 10k views.</p>
+    </article>
+    <article class="ca-card">
+      <div class="ca-art ca-web t-one" aria-hidden="true">
+        <i class="ph" style="--img:url(/assets/chance/also/field.jpg);--x:14px;--y:26px;--r:-9deg;--s:56px"></i><i class="ph" style="--img:url(/assets/chance/also/oranges.jpg);--x:calc(100% - 68px);--y:176px;--r:6deg;--s:52px"></i>
+        <div class="ca-win">
+          <div class="ca-bar"><i></i><i></i><i></i></div>
+          <div class="ca-banner"><span class="serif">Glow week</span><div class="ca-count"><i>02</i><i>14</i><i>36</i></div></div>
+          <div class="ca-grid"><i></i><i></i><i></i></div>
+          <div class="ca-cta">Join</div>
+        </div>
+      </div>
+      <small>Campaign pages</small>
+      <p class="serif">Platform pages for in-app campaigns, from banner to entry.</p>
+    </article>
+  </div>
+</section>
+
+<section class="mw" data-more-work="chance" aria-label="More work"></section>
+</main>
+
+<!-- reflection card -->
+<div class="cv-modal" hidden>
+  <div class="cv-modal-bg"></div>
+  <article class="cv-rcard" role="dialog" aria-modal="true" aria-labelledby="cv-rtitle">
+    <button class="cv-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="cv-rart" aria-hidden="true"></div>
+    <div class="cv-rtext">
+      <p class="cv-rtag"><i></i><span></span></p>
+      <h3 id="cv-rtitle"></h3>
+      <p class="cv-rbody"></p>
+      <p class="cv-rnum"></p>
+    </div>
+  </article>
+</div>
+
+
+<script src="/i18n-zh.js?v=20261221-names" defer></script>
+<script src="/i18n-zh-cases.js?v=20261219" defer></script>
+<script src="/i18n-zh-chance-story.js?v=3" defer></script>
+<script src="/chance-also.js?v=5"></script>
+<script src="/i18n-zh-chance-also.js?v=6" defer></script>
+<script src="/i18n.js?v=20261221-rev" defer></script>
+<script src="/case-dock.js?v=20261221-lang" defer></script>
+<script src="/site-cursor.js?v=20261221-magnet3" defer></script>
+<script src="/chance-preview-v2.js?v=11" defer></script>
+<script src="/chance-story-preview.js?v=9" defer></script>
+<script src="/more-work.js?v=20261221-honda2"></script>
 </body>
 </html>

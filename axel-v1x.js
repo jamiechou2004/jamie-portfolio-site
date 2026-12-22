@@ -19,7 +19,9 @@
   resize();
 
   const place = (tip, zone) => {
-    const s = stage.getBoundingClientRect(), z = zone.getBoundingClientRect();
+    const zm = (document.documentElement.currentCSSZoom||1), sr = stage.getBoundingClientRect(), zr = zone.getBoundingClientRect();
+    const sc = r => ({ left: r.left / zm, top: r.top / zm, bottom: r.bottom / zm, width: r.width / zm });
+    const s = sc(sr), z = sc(zr);
     const narrow = window.matchMedia('(max-width:650px)').matches;
     if (narrow) { tip.style.left=''; tip.style.top=''; return; }
     let left, top;

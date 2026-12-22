@@ -34,7 +34,7 @@
     const main = document.getElementById('main-content');
     if (!main) return;
     const r = main.getBoundingClientRect();
-    pill.style.left = `${r.left + r.width / 2}px`;
+    pill.style.left = `${(r.left + r.width / 2) / (document.documentElement.currentCSSZoom||1)}px`;
   };
 
   const stop = () => { clearTimeout(timer); timer = null; };

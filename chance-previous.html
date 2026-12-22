@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jamie Zhou’s Chance AI case study: structuring AI answers, contextual follow-up, and multimodal input states, illustrated through Skin Care.">
+<meta name="robots" content="noindex">
+<title>Chance AI — From answers to next steps | Jamie Zhou</title>
+<link rel="icon" href="/favicon.svg?v=r2-20260911" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/case-dock.css?v=20261216-eyebrow">
+<link rel="stylesheet" href="/chance-preview-v2.css?v=13-oc">
+<link rel="stylesheet" href="/site-cursor.css?v=20261217b">
+<link rel="stylesheet" href="/i18n.css?v=20261219-ball">
+</head>
+<body data-case-dock>
+<nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#background">Background</a><a href="#approach">Approach</a><a href="#s31">Response structure</a><a href="#s32">Follow-up</a><a href="#s33">Input &amp; recovery</a><a href="#s34">Response cards</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a></nav>
+
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="cv-hero" id="overview" data-part="Overview">
+  <h1 class="serif">Understand the result.<br>Know what to do next.</h1>
+  <p class="cv-hero-sub">Chance AI · Skin care. I redesigned how the analysis explains itself and what to do next.</p>
+  <dl class="cv-meta">
+    <div><dt>Role</dt><dd>Product Designer</dd></div>
+    <div><dt>Status</dt><dd>Shipped in Chance AI</dd></div>
+    <div><dt>Timeline</dt><dd>Jun–Sep 2026</dd></div>
+    <div><dt>Team</dt><dd>Product &amp; engineering</dd></div>
+  </dl>
+  <div class="cv-hero-stage">
+    <figure class="cv-float f1"><img src="/assets/chance/v2/crop-skin.webp" alt="Skin snapshot rows"><figcaption><b class="serif">Know my skin</b><span>at a glance</span></figcaption></figure>
+    <figure class="cv-float f2"><img src="/assets/chance/v2/crop-product.webp" alt="Recommended product card"></figure>
+    <div class="cv-phone cv-hero-phone"><img src="/assets/chance/v2/hero-phone.webp" alt="Chance AI skin analysis result screen"></div>
+    <figure class="cv-float f3"><img src="/assets/chance/v2/crop-routine.webp" alt="Skin diary and daily routine"><figcaption><b class="serif">Daily care</b><span>Routine and check-in</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ DELIVERED ============ -->
+<section class="cv-sec cv-delivered">
+  <h2 class="serif cv-center">What I delivered.</h2>
+  <p class="cv-sub cv-center">Three connected layers of the Skin Care experience.</p>
+  <div class="cv-glass-row">
+    <article class="cv-glass">
+      <div class="cv-stage-img"><img src="/assets/chance/v2/card-structure.webp" alt="Care summary card"></div>
+      <h3 class="serif"><i>Response structure</i></h3>
+      <p class="cv-small">Priority, why, next action</p>
+      <p class="serif cv-body">I organized the analysis around the care priority, its explanation, and the next action.</p>
+    </article>
+    <article class="cv-glass">
+      <div class="cv-stage-img"><img src="/assets/chance/v2/card-followup.webp" alt="Suggested follow-up questions"></div>
+      <h3 class="serif"><i>Contextual follow-up</i></h3>
+      <p class="cv-small">Suggested, typed, or with images</p>
+      <p class="serif cv-body">I connected suggested questions, free text, and image input to the existing analysis.</p>
+    </article>
+    <article class="cv-glass">
+      <div class="cv-stage-img"><img src="/assets/chance/v2/card-states.webp" alt="Selecting nine photos"></div>
+      <h3 class="serif"><i>Interaction states</i></h3>
+      <p class="cv-small">Selecting, waiting, failing</p>
+      <p class="serif cv-body">I defined selection, waiting, and failure states with product and engineering.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ BACKGROUND ============ -->
+<section class="cv-sec" id="background" data-part="Background">
+  <header class="cv-opener">
+    <p class="cv-label">Background</p>
+    <h2 class="serif">The analysis was ready.<br>The next step wasn’t.</h2>
+    <p class="cv-sub">After a skin analysis, people still needed to understand the concern and decide what to do next.</p>
+  </header>
+  <div class="cv-split">
+    <figure class="cv-original">
+      <div class="cv-screen-frame"><img src="/assets/chance/v2/before-v2.webp" alt="Original Skin Care result, before redesign"></div>
+      <figcaption>Original result, before redesign</figcaption>
+    </figure>
+    <div class="cv-accordion" data-accordion>
+      <button class="cv-acc is-open" aria-expanded="true">
+        <span class="cv-acc-k">01 · Priority</span>
+        <span class="cv-acc-q serif">What matters first?</span>
+        <span class="cv-acc-a"><span>The analysis needed a clearer hierarchy of care concerns.</span></span>
+        <i class="cv-plus" aria-hidden="true"></i>
+      </button>
+      <button class="cv-acc" aria-expanded="false">
+        <span class="cv-acc-k">02 · Explanation</span>
+        <span class="cv-acc-q serif">Why this advice?</span>
+        <span class="cv-acc-a"><span>Recommendations needed an understandable basis.</span></span>
+        <i class="cv-plus" aria-hidden="true"></i>
+      </button>
+      <button class="cv-acc" aria-expanded="false">
+        <span class="cv-acc-k">03 · Action</span>
+        <span class="cv-acc-q serif">What happens next?</span>
+        <span class="cv-acc-a"><span>The result needed a clearer path into care and follow-up.</span></span>
+        <i class="cv-plus" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPROACH ============ -->
+<section class="cv-sec" id="approach" data-part="Approach">
+  <header class="cv-opener">
+    <p class="cv-label">Approach</p>
+    <h2 class="serif">Reorder the answer<br>around the next decision.</h2>
+    <p class="cv-sub">Same analysis, new order: the priority first, then why, then what to do today.</p>
+  </header>
+  <div class="cv-ba" data-ba>
+    <div class="cv-ba-left">
+      <div class="cv-ba-stage" aria-label="Before and after screens. Scroll to read, swipe sideways to switch.">
+        <div class="cv-ba-img is-before" tabindex="0"><img src="/assets/chance/v2/before-v2.webp" alt="Before: original result"></div>
+        <div class="cv-ba-img is-after" tabindex="0"><img src="/assets/chance/v2/result-long.webp" alt="After: redesigned result"></div>
+      </div>
+      <div class="cv-seg" role="tablist">
+        <button role="tab" aria-selected="true" data-v="before">Before</button>
+        <button role="tab" aria-selected="false" data-v="after">After</button>
+        <i class="cv-seg-thumb" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="cv-info">
+      <div class="cv-info-v" data-v="before">
+        <p class="cv-k">Before</p>
+        <h3 class="serif">Everything at once.</h3>
+        <p class="cv-info-sub">Status, explanation, advice, routine and products sat side by side, with no order.</p>
+        <ol><li>No clear priority</li><li>Advice without a reason</li><li>No obvious next step</li></ol>
+      </div>
+      <div class="cv-info-v" data-v="after">
+        <p class="cv-k">After</p>
+        <h3 class="serif">Ordered by the next decision.</h3>
+        <p class="cv-info-sub">The care priority comes first, then why it matters, then what to do today.</p>
+        <ol><li>What is happening</li><li>Why it matters</li><li>What to do today</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN ============ -->
+<section class="cv-sec" id="design" data-part="Design">
+  <header class="cv-opener">
+    <p class="cv-label">Design</p>
+    <h2 class="serif">Four moves that make<br>the result usable.</h2>
+    <p class="cv-sub">Response structure, follow-up, input and recovery, response cards.</p>
+  </header>
+
+  <!-- 3.1 -->
+  <div class="cv-sub-sec" id="s31" data-sub="3.1" data-subname="Response structure">
+    <p class="cv-eyebrow">3.1&nbsp; Response structure</p>
+    <h3 class="serif cv-h3">Ordered by the next decision.</h3>
+    <div class="cv-ba" data-ba>
+      <div class="cv-ba-left">
+        <div class="cv-ba-stage" aria-label="Before and after screens. Scroll to read, swipe sideways to switch.">
+          <div class="cv-ba-img is-before" tabindex="0" data-start=".33"><img src="/assets/chance/v2/before-v2.webp" alt="Before: categories side by side"></div>
+          <div class="cv-ba-img is-after" tabindex="0" data-start=".2"><img src="/assets/chance/v2/result-long.webp" alt="After: priority then action"></div>
+        </div>
+        <div class="cv-seg" role="tablist">
+          <button role="tab" aria-selected="true" data-v="before">Before</button>
+          <button role="tab" aria-selected="false" data-v="after">After</button>
+          <i class="cv-seg-thumb" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div class="cv-info">
+        <div class="cv-info-v" data-v="before">
+          <p class="cv-k">Before</p>
+          <h3 class="serif">Categories, side by side.</h3>
+          <p class="cv-info-sub">Score, concerns and products sat in parallel. Nothing said what came first.</p>
+          <ol><li>Status</li><li>Explanation</li><li>Advice</li><li>Routine</li><li>Products</li></ol>
+        </div>
+        <div class="cv-info-v" data-v="after">
+          <p class="cv-k">After</p>
+          <h3 class="serif">Priority, then action.</h3>
+          <p class="cv-info-sub">Each block answers the next question a person asks.</p>
+          <ol><li>What is happening?</li><li>Why?</li><li>What comes first?</li><li>What can I do today?</li><li>Do I need support?</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.2 -->
+  <div class="cv-sub-sec" id="s32" data-sub="3.2" data-subname="Follow-up">
+    <p class="cv-eyebrow">3.2&nbsp; Follow-up</p>
+    <h3 class="serif cv-h3">Help people start.<br>Leave room for their own question.</h3>
+    <div class="cv-two" data-followup>
+      <div class="cv-center-col">
+        <div class="cv-iphone"><button class="cv-screen cv-fu-phone" aria-label="Send the suggested question">
+          <img class="cv-fu-draft" src="/assets/chance/v2/s32-draft.webp" alt="Suggested question filled into the composer">
+          <img class="cv-fu-answer" src="/assets/chance/v2/s32-answer.webp" alt="Answer continues the same analysis">
+          <span class="cv-fu-undo" role="button" tabindex="-1" aria-label="Back to the draft">
+            <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button></div>
+      </div>
+      <div class="cv-info">
+        <div class="cv-info-v is-on" data-step="draft">
+          <p class="cv-k">Step 1 · Draft</p>
+          <h3 class="serif">A suggestion fills the box. You decide to send.</h3>
+          <p class="cv-info-sub">Tap the phone to send.</p>
+        </div>
+        <div class="cv-info-v" data-step="answer">
+          <p class="cv-k">Step 2 · Answer</p>
+          <h3 class="serif">The answer continues the same analysis.</h3>
+          <p class="cv-info-sub">Tap ↺ on the screen to go back to the draft.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.3 -->
+  <div class="cv-sub-sec" id="s33" data-sub="3.3" data-subname="Input & recovery">
+    <p class="cv-eyebrow">3.3&nbsp; Input &amp; recovery</p>
+    <h3 class="serif cv-h3">Make the request clear.<br>Make interruptions understandable.</h3>
+    <div class="cv-two" data-flow>
+      <div class="cv-center-col">
+        <div class="cv-iphone"><div class="cv-screen cv-flow-phone">
+          <img class="is-on" src="/assets/chance/v2/s33-1.webp" alt="Result and follow-up entry">
+          <img src="/assets/chance/v2/s33-2.webp" alt="Camera or library">
+          <img src="/assets/chance/v2/s33-3.webp" alt="Focus the composer">
+          <img src="/assets/chance/v2/s33-4.webp" alt="Select images">
+          <img src="/assets/chance/v2/s33-5.webp" alt="Preview and send">
+          <div class="cv-err-screen" aria-hidden="true"><img alt=""></div>
+        </div></div>
+              </div>
+      <div class="cv-flow-right">
+        <ol class="cv-steps" aria-label="Input flow steps"><li><button class="cv-step is-on" data-i="0"><i>1</i><span>Result + follow-up entry</span></button></li><li><button class="cv-step" data-i="1"><i>2</i><span>Camera or library</span></button></li><li><button class="cv-step" data-i="2"><i>3</i><span>Focus the composer</span></button></li><li><button class="cv-step" data-i="3"><i>4</i><span>Select images</span></button></li><li><button class="cv-step" data-i="4"><i>5</i><span>Preview and send</span></button></li></ol>
+        <div class="cv-panel">
+          <p class="cv-k">If something goes wrong</p>
+          <button class="cv-err" data-err="invalid"><img src="/assets/chance/v2/err-invalid.webp" alt=""><span><b>Invalid input</b><small>Preview this state</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
+          <button class="cv-err" data-err="long"><img src="/assets/chance/v2/err-long.webp" alt=""><span><b>Long processing</b><small>Preview this state</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
+          <button class="cv-err" data-err="failed"><img src="/assets/chance/v2/err-failed.webp" alt=""><span><b>Generation failure</b><small>Preview this state</small></span><i class="cv-undo-ic" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.4 -->
+  <div class="cv-sub-sec" id="s34" data-sub="3.4" data-subname="Response cards">
+    <p class="cv-eyebrow">3.4&nbsp; Response cards</p>
+    <h3 class="serif cv-h3">One response.<br>Composable parts.</h3>
+    <div class="cv-cards" data-carousel>
+      <div class="cv-car">
+        <div class="cv-car-track">
+          <img src="/assets/chance/v2/s34-summary.webp" alt="Care summary card">
+          <img src="/assets/chance/v2/s34-pattern.webp" alt="Skin pattern card">
+          <img src="/assets/chance/v2/s34-routine.webp" alt="Care routine card">
+        </div>
+        <button class="cv-car-btn prev" aria-label="Previous card"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="cv-car-btn next" aria-label="Next card"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="cv-rows">
+        <button class="cv-row is-on" data-i="0"><i>A</i><span><b>Care summary</b><small>Priority, score and today’s action in one block.</small></span></button>
+        <button class="cv-row" data-i="1"><i>B</i><span><b>Skin pattern</b><small>How the skin reads across hydration, calm and texture.</small></span></button>
+        <button class="cv-row" data-i="2"><i>C</i><span><b>Care routine</b><small>A daily routine people can follow and check in on.</small></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUTCOME ============ -->
+<section class="cv-sec" id="outcome" data-part="Outcome">
+  <div class="cv-outcome" data-outcome>
+    <div class="cv-out-left">
+      <p class="cv-label">Outcome</p>
+      <h2 class="serif">The result became something people could act on.</h2>
+      <p class="cv-meta-line">Internal team test</p>
+      <div class="cv-out-ba">
+        <p class="cv-k">Before</p>
+        <p class="cv-out-before">Few could say what to do after an analysis.</p>
+        <i class="cv-out-line" aria-hidden="true"></i>
+        <p class="cv-k cv-ink">After</p>
+        <p class="cv-out-after serif">Most understood their skin and the next step.</p>
+      </div>
+    </div>
+    <div class="cv-out-right">
+      <div class="cv-iphone"><div class="cv-screen cv-out-phone"><img src="/assets/chance/v2/result-long.webp" alt="Full Chance AI result, scrolling"></div></div>
+      <ol class="cv-steps cv-out-steps" aria-label="What people could do"><li><button class="cv-step is-on" data-i="0"><i>1</i><span><small>Understand</small>Know my skin at a glance</span></button></li><li><button class="cv-step" data-i="1"><i>2</i><span><small>Act</small>Follow today’s routine and check in</span></button></li><li><button class="cv-step" data-i="2"><i>3</i><span><small>Choose</small>Find the right product easily</span></button></li></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section class="cv-sec" id="reflection" data-part="Reflection">
+  <p class="cv-label">Reflection</p>
+  <h2 class="serif">What this internship taught me.</h2>
+  <div class="cv-orbit" data-orbit>
+    <button class="cv-orb o1" data-r="0"><small><i class="cv-dot d1"></i>01</small><span class="serif">Ownership</span><em>Open ↗</em></button>
+    <button class="cv-orb o2" data-r="1"><small><i class="cv-dot d2"></i>02</small><span class="serif">Data</span><em>Open ↗</em></button>
+    <button class="cv-orb o3" data-r="2"><small><i class="cv-dot d3"></i>03</small><span class="serif">Harness</span><em>Open ↗</em></button>
+    <button class="cv-orb o4" data-r="3"><small><i class="cv-dot d4"></i>04</small><span class="serif">Taste</span><em>Open ↗</em></button>
+    <i class="cv-blob bl1" aria-hidden="true"></i><i class="cv-blob bl2" aria-hidden="true"></i><i class="cv-blob bl3" aria-hidden="true"></i><i class="cv-blob bl4" aria-hidden="true"></i>
+    <div class="cv-guide" aria-hidden="true">
+      <svg viewBox="0 0 300 200">
+        <ellipse cx="80" cy="172" rx="40" ry="3" fill="#e6e7e3"/><ellipse cx="210" cy="172" rx="44" ry="3" fill="#e6e7e3"/>
+        <g class="g-stack"><rect x="176" y="134" width="68" height="36" rx="9" fill="#b7cda9"/><rect x="188" y="100" width="44" height="34" rx="9" fill="#f4cfae"/></g>
+        <path class="g-piece" d="M132 170c0-20 28-20 28 0z" fill="#ee9a5d"/>
+        <g class="g-spark"><path d="M186 46l-7-7M210 36v-10M234 46l7-7" stroke="#ee9a5d" stroke-width="3.5" stroke-linecap="round"/></g>
+        <rect x="56" y="160" width="14" height="12" rx="4" fill="#262728"/><rect x="88" y="160" width="14" height="12" rx="4" fill="#262728"/>
+        <g class="g-body"><rect x="38" y="82" width="82" height="82" rx="21" fill="#25282C"/>
+          <g class="g-eyes"><g class="g-open"><rect class="g-eye" x="61" y="104" width="9" height="15" rx="4.5" fill="#fff"/><rect class="g-eye" x="88" y="104" width="9" height="15" rx="4.5" fill="#fff"/></g>
+          <g class="g-happy"><path d="M61 114c2-5 8-5 10 0M87 114c2-5 8-5 10 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+          <circle cx="80" cy="134" r="3.2" fill="#fff"/></g></g>
+      </svg>
+      <p>Tap a thought</p>
+    </div>
+  </div>
+</section>
+
+<footer class="cv-foot">
+  <div class="cv-foot-next">
+    <p>Next / Consumer app</p>
+    <a class="cv-foot-title" href="/shopwise">Explore Shopwise</a>
+    <div class="cv-foot-actions">
+      <a class="cv-foot-pill" href="/shopwise"><span>View case study</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="cv-foot-link" href="/">Back to selected work</a>
+    </div>
+  </div>
+  <a class="cv-foot-top" href="#"><span class="cv-foot-top-icon"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 12.5v-9M4.25 7.25 8 3.5l3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Back to top</span></a>
+</footer>
+</main>
+
+<!-- reflection card -->
+<div class="cv-modal" hidden>
+  <div class="cv-modal-bg"></div>
+  <article class="cv-rcard" role="dialog" aria-modal="true" aria-labelledby="cv-rtitle">
+    <button class="cv-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="cv-rart" aria-hidden="true"></div>
+    <div class="cv-rtext">
+      <p class="cv-rtag"><i></i><span></span></p>
+      <h3 id="cv-rtitle"></h3>
+      <p class="cv-rbody"></p>
+      <p class="cv-rnum"></p>
+    </div>
+  </article>
+</div>
+
+
+<script src="/i18n-zh.js?v=20261221-names" defer></script>
+<script src="/i18n-zh-cases.js?v=20261219" defer></script>
+<script src="/i18n.js?v=20261221-rev" defer></script>
+<script src="/case-dock.js?v=20261221-lang" defer></script>
+<script src="/site-cursor.js?v=20261218" defer></script>
+<script src="/chance-preview-v2.js?v=10" defer></script>
+</body>
+</html>
