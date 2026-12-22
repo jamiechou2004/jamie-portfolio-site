@@ -27,7 +27,7 @@
     github: '<path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/>',
   };
   const icon = (name, cls = '') => `<svg class="${cls}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[name]}</svg>`;
-  const LINKS = [['work', 'Work', '作品'], ['about', 'About', '关于我'], ['lab', 'Gallery', '探索'], ['resume', 'Resume', '简历']];
+  const LINKS = [['home', 'Home', '首页'], ['work', 'Work', '作品'], ['about', 'About', '关于我'], ['lab', 'Gallery', '探索'], ['resume', 'Resume', '简历']];
   // key, full name, short name for small cards, still being built
   const PROJECTS = [
     ['chance', 'Chance AI', 'Chance AI'], ['shopwise', 'Shopwise', 'Shopwise'], ['axel', 'Axel SaaS', 'Axel'],
@@ -41,6 +41,7 @@
   // What the guide says about each thing (guide style only)
   const SAY = {
     home: ['Back to the start', '回到首页'],
+    here: ['You’re home', '你就在首页'],
     work: ['Pick a project', '挑一个项目看看'],
     about: ['The person behind it', '认识一下 Jamie'],
     lab: ['Small experiments', '一些小实验'],
@@ -59,14 +60,14 @@
 
   const build = () => {
     const body = document.body;
-    const file = root.dataset.page || location.pathname.split('/').pop().replace(/\.html$/, '');
-    const here = body.dataset.pageView === 'lab-project' ? 'lab' : file;
+    const file = root.dataset.page || location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+    const here = body.dataset.pageView === 'lab-project' ? 'lab' : file === 'index' ? 'home' : file;
     const ink = style === 'draw';
     const cover = (key) => `<img src="${BASE}assets/nav/${key}.webp" alt="" width="560" height="350" decoding="async">`;
 
     const link = ([key, en]) => `
-      <a class="sd-link" data-say="${key}" href="/${key}"${key === here ? ' aria-current="page"' : ''}${key === 'work' ? ' data-panel="work"' : ''}>
-        <span class="sd-grow"><span data-key="${key}">${en}</span>${key === 'work' ? icon('caret', 'sd-caret') : ''}</span>${ink ? RING + WAVE : ''}</a>`;
+      <a class="sd-link${key === 'home' ? ' sd-home' : ''}" data-say="${key}" href="/${key === 'home' ? '' : key}"${key === here ? ' aria-current="page"' : ''}${key === 'work' ? ' data-panel="work"' : ''}>
+        ${key === 'home' ? `<img class="sd-logo" src="${BASE}assets/identity/r2-ribbon.svg" alt="" width="29" height="30">` : ''}<span class="sd-grow"><span data-key="${key}">${en}</span>${key === 'work' ? icon('caret', 'sd-caret') : ''}</span>${ink ? RING + WAVE : ''}</a>`;
     const card = ([key, name, , soon]) => {
       const inner = `${cover(key)}<span class="sd-name">${name}${ink && !soon ? WAVE : ''}</span>`;
       return soon ? `<span class="sd-card" data-say="${key}" aria-disabled="true">${inner}</span>` : `<a class="sd-card" data-say="${key}" href="/${key}">${inner}</a>`;
@@ -87,7 +88,6 @@
       ${style === 'guide' ? `<div class="sd-peek" aria-hidden="true"><div class="sd-peek__at"><div class="sd-peek__up">${GUIDE}</div><div class="sd-say"></div></div></div>` : ''}
       <div class="site-dock">
         <div class="sd-row">
-          <a class="sd-home" data-say="home" href="/" aria-label="Jamie Zhou home"><img src="${BASE}assets/identity/r2-ribbon.svg" alt="" width="29" height="30"></a>
           ${LINKS.map(link).join('')}
           <button class="sd-mail" data-say="mail" type="button" data-panel="mail" aria-expanded="false" aria-label="Contact">${icon('mail')}</button>
         </div>
@@ -98,6 +98,13 @@
       </div>
       ${style === 'pocket' ? `<div class="sd-pocket">${PROJECTS.map(pocketCard).join('')}</div>` : ''}`;
     (document.querySelector('.skip-link') || body.firstElementChild).after(wrap);
+    // Phones have no room for logo + "Home" in the dock: the word stays there, the logo moves to the top-left corner.
+    const mark = document.createElement('a');
+    mark.className = 'sd-mark';
+    mark.href = '/';
+    mark.setAttribute('aria-label', 'Jamie Zhou home');
+    mark.innerHTML = `<img src="${BASE}assets/identity/r2-ribbon.svg" alt="" width="32" height="33">`;
+    wrap.after(mark);
 
     const dock = wrap.querySelector('.site-dock');
     const row = wrap.querySelector('.sd-row');
@@ -136,7 +143,7 @@
       peek.firstElementChild.style.setProperty('--x', `${x}px`);
       peek.classList.toggle('is-left', x > 60);
       peek.classList.toggle('has-hat', el.dataset.say === 'deloitte');
-      say.textContent = SAY[el.dataset.say][root.lang.startsWith('zh') ? 1 : 0];
+      say.textContent = SAY[el.dataset.say === here && here === 'home' ? 'here' : el.dataset.say][root.lang.startsWith('zh') ? 1 : 0];
     };
 
     const open = (name) => {
@@ -162,7 +169,7 @@
       const trigger = event.target.closest('[data-panel]');
       if (trigger) open(trigger.dataset.panel);
       else if (event.target.closest('.sd-pocket')) open('work');
-      else if (event.target.closest('.sd-link, .sd-home')) after(140, () => open(''));
+      else if (event.target.closest('.sd-link')) after(140, () => open(''));
       const el = event.target.closest('[data-say]');
       if (el) talk(el);
     });
@@ -223,7 +230,7 @@
         talk(wrap.querySelector('.sd-card'));
         demo = setTimeout(close, 2200);
       }, 1800);
-    } else if (peek && current) {
+    } else if (peek && current && here !== 'home') {
       // Every later page: the guide looks out over the current word for a moment, then ducks away.
       demo = setTimeout(() => { talk(current); demo = setTimeout(() => talk(null), 1900); }, 700);
     }
