@@ -3,8 +3,8 @@
    Capsule / sub-pill / pill styles come from hero-flow.css. */
 body .gg-intro.gl{padding:36px 0 56px}
 .gl-intro{max-width:820px}
-html body .gl h1.gl-hello,html#sf-rounded-site body .gl h1.gl-hello{font-family:"Bricolage Grotesque","SF Pro Rounded",ui-rounded,system-ui,sans-serif!important;
-  font-variation-settings:"opsz" 96!important;font-weight:800!important;letter-spacing:-.028em!important;line-height:.98!important;
+html body .gl h1.gl-hello,html#sf-rounded-site body .gl h1.gl-hello{font-family:var(--font-serif)!important;
+  font-weight:400!important;letter-spacing:-.028em!important;line-height:.98!important;
   font-size:clamp(56px,7vw,104px)!important;margin:20px 0 0!important;width:max-content;max-width:100%}
 .gl-dot{display:inline-block;color:#ee9a5d;transform-origin:50% 80%;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 .gl-hello:hover .gl-dot{transform:translateY(-6px) scale(1.15) rotate(-8deg)}

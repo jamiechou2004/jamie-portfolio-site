@@ -1,8 +1,8 @@
 /* About hero (Nov 28 2026): same voice as the homepage hero.
    Bricolage hello with the orange dot, hand-drawn marks on the lede, and the résumé as a black guide capsule. */
 html body .about-editorial .ab-intro h1.ah-hello,html#sf-rounded-site body .about-editorial .ab-intro h1.ah-hello{
-  font-family:"Bricolage Grotesque","SF Pro Rounded",ui-rounded,system-ui,sans-serif!important;font-variation-settings:"opsz" 96!important;
-  font-weight:800!important;letter-spacing:-.028em!important;line-height:.95!important;font-size:clamp(64px,7.5vw,112px)!important;margin:20px 0 28px!important}
+  font-family:var(--font-serif)!important;
+  font-weight:400!important;letter-spacing:-.028em!important;line-height:.95!important;font-size:clamp(64px,7.5vw,112px)!important;margin:20px 0 28px!important}
 .ah-dot{display:inline-block;color:#ee9a5d;transform-origin:50% 80%;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 .ah-hello:hover .ah-dot{transform:translateY(-6px) scale(1.15) rotate(-8deg)}
 
@@ -51,7 +51,7 @@ html body .about-editorial .ab-intro h1.ah-hello,html#sf-rounded-site body .abou
   transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1)}
 .ah-label.is-on{opacity:1;transform:none}
 .ah-label span{font-size:15px;color:#a1a1a6}
-.ah-label strong{font-family:"Bricolage Grotesque","SF Pro Rounded",system-ui,sans-serif!important;font-variation-settings:"opsz" 96;font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.ah-label strong{font-family:var(--font-serif)!important;font-size:clamp(40px,6vw,72px);font-weight:400;letter-spacing:-.03em;line-height:1}
 
 @media(max-width:600px){.ah-text{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.ah-mark path{stroke-dashoffset:0;animation:none}}

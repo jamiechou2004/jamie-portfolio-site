@@ -140,7 +140,7 @@
 }
 .xp-meta { left: 24px; right: 22px; bottom: 24px; display: grid; gap: 5px; }
 .xp-role { font-size: 12.5px; line-height: 1.35; color: #b4bac2; }
-.xp-when { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #868d96; }
+.xp-when { font-family: var(--font-sans,ui-monospace, "SF Mono", Menlo, monospace); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #868d96; }
 .xp-front:focus-visible, .xp-close:focus-visible, .xp-link:focus-visible { outline: 2px solid #9eafff; outline-offset: 3px; }
 
 /* Back: one sentence and the next step. */
@@ -245,7 +245,7 @@ html[data-language="zh"] .how-line { word-spacing: -0.28em; }
 
 /* The badges use a serif for names; the site-wide rounded face is set with !important, so match its weight. */
 html#sf-rounded-site body[data-page-view] .xp-card .xp-when {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace !important;
+  font-family: var(--font-sans,ui-monospace, "SF Mono", Menlo, monospace) !important;
 }
 
 /* Chinese headline: keep "我是 Jamie。" on one line. */

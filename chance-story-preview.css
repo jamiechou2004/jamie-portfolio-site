@@ -36,13 +36,13 @@
 .cs-seg .base{stroke:#ededef}
 .cs-seg .fill{transition:stroke-dashoffset .5s var(--ease)}
 .cs-head{transition:fill .3s}
-.cs-seg .lbl{font:500 15px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;fill:#a1a1a6;transition:fill .4s}
+.cs-seg .lbl{font:500 15px var(--font-sans,-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif);fill:#a1a1a6;transition:fill .4s}
 .cs-seg.on .lbl{fill:#111}
 .cs-seg:focus-visible .base{stroke:#cfcfd4}
 .cs-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52%;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
 .cs-center .num{font-size:13px;color:#6e6e73;display:flex;align-items:center;gap:8px;margin:0}
 .cs-center .num i{width:8px;height:8px;border-radius:50%;background:var(--c);transition:background .4s}
-.cs-center .name{font-family:"Libre Baskerville",Georgia,serif;font-size:clamp(22px,2.3vw,28px);line-height:1.2;margin:12px 0 10px}
+.cs-center .name{font-family:var(--font-serif,"Libre Baskerville",Georgia,serif);font-size:clamp(22px,2.3vw,28px);line-height:1.2;margin:12px 0 10px}
 .cs-center .who{font-size:14px;color:#6e6e73;margin:0;line-height:1.45}
 .cs-center .name,.cs-center .who{transition:opacity .3s,transform .4s var(--ease)}
 .cs-center.swap .name,.cs-center.swap .who{opacity:0;transform:translateY(6px)}
@@ -68,7 +68,7 @@
 .cs-goalc:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(17,17,17,.05),0 20px 44px rgba(17,17,17,.09)}
 .cs-goalc-t{display:flex;flex-direction:column;padding-bottom:24px;min-width:0}
 .cs-goalc svg{width:24px;height:24px;color:#111}
-.cs-goalc h4{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:22px;margin:18px 0 6px}
+.cs-goalc h4{font-family:var(--font-serif,"Libre Baskerville",Georgia,serif);font-weight:400;font-size:22px;margin:18px 0 6px}
 .cs-goalc p{margin:0;font-size:14px;line-height:1.4;color:#6e6e73}
 .cs-goalc small{margin-top:auto;font-size:13px;color:#8a8a8e;display:flex;flex-wrap:wrap;gap:0 6px}
 .cs-goalc small b{font-weight:500;color:#111}
@@ -97,44 +97,44 @@
 .cs-out{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .cs-card{height:420px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.05),0 16px 40px rgba(17,17,17,.06);padding:30px;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .cs-card small{font-size:13px;color:#8a8a8e}
-.cs-card .cs-q{font-family:"Libre Baskerville",Georgia,serif;font-size:27px;line-height:1.3;margin:18px 0 0;color:#111}
+.cs-card .cs-q{font-family:var(--font-serif,"Libre Baskerville",Georgia,serif);font-size:27px;line-height:1.3;margin:18px 0 0;color:#111}
 .cs-card .cs-foot{margin-top:auto;font-size:14px;line-height:1.5;color:#6e6e73}
 .cs-card .cs-foot b{font-weight:500;color:#111}
 .cs-card.is-img{padding:0}
 .cs-card.is-img img{display:block;width:100%;height:292px;object-fit:cover;object-position:50% 0}
 .cs-card.is-img div{padding:24px 30px 28px;display:flex;flex-direction:column;flex:1}
-.cs-card.is-img h4{margin:6px 0 0;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:26px;line-height:1.2}
+.cs-card.is-img h4{margin:6px 0 0;font-family:var(--font-serif,"Libre Baskerville",Georgia,serif);font-weight:400;font-size:26px;line-height:1.2}
 .cs-metric{margin-top:26px;display:grid;gap:18px}
 .cs-metric div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .cs-metric span{font-size:19px;font-weight:500;color:#111}
 .cs-metric em{font-style:normal;font-size:13px;color:#8a8a8e}
 .cs-metric .north{padding-top:18px}
-.cs-metric .north span{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:30px}
+.cs-metric .north span{font-family:var(--font-serif,"Libre Baskerville",Georgia,serif);font-weight:400;font-size:30px}
 /* Outcome v3 */
 .cs-out .cs-card{height:350px;padding:30px}
 .cs-art{padding:0!important;background:linear-gradient(150deg,#f9e6d6 0%,#f4eef8 55%,#e7eefb 100%)}
 .cs-art-stage{flex:1;display:flex;align-items:center;justify-content:center}
 .cs-week{position:relative;width:170px;height:170px}
 .cs-week i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 4px 14px rgba(17,17,17,.04);transform:rotate(calc(var(--k)*51.43deg - 90deg)) translate(70px) rotate(calc(90deg - var(--k)*51.43deg));animation:cs-day 7s var(--ease) infinite;animation-delay:calc(var(--k)*.7s)}
-.cs-week::after{content:"7";display:flex;align-items:center;justify-content:center;font:400 34px "Libre Baskerville",Georgia,serif;color:#111;position:absolute;inset:44px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px #fff,0 10px 30px rgba(17,17,17,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cs-week::after{content:"7";display:flex;align-items:center;justify-content:center;font:400 34px var(--font-serif,"Libre Baskerville",Georgia,serif);color:#111;position:absolute;inset:44px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px #fff,0 10px 30px rgba(17,17,17,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 @keyframes cs-day{0%,4%{background:rgba(255,255,255,.7);transform:rotate(calc(var(--k)*51.43deg - 90deg)) translate(70px) rotate(calc(90deg - var(--k)*51.43deg)) scale(1)}10%,70%{background:#111;transform:rotate(calc(var(--k)*51.43deg - 90deg)) translate(70px) rotate(calc(90deg - var(--k)*51.43deg)) scale(1.15)}80%,100%{background:rgba(255,255,255,.7);transform:rotate(calc(var(--k)*51.43deg - 90deg)) translate(70px) rotate(calc(90deg - var(--k)*51.43deg)) scale(1)}}
 .cs-art-t{padding:0 30px 28px}
 .cs-art-t small{color:#6e6e73}
-.cs-art-t h4{margin:6px 0 0;font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:26px;line-height:1.2}
+.cs-art-t h4{margin:6px 0 0;font-family:var(--font-serif,"Libre Baskerville",Georgia,serif);font-weight:400;font-size:26px;line-height:1.2}
 .cs-ba2-row{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:baseline}
 .cs-ba2-row span{font-size:13px;color:#8a8a8e}
 .cs-ba2-row p{margin:0;font-size:17px;line-height:1.45;color:#8a8a8e}
 .cs-ba2 .cs-ba2-row:first-of-type{margin-top:auto}
 .cs-ba2-row.is-after{margin-top:26px;margin-bottom:auto}
 .cs-ba2-row.is-after span{color:#111;font-weight:500}
-.cs-ba2-row.is-after p{font-family:"Libre Baskerville",Georgia,serif;font-size:26px;line-height:1.3;color:#111}
+.cs-ba2-row.is-after p{font-family:var(--font-serif,"Libre Baskerville",Georgia,serif);font-size:26px;line-height:1.3;color:#111}
 .cs-flow-in{display:grid;grid-template-columns:1fr 1fr;margin-top:auto;text-align:center}
 .cs-flow-in div{display:flex;flex-direction:column;align-items:center;gap:10px}
 .cs-flow-in i{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(17,17,17,.1);display:flex;align-items:center;justify-content:center}
 .cs-flow-in svg{width:20px;height:20px;color:#111}
 .cs-flow-in span{font-size:15px;line-height:1.3;font-weight:500}
 .cs-flow-lines{display:block;width:100%;height:46px;margin:12px 0 6px}
-.cs-flow-out{margin:0;text-align:center;font-family:"Libre Baskerville",Georgia,serif;font-size:26px;line-height:1.2}
+.cs-flow-out{margin:0;text-align:center;font-family:var(--font-serif,"Libre Baskerville",Georgia,serif);font-size:26px;line-height:1.2}
 .cs-flow .cs-foot{margin:18px 0 auto;text-align:center}
 @media (prefers-reduced-motion:reduce){.cs-week i{animation:none}}
 @media (max-width:860px){
@@ -160,5 +160,5 @@
 }
 
 .cs-back{fill:none;stroke:#c7c7cc;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.cs-back-t{font:500 13px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;fill:#a1a1a6}
+.cs-back-t{font:500 13px var(--font-sans,-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif);fill:#a1a1a6}
 @media (max-width:860px){.cs-back-t{display:none}}

@@ -15,4 +15,4 @@ Updated 2026-09-13. Shared palette source: portfolio-tokens.css, loaded by portf
 | Accent | #365b7c |
 | Focus | #456987 |
 
-SF Pro system stack for English, PingFang SC for Chinese. Navigation icon and label colors match; state is expressed through background. Project labels remain compact to fit full names. Keep actual product screenshots, cover artwork and interactive experiment colors intact. New shell and editorial styles should reference these tokens rather than introduce more greys.
+Type: two families only, defined in type-system.css. Titles, card titles and quotes use var(--font-serif) (Libre Baskerville 400); everything else, including big numbers, uses var(--font-sans) (SF Pro, Inter off Apple devices, PingFang SC for Chinese) at 400 / 500 / 600. Product screens keep their own fonts. Navigation icon and label colors match; state is expressed through background. Project labels remain compact to fit full names. Keep actual product screenshots, cover artwork and interactive experiment colors intact. New shell and editorial styles should reference these tokens rather than introduce more greys.

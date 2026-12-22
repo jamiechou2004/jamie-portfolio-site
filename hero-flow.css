@@ -138,8 +138,8 @@ body .hf #home-title,body[data-home-motion] .hf #home-title{font-size:clamp(56px
 @keyframes hf-from-left{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
 
 /* ---------- v4: the hello gets character ---------- */
-html body .hf #home-title.hf-hello,html#sf-rounded-site body .hf #home-title.hf-hello{font-family:"Bricolage Grotesque","SF Pro Rounded",ui-rounded,system-ui,sans-serif!important;
-  font-variation-settings:"opsz" 96!important;font-weight:800!important;letter-spacing:-.028em!important;line-height:.95!important;width:max-content;max-width:100%;position:relative;z-index:3}
+html body .hf #home-title.hf-hello,html#sf-rounded-site body .hf #home-title.hf-hello{font-family:var(--font-serif)!important;
+  font-weight:400!important;letter-spacing:-.028em!important;line-height:.95!important;width:max-content;max-width:100%;position:relative;z-index:3}
 .hf-dot{display:inline-block;color:#ee9a5d;transform-origin:50% 80%;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 .hf-hello:hover .hf-dot{transform:translateY(-6px) scale(1.15) rotate(-8deg)}
 .hf-intro{position:relative}
@@ -178,7 +178,7 @@ html body .hf #home-title.hf-hello,html#sf-rounded-site body .hf #home-title.hf-
 .hf-travel-guide .gg-shadow{display:none}
 .hf-travel-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;opacity:0;text-align:center}
 .hf-travel-label span{font-size:15px;color:#a1a1a6;letter-spacing:.01em}
-.hf-travel-label strong{font-family:"Bricolage Grotesque","SF Pro Rounded",system-ui,sans-serif!important;font-variation-settings:"opsz" 96;font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.hf-travel-label strong{font-family:var(--font-serif)!important;font-size:clamp(40px,6vw,72px);font-weight:400;letter-spacing:-.03em;line-height:1}
 @keyframes hf-label-in{from{opacity:0;transform:translate(-50%,-38%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .hf-travel-dots{display:inline-flex!important;gap:6px;margin-top:10px}
 .hf-travel-dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.3;animation:hf-dot 1s infinite ease-in-out}
