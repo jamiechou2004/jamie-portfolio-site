@@ -2,19 +2,16 @@
    The guide pops up from behind it and introduces whatever you point at.
    Case pages keep their section dock; there this one folds down to "Work" beside it and unfolds into the full dock,
    so every other project is one move away from inside a case.
-   Opt-in while Jamie tries it: add ?nav=dock to any page to turn it on in this browser, ?nav=old to go back. Loaded in <head> so the old rail never flashes. Styles: site-dock.css. */
+   Included on every page except Deloitte (unfinished) and the legacy pages, which keep the old rail.
+   Loaded in <head> so the old rail never flashes. Styles: site-dock.css. */
 (() => {
   const root = document.documentElement;
-  const KEY = 'jamie-nav';
   const DEMO = 'jamie-nav-demo';
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (_) { /* works without storage */ } },
   };
-  const asked = new URLSearchParams(location.search).get('nav');
-  if (asked === 'dock' || asked === 'old') store.set(KEY, asked);
-  // <html data-nav="dock" data-page="…"> presets both, for the preview page that shows the dock outside the site.
-  if (root.dataset.nav !== 'dock' && (asked || store.get(KEY)) !== 'dock') return;
+  // <html data-page="…"> names the page for the preview that shows the dock outside the site.
   root.dataset.nav = 'dock';
   const BASE = new URL('.', document.currentScript.src).href;
 
