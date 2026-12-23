@@ -38,5 +38,5 @@ html body[data-page-view=home] .hp-closing{padding-top:48px!important}
   body[data-page-view=home] .hr-gallery{padding-top:56px;column-gap:14px}
   .hf-subline{margin-bottom:22px}
   .hr-gallery .hp-caption h3{font-size:17px}
-  .hr-gallery .hp-caption h3 span{display:none}
+  .hr-gallery .hp-caption h3>*{display:none!important}
 }
