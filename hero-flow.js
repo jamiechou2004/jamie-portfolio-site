@@ -370,6 +370,7 @@
 
   const language = () => {
     $('#home-title').innerHTML = zh() ? '你好，我是 Jamie<span class="hf-dot">。</span>' : 'Hi, I’m Jamie<span class="hf-dot">.</span>';
+    if (document.documentElement.dataset.hs) $('#home-title').innerHTML = zh() ? '你好，<br>我是 Jamie<span class="hf-dot">。</span>' : 'Hi, I’m <br>Jamie<span class="hf-dot">.</span>';
     const clear = `<span class="hf-mark hf-mark-clear">${zh() ? '清晰' : 'clear'}<svg viewBox="0 0 120 14" preserveAspectRatio="none"><path pathLength="1" d="M3 9c14-5 25 3 39-1s24-5 38-1 22 3 37-2"/></svg></span>`;
     const intuitive = `<span class="hf-mark hf-mark-intuitive">${zh() ? '直观' : 'intuitive'}<svg viewBox="0 0 200 60" preserveAspectRatio="none"><path pathLength="1" d="M150 8C110 1 40 3 14 18 -4 30 12 50 70 54s118-4 124-22C199 16 160 6 120 7"/></svg></span>`;
     if (document.documentElement.dataset.home === 'line') $('.hf-subline').innerHTML = zh() ? `<b>Jamie Zhou</b> 为复杂系统，设计${clear}、${intuitive}的体验。` : `<b>Jamie Zhou</b> designs ${clear}, ${intuitive} experiences for complex systems.`;
