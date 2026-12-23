@@ -26,6 +26,7 @@
     { verb: ['Play', '玩一玩'], name: ['The Awakening Loop', 'The Awakening Loop'], state: 'Happy', say: ['Let’s play!', '一起玩吧！'], intro: '/awakening', play: 'https://the-awakening-loop.vercel.app/', playLabel: ['Play the game', '直接玩游戏'] },
     { verb: ['Reflect', '想一想'], name: ['MoodLog', 'MoodLog'], state: 'Celebrating', say: ['Time to slow down.', '慢下来想一想。'], intro: '/moodlog', play: 'experiments/moodlog/', playLabel: ['Try the app', '直接试用'] },
     { verb: ['Notice', '留意一下'], name: ['Roughly', 'Roughly'], state: 'Curious', say: ['Eat, notice, adjust.', '吃、留意、微调。'], intro: '/roughly', play: 'https://www.figma.com/proto/tTyNUZIMWo7Iwmslau64RO/Roughly?page-id=825%3A3737&node-id=825-3738&starting-point-node-id=825%3A3738&scaling=scale-down&content-scaling=fixed', playLabel: ['Try the prototype', '直接试原型'] },
+    { verb: ['Return', '接着学'], name: ['Quizlet Redesign', 'Quizlet Redesign'], state: 'Happy', say: ['Pick up where you left off.', '从上次停下的地方继续。'], intro: '/quizlet', play: 'https://www.figma.com/deck/mxoFZAEdn9cTjBs0QNjLCL', playLabel: ['Open the deck', '直接看演示稿'] },
   ];
 
   let step = 'idle', active = -1, current = copy.idle, sayTicket = 0, widthAnim = null, tapAnim = null, taps = 0, lastTap = 0, tapTimer = null;
@@ -65,7 +66,7 @@
     mood('Waiting');
     morph(() => { pillsBox.classList.remove('is-leaving'); pillsBox.hidden = false; fold.hidden = false; dock.dataset.open = 'true'; });
     talk.setAttribute('aria-expanded', 'true');
-    status.textContent = zh() ? '已展开三个实验。' : 'Three experiments opened.';
+    status.textContent = zh() ? '已展开四个实验。' : 'Four experiments opened.';
   };
   const close = async () => {
     active = -1; step = 'idle'; root.dataset.step = step;
