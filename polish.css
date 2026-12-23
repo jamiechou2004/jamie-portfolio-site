@@ -3,10 +3,6 @@
    no divider lines; no gray panels; text black / neutral gray; black pill buttons.
    Loaded last on every page so it wins without touching the page stylesheets. */
 
-/* ---------- Shared: footer ---------- */
-body .site-footer{border-top:0!important;background:#fff!important}
-body .site-footer nav{gap:0 16px!important}
-
 /* ---------- Homepage / Work: no divider lines ---------- */
 body .hp-work>.hp-heading,
 body .hp-closing{border-top:0!important}
@@ -148,15 +144,6 @@ body a:hover>.pixel-arrow,body a:hover h3>.pixel-arrow,body a:focus-visible>.pix
 body[data-page-view="home"] .ha-hero.hf{padding-left:max(48px,(100% - 1180px) / 2);padding-right:max(48px,(100% - 1180px) / 2)}
 body[data-page-view="home"] .wd{padding-bottom:56px}
 body[data-page-view="home"] .hp-closing{padding-top:56px}
-
-/* Footer edges line up with each page's content column */
-@media (min-width:821px){
-  body .site-footer{--col:1180px;--gut:48px;padding-left:max(var(--gut),(100% - var(--col)) / 2);padding-right:max(var(--gut),(100% - var(--col)) / 2)}
-  body[data-page-view="lab"] .site-footer,body[data-page-view="honda"] .site-footer{--col:1160px}
-  body[data-page-view="lab-project"] .site-footer{--col:1152px;--gut:44px}
-  body[data-page-view="lab"] .site-footer{--gut:44px}
-  body[data-page-view="about"] .site-footer{padding-left:calc(max(0px,(100% - 1440px) / 2) + clamp(24px,4vw,72px) + 32px);padding-right:calc(max(0px,(100% - 1440px) / 2) + clamp(24px,4vw,72px) + 32px)}
-}
 
 /* Focus ring (2026-12-16): one black ring site-wide instead of the mixed blue/lavender
    browser-style rings, shown only for keyboard focus. White inside dark surfaces. */

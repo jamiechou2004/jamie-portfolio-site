@@ -669,26 +669,6 @@
     window.setTimeout(syncChapterToScroll, 180);
   }
 
-  if (body.classList.contains("portfolio-redesign") && !document.querySelector(".site-footer")) {
-    const footer = document.createElement("footer");
-    footer.className = "site-footer";
-    footer.innerHTML = `
-      <div class="site-footer__inner">
-        <div>
-          <strong>Jamie Zhou</strong>
-          <p>AI-native product designer · Research, growth, systems, motion</p>
-        </div>
-        <nav aria-label="Footer navigation">
-          <a href="/work">Work</a>
-          <a href="/lab">Gallery</a>
-          <a href="/about">About</a>
-          <a href="mailto:jamiechou0721@outlook.com">Email</a>
-          <a href="https://www.linkedin.com/in/jamie-zihan-chou/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="https://github.com/jamiechou2004" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </nav>
-      </div>`;
-    body.append(footer);
-  }
   if (isHomePreview) {
     document.querySelectorAll('a[href="/"]').forEach(link => {
       link.href = window.location.pathname;

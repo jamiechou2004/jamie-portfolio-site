@@ -240,7 +240,7 @@
         talk(wrap.querySelector('.sd-card'));
         demo = setTimeout(close, 2200);
       }, 1800);
-    } else if (current) {
+    } else if (current && (canHover.matches || here !== 'home')) { // on a phone's homepage he would cover the project switcher
       // Every later page: the guide looks out over the current spot for a moment, then ducks away.
       demo = setTimeout(() => { talk(current); demo = setTimeout(() => talk(null), inCase ? 2600 : 1900); }, 700);
     }

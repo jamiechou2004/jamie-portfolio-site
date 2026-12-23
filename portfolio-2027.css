@@ -2771,47 +2771,6 @@ body[data-page-view="home"] .home-closing-cta { order: 5; }
   font-style: normal;
 }
 
-.site-footer {
-  width: 100%;
-  padding: 42px max(32px, calc((100% - 1280px) / 2));
-  border-top: 1px solid var(--line);
-  background: var(--warm-white);
-}
-
-.site-footer__inner {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  gap: 24px;
-}
-
-.site-footer strong {
-  display: block;
-  font-size: 15px;
-}
-
-.site-footer p {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.site-footer nav {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-.site-footer a {
-  display: inline-flex;
-  min-width: 44px;
-  min-height: 44px;
-  align-items: center;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-}
-
 .motion-ready .reveal:not(.is-visible) {
   opacity: 0;
   transform: translateY(18px);
@@ -3320,13 +3279,6 @@ body.page-leaving main {
     font-size: 30px;
   }
 
-  .site-footer {
-    padding: 36px 20px;
-  }
-
-  .site-footer__inner {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 1050px) {
@@ -4481,10 +4433,6 @@ body.page-leaving main {
     display: none !important;
   }
 
-  .portfolio-redesign .site-footer,
-  .case-study-page .site-footer {
-    width: auto;
-  }
 }
 
 /* Audience-aware home introduction */
