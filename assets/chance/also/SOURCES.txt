@@ -6,4 +6,5 @@ hills.jpg    images.unsplash.com/photo-1606922898091-fcccd33cd6fb
 field.jpg    images.unsplash.com/photo-1495107334309-fcf20504a5ab
 when-art-speaks.webp  Jamie's own App Store "When Art Speaks" event card (screenshot he supplied, 2026-12-20)
 
-Unsplash (chance/v2/s33-wrong-photo.webp): images.unsplash.com/photo-1459411552884-841db9b3cc2a
+
+Unsplash (inside chance/v2/s33-camera.webp): images.unsplash.com/photo-1459411552884-841db9b3cc2a

@@ -333,6 +333,7 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
  "A fourth finding: too much text. Delivery details now use icons.": "第四个发现：文字太多。配送信息现在改用图标表示。",
  "P2’s budget vs. the plan it got in wireframe testing. They stalled at checkout.": "线框测试中 P2 的预算与生成方案的价格，P2 因此在结账时卡住。",
  "Final: Linen sofa card with Add to plan": "最终版：亚麻沙发卡片上的“加入方案”",
+ "Final: Linen sofa product page with Add to plan": "最终版：亚麻沙发商品页上的“加入方案”",
  "Wireframe: hand off to each retailer to pay": "线框：跳转到各家零售商分别付款",
  "Final: one order, buying from 3 stores": "最终版：一个订单，从 3 家店采购",
  "Five people tested the wireframes. The hi-fi was rebuilt from what they found.": "5 个人测试了线框。高保真是根据他们的发现重新做的。",
