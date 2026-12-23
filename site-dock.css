@@ -67,8 +67,6 @@ html[data-nav=dock] .sd-wrap{position:fixed;left:50%;bottom:22px;z-index:130;dis
   html[data-nav=dock] body .language-switch{top:auto;right:auto;bottom:22px;left:calc(50% + var(--sd-wpx,240px) - 29px + 8px);z-index:129;transition:left .45s cubic-bezier(.2,.9,.25,1)}
   html[data-nav=dock] body .language-ball{width:56px;height:56px}
   html[data-nav=dock] body .language-tip{top:auto;bottom:calc(100% + 8px)}
-  /* homepage project switcher moves to the stage's left corner, clear of the centred dock */
-  html[data-nav=dock] .wd-dock{left:22px;transform:none}
 }
 
 /* the last block of a page scrolls clear of the dock */
