@@ -19,7 +19,7 @@
 .off-prop{opacity:0;visibility:hidden;transform:translateY(12px) scale(.9);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .16s ease,transform .16s ease,visibility 0s .16s}
 .ab-off[data-on=drama] .off-prop.is-drama,.ab-off[data-on=bread] .off-prop.is-bread{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease .08s,transform .45s cubic-bezier(.34,1.56,.64,1) .08s}
 .off-face{opacity:0}
-.ab-off[data-on=drama] .off-face.is-drama,.ab-off[data-on=bread] .off-face.is-bread{opacity:1}
+.ab-off[data-on=drama][data-scene="1"] .off-face.is-watch,.ab-off[data-on=drama][data-scene="2"] .off-face.is-laugh,.ab-off[data-on=drama][data-scene="3"] .off-face.is-cry,.ab-off[data-on=bread] .off-face.is-bread{opacity:1}
 .off-guide,.off-hop,.off-mouth,.off-tear,.off-crumb,.off-loaf,.off-more-in{transform-box:fill-box}
 .off-guide{transform-origin:50% 100%}
 .off-hop{transform-origin:50% 100%}
@@ -45,9 +45,10 @@
 }
 @media(prefers-reduced-motion:no-preference){
   .ab-off.is-live .off-guide{animation:off-breathe 2.8s ease-in-out infinite}
-  .ab-off.is-live[data-on=drama] .off-guide{animation:off-sob 1.5s ease-in-out infinite}
+  .ab-off.is-live[data-on=drama][data-scene="3"] .off-guide{animation:off-sob 1.5s ease-in-out infinite}
   .ab-off.is-live[data-on=drama] .off-tear{animation:off-tear 1.7s ease-in infinite}
   .ab-off.is-live[data-on=drama] .off-tear.b{animation-delay:.75s}
+  .ab-off.is-live[data-on=drama][data-scene="2"] .off-guide{animation:off-giggle .3s ease-in-out infinite alternate}
   .ab-off.is-live[data-on=bread] .off-mouth{animation:off-chew .42s ease-in-out infinite alternate}
   .ab-off.is-live[data-on=bread] .off-loaf{animation:off-nom 2.1s ease-in-out infinite}
   .ab-off.is-live[data-on=bread] .off-crumb{animation:off-crumb 1.05s ease-in infinite}
@@ -57,6 +58,7 @@
 }
 @keyframes off-breathe{50%{transform:scaleY(.985)}}
 @keyframes off-sob{0%,60%,100%{transform:none}70%,90%{transform:translateY(2px) scaleY(.975)}80%{transform:none}}
+@keyframes off-giggle{from{transform:none}to{transform:translateY(-3px) rotate(-1.2deg)}}
 @keyframes off-tear{0%{opacity:0;transform:translateY(0) scale(.5)}18%{opacity:1;transform:translateY(4px) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(46px)}}
 @keyframes off-chew{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
 @keyframes off-nom{0%,55%,100%{transform:none}70%,85%{transform:translate(0,-9px) rotate(-4deg)}}
