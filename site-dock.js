@@ -227,6 +227,8 @@
 
     // The About opening already shows the guide; opening Work over the headline right after it would be one move too many.
     if (reduced || document.documentElement.matches('.ae-wait, .ae-lift')) return;
+    // The homepage opens on the work itself: nothing unfolds or pops up over it.
+    if (root.dataset.home) return;
     const current = inCase ? work : wrap.querySelector('[aria-current]');
     if (!inCase && !store.get(DEMO) && here !== 'work' && canHover.matches) {
       // First visit: Work opens once by itself and closes again, to show that it can. Skipped on /work, which lists the projects.

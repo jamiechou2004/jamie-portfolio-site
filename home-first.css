@@ -1,0 +1,75 @@
+/* Homepage, work first (Dec 2026): the project stage fills the first screen; the introduction and the
+   guide's capsule share one slim row above it. <html data-home> picks the introduction:
+   hello = "Hi, I'm Jamie." | none = capsule only | line = one sentence with his name in it. */
+html[data-home]{--hz:1;--row:64px;--top:28px;--gap:24px;--below:92px}
+@media(min-width:1760px){html[data-home]{--hz:var(--z)}}
+html[data-home=none]{--row:56px;--top:18px;--gap:18px}
+
+html[data-home] body .ha-hero.hf{display:flex;align-items:flex-start;height:calc(var(--top) + var(--row) + var(--gap));padding-top:var(--top)!important;padding-bottom:0!important;z-index:5}
+html[data-home] .hf-intro{flex:none;display:flex;align-items:center;height:var(--row);max-width:none}
+html[data-home] .hf-dock{flex:none;margin-left:auto}
+html[data-home] body .hp-work>.hp-heading,
+html[data-home=none] .hf-intro,html[data-home=line] .hf #home-title.hf-hello{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+
+html[data-home=hello] body[data-home-motion] .hf #home-title.hf-hello{font-size:64px}
+html[data-home=hello] .hf-subline{display:none}
+html[data-home=line] .hf-subline{margin:0;max-width:none;width:470px;font-size:27px;line-height:36px;letter-spacing:-.02em;text-wrap:balance}
+html[data-home=line] .hf-mark-intuitive{margin-inline:.14em .1em}
+.hf-subline b{font-weight:600;color:var(--text-strong,#1d1d1f)}
+
+html[data-home=none] .hf-dock{margin-inline:auto}
+html[data-home=none] .hf-capsule{height:56px;padding:6px}
+html[data-home=none] .hf-avatar{width:44px;height:44px;flex-basis:44px}
+html[data-home=none] .hf-avatar .gg-character{left:-58px;top:-84px}
+html[data-home=none] .hf-avatar .gg-character.gg-character{scale:.34}
+html[data-home=none] .hf-talk{height:44px}
+html[data-home=none] .hf-text{font-size:18px}
+
+/* Opening the guide lays its answer over the work instead of pushing the work down. */
+html[data-home] .hf-stage{position:absolute;margin:0;top:calc(var(--top) + var(--row) + 66px);right:max(48px,(100% - 1180px) / 2);width:min(720px,100% - 96px)}
+html[data-home=none] .hf-stage{right:auto;left:50%;transform:translateX(-50%)}
+
+/* The stage takes the height that is left above the site dock. */
+@media(min-width:821px){
+  html[data-home] .wd-slide .hp-cover{aspect-ratio:auto!important;height:clamp(440px,calc(100svh / var(--hz) - var(--top) - var(--row) - var(--gap) - var(--below)),674px)}
+}
+
+/* Narrow windows: introduction, then capsule, then work. */
+@media(max-width:1080px){
+  html[data-home=hello]{--intro:48px}
+  html[data-home=line]{--intro:72px}
+  html[data-home=none]{--intro:0px}
+  html[data-home]{--row:calc(var(--intro) + var(--mid) + var(--cap));--mid:16px;--cap:64px}
+  html[data-home=none]{--mid:0px;--cap:56px}
+  html[data-home] body .ha-hero.hf{flex-direction:column}
+  html[data-home] .hf-intro{height:var(--intro);margin-bottom:var(--mid)}
+  html[data-home=hello] body[data-home-motion] .hf #home-title.hf-hello{font-size:48px}
+  html[data-home]:not([data-home=none]) .hf-dock{margin-left:0}
+  html[data-home]:not([data-home=none]) .hf-stage{right:auto;left:48px}
+}
+@media(max-width:820px){
+  html[data-home]:not([data-home=none]) .hf-stage{left:20px}
+  html[data-home] .hf-stage{width:calc(100% - 40px)}
+}
+@media(max-width:600px){
+  html[data-home]{--top:20px;--gap:18px;--cap:52px;--mid:14px}
+  /* the language ball sits in the top right corner */
+  html[data-home=hello]{--intro:44px}
+  html[data-home=hello] body[data-home-motion] .hf #home-title.hf-hello{font-size:min(42px,11vw)}
+  html[data-home=hello][data-language=zh] body[data-home-motion] .hf #home-title.hf-hello{font-size:min(34px,8.8vw)}
+  html[data-home=line]{--intro:78px}
+  html[data-home=line] .hf-subline{width:min(292px,100vw - 98px);font-size:20px;line-height:26px;text-wrap:wrap}
+  html[data-home=none]{--top:12px;--mid:0px;--gap:16px}
+  html[data-home] .hf-capsule{height:52px;padding:5px}
+  html[data-home] .hf-avatar{width:42px;height:42px;flex-basis:42px}
+  html[data-home] .hf-avatar .gg-character{left:-59px;top:-85px}
+  html[data-home] .hf-dock{width:100%}
+  html[data-home=none] .hf-dock{width:calc(100% - 58px);margin:0}
+  html[data-home=none] .hf-text{font-size:16px}
+  html[data-home=none] .hf-dock .hf-sub{margin-inline:26px}
+  html[data-home=none] .hf-dock .hf-pill-icon{display:none}
+  html[data-home=none] .hf-dock .hf-pill{padding-inline:6px}
+  html[data-home] .hf-stage{top:calc(var(--top) + var(--row) + 58px)}
+  /* phones show the work tall: the covers are phones too */
+  html[data-home] .wd-slide .hp-cover{aspect-ratio:auto!important;height:clamp(300px,calc(100svh - var(--top) - var(--row) - var(--gap) - 164px),540px)}
+}

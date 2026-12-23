@@ -75,6 +75,13 @@
     pill.classList.remove('is-visible');
   };
 
+  // On the work-first homepage the stage already names the project, so the pill waits until the
+  // introduction row has scrolled away instead of sitting on top of it.
+  const intro = document.documentElement.dataset.home ? document.querySelector('.ha-hero') : null;
+  let onStage = null;
+  const update = () => { if (onStage && !(intro && intro.getBoundingClientRect().bottom > 60)) show(onStage); else hide(); };
+  if (intro) window.addEventListener('scroll', update, { passive: true });
+
   const visible = new Map();
   projects.forEach((p) => { const cover = p.querySelector('.hp-cover') || p; cover.__project = p; });
   // Observe covers but report the parent project.
@@ -83,7 +90,8 @@
     let best = null;
     let bestRatio = 0;
     visible.forEach((ratio, el) => { if (ratio > bestRatio) { best = el; bestRatio = ratio; } });
-    if (best && bestRatio >= 0.35) show(best); else hide();
+    onStage = best && bestRatio >= 0.35 ? best : null;
+    update();
   }, { threshold: [0, 0.2, 0.35, 0.5, 0.75, 1] });
   projects.forEach((p) => coverIo.observe(p.querySelector('.hp-cover') || p));
 
