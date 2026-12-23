@@ -36,6 +36,7 @@
     const from = dock.getBoundingClientRect().width / (document.documentElement.currentCSSZoom||1);
     if (widthAnim) widthAnim.cancel();
     change();
+    window.hfFit(dock);
     const to = dock.getBoundingClientRect().width / (document.documentElement.currentCSSZoom||1);
     if (reduce.matches || Math.abs(from - to) < 1) return;
     widthAnim = dock.animate([{ width: `${from}px` }, { width: `${to}px` }], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
@@ -179,6 +180,7 @@
     fold.setAttribute('aria-label', L(copy.fold));
     actor.setAttribute('aria-label', zh() ? '和小向导打招呼' : 'Say hello to the little guide');
     text.textContent = L(current);
+    window.hfFit(dock);
     if (active >= 0) fillChoice();
     // card copy the old gallery guide used to translate
     const tt = document.querySelector('[data-tt-card]');

@@ -238,9 +238,15 @@ html body .hf #home-title.hf-hello,html#sf-rounded-site body .hf #home-title.hf-
   .hf-chat-chip{font-size:14px;height:36px;padding:0 14px}
 }
 @media(prefers-reduced-motion:reduce){.hf-chat.is-in,.hf-msg,.hf-chat-chip{animation:none}}
-/* Four pills on phones: drop the icons and widen the sub-pill so the short labels fit. */
-@media(max-width:600px){
-  .hf-dock:has(.hf-pill-ask:not([hidden])) .hf-sub{margin:0 18px}
-  .hf-dock:has(.hf-pill-ask:not([hidden])) .hf-pill{padding:0 6px}
-  .hf-dock:has(.hf-pill-ask:not([hidden])) .hf-pill-icon{display:none}
-}
+/* The pill row always fits its black tray: hf-fit.js picks the step, and anything still moving is clipped while the tray grows. */
+.hf-pills{overflow:hidden;border-radius:20px}
+.hf-dock:is([data-fit="1"],[data-fit="2"],[data-fit="3"],[data-fit="4"]) .hf-pill small{display:none}
+.hf-dock:is([data-fit="2"],[data-fit="3"],[data-fit="4"]) .hf-pill-icon{display:none}
+.hf-dock:is([data-fit="3"],[data-fit="4"]) .hf-pill-label{display:none}
+.hf-dock:is([data-fit="3"],[data-fit="4"]) .hf-pill-short{display:inline}
+.hf-dock[data-fit="4"] .hf-sub{margin-inline:18px}
+.hf-dock[data-fit="4"] .hf-pill{padding-inline:6px}
+.hf-dock[data-spark=off] .hf-spark{display:none}
+.hf-confirm{white-space:nowrap}
+@media(max-width:380px){.hf-dots{display:none}}
+@media(min-width:601px) and (max-width:760px){.hf-card{grid-template-columns:180px minmax(0,1fr) auto;gap:16px;padding:16px}}

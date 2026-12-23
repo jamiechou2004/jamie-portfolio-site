@@ -95,7 +95,7 @@ html[data-language=zh] .mw-title{font-family:-apple-system,BlinkMacSystemFont,"P
 .mw-jump .mw-guide,.mw-jump .mw-hands,.mw-jump .mw-body{transition:none!important}
 .mw-body svg{animation:mw-bob 2.8s ease-in-out infinite}
 .mw-eyes{transform-box:fill-box;transform-origin:center;animation:mw-blink 4.6s infinite}
-.mw-hands i{position:absolute;top:-6px;width:15px;height:11px;border-radius:5px;background:#25282C;box-shadow:0 0 0 2.5px #fff}
+.mw-hands i{position:absolute;top:-6px;width:15px;height:11px;border-radius:6px;background:linear-gradient(#3c3c40,#121214);box-shadow:0 0 0 2.5px #fff}
 .mw-hands i:first-child{left:-4px;rotate:-14deg}.mw-hands i:last-child{left:59px;rotate:10deg;top:-8px}
 @keyframes mw-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes mw-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
@@ -163,3 +163,4 @@ html.mw-lock{overflow:hidden}
 .mw-card.is-wip{cursor:default}
 .mw-wip{position:absolute;left:10px;bottom:10px;z-index:2;padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.88);font-size:11.5px;line-height:15px;font-weight:600;color:#c4662c}
 .mw-card.is-wip .mw-art-in{filter:saturate(.7)}
+.mw-guide svg{overflow:visible}

@@ -51,7 +51,7 @@
     honda: ['For riders, on the bike', '给骑行的人'],
     deloitte: ['Still building this one', '这个还在做'],
   };
-  const GUIDE = '<svg viewBox="4 1 32 36" aria-hidden="true"><rect x="13" y="32" width="5" height="5" rx="1.6" fill="#262728"/><rect x="22" y="32" width="5" height="5" rx="1.6" fill="#262728"/><rect x="7" y="11" width="26" height="24" rx="7" fill="#2a2b2c"/><g class="sd-eyes"><rect x="14" y="21" width="2.6" height="5" rx="1.3" fill="#fff"/><rect x="23.4" y="21" width="2.6" height="5" rx="1.3" fill="#fff"/></g><g class="sd-hat"><path d="M9 14C9 3 31 3 31 14Z" fill="#ee9a5d"/><rect x="5" y="12.5" width="30" height="4" rx="2" fill="#e3874a"/></g></svg>';
+  const GUIDE = `<svg viewBox="4 1 32 36" aria-hidden="true"><g transform="translate(-6.4 -6.2) scale(.33)"><image href="${BASE}assets/guide/toy/stand.webp" x="0" y="0" width="160" height="160"/><g class="sd-eyes"><rect x="59" y="50.5" width="13" height="20" rx="6.5" fill="#fff"/><rect x="88" y="50.5" width="13" height="20" rx="6.5" fill="#fff"/></g><g class="sd-hat"><image href="${BASE}assets/guide/toy/hat.webp" x="0" y="0" width="160" height="160"/></g></g></svg>`;
   const build = () => {
     const body = document.body;
     const file = root.dataset.page || location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
@@ -225,7 +225,8 @@
     addEventListener('resize', measure);
     document.fonts?.ready.then(measure);
 
-    if (reduced) return;
+    // The About opening already shows the guide; opening Work over the headline right after it would be one move too many.
+    if (reduced || document.documentElement.matches('.ae-wait, .ae-lift')) return;
     const current = inCase ? work : wrap.querySelector('[aria-current]');
     if (!inCase && !store.get(DEMO) && here !== 'work' && canHover.matches) {
       // First visit: Work opens once by itself and closes again, to show that it can. Skipped on /work, which lists the projects.
