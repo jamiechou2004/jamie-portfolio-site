@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/more-work.css?v=8">
 </head>
 <body data-case-dock data-cursor-magnet>
-<nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#background">Background</a><a href="#research">Research</a><a href="#approach">Approach</a><a href="#why">Why it changed</a><a href="#s31">Today’s Summary</a><a href="#s32">Guided setup</a><a href="#s33">Exceptions</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a></nav>
+<nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#background">Background</a><a href="#research">Research</a><a href="#approach">Approach</a><a href="#tradeoffs">Trade-offs</a><a href="#s31">Today’s Summary</a><a href="#s32">Guided setup</a><a href="#s33">Exceptions</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a></nav>
 
 
 <main class="ax">
@@ -141,28 +141,53 @@
 </section>
 
 <!-- ============ WHY IT CHANGED ============ -->
-<section class="cv-sec" id="why" data-part="Why it changed">
+<section class="cv-sec" id="tradeoffs" data-part="Trade-offs">
   <header class="cv-opener">
-    <p class="cv-label">Why it changed</p>
-    <h2 class="serif">“I need to know which fire<br>to put out right now.”</h2>
-    <p class="cv-sub">A manager in the usability test.</p>
+    <p class="cv-label">Trade-offs</p>
+    <h2 class="serif">What I chose,<br>and what it cost.</h2>
   </header>
-  <div class="cv-ba ax-ba" data-ba>
-    <div class="cv-ba-left">
-      <div class="cv-ba-stage">
-        <div class="cv-ba-img is-before" tabindex="0"><img src="/assets/axel/preview/v1-define-action.webp" alt="Before: Define Action form"></div>
-        <div class="cv-ba-img is-after" tabindex="0"><img src="/assets/axel/2026-09-08/proposal.png" alt="After: Agent proposal"></div>
+  <div class="ax-trades">
+
+    <div class="ax-tr">
+      <div class="ax-tr-l">
+        <p class="ax-trg"><i></i>Scope</p>
+        <h3 class="serif">The manager alone.</h3>
+        <p>The manager keeps the team running: they decide, staff carry it out, and the restaurant runs better. <span class="ax-cost">The cost: staff can’t act in the tool without going through the manager.</span></p>
       </div>
-      <div class="cv-seg" role="tablist">
-        <button role="tab" aria-selected="true" data-v="before">2025</button>
-        <button role="tab" aria-selected="false" data-v="after">2026</button>
-        <i class="cv-seg-thumb" aria-hidden="true"></i>
+      <div class="ax-roles" aria-hidden="true">
+        <div class="ax-role off"><b>Owner</b>sees reports</div>
+        <div class="ax-role on"><b class="serif">Manager</b>decides &amp; acts</div>
+        <div class="ax-role off"><b>Staff</b>follow orders</div>
       </div>
     </div>
-    <div class="cv-info">
-      <div class="cv-info-v" data-v="before"><p class="cv-k">2025 · Define Action</p><h3 class="serif">The plan field was blank.</h3><ol><li>Insight</li><li>Team</li><li>Priority</li><li>Plan: written during service</li></ol></div>
-      <div class="cv-info-v" data-v="after"><p class="cv-k">2026 · Agent proposal</p><h3 class="serif">The Agent proposes. The manager approves.</h3><ol><li>Steps, owners, limits</li><li>Edit or handle manually</li><li>Approval per action</li></ol></div>
+
+    <div class="ax-tr">
+      <div class="ax-tr-l">
+        <p class="ax-trg"><i></i>The summary</p>
+        <h3 class="serif">The next action, not the numbers.</h3>
+        <p>Writing a decision from raw numbers takes time. Research showed that in a rush, surfacing the next move is faster. <span class="ax-cost">The cost: the overview serves the rush, not reviewing the week.</span></p>
+        <p class="ax-ev">“I need to know which fire to put out right now.” <span>— a manager, usability test</span></p>
+      </div>
+      <div class="ax-vz">
+        <div class="ax-op no"><p class="ax-cap"><s>A data view</s></p><div class="ax-fr"><img src="/assets/axel/preview/v1-dashboard.webp" alt="The 2025 data view" loading="lazy"></div></div>
+        <div class="ax-ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+        <div class="ax-op yes"><p class="ax-cap">I chose · an action view</p><div class="ax-fr"><img src="/assets/axel/preview/summary-2026.webp" alt="The 2026 action view" loading="lazy"></div></div>
+      </div>
     </div>
+
+    <div class="ax-tr">
+      <div class="ax-tr-l">
+        <p class="ax-trg"><i></i>The plan</p>
+        <h3 class="serif">The Agent proposes, the manager approves.</h3>
+        <p>The Agent drafts from the data it already has, so the manager stops typing and just checks it: looks right → push, off → refine. <span class="ax-cost">The cost: the manager reviews the Agent’s judgment instead of owning the plan.</span></p>
+      </div>
+      <div class="ax-vz">
+        <div class="ax-op no"><p class="ax-cap"><s>A blank form to fill</s></p><div class="ax-fr"><img src="/assets/axel/preview/v1-define-action.webp" alt="The 2025 blank Define Action form" loading="lazy"></div></div>
+        <div class="ax-ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+        <div class="ax-op yes"><p class="ax-cap">I chose · a proposal to approve</p><div class="ax-fr"><img src="/assets/axel/2026-09-08/proposal.png" alt="The 2026 Agent proposal" loading="lazy"></div></div>
+      </div>
+    </div>
+
   </div>
 </section>
 
