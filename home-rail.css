@@ -1,0 +1,42 @@
+/* Homepage on the original left rail (Dec 2026 preview): same hello, line and capsule, set closer together so the
+   work shows on the first screen; then every project in one even grid. Loaded last, after work-grid.css. */
+@media(min-width:821px){
+  body[data-page-view=home] .ha-hero.hf{padding-top:28px;padding-bottom:0}
+  html#sf-rounded-site body[data-home-motion] .hf #home-title.hf-hello{font-size:clamp(60px,5.8vw,84px)}
+  .hf-intro{max-width:none}
+  .hf-subline{max-width:none;font-size:clamp(20px,1.9vw,26px);margin:14px 0 22px}
+}
+body[data-page-view=home] .hr-work{padding:26px 0 0;row-gap:44px}
+body[data-page-view=home] .hr-work>.hp-heading{padding:0;margin-bottom:-24px}
+body[data-page-view=home] .hr-gallery{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;padding:72px 0 0}
+body[data-page-view=home] .hr-gallery>.hp-heading{padding:0;margin-bottom:-24px}
+.hr-gallery .hp-caption{padding-top:16px}
+.hr-gallery .hp-caption h3{font-size:19px}
+.hr-gallery .hp-caption p{font-size:15px}
+html body[data-page-view=home] .hp-closing{padding-top:48px!important}
+
+/* gallery covers: the same soft light as the project covers */
+.wk-grid .hp-cover:is(.hr-awakening,.hr-moodlog,.hr-roughly,.hr-quizlet){position:relative;aspect-ratio:1/1.05!important}
+.hr-awakening{background:radial-gradient(circle at 20% 15%,#cdeee4,transparent 60%),linear-gradient(135deg,#e2f4ee,#dfe3f8)}
+.hr-moodlog{background:radial-gradient(circle at 80% 20%,#ffe1a8,transparent 60%),linear-gradient(135deg,#fdeccb,#f9dccb)}
+.hr-roughly{background:radial-gradient(circle at 20% 20%,#cfdffb,transparent 60%),linear-gradient(135deg,#dbe6fb,#f7efd9)}
+.hr-quizlet{background:radial-gradient(circle at 80% 15%,#d9d2fb,transparent 60%),linear-gradient(135deg,#dcdffb,#ece2fa)}
+.wk-grid .hp-cover[class*=hr-] img{position:absolute;height:auto;object-fit:contain}
+.wk-grid .hr-awakening img{width:72%;left:14%;top:12%}
+.wk-grid .hr-moodlog img{width:42%;bottom:0}
+.wk-grid .hr-moodlog img:nth-child(1){left:3%}
+.wk-grid .hr-moodlog img:nth-child(3){right:3%}
+.wk-grid .hr-moodlog img:nth-child(2){width:54%;left:23%;z-index:1}
+.wk-grid :is(.hr-roughly,.hr-quizlet) img{width:43%;top:14%;border-radius:9% / 4.2%;box-shadow:0 14px 30px -12px rgba(30,40,80,.35)}
+.wk-grid :is(.hr-roughly,.hr-quizlet) img:nth-child(1){left:7%;top:24%}
+.wk-grid :is(.hr-roughly,.hr-quizlet) img:nth-child(2){right:7%}
+
+@media(max-width:1180px){body[data-page-view=home] .hr-gallery{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+@media(max-width:820px){
+  body[data-page-view=home] .hr-work{padding-top:0;row-gap:36px}
+  body[data-page-view=home] :is(.hr-work,.hr-gallery)>.hp-heading{margin-bottom:-16px}
+  body[data-page-view=home] .hr-gallery{padding-top:56px;column-gap:14px}
+  .hf-subline{margin-bottom:22px}
+  .hr-gallery .hp-caption h3{font-size:17px}
+  .hr-gallery .hp-caption h3 span{display:none}
+}
