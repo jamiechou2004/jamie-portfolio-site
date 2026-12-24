@@ -270,7 +270,7 @@
 <script>
 /* Round screens don't scroll: the screen itself switches Before/After, and the cursor says so. */
 addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.hd-ba').forEach(ba=>{
-  const fix=()=>ba.querySelectorAll('.cv-ba-img').forEach(p=>{const want=ba.dataset.state==='after'?'See Before':'See After';
+  const fix=()=>ba.querySelectorAll('.cv-ba-img').forEach(p=>{const en=ba.dataset.state==='after'?'See Before':'See After',want=document.documentElement.dataset.language==='zh'?window.JAMIE_ZH?.[en]||en:en; // same words as i18n.js, or the two keep undoing each other
     if(p.dataset.cursorLabel!==want){p.dataset.cursorLabel=want;delete p.dataset.cursorIcon;window.siteCursorRefresh?.()}});
   new MutationObserver(fix).observe(ba,{subtree:true,attributes:true,attributeFilter:['data-cursor-label','data-state']});fix();
   ba.querySelector('.cv-ba-stage').addEventListener('click',()=>{const v=ba.dataset.state==='after'?'before':'after';ba.querySelector('.cv-seg button[data-v="'+v+'"]').click()});
