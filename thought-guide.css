@@ -1,0 +1,5 @@
+/* "Tap a thought": the guide and his blocks, drawn on one canvas between the thoughts. */
+.cv-guide.is-builder{top:168px;width:450px;margin-left:-225px;pointer-events:none}
+.cv-guide.is-builder canvas{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.cv-guide.is-builder p{margin-top:-26px}
+@media(max-width:960px){.cv-guide.is-builder{top:180px;width:348px;margin-left:-174px}.cv-guide.is-builder p{margin-top:-18px}}

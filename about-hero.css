@@ -54,7 +54,8 @@ html[data-language="zh"] .about-editorial .ab-intro .ab-lede.ah-lede{max-width:n
 .ah-label span{font-size:15px;color:#a1a1a6}
 .ah-label strong{font-family:"Bricolage Grotesque","SF Pro Rounded",system-ui,sans-serif!important;font-variation-settings:"opsz" 96;font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1}
 
-@media(max-width:600px){.ah-text{font-size:17px}html[data-language="zh"] .about-editorial .ab-intro .ab-muted{font-size:14px;letter-spacing:-.01em;white-space:nowrap}}
+html[data-language="zh"] .about-editorial .ab-intro .ab-muted{white-space:nowrap;letter-spacing:-.01em}
+@media(max-width:600px){.ah-text{font-size:17px}html[data-language="zh"] .about-editorial .ab-intro .ab-muted{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.ah-mark{background-size:100% .13em;animation:none}}
 /* the About page sizes every .ab-intro img as the portrait; keep the guide's own images at their real size */
 .ah-cap .gg-curious{width:160px;height:160px;object-fit:fill;border-radius:0;max-width:none}

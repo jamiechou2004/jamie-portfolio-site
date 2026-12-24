@@ -1,67 +1,181 @@
-/* About portrait: tap to suit up, tap again for the next costume, and after the third Jamie is back in his own shirt.
-   The change starts at the emblem: a flash, the costume opens outwards, the cape catches the wind, the mask drops on last. */
+/* About portrait: tap it and the guide flies in, circles Jamie from the waist up to the eyes, and the costume appears where it has been.
+   It puts the mask on during the last pass, then sits down on his shoulder. Three costumes; the fourth tap flies everything off again.
+   One canvas sits over the photo and is larger than the card, so the guide and the things it scatters can leave the frame. */
 (() => {
   'use strict';
   const button = document.querySelector('.ab-portrait-button'); if (!button) return;
   const status = document.querySelector('.ab-portrait-status'), photo = button.querySelector('img');
   const still = matchMedia('(prefers-reduced-motion: reduce)'), fine = matchMedia('(hover:hover) and (pointer:fine)');
   const zh = () => document.documentElement.dataset.language === 'zh', L = pair => pair[zh() ? 1 : 0];
-  const SUITS = [
-    { name: 'design', near: '#fbe0c9', far: '#f7b67f', say: ['Suited up: design hero, with an orange cape.', '换上设计英雄的橙色披风。'] },
-    { name: 'bread', near: '#f9e8bd', far: '#f5cb66', say: ['Suited up: bread hero, with baker’s goggles.', '换上面包英雄的护目镜。'] },
-    { name: 'drama', near: '#cfe1c8', far: '#94bf86', say: ['Suited up: TV drama hero, in green.', '换上追剧英雄的绿色战衣。'] },
-    { name: '', say: ['Back to normal.', '换回日常。'] }
+  const LOOKS = [
+    { name: 'design', near: '#fbe0c9', far: '#f7b67f', ribbon: '#ee8a45', props: [0, 1], say: ['Suited up: design hero, with an orange cape.', '换上设计英雄的橙色披风。'] },
+    { name: 'bread', near: '#f9e8bd', far: '#f5cb66', ribbon: '#e2a52c', props: [2, 3], say: ['Suited up: bread hero, with baker’s goggles.', '换上面包英雄的护目镜。'] },
+    { name: 'drama', near: '#cfe1c8', far: '#94bf86', ribbon: '#5f9a55', props: [4, 5], say: ['Suited up: TV drama hero, in green.', '换上追剧英雄的绿色战衣。'] },
+    { name: '', ribbon: '#ffffff', props: [], say: ['Back to normal.', '换回日常。'] }
   ];
-  const BASE = 'assets/suit/', X = 51.5, Y = 71.6; // the emblem, in % of the photo
-  let worn = -1, busy = false, queued = false, loaded = null;
+  const TAU = Math.PI * 2, lerp = (a, b, t) => a + (b - a) * t, clamp = t => Math.min(1, Math.max(0, t)), ease = t => t * t * (3 - 2 * t);
+  const SEAT = { x: .745, y: .452, s: .9 };          // where it sits: the middle of its picture, in card units
+  const FLY_IN = .34, TURN = .6, LAND = .5;          // seconds
+  const img = {}, pic = name => img[name] ||= (() => { const i = new Image(); i.decoding = 'async'; i.src = `assets/suit/${name}.webp`; return i; })();
+  const ready = names => Promise.all(names.map(n => pic(n).decode().catch(() => {})));
+  const filesOf = look => look.name ? ['jamie', 'props', ...['cape', 'suit', 'mask', 'side'].map(p => `${look.name}-${p}`)] : ['jamie'];
 
-  const stage = document.createElement('span'); stage.className = 'suit-stage'; stage.setAttribute('aria-hidden', 'true'); button.append(stage);
-  const pic = (file, cls) => { const i = new Image(); i.alt = ''; i.decoding = 'async'; i.className = cls; i.src = file; return i; };
-  const load = () => loaded ||= Promise.all(['jamie', ...SUITS.slice(0, 3).flatMap(s => ['cape', 'suit', 'mask'].map(p => `${s.name}-${p}`))].map(n => pic(`${BASE}${n}.webp`, '').decode().catch(() => {})));
+  const canvas = document.createElement('canvas'); canvas.className = 'suit-canvas'; canvas.setAttribute('aria-hidden', 'true'); button.append(canvas);
+  const ctx = canvas.getContext('2d'), layer = document.createElement('canvas'), lay = layer.getContext('2d');
+  let W = 0, H = 0, D = 1, left = 0, up = 0;
+  let worn = null, flight = null, next = -1, queued = false, loading = false, visible = true, raf = 0, last = 0, clock = 0, wind = 0, gust = 0;
+  const bits = [];
 
-  function dress(suit) {
-    const el = document.createElement('span'); el.className = 'suit';
-    if (!suit.name) { el.append(pic(photo.currentSrc || photo.src, '')); return el; }
-    el.style.setProperty('--near', suit.near); el.style.setProperty('--far', suit.far);
-    el.append(pic(`${BASE}${suit.name}-cape.webp`, 'suit-cape'), pic(`${BASE}jamie.webp`, ''), pic(`${BASE}${suit.name}-suit.webp`, ''), pic(`${BASE}${suit.name}-mask.webp`, 'suit-mask'));
-    return el;
+  function size() {
+    const w = button.offsetWidth, h = button.offsetHeight; if (!w) return;
+    const r = button.getBoundingClientRect(), k = r.width / w || 1, page = document.documentElement.clientWidth;
+    const l = Math.max(0, Math.min(w * .34, r.left / k)), rr = Math.max(0, Math.min(w * .34, (page - r.right) / k)), t = h * .14, b = h * .22;
+    W = w; H = h; D = Math.min(2, devicePixelRatio || 1); left = l; up = t;
+    canvas.style.cssText = `left:${-l}px;top:${-t}px;width:${w + l + rr}px;height:${h + t + b}px`;
+    canvas.width = Math.round((w + l + rr) * D); canvas.height = Math.round((h + t + b) * D);
+    layer.width = Math.round(w * D); layer.height = Math.round(h * D);
   }
-  // Short speed lines around the figure, only while it changes.
-  function rays() {
-    let d = ''; for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2 + (i % 3) * .05, r = 60 + (i % 4) * 9, w = .018 + (i % 3) * .008, p = (q, s) => `${51.5 + Math.cos(a + q) * s} ${66 + Math.sin(a + q) * s}`; d += `M${p(0, r)}L${p(-w, 150)}L${p(w, 150)}Z`; }
-    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'suit-rays'); s.setAttribute('viewBox', '0 0 100 133.7'); s.innerHTML = `<path d="${d}" fill="#fff"/>`; return s;
+
+  /* ---- the figure ---- */
+  function backdrop(c, look) {
+    if (!look || !look.name) { c.drawImage(photo, 0, 0, W, H); return; }
+    const g = c.createRadialGradient(W * .515, H * .36, 0, W * .515, H * .36, W * .95);
+    g.addColorStop(0, look.near); g.addColorStop(1, look.far); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    // the cape, in strips, so that it can wave
+    const cape = pic(`${look.name}-cape`), n = still.matches ? 1 : 48, sh = cape.naturalHeight / n, power = 1 + gust * 2.4;
+    for (let i = 0; i < n; i++) {
+      const v = i / n, far = Math.max(0, v - .34) / .66, wave = Math.sin(v * 9 - clock * 3.1) * .010 + Math.sin(v * 15 - clock * 4.7) * .004;
+      const open = 1.02 + far * (.03 + .012 * Math.sin(clock * 1.7) + gust * .07), dx = n === 1 ? 0 : wave * far * power * W;
+      c.drawImage(cape, 0, i * sh, cape.naturalWidth, Math.min(sh + 1, cape.naturalHeight - i * sh), W * .5 - W * .5 * open + dx, v * H, W * open, H / n + .8);
+    }
+  }
+  // Everything on one side of a soft, tilted edge at height e. keep = 1: below the edge, -1: above it.
+  function masked(draw, e, slope, keep) {
+    lay.setTransform(D, 0, 0, D, 0, 0); lay.globalCompositeOperation = 'source-over'; lay.clearRect(0, 0, W, H); draw(lay);
+    const a = Math.atan(slope), nx = -Math.sin(a), ny = Math.cos(a), cx = W / 2, cy = e * H, s = H * .035;
+    const g = lay.createLinearGradient(cx - nx * s, cy - ny * s, cx + nx * s, cy + ny * s);
+    g.addColorStop(0, keep > 0 ? '#0000' : '#000'); g.addColorStop(1, keep > 0 ? '#000' : '#0000');
+    lay.globalCompositeOperation = 'destination-in'; lay.fillStyle = g; lay.fillRect(0, 0, W, H); lay.globalCompositeOperation = 'source-over';
+    ctx.drawImage(layer, 0, 0, W, H);
+  }
+  const full = name => c => c.drawImage(pic(name), 0, 0, W, H);
+  function card(paint) { ctx.save(); ctx.beginPath(); ctx.roundRect(0, 0, W, H, 24); ctx.clip(); paint(); ctx.restore(); }
+
+  /* ---- the guide ---- */
+  // Where it is at time t of a flight, in card units. d > 0: in front of Jamie.
+  function where(f, t) {
+    const orbit = f.turns * TURN, u = clamp((t - FLY_IN) / orbit), a = u * f.turns * TAU;
+    const at = (u, a) => ({ x: .5 + .60 * Math.cos(a), y: lerp(f.from, f.to, u) + .045 * Math.sin(a), s: 1 + .2 * Math.sin(a), d: Math.sin(a), a, u });
+    if (t < FLY_IN) {
+      const p = clamp(t / FLY_IN), q = at(0, 0), s = f.start, k = ease(p);
+      return { x: lerp(s.x, q.x, k) + Math.sin(p * Math.PI) * .10, y: lerp(s.y, q.y, k) - Math.sin(p * Math.PI) * .07, s: lerp(s.s, q.s, k), d: 1, a: (p - 1) * .9, u: 0 };
+    }
+    if (u < 1) return at(u, a);
+    const p = clamp((t - FLY_IN - orbit) / LAND), q = at(1, a), e = f.end;
+    if (f.off) return { x: lerp(q.x, e.x, p * p), y: lerp(q.y, e.y, p) + Math.sin(p * Math.PI) * .05, s: lerp(q.s, e.s, p), d: 1, a: a + p * .6, u: 1 };
+    const k = 1 - (1 - p) ** 2; return { x: lerp(q.x, e.x, ease(p)) + Math.sin(p * Math.PI) * .03, y: lerp(q.y, e.y, p * p) - Math.sin(k * Math.PI) * .10, s: lerp(q.s, e.s, ease(p)), d: 1, a: a + ease(p) * .5, u: 1 };
+  }
+  function guide(sheet, frame, x, y, s, squash = 0) {
+    const im = pic(sheet), n = im.naturalWidth / 8, c = W * .46 * s, h = c * (1 - squash);
+    ctx.drawImage(im, frame % 8 * n, Math.floor(frame / 8) * n, n, n, x * W - c * (1 + squash * .6) / 2, y * H - c / 2 + (c - h) * .76, c * (1 + squash * .6), h);
+  }
+  const flying = (f, p) => guide(f.sheet, ((Math.round(p.a / TAU * 24) % 24) + 24) % 24, p.x, p.y, p.s);
+  // One tapering strip; the parts behind Jamie are drawn before him, the rest after.
+  function ribbon(f, t, front) {
+    const N = 40, SPAN = .55, pts = [];
+    for (let i = 0; i <= N && t - i / N * SPAN >= 0; i++) { const q = where(f, t - i / N * SPAN); pts.push({ x: q.x * W, y: q.y * H + W * .035, r: W * .019 * (1 - i / N) ** .7 * q.s * Math.min(1, i / 3), front: q.d >= 0 }); }
+    ctx.fillStyle = f.color;
+    for (let i = 0; i < pts.length - 1;) {
+      let j = i; const side = pts[i].front; while (j < pts.length - 1 && pts[j].front === side) j++;
+      if (side === front) {
+        const run = pts.slice(i, j + 1), edge = run.map((q, k) => { const a = run[Math.max(0, k - 1)], b = run[Math.min(run.length - 1, k + 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1; return [-(b.y - a.y) / l * q.r, (b.x - a.x) / l * q.r]; });
+        ctx.beginPath(); run.forEach((q, k) => ctx.lineTo(q.x + edge[k][0], q.y + edge[k][1])); for (let k = run.length; k--;) ctx.lineTo(run[k].x - edge[k][0], run[k].y - edge[k][1]); ctx.closePath(); ctx.fill();
+      }
+      i = j;
+    }
+  }
+
+  /* ---- the things it scatters ---- */
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function toss(look, x, y, vx, vy, front = true) { if (look.props.length) bits.push({ k: look.props[bits.length % 2], x, y, vx, vy, r: rnd(-.6, .6), w: rnd(-5, 5), s: rnd(.075, .125), t: 0, front }); }
+  function scatter(dt, front) {
+    const im = pic('props'), n = im.naturalHeight;
+    for (const b of bits) {
+      if (b.front !== front) continue;
+      if (dt) { b.t += dt; b.vy += 2.5 * dt; b.x += b.vx * dt; b.y += b.vy * dt * W / H; b.r += b.w * dt; }
+      const c = b.s * W * Math.min(1, b.t * 9 + .2); ctx.save(); ctx.globalAlpha = clamp((1.5 - b.t) * 4) * clamp((1.2 - b.y) * 9); ctx.translate(b.x * W, b.y * H); ctx.rotate(b.r); ctx.drawImage(im, b.k * n, 0, n, n, -c / 2, -c / 2, c, c); ctx.restore();
+    }
+    for (let i = bits.length; i--;) if (bits[i].t > 1.5 || bits[i].y > 1.25) bits.splice(i, 1);
+  }
+
+  /* ---- one picture ---- */
+  function paint(dt) {
+    ctx.setTransform(D, 0, 0, D, left * D, up * D); ctx.clearRect(-left, -up, canvas.width / D, canvas.height / D);
+    if (!flight) {
+      if (!worn) { scatter(dt, false); scatter(dt, true); return; }
+      card(() => { backdrop(ctx, worn); full('jamie')(ctx); full(`${worn.name}-suit`)(ctx); full(`${worn.name}-mask`)(ctx); });
+      scatter(dt, false); const since = clock - worn.at, sq = since < .7 ? .16 * Math.exp(-since * 6) * Math.cos(since * 19) : 0;
+      guide(`${worn.name}-side`, 24 + (still.matches ? 0 : Math.floor(since * 12) % 24), SEAT.x, SEAT.y, SEAT.s, sq); scatter(dt, true); return;
+    }
+    const f = flight, t = f.t, p = where(f, t), e = lerp(f.edge[0], f.edge[1], p.u), slope = .24 * Math.cos(p.a), keep = f.off ? -1 : 1, going = p.u > 0;
+    card(() => { backdrop(ctx, f.was); if (going) p.u >= 1 ? backdrop(ctx, f.look) : masked(c => backdrop(c, f.look), e, slope, keep); });
+    if (p.d < 0) { ribbon(f, t, false); flying(f, p); } else ribbon(f, t, false);
+    scatter(dt, false);
+    card(() => {
+      full('jamie')(ctx);
+      if (f.was) p.u <= 0 ? full(`${f.was.name}-suit`)(ctx) : p.u < 1 && masked(full(`${f.was.name}-suit`), e, slope, -keep);
+      if (f.look.name && going) p.u >= 1 ? full(`${f.look.name}-suit`)(ctx) : masked(full(`${f.look.name}-suit`), e, slope, keep);
+      // the mask changes hands while the guide passes in front of the eyes
+      const on = t - f.maskAt;
+      if (on < 0) { if (f.was) full(`${f.was.name}-mask`)(ctx); }
+      else if (f.look.name) { const z = 1 + .22 * Math.exp(-on * 13) * Math.cos(on * 26); ctx.save(); ctx.translate(W * .5, H * .33); ctx.scale(z, z); ctx.translate(-W * .5, -H * .33); full(`${f.look.name}-mask`)(ctx); ctx.restore(); }
+    });
+    ribbon(f, t, true); if (p.d >= 0) flying(f, p); scatter(dt, true);
+  }
+  function step(now) {
+    raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; clock += dt; gust += (wind - gust) * Math.min(1, dt * 5); wind *= Math.exp(-dt * 2.2);
+    if (flight) {
+      const f = flight; f.t += dt; wind = 1; const p = where(f, f.t);
+      if (p.u > 0 && p.u < 1 && f.t - f.shed > .085) { f.shed = f.t; toss(f.off ? f.was : f.look, p.x, p.y, rnd(-.25, .25), rnd(-.7, -.2), p.d >= 0); }
+      if (f.t >= FLY_IN + f.turns * TURN + LAND) { flight = null; worn = f.look.name ? { ...f.look, at: clock } : null; paint(dt); landed(); go(); return; }
+    }
+    paint(dt); go();
+  }
+  // The loop runs only while there is something to move and it can be seen.
+  function go() { if (!raf && visible && !still.matches && (flight || worn || bits.length)) raf = requestAnimationFrame(step); }
+
+  function landed() {
+    button.classList.remove('is-flying');
+    if (worn) {
+      for (let i = 0; i < 14; i++) { const side = i % 2 ? 1 : -1; toss(worn, .515 + side * rnd(.02, .16), rnd(.62, .76), side * rnd(.35, 1.15), -rnd(.35, 1.25)); }
+      button.animate([{ scale: 1 }, { scale: .985 }, { scale: 1.008 }, { scale: 1 }], { duration: 420, easing: 'ease-out' });
+    }
+    if (queued) { queued = false; change(); }
   }
   async function change() {
-    if (busy) { queued = true; return; }
-    busy = true; await load();
-    worn = (worn + 1) % SUITS.length; const suit = SUITS[worn], el = dress(suit), old = [...stage.children];
-    await Promise.all([...el.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
-    button.dataset.suit = suit.name || 'none'; status.textContent = L(suit.say); stage.append(el);
-    if (!still.matches) {
-      const ring = document.createElement('span'); ring.className = 'suit-ring'; const lines = rays(); stage.append(lines, ring);
-      const w = button.offsetWidth, spread = 'cubic-bezier(.6,.02,.22,1)', open = r => `circle(${r}px at ${X}% ${Y}%)`;
-      button.animate([{ scale: 1 }, { scale: .972, offset: .22 }, { scale: 1.022, offset: .62 }, { scale: 1 }], { duration: 820, easing: 'ease-out' });
-      const wipe = el.animate([{ clipPath: open(0) }, { clipPath: open(w * 1.22) }], { duration: 640, delay: 90, easing: spread, fill: 'both' });
-      ring.animate([{ width: '0px', height: '0px', borderWidth: `${w * .10}px`, opacity: 1 }, { opacity: 1, offset: .75 }, { width: `${w * 2.5}px`, height: `${w * 2.5}px`, borderWidth: '3px', opacity: .2 }], { duration: 640, delay: 90, easing: spread, fill: 'backwards' });
-      lines.animate([{ opacity: 0, transform: 'scale(1.25)' }, { opacity: .85, offset: .35 }, { opacity: 0, transform: 'scale(.98)' }], { duration: 620, delay: 120, easing: 'ease-out' });
-      const cape = el.querySelector('.suit-cape'), mask = el.querySelector('.suit-mask');
-      if (cape) cape.animate([{ transform: 'scaleX(.5) skewY(7deg)' }, { transform: 'scaleX(1.07) skewY(-4deg)', offset: .55 }, { transform: 'scaleX(.985) skewY(1.6deg)', offset: .8 }, { transform: 'none' }], { duration: 1150, delay: 220, easing: 'cubic-bezier(.25,.7,.3,1)', fill: 'backwards' });
-      if (mask) mask.animate([{ opacity: 0, transform: 'translateY(-13%) rotate(-5deg)' }, { opacity: 1, transform: 'translateY(-9%) rotate(-3deg)', offset: .3 }, { opacity: 1, transform: 'translateY(.7%)', offset: .72 }, { opacity: 1, transform: 'none' }], { duration: 430, delay: 640, easing: 'cubic-bezier(.5,0,.4,1)', fill: 'backwards' });
-      await wipe.finished; ring.remove(); setTimeout(() => lines.remove(), 60); wipe.cancel();
-    }
-    old.forEach(x => x.remove()); el.classList.add('is-worn'); if (!suit.name) el.remove();
-    setTimeout(() => { busy = false; if (queued) { queued = false; change(); } }, still.matches ? 0 : 280);
+    if (flight || loading) { queued = true; return; }
+    loading = true; const to = LOOKS[(next + 1) % LOOKS.length]; await ready(filesOf(to)); loading = false; next = (next + 1) % LOOKS.length;
+    size(); status.textContent = L(to.say); button.dataset.suit = to.name || 'none'; ready(filesOf(LOOKS[(next + 1) % LOOKS.length]));
+    if (still.matches) { worn = to.name ? { ...to, at: 0 } : null; paint(0); return; }
+    const off = !to.name, turns = off ? 2 : 3, hands = off ? .125 : .75;
+    flight = { look: to, was: worn, off, turns, t: 0, shed: 0, sheet: `${off ? worn.name : to.name}-side`, color: off ? worn.ribbon : to.ribbon, from: off ? .27 : .98, to: off ? .98 : .08,
+      edge: off ? [-.1, 1.12] : [1.12, -.12], maskAt: FLY_IN + turns * TURN * hands, start: worn ? SEAT : { x: 1.5, y: 1.06, s: .7 }, end: off ? { x: 1.7, y: .8, s: .8 } : SEAT };
+    button.classList.add('is-flying'); last = performance.now(); go();
   }
+
   const label = () => button.setAttribute('aria-label', L(['Suit up', '换装'])); label();
   new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['data-language'] });
   button.addEventListener('click', change);
-  for (const e of ['pointerenter', 'focus', 'touchstart']) button.addEventListener(e, load, { once: true, passive: true });
+  for (const e of ['pointerenter', 'focus', 'touchstart']) button.addEventListener(e, () => ready(filesOf(LOOKS[0])), { once: true, passive: true });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; last = performance.now(); go(); }, { rootMargin: '60px' }).observe(button);
+  new ResizeObserver(() => { if (worn || flight) { size(); paint(0); } }).observe(button);
 
   const level = () => { button.style.removeProperty('--portrait-x'); button.style.removeProperty('--portrait-y'); };
   button.addEventListener('pointermove', e => {
     if (still.matches || !fine.matches || e.pointerType === 'touch') return;
-    const r = button.getBoundingClientRect();
+    const r = button.getBoundingClientRect(); wind = Math.min(1, wind + Math.abs(e.movementX) * .012);
     button.style.setProperty('--portrait-x', `${(.5 - (e.clientY - r.top) / r.height) * 5}deg`); button.style.setProperty('--portrait-y', `${((e.clientX - r.left) / r.width - .5) * 7}deg`);
   });
-  button.addEventListener('pointerleave', level); button.addEventListener('blur', level); still.addEventListener('change', level);
+  button.addEventListener('pointerleave', level); button.addEventListener('blur', level);
+  still.addEventListener('change', () => { level(); if (still.matches && flight) { worn = flight.look.name ? { ...flight.look, at: 0 } : null; flight = null; } bits.length = 0; paint(0); go(); });
 })();
