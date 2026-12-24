@@ -1,7 +1,7 @@
 /* "Tap a thought": the guide and his blocks, drawn on one canvas between the thoughts. */
-.cv-guide.is-builder{top:168px;width:450px;margin-left:-225px;pointer-events:none}
-.cv-guide.is-builder canvas{display:block;width:100%;height:auto;aspect-ratio:3/2}
-.cv-guide.is-builder p{margin-top:-26px}
-@media(max-width:960px){.cv-guide.is-builder{top:180px;width:348px;margin-left:-174px}.cv-guide.is-builder p{margin-top:-18px}}
+.cv-guide.is-builder{top:178px;width:380px;margin-left:-190px;pointer-events:none}
+.cv-guide.is-builder canvas{display:block;width:100%;height:auto;aspect-ratio:360/236}
+.cv-guide.is-builder p{margin-top:10px}
+@media(max-width:960px){.cv-guide.is-builder{top:196px;width:300px;margin-left:-150px}.cv-guide.is-builder p{margin-top:6px}}
 /* Three thoughts: the third one sits right under him, so he moves up a little. */
-@media(min-width:961px){.cv-orbit:not(:has(.o4)) .cv-guide.is-builder{top:126px}}
+@media(min-width:961px){.cv-orbit:not(:has(.o4)) .cv-guide.is-builder{top:140px}}

@@ -8,13 +8,13 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)'), fine = matchMedia('(hover:hover) and (pointer:fine)');
   const zh = () => document.documentElement.dataset.language === 'zh', L = pair => pair[zh() ? 1 : 0];
   const LOOKS = [
-    { name: 'design', near: '#fbe0c9', far: '#f7b67f', ribbon: '#ee8a45', props: [0, 1], say: ['Suited up: design hero, with an orange cape.', '换上设计英雄的橙色披风。'] },
-    { name: 'bread', near: '#f9e8bd', far: '#f5cb66', ribbon: '#e2a52c', props: [2, 3], say: ['Suited up: bread hero, with baker’s goggles.', '换上面包英雄的护目镜。'] },
-    { name: 'drama', near: '#cfe1c8', far: '#94bf86', ribbon: '#5f9a55', props: [4, 5], say: ['Suited up: TV drama hero, in green.', '换上追剧英雄的绿色战衣。'] },
+    { name: 'design', near: '#5f6165', far: '#121315', ribbon: '#e8762a', props: [0, 1], say: ['Suited up: design hero, in graphite armour with an orange emblem.', '换上设计英雄的石墨盔甲。'] },
+    { name: 'bread', near: '#6c5c4d', far: '#15110e', ribbon: '#d9a441', props: [2, 3], say: ['Suited up: bread hero, in black armour with a golden ear of wheat.', '换上面包英雄的金色麦穗盔甲。'] },
+    { name: 'drama', near: '#516561', far: '#0e1413', ribbon: '#a9bdb6', props: [4, 5], say: ['Suited up: TV drama hero, in midnight green armour.', '换上追剧英雄的墨绿盔甲。'] },
     { name: '', ribbon: '#ffffff', props: [], say: ['Back to normal.', '换回日常。'] }
   ];
   const TAU = Math.PI * 2, lerp = (a, b, t) => a + (b - a) * t, clamp = t => Math.min(1, Math.max(0, t)), ease = t => t * t * (3 - 2 * t);
-  const SEAT = { x: .745, y: .452, s: .9 };          // where it sits: the middle of its picture, in card units
+  const SEAT = { x: .80, y: .458, s: .9 };          // where it sits: the middle of its picture, in card units
   const FLY_IN = .34, TURN = .6, LAND = .5;          // seconds
   const img = {}, pic = name => img[name] ||= (() => { const i = new Image(); i.decoding = 'async'; i.src = `assets/suit/${name}.webp`; return i; })();
   const ready = names => Promise.all(names.map(n => pic(n).decode().catch(() => {})));
@@ -59,6 +59,8 @@
     ctx.drawImage(layer, 0, 0, W, H);
   }
   const full = name => c => c.drawImage(pic(name), 0, 0, W, H);
+  // Under a cowl only the eyes, mouth and jaw of the photo are kept, so no hair shows around it.
+  function person(cowl) { ctx.save(); if (cowl) { ctx.beginPath(); ctx.rect(W * .382, H * .313, W * .257, H * .218); ctx.clip(); } full('jamie')(ctx); ctx.restore(); }
   function card(paint) { ctx.save(); ctx.beginPath(); ctx.roundRect(0, 0, W, H, 24); ctx.clip(); paint(); ctx.restore(); }
 
   /* ---- the guide ---- */
@@ -77,7 +79,8 @@
   }
   function guide(sheet, frame, x, y, s, squash = 0) {
     const im = pic(sheet), n = im.naturalWidth / 8, c = W * .46 * s, h = c * (1 - squash);
-    ctx.drawImage(im, frame % 8 * n, Math.floor(frame / 8) * n, n, n, x * W - c * (1 + squash * .6) / 2, y * H - c / 2 + (c - h) * .76, c * (1 + squash * .6), h);
+    ctx.save(); ctx.shadowColor = 'rgba(255,255,255,.55)'; ctx.shadowBlur = 7 * D; // a thin light edge: black guide, black armour
+    ctx.drawImage(im, frame % 8 * n, Math.floor(frame / 8) * n, n, n, x * W - c * (1 + squash * .6) / 2, y * H - c / 2 + (c - h) * .76, c * (1 + squash * .6), h); ctx.restore();
   }
   const flying = (f, p) => guide(f.sheet, ((Math.round(p.a / TAU * 24) % 24) + 24) % 24, p.x, p.y, p.s);
   // One tapering strip; the parts behind Jamie are drawn before him, the rest after.
@@ -113,7 +116,7 @@
     ctx.setTransform(D, 0, 0, D, left * D, up * D); ctx.clearRect(-left, -up, canvas.width / D, canvas.height / D);
     if (!flight) {
       if (!worn) { scatter(dt, false); scatter(dt, true); return; }
-      card(() => { backdrop(ctx, worn); full('jamie')(ctx); full(`${worn.name}-suit`)(ctx); full(`${worn.name}-mask`)(ctx); });
+      card(() => { backdrop(ctx, worn); person(true); full(`${worn.name}-suit`)(ctx); full(`${worn.name}-mask`)(ctx); });
       scatter(dt, false); const since = clock - worn.at, sq = since < .7 ? .16 * Math.exp(-since * 6) * Math.cos(since * 19) : 0;
       guide(`${worn.name}-side`, 24 + (still.matches ? 0 : Math.floor(since * 12) % 24), SEAT.x, SEAT.y, SEAT.s, sq); scatter(dt, true); return;
     }
@@ -121,12 +124,12 @@
     card(() => { backdrop(ctx, f.was); if (going) p.u >= 1 ? backdrop(ctx, f.look) : masked(c => backdrop(c, f.look), e, slope, keep); });
     if (p.d < 0) { ribbon(f, t, false); flying(f, p); } else ribbon(f, t, false);
     scatter(dt, false);
+    const on = t - f.maskAt;
     card(() => {
-      full('jamie')(ctx);
+      person(on < 0 ? f.was : f.look.name);
       if (f.was) p.u <= 0 ? full(`${f.was.name}-suit`)(ctx) : p.u < 1 && masked(full(`${f.was.name}-suit`), e, slope, -keep);
       if (f.look.name && going) p.u >= 1 ? full(`${f.look.name}-suit`)(ctx) : masked(full(`${f.look.name}-suit`), e, slope, keep);
       // the mask changes hands while the guide passes in front of the eyes
-      const on = t - f.maskAt;
       if (on < 0) { if (f.was) full(`${f.was.name}-mask`)(ctx); }
       else if (f.look.name) { const z = 1 + .22 * Math.exp(-on * 13) * Math.cos(on * 26); ctx.save(); ctx.translate(W * .5, H * .33); ctx.scale(z, z); ctx.translate(-W * .5, -H * .33); full(`${f.look.name}-mask`)(ctx); ctx.restore(); }
     });
