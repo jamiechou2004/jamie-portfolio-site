@@ -138,24 +138,40 @@
   });
 })();
 
-/* How I work: one active row at a time. Pointer hover / keyboard focus on desktop; the row nearest the middle of the screen on touch. */
+/* How I work: one active row at a time. Pointer hover / keyboard focus on desktop; the row nearest the middle of the screen on touch.
+   The guide acts each line out once in a rendered film strip (assets/how/*.webp, 40 frames, 8 per row) and holds the last pose. */
 (() => {
-  const rows = [...document.querySelectorAll('.how-list li')];
+  const list = document.querySelector('.how-list'), rows = [...document.querySelectorAll('.how-list li')];
   if (!rows.length) return;
-  const set = (row) => rows.forEach((r) => r.classList.toggle('is-on', r === row));
-  if (matchMedia('(hover: hover)').matches) {
-    rows.forEach((r) => {
-      r.addEventListener('mouseenter', () => set(r));
-      r.addEventListener('mouseleave', () => r.classList.remove('is-on'));
+  const FRAMES = 40, COLS = 8, LINES = 5, FPS = 24, still = matchMedia('(prefers-reduced-motion: reduce)');
+  const clips = new Map(rows.map((r) => [r, { el: r.querySelector('.how-art'), ready: null }]));
+  let on = null, raf = 0;
+  const load = (clip) => clip.ready ||= new Promise((done) => {
+    const src = `assets/how/${clip.el.dataset.clip}.webp`, img = new Image();
+    img.src = src; img.decode().catch(() => {}).then(() => { clip.el.style.backgroundImage = `url(${src})`; done(); });
+  });
+  const frame = (el, i) => { el.style.backgroundPosition = `${i % COLS / (COLS - 1) * 100}% ${Math.floor(i / COLS) / (LINES - 1) * 100}%`; };
+  function play(row) {
+    cancelAnimationFrame(raf);
+    const clip = clips.get(row); let start = 0;
+    frame(clip.el, still.matches ? FRAMES - 1 : 0);
+    load(clip).then(() => {
+      if (on !== row || still.matches) return;
+      const step = (now) => { start ||= now; const i = Math.min(FRAMES - 1, Math.floor((now - start) / 1000 * FPS)); frame(clip.el, i); if (i < FRAMES - 1 && on === row) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
     });
+  }
+  const set = (row) => { if (row === on) return; on = row; rows.forEach((r) => r.classList.toggle('is-on', r === row)); if (row) play(row); };
+  const leave = (row) => { if (on === row) set(null); };
+  if (matchMedia('(hover: hover)').matches) {
+    rows.forEach((r) => { r.addEventListener('mouseenter', () => set(r)); r.addEventListener('mouseleave', () => leave(r)); });
   } else if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) set(e.target); });
     }, { rootMargin: '-45% 0px -45% 0px' });
     rows.forEach((r) => io.observe(r));
   }
-  rows.forEach((r) => {
-    r.addEventListener('focus', () => set(r));
-    r.addEventListener('blur', () => r.classList.remove('is-on'));
-  });
+  rows.forEach((r) => { r.addEventListener('focus', () => set(r)); r.addEventListener('blur', () => leave(r)); });
+  // fetch the strips when the section comes near
+  if ('IntersectionObserver' in window) { const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); clips.forEach(load); } }, { rootMargin: '600px 0px' }); near.observe(list); }
 })();

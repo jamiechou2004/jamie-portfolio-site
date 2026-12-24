@@ -1,0 +1,22 @@
+/* About portrait: tap it and Jamie suits up. Three original costumes built from his own facts (design, bread, TV dramas),
+   drawn as layers over the same photo, so the portrait underneath never changes. */
+.about-editorial .ab-principles{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+.about-editorial .ab-portrait{overflow:visible;perspective:1100px}
+.ab-portrait-button{position:relative;display:block;width:100%;padding:0;border:0;border-radius:24px;background:transparent;cursor:pointer;
+  transform:rotateX(var(--portrait-x,0deg)) rotateY(var(--portrait-y,0deg));transition:transform .3s ease,box-shadow .3s ease;-webkit-tap-highlight-color:transparent}
+.ab-portrait-button:hover{box-shadow:0 18px 38px -24px #203a4c70}
+.ab-portrait-button:focus-visible{outline:3px solid #355f85;outline-offset:7px}
+.about-editorial .ab-portrait-button img{display:block;width:100%;height:auto;border-radius:24px;pointer-events:none}
+.ab-portrait-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* One costume = one full stack; the next one opens over it from the emblem on the chest. */
+.suit-stage{position:absolute;inset:0;border-radius:24px;overflow:hidden;pointer-events:none;isolation:isolate}
+.suit{position:absolute;inset:0;background:radial-gradient(77% 70% at 51.5% 36%,var(--near),var(--far) 118%)}
+.about-editorial .ab-portrait-button .suit img{position:absolute;inset:0;width:100%;height:100%;max-width:none;border-radius:0;object-fit:fill}
+.about-editorial .ab-portrait-button .suit-cape{transform-origin:56% 48%}
+.suit.is-worn .suit-cape{animation:suit-wind 4.2s ease-in-out infinite}
+@keyframes suit-wind{0%,100%{transform:none}35%{transform:skewY(-1.3deg) scaleX(1.012)}70%{transform:skewY(.8deg) scaleX(.996)}}
+.suit-ring{position:absolute;left:51.5%;top:71.6%;width:0;height:0;border-radius:50%;translate:-50% -50%;border:solid #fff;opacity:0}
+.suit-rays{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+@media(max-width:650px){.about-editorial .ab-principles{grid-template-columns:1fr;gap:28px}}
+@media(prefers-reduced-motion:reduce){.ab-portrait-button{transform:none!important;transition:none}.suit.is-worn .suit-cape{animation:none}}

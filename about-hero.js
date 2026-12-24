@@ -1,4 +1,4 @@
-/* About hero (Nov 28 2026): hand-drawn marks on the lede + the résumé capsule.
+/* About hero (Nov 28 2026): one underline style on the lede + the résumé capsule.
    Tap the capsule: the guide reacts, "types", answers, then the capsule grows to fill the screen, then opens the résumé (Google Drive). */
 (() => {
   'use strict';
@@ -15,10 +15,10 @@
   let busy = false;
 
   const language = () => {
-    h1.innerHTML = zh() ? '你好，<br>我是 Jamie<span class="ah-dot">。</span>' : 'Hello,<br>I’m Jamie<span class="ah-dot">.</span>';
-    const complex = `<span class="ah-mark ah-mark-complex">${zh() ? '复杂的系统' : 'complex systems'}<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 8C110 1 40 3 14 18 -4 30 12 50 70 54s118-4 124-22C199 16 160 6 120 7"/></svg></span>`;
-    const simple = `<span class="ah-mark ah-mark-simple">${zh() ? '简单好用' : 'feel simple'}<svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9c14-5 25 3 39-1s24-5 38-1 22 3 37-2"/></svg></span>`;
-    lede.innerHTML = zh() ? `我是产品设计师，擅长把${complex}变得${simple}。` : `I’m a product designer who makes ${complex} ${simple}.`;
+    // Chinese gets its own line breaks, so the full stop never drops onto a line of its own.
+    h1.innerHTML = zh() ? '<span class="ah-row">你好，</span><span class="ah-row">我是 Jamie<span class="ah-dot">.</span></span>' : 'Hello,<br>I’m Jamie<span class="ah-dot">.</span>';
+    const mark = (word, n) => `<span class="ah-mark" style="--n:${n}">${word}</span>`;
+    lede.innerHTML = zh() ? `<span class="ah-row">我是产品设计师，</span><span class="ah-row">擅长把${mark('复杂的系统', 0)}变得${mark('简单好用', 1)}。</span>` : `I’m a product designer who makes ${mark('complex systems', 0)} ${mark('feel simple', 1)}.`;
     if (cap && !busy) text.textContent = L(copy.idle);
   };
   new MutationObserver(language).observe(document.documentElement, { attributes: true, attributeFilter: ['data-language'] });

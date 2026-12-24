@@ -1,5 +1,5 @@
 /* About hero (Nov 28 2026): same voice as the homepage hero.
-   Bricolage hello with the orange dot, hand-drawn marks on the lede, and the résumé as a black guide capsule. */
+   Bricolage hello with the orange dot, one underline style on the lede, and the résumé as a black guide capsule. */
 html body .about-editorial .ab-intro h1.ah-hello,html#sf-rounded-site body .about-editorial .ab-intro h1.ah-hello{
   font-family:"Bricolage Grotesque","SF Pro Rounded",ui-rounded,system-ui,sans-serif!important;font-variation-settings:"opsz" 96!important;
   font-weight:800!important;letter-spacing:-.028em!important;line-height:.95!important;font-size:clamp(64px,7.5vw,112px)!important;margin:20px 0 28px!important}
@@ -7,14 +7,15 @@ html body .about-editorial .ab-intro h1.ah-hello,html#sf-rounded-site body .abou
 .ah-hello:hover .ah-dot{transform:translateY(-6px) scale(1.15) rotate(-8deg)}
 
 .about-editorial .ab-intro .ab-lede.ah-lede{color:#8a8f98;font-weight:500;max-width:19em;line-height:1.35;margin-bottom:14px}
-.ah-mark{position:relative;display:inline-block;color:var(--text-strong,#1d1d1f);font-weight:600;white-space:nowrap}
-.ah-mark svg{position:absolute;pointer-events:none;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;width:100%;height:100%}
-.ah-mark path{stroke-dasharray:1;stroke-dashoffset:1;animation:ah-draw .9s cubic-bezier(.65,0,.35,1) forwards;vector-effect:non-scaling-stroke}
-.ah-mark-complex svg{left:-7%;top:-16%;width:114%;height:132%}
-.ah-mark-complex path{stroke:#ee9a5d;stroke-width:2.5;animation-delay:.5s}
-.ah-mark-simple svg{left:-2%;width:104%;bottom:-.2em;top:auto;height:.42em}
-.ah-mark-simple path{stroke:#8fb07c;stroke-width:4;animation-delay:1.05s}
-@keyframes ah-draw{to{stroke-dashoffset:0}}
+html[data-language="zh"] .about-editorial .ab-intro>div{min-width:0}
+.ah-row{display:block;white-space:nowrap}
+/* one underline for every emphasis on this page (the How I work rows use the same one) */
+.ah-mark{color:var(--text-strong,#1d1d1f);font-weight:600;white-space:nowrap;padding-bottom:.16em;
+  background:linear-gradient(#ee9a5d,#ee9a5d) 0 100%/0 .13em no-repeat;animation:ah-draw .6s cubic-bezier(.65,0,.35,1) calc(.5s + var(--n,0)*.35s) forwards}
+@keyframes ah-draw{to{background-size:100% .13em}}
+html[data-language="zh"] body .about-editorial .ab-intro h1.ah-hello,html#sf-rounded-site[data-language="zh"] body .about-editorial .ab-intro h1.ah-hello{font-family:"SF Pro Rounded","PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif!important;
+  font-size:clamp(50px,5.7vw,86px)!important;font-weight:700!important;line-height:1.2!important;letter-spacing:-.01em!important;margin:14px 0 22px!important}
+html[data-language="zh"] .about-editorial .ab-intro .ab-lede.ah-lede{max-width:none;font-size:clamp(20px,1.9vw,27px);line-height:1.62;letter-spacing:0;margin-bottom:10px}
 
 /* Résumé: a small black capsule with the guide in it */
 .about-editorial .ah-cap{display:inline-flex;align-items:center;gap:10px;height:56px;padding:6px 8px 6px 6px;margin-top:6px;border:0;border-radius:999px;background:#000;color:#fff;
@@ -53,8 +54,8 @@ html body .about-editorial .ab-intro h1.ah-hello,html#sf-rounded-site body .abou
 .ah-label span{font-size:15px;color:#a1a1a6}
 .ah-label strong{font-family:"Bricolage Grotesque","SF Pro Rounded",system-ui,sans-serif!important;font-variation-settings:"opsz" 96;font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1}
 
-@media(max-width:600px){.ah-text{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.ah-mark path{stroke-dashoffset:0;animation:none}}
+@media(max-width:600px){.ah-text{font-size:17px}html[data-language="zh"] .about-editorial .ab-intro .ab-muted{font-size:14px;letter-spacing:-.01em;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.ah-mark{background-size:100% .13em;animation:none}}
 /* the About page sizes every .ab-intro img as the portrait; keep the guide's own images at their real size */
 .ah-cap .gg-curious{width:160px;height:160px;object-fit:fill;border-radius:0;max-width:none}
 .ah-cap .gg-brows{width:50px;height:14px;object-fit:fill;border-radius:0;max-width:none}
