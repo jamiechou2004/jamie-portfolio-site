@@ -1,0 +1,35 @@
+/* The line under the hello, played with by the 3D guide (line-fx.js). Three versions: tidy, wipe, toy. */
+.lx{position:relative;cursor:default;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.hf .lx .lx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.lx-w{display:inline-block;white-space:nowrap}
+.lx-c{display:inline-block;will-change:transform}
+.lx-key{color:var(--text-strong,#1d1d1f);font-weight:700}
+/* the guide outside his capsule: moves.webp is a 12 x 6 sheet of 160-unit frames, feet at 131 */
+.lx-guide{position:absolute;left:0;top:0;width:var(--lx-box,104px);height:var(--lx-box,104px);z-index:6;pointer-events:none;visibility:hidden;
+  background:url(assets/guide/line/moves.webp) 0 0/1200% 600% no-repeat;transform-origin:50% 81.875%;will-change:transform;
+  filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)} /* a white edge, so black on black type still reads */
+.lx-guide.is-out{visibility:visible}
+.hf.lx-away .hf-avatar .gg-character{opacity:0}
+
+/* wipe */
+.lx-wipe .lx-key{cursor:pointer}
+.lx-wipe .lx-on-off .lx-c{color:#c4c8cf;transition:color .16s}
+.lx-wipe .lx-on-off.is-on .lx-c{color:var(--text-strong,#1d1d1f)}
+.lx-wipe .lx-on-off{position:relative}
+.lx-rays{position:absolute;left:0;right:0;top:-.02em;height:0;pointer-events:none}
+.lx-rays i{position:absolute;bottom:0;left:50%;width:3.5px;height:.46em;border-radius:2px;background:#1d1d1f;transform-origin:50% 100%;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .lx-on-off.is-on .lx-rays i{animation:lx-ray .75s cubic-bezier(.2,.8,.3,1) both}
+  .lx-on-off.is-on .lx-c{animation:lx-pop .42s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*22ms)}
+}
+.lx-rays i:nth-child(1){--r:-38deg;--x:-1.1em}.lx-rays i:nth-child(2){--r:0deg;--x:0em}.lx-rays i:nth-child(3){--r:38deg;--x:1.1em}
+@keyframes lx-ray{0%{opacity:0;transform:translateX(var(--x)) rotate(var(--r)) translateY(2px) scaleY(.2)}35%{opacity:1}100%{opacity:0;transform:translateX(var(--x)) rotate(var(--r)) translateY(-.32em) scaleY(.7)}}
+@keyframes lx-pop{40%{translate:0 -5px}}
+
+/* toy: every letter is a sheet of 24 frames (6 x 4), one full turn; a frame is 1.3em x 1.5em with the baseline at 1.12em */
+.lx-toy .lx-key{font-size:1.5em;line-height:1;cursor:pointer;touch-action:manipulation}
+.lx-toy .lx-key .lx-c{position:relative;width:var(--a);height:.62em}
+.lx-toy .lx-key .lx-c i{position:absolute;left:50%;top:-.5em;width:1.3em;height:1.5em;margin-left:-.65em;background-size:600% 400%;background-repeat:no-repeat;transform-origin:50% 75%}
+html[data-language=zh] .lx-toy .lx-key{font-size:1.3em}
+body .ha-hero.hf:has(.lx){overflow:visible;overflow-x:clip}
+@media(max-width:600px){html:not([data-language=zh]) .hf .hf-subline.lx{font-size:min(21px,5.35vw);letter-spacing:-.02em}}
