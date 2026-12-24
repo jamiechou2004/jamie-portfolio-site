@@ -1,3 +1,21 @@
+/* 中文 shows, opens and downloads the Chinese résumé; English the English one. */
+(() => {
+  const html = document.documentElement;
+  const links = [...document.querySelectorAll(".resume-page a[data-zh-href]")].map((a) => ({ a, href: a.getAttribute("href"), name: a.getAttribute("download") }));
+  const sync = () => {
+    const zh = html.dataset.language === "zh";
+    for (const { a, href, name } of links) {
+      a.setAttribute("href", zh ? a.dataset.zhHref : href);
+      if (name) a.setAttribute("download", zh ? a.dataset.zhDownload : name);
+    }
+  };
+  sync();
+  new MutationObserver(sync).observe(html, { attributes: true, attributeFilter: ["data-language"] });
+  // Fetch the other language once the page has settled, so switching is instant.
+  const warm = () => document.querySelectorAll(".rs-paper img").forEach((img) => { img.loading = "eager"; });
+  if (document.readyState === "complete") warm(); else addEventListener("load", warm);
+})();
+
 (() => {
   const btn = document.querySelector("[data-copy-email]");
   if (!btn) return;
@@ -38,7 +56,21 @@
     [0.595, { at: 0.485, suggest: [["What has he built in code?", "他自己写代码做过什么？"], ["How does he use AI in his work?", "他工作中怎么用 AI？"]] }],
     [1.01, { at: 0.605, suggest: [["When can he start?", "他什么时候可以入职？"], ["What kind of team is he looking for?", "他想加入什么样的团队？"]] }],
   ];
-  const pick = (x, y) => (x > SIDE ? right : left).find(([end]) => y < end)[1];
+  // The Chinese résumé is one column with its own order: same questions, different positions.
+  const [chance, deloitte, ipsos, axel] = left.slice(2).map(([, part]) => part);
+  const [craft, tools, next] = right.slice(2).map(([, part]) => part);
+  const chinese = [
+    [0.145, intro],
+    [0.212, { ...school, at: 0.15 }],
+    [0.363, { ...chance, at: 0.25 }],
+    [0.438, { ...deloitte, at: 0.365 }],
+    [0.53, { ...ipsos, at: 0.44 }],
+    [0.655, { ...axel, at: 0.57 }],
+    [0.795, { at: 0.7, suggest: [...tools.suggest, ...craft.suggest.slice(0, 1)] }],
+    [1.01, { ...next, at: 0.84 }],
+  ];
+  const zh = () => document.documentElement.dataset.language === "zh";
+  const pick = (x, y) => (zh() ? chinese : x > SIDE ? right : left).find(([end]) => y < end)[1];
   let current = null, wait = 0, hide = 0, move = 0;
   const go = (part) => {
     if (part === current) return;
@@ -71,16 +103,20 @@
   });
 
   // Scrolling without the pointer on the paper: keep the guide next to what's in the middle of the window.
+  const reading = () => {
+    const r = paper.getBoundingClientRect();
+    return scrollY < 40 ? intro : pick(0, Math.min(1, Math.max(0, (innerHeight * 0.4 - r.top) / r.height)));
+  };
   let ticking = false;
   addEventListener("scroll", () => {
     if (ticking || paper.matches(":hover") || guide.matches(":hover") || guide.dataset.open === "true") return;
     ticking = true;
     requestAnimationFrame(() => {
       ticking = false;
-      const r = paper.getBoundingClientRect();
-      if (wide.matches) go(scrollY < 40 ? intro : pick(0, Math.min(1, Math.max(0, (innerHeight * 0.4 - r.top) / r.height))));
+      if (wide.matches) go(reading());
     });
   }, { passive: true });
+  new MutationObserver(() => { if (wide.matches) go(reading()); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-language"] });
 
   // Opening docks the guide near the top of the window; let it travel there instead of jumping.
   let last = 0;
