@@ -159,7 +159,7 @@
     if (flight || loading) { queued = true; return; }
     loading = true; const to = LOOKS[(next + 1) % LOOKS.length]; await ready(filesOf(to)); loading = false; next = (next + 1) % LOOKS.length;
     size(); status.textContent = L(to.say); button.dataset.suit = to.name || 'none'; ready(filesOf(LOOKS[(next + 1) % LOOKS.length]));
-    if (still.matches) { worn = to.name ? { ...to, at: 0 } : null; paint(0); return; }
+    if (still.matches) { worn = to.name ? { ...to, at: -9 } : null; paint(0); return; }
     const off = !to.name, turns = off ? 2 : 3, hands = off ? .125 : .75;
     flight = { look: to, was: worn, off, turns, t: 0, shed: 0, sheet: `${off ? worn.name : to.name}-side`, color: off ? worn.ribbon : to.ribbon, from: off ? .27 : .98, to: off ? .98 : .08,
       edge: off ? [-.1, 1.12] : [1.12, -.12], maskAt: FLY_IN + turns * TURN * hands, start: worn ? SEAT : { x: 1.5, y: 1.06, s: .7 }, end: off ? { x: 1.7, y: .8, s: .8 } : SEAT };
@@ -180,5 +180,5 @@
     button.style.setProperty('--portrait-x', `${(.5 - (e.clientY - r.top) / r.height) * 5}deg`); button.style.setProperty('--portrait-y', `${((e.clientX - r.left) / r.width - .5) * 7}deg`);
   });
   button.addEventListener('pointerleave', level); button.addEventListener('blur', level);
-  still.addEventListener('change', () => { level(); if (still.matches && flight) { worn = flight.look.name ? { ...flight.look, at: 0 } : null; flight = null; } bits.length = 0; paint(0); go(); });
+  still.addEventListener('change', () => { level(); if (still.matches && flight) { worn = flight.look.name ? { ...flight.look, at: -9 } : null; flight = null; } bits.length = 0; paint(0); go(); });
 })();
