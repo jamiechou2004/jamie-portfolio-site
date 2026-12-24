@@ -2,10 +2,10 @@
    Same language as the Lab covers (lab-covers.css): pure white, one hero object with real
    shadows, giant pale word behind, black kicker pill, black pill CTA, minimal text. */
 
-.lp { max-width: 1200px; margin: 0 auto; padding: 24px 24px 120px; color: #111; }
-.lp-back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #6b7078; text-decoration: none; }
-.lp-back:hover { color: #111; }
-.lp-back svg { width: 16px; height: 16px; }
+.lp { max-width: 1200px; margin: 0 auto; padding: 50px 24px 120px; color: #111; }
+/* Back button: the same .case-back glass ball as the case pages (case-dock.css). */
+/* polish.css zooms this page on wide windows, case pages are not zoomed: undo it so the ball matches. */
+@media (min-width:1760px) { .lp .case-back { zoom: calc(1 / var(--z)); } }
 
 /* Hero: the cover, larger, with the CTA */
 .lp-hero { position: relative; isolation: isolate; min-height: 560px; margin-top: 16px; display: flex; flex-direction: column; justify-content: center; }
@@ -52,7 +52,7 @@
 .lp-end .lc-ghost { position: absolute; left: 50%; top: 50%; right: auto; transform: translate(-50%, -54%); z-index: -1; font-size: 260px; }
 .lp-end h2 { margin: 0; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.035em; line-height: 1; }
 .lp-end .lp-cta { margin-top: 28px; }
-.lp-next { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px; }
+.lp-next { display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-top: 28px; }
 .lp-next a { font-size: 15px; font-weight: 600; color: #6b7078; text-decoration: none; }
 .lp-next a:hover { color: #111; }
 .lp-next a strong { color: #111; }
@@ -106,7 +106,7 @@
   .lp-what { margin-top: 80px; }
 }
 @media (max-width: 720px) {
-  .lp { padding: 16px 16px 80px; }
+  .lp { padding: 42px 16px 80px; }
   .lp-hero .lc-art { height: 270px; }
   .lp-hero .lc-stage { transform: translateX(-50%) scale(0.56); }
   .lp-copy .lp-hook { font-size: 18px; }
