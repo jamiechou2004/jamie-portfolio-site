@@ -5601,6 +5601,8 @@ body.menu-open{overflow:hidden}
 .portfolio-cursor[data-has-label="true"]{width:172px;height:48px;padding:0;box-shadow:0 2px 4px #14161a18;}
 .portfolio-cursor span{font-size:17px;font-weight:550;letter-spacing:normal;transform:none;transition:opacity .12s;}
 .portfolio-cursor[data-has-label="true"] span{transform:none;transition:opacity .16s .06s;}
+.portfolio-cursor[data-snug="true"][data-has-label="true"]{height:36px}
+.portfolio-cursor[data-snug="true"] span{font-size:15px;white-space:nowrap}
 .portfolio-cursor[data-pressed="true"][data-has-label="false"]{width:15px;height:15px;scale:1;}
 .portfolio-cursor[data-pressed="true"][data-has-label="true"]{scale:.95;}
 html.portfolio-cursor-active *{cursor:none!important;}

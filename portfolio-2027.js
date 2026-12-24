@@ -285,7 +285,11 @@
     portfolioCursorLabel.textContent = inProgress ? (document.documentElement.dataset.language==='zh'?'整理中':'Still working on it') : sectionLink ? 'Explore ↓' : imageLink ? 'View image' : cover ? ((document.documentElement.dataset.language==='zh' && target.dataset.cursorLabelZh) || target.dataset.cursorLabel || 'View work ↗') : '';
     portfolioCursor.dataset.hasLabel = String(Boolean(inProgress || sectionLink || imageLink || cover));
     portfolioCursor.dataset.interactive = String(Boolean(target && !inProgress));
-    portfolioCursor.style.width = inProgress ? "200px" : "";
+    // data-cursor-snug: a small pill for things worth seeing under the pointer (the portrait, the TV)
+    const snug = Boolean(cover && target.hasAttribute('data-cursor-snug')); let snugWidth = '';
+    if (snug) { const words = document.createRange(); words.selectNodeContents(portfolioCursorLabel); snugWidth = `${Math.ceil(words.getBoundingClientRect().width / (document.documentElement.currentCSSZoom || 1)) + 30}px`; }
+    portfolioCursor.dataset.snug = String(snug);
+    portfolioCursor.style.width = inProgress ? "200px" : snugWidth;
     portfolioCursor.style.transform = `translate3d(${event.clientX/(document.documentElement.currentCSSZoom||1)}px,${event.clientY/(document.documentElement.currentCSSZoom||1)}px,0) translate(-50%,-50%)`;
     document.documentElement.classList.add('portfolio-cursor-active');
   };
