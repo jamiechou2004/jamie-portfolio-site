@@ -1,5 +1,5 @@
-/* Homepage opening (Dec 2026). A sheet of frosted glass floats over the blurred page, "hello" is written on it in one
-   stroke, the orange full stop lands, then the glass opens up and the full stop flies into "Hi, I'm Jamie."
+/* Homepage opening (Dec 2026). Frosted glass fills the screen over the page, "hello" is written on it in one
+   stroke, the orange full stop lands, then the glass clears and the full stop flies into "Hi, I'm Jamie."
    About 3 s, once per visit; a click, key or scroll goes straight to the opening. ?intro=1 replays it.
    Loaded in <head> so the page never shows sharp first. The lettering is our own drawing. Styles: hello-intro.css. */
 (() => {
@@ -45,17 +45,16 @@
   })();
 
   const el = document.createElement('div'); el.className = 'hi'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = '<div class="hi-veil"></div><div class="hi-slab"></div><canvas class="hi-ink"></canvas><i class="hi-dot"></i>';
-  const [veil, slab, ink, dot] = el.children;
-  root.classList.add('hi-on'); root.append(el); // before <body> exists, so the first thing painted is already behind glass
+  el.innerHTML = '<div class="hi-glass"></div><canvas class="hi-ink"></canvas><i class="hi-dot"></i>';
+  const [glass, ink, dot] = el.children;
+  root.classList.add('hi-on', 'hi-write'); root.append(el); // before <body> exists, so the first thing painted is already behind glass
   const WRITE = 380, WROTE = WRITE + 1550, LAND = WROTE - 40, OPEN = LAND + 620, END = OPEN + 900;
   let W = 0, H = 0, k = 1, ox = 0, oy = 0, pen, done = 1, start = 0, extra = 0, seat = null, state = 0;
   const at = (x, y) => [ox + x * k, oy + y * k];
   const size = () => {
-    W = el.clientWidth; H = el.clientHeight; const w = Math.min(900, W * .88, H * 1.3), h = w * (W < 600 ? .66 : .56), dpr = Math.min(devicePixelRatio || 1, 2) * (root.currentCSSZoom || 1);
-    el.style.setProperty('--w', `${w}px`); el.style.setProperty('--h', `${h}px`);
+    W = el.clientWidth; H = el.clientHeight; const w = Math.min(W * (W < 600 ? .76 : .56), H * 1.15), dpr = Math.min(devicePixelRatio || 1, 2) * (root.currentCSSZoom || 1);
     ink.width = Math.round(W * dpr); ink.height = Math.round(H * dpr); pen = ink.getContext('2d'); pen.setTransform(ink.width / W, 0, 0, ink.height / H, 0, 0); pen.lineCap = 'round'; pen.strokeStyle = '#111113';
-    k = w * .76 / BOX.w; ox = W / 2 - (BOX.x + BOX.w / 2) * k; oy = H / 2 - (BOX.y + BOX.h / 2) * k; done = 1;
+    k = w / BOX.w; ox = W / 2 - (BOX.x + BOX.w / 2) * k; oy = H / 2 - (BOX.y + BOX.h / 2) * k; done = 1;
   };
   const write = t => { while (done < line.length && line[done].t <= t) { const a = line[done - 1], b = line[done++]; pen.lineWidth = b.w * k; pen.beginPath(); pen.moveTo(...at(a.x, a.y)); pen.lineTo(...at(b.x, b.y)); pen.stroke(); } };
   // The full stop of "Hi, I'm Jamie.": its centre and size, read from the font itself.
@@ -69,11 +68,12 @@
     return { x: r.left / z + (l + g) / 2, y: y / z - (up - down) / 2, d: up + down };
   };
   const easeOut = t => 1 - (1 - t) ** 4, easeBoth = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
-  // Under the glass the page sits a little higher and closer, so the project colours glow through the middle.
-  const page = p => { const b = document.body; if (b) { b.style.transformOrigin = `50% ${H / 2}px`; b.style.transform = p < 1 ? `translateY(${(-H * (W < 600 ? .08 : .30) * (1 - p)).toFixed(1)}px) scale(${lerp(1.08, 1, p).toFixed(4)})` : ''; } };
+  // Under the glass the page sits higher and closer, so the project colours glow through all of it.
+  // Phones only shift: there a scaled-up page would widen the layout viewport.
+  const page = p => { const b = document.body; if (b) { b.style.transformOrigin = `50% ${H / 2}px`; b.style.transform = p < 1 ? `translateY(${(-H * (W < 600 ? .08 : .30) * (1 - p)).toFixed(1)}px) scale(${lerp(W < 600 ? 1 : 1.3, 1, p).toFixed(4)})` : ''; } };
   const skip = () => { const t = performance.now() - start + extra; if (start && t < OPEN) { extra += OPEN - t; } };
   const events = ['pointerdown', 'keydown', 'wheel', 'touchmove']; events.forEach(e => addEventListener(e, skip, { passive: true }));
-  const finish = () => { events.forEach(e => removeEventListener(e, skip)); if (document.body) document.body.style.transform = document.body.style.transformOrigin = ''; el.remove(); root.classList.remove('hi-on'); };
+  const finish = () => { events.forEach(e => removeEventListener(e, skip)); if (document.body) document.body.style.transform = document.body.style.transformOrigin = ''; el.remove(); root.classList.remove('hi-on', 'hi-write'); };
   const tick = now => {
     if (!start) start = now;
     const t = now - start + extra, D = 30 * k;
@@ -81,14 +81,13 @@
     write(clamp((t - WRITE) / (WROTE - WRITE)));
     const from = at(STOP[0] - STOP[1] * SLANT, STOP[1]);
     if (t < OPEN) {
-      const i = easeOut(clamp(t / 700)); slab.style.transform = `translateY(${(1 - i) * 26}px) scale(${lerp(.965, 1, i)})`; slab.style.opacity = i; page(0);
+      page(0);
       const b = clamp((t - LAND) / 460), s = b ? 1 + 2.2 * (b - 1) ** 3 + 1.2 * (b - 1) ** 2 : 0; // pops a touch past its size, then settles
       dot.style.transform = `translate(${from[0]}px,${from[1]}px) scale(${Math.max(0, s) * D / 100})`;
     } else {
-      if (!state) { state = 1; write(1); seat = findStop(); }
-      const q = clamp((t - OPEN) / (END - OPEN)), g = easeBoth(clamp(q / .82)), out = clamp(q / .34);
-      const grow = Math.max(W / slab.offsetWidth, H / slab.offsetHeight) * 1.25;
-      slab.style.transform = `scale(${lerp(1, grow, g)})`; slab.style.opacity = 1 - clamp((q - .22) / .5); veil.style.opacity = 1 - clamp((q - .18) / .6);
+      if (!state) { state = 1; write(1); root.classList.remove('hi-write'); seat = findStop(); }
+      const q = clamp((t - OPEN) / (END - OPEN)), out = clamp(q / .34);
+      glass.style.opacity = 1 - easeBoth(clamp((q - .06) / .7));
       ink.style.opacity = 1 - out; ink.style.transform = `scale(${1 + out * .06})`; page(easeOut(clamp(q / .95)));
       if (seat) { const f = easeBoth(clamp(q / .86)); dot.style.transform = `translate(${lerp(from[0], seat.x, f)}px,${lerp(from[1], seat.y, f) - Math.sin(Math.PI * f) * H * .07}px) scale(${lerp(D, seat.d, f) / 100})`; }
       if (q > .88) { root.classList.remove('hi-on'); dot.style.opacity = 1 - clamp((q - .9) / .1); }
@@ -97,6 +96,6 @@
   };
   // The glass is there at once; the writing starts when the page behind it has been laid out.
   const dom = new Promise(ok => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', ok, { once: true }) : ok());
-  size(); slab.style.opacity = 0;
+  size();
   dom.then(() => { size(); page(0); requestAnimationFrame(tick); });
 })();

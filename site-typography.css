@@ -3,3 +3,6 @@ html#sf-rounded-site body,html#sf-rounded-site body[data-page-view] *,html#sf-ro
 html#sf-rounded-site body h1,html#sf-rounded-site body h2,html#sf-rounded-site body h3,html#sf-rounded-site body #home-title,html#sf-rounded-site body .note-title{font-weight:600!important}
 html#sf-rounded-site body p{font-weight:400}
 html#sf-rounded-site body button,html#sf-rounded-site body nav a{font-weight:500}
+/* the left rail reads in regular; only the page you are on is a step heavier */
+html#sf-rounded-site body .portfolio-rail :is(.portfolio-rail__link,.np-project-number){font-weight:400}
+html#sf-rounded-site body .portfolio-rail .portfolio-rail__link.is-current{font-weight:500}
