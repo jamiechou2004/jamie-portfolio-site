@@ -212,6 +212,7 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
  "P2 saw a total over budget and couldn’t tell why. Now each cost has its own line, with what’s left of the budget.": "P2 看到总价超预算，却不知道原因。现在每笔费用单独一行，并显示剩余预算。",
  "P2 couldn’t find where to swap a piece. Replace moved onto the selected item.": "P2 找不到在哪里换家具。现在替换按钮就在选中的家具上。",
  "P1 liked a piece but had no way to add it. Add to plan now sits on the item.": "P1 喜欢一件家具却没法加入。现在“加入计划”就在家具上。",
+ "4.4 Design · Where AI stops": "4.4 设计 · AI 的边界", "4.5 Design · The other side": "4.5 设计 · 另一端",
  "4.1 Design · Where AI stops": "4.1 设计 · AI 的边界",
  "AI helps. You decide.": "AI 帮忙，你来决定。",
  "4.4 Design · The other side": "4.4 设计 · 另一端",
