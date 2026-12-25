@@ -38,13 +38,13 @@ void main(){
   float sh = 1.;
   if (uFlat < .5) { vec3 s = vS.xyz / vS.w * .5 + .5; if (all(greaterThan(s, vec3(0.))) && all(lessThan(s, vec3(1.)))) {
     float a = 0.; for (int k=0;k<4;k++) a += texture(uShadow, vec3(s.xy + vec2(k&1, k>>1)/1536. - .0003, s.z - .0022)); sh = a*.25; } }
-  float lit = smoothstep(.02,.08,l) * smoothstep(.3,.7,sh); if (uFlat > .5 || cap) lit = 1.;
+  float lit = smoothstep(.02,.08,l) * smoothstep(.3,.7,sh); if (uFlat > .5 || cap || uPat == 1 || uPat == 12) lit = 1.;
 
   if (uPat == 1) {                          // face drawn on the head: az/el of the surface direction
     vec3 d = normalize(vO); float az = atan(d.x, d.z), el = asin(d.y); vec2 uv = vec2(az/1.9+.5, (el+.95)/1.7);
     if (d.z > 0. && uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.) { vec4 f = texture(uTex, vec2(uv.x, 1.-uv.y)); tone = mix(tone, .02, f.r); col = mix(col, vec3(1.,.42,.36), f.g*.75); tone = mix(tone, min(tone,.62), f.g); col = mix(col, vec3(.09,.09,.1), f.r); tone = mix(tone, 1., f.b); col = mix(col, vec3(1.), f.b); }
   } else if (uPat == 2) {                   // wood: long grain
-    float g = n2(vec2(W.x*.7 + 3., W.z*16.)), k = smoothstep(.72,.78,g) ; tone -= k*.42; col *= 1.-k*.16;
+    float g = n2(vec2(W.x*.7 + 3., W.z*16.)), k = smoothstep(.72,.78,g) ; tone -= k*.42; col *= 1.-k*.08;
     float b = abs(fract(W.z*.9)-.5); if (b < .012) { tone = .05; col *= .5; }
   } else if (uPat == 3) {                   // sea: brush dashes that thin out towards the horizon
     float far = -W.z; vec2 q = vec2(W.x*.16 + uTime*.12, W.z*1.1); float r = floor(q.y); q.x += h1(r)*9.;
@@ -52,27 +52,28 @@ void main(){
     tone = mix(.80,.60, smoothstep(24.,80.,far)); col = mix(vec3(.23,.66,.80), vec3(.12,.47,.70), smoothstep(24.,110.,far));
     if (dash > .5 && far < 95.) { tone = 1.; col = vec3(1.); }
   } else if (uPat == 4) {                   // sky: tone from the top down
-    float e = normalize(W - uCam).y; tone = mix(1., .50, smoothstep(.10,.62,e)); col = mix(vec3(.80,.93,.98), vec3(.25,.62,.90), smoothstep(-.02,.6,e));
+    float e = normalize(W - uCam).y; tone = mix(1., .50, smoothstep(.10,.62,e)); col = vec3(.47,.79,.96);
   } else if (uPat == 5) {                   // asphalt: scattered grit
     float k = step(.965, h2(floor(W.xz*13.))) * step(.5, n2(W.xz*.8)); tone -= k*.8; col *= 1.-k*.3;
   } else if (uPat == 6) {                   // the TV picture, already inked
     vec3 t = texture(uTex, vec2(vO.x/uRes.x+.5, vO.y/uRes.y+.5)).rgb; tone = 1.; col = t; raw = 1.;
   } else if (uPat == 7) {                   // hazard stripes along local x
     if (fract(vO.x*1.05) < .5) { tone = .03; col = uCol2; }
-  } else if (uPat == 8) {                   // crust: darker on top, flour freckles
+  } else if (uPat == 8 && !cap) {                   // crust: darker on top, flour freckles
     float up = smoothstep(.25,.95,N.y); tone = mix(uTone+.18, uTone-.10, up*lit); col = mix(vec3(.96,.74,.44), uCol, up);
     float k = step(.955, h2(floor(vO.xz*46.))) * step(.52, n2(vO.xz*5.)); if (up > .3 && k > .5) { tone = 1.; col = vec3(1.,.95,.86); }
   } else if (uPat == 9) {                   // grass and leaves: short strokes
     float k = smoothstep(.70,.74, n2(vec2(W.x*7.+W.z*3., W.y*3.+W.z*6.))); tone = max(tone - k*.5, .3); col *= 1.-k*.22;
   } else if (uPat == 10) {                  // checked cloth
     vec2 c = step(.5, fract(W.xz*1.6)); float k = (c.x + c.y)*.5; tone = mix(1.,.45,k); col = mix(vec3(1.), uCol, k*.8);
+  } else if (uPat == 12) { cap = true;       // one flat shape: outline only, no inner lines
   } else if (uPat == 11) {                  // tiles
     vec2 c = abs(fract(vec2(W.x, W.y)*1.15)-.5); if (max(c.x,c.y) > .485) { tone = .55; col *= .86; }
   }
   if (raw < .5) {
     float core = smoothstep(-.35,-.6,l);
     if (tone > .13) tone *= mix(.56 - .14*core, 1., lit);
-    col *= mix(vec3(.70,.72,.86), vec3(1.), lit);
+    col *= mix(vec3(.86,.85,.92), vec3(1.), lit);
     if (uGloss > 0.) {                      // window-shaped shine: what makes the black gloves read as glossy toys
       vec3 R = reflect(-E, N); float s = dot(R, normalize(uSun + vec3(0.,.35,.25))); float k = smoothstep(.0,.012, s - (1.-.055*uGloss));
       float rim = smoothstep(.70,.74, 1.-dot(N,E)) * smoothstep(-.1,.25,l) * .0; tone = mix(tone, 1., max(k,rim)); col = mix(col, vec3(1.), max(k,rim));
@@ -94,9 +95,9 @@ vec3 nrm(vec4 g){ return vec3(g.xy*2.-1., g.a/.9*2.-1.); }
 void main(){
   vec2 px = uPx/uRes, u = vU;
   // the hand is never quite still: the drawing shifts a hair, a few times a second
-  vec2 wob = vec2(n2(vU*uRes/uPx/26. + uBoil*17.), n2(vU*uRes/uPx/26. + 40. + uBoil*31.)) - .5; u += wob*px*1.7;
+  vec2 wob = vec2(n2(vU*uRes/uPx/26. + uBoil*17.), n2(vU*uRes/uPx/26. + 40. + uBoil*31.)) - .5; u += wob*px*.9;
   vec4 t = texture(uT,u), g = texture(uG,u); float d0 = z(u); vec3 n0 = nrm(g); bool raw = g.a > .97;
-  float w = mix(1.25, .62, smoothstep(9., 60., d0)) * (.72 + .6*n2(vU*uRes/uPx/70.)); float sil = 0., inn = 0.;
+  float w = mix(1.5, .75, smoothstep(9., 70., d0)); float sil = 0., inn = 0.;
   for (int k=0;k<4;k++) {
     vec2 o1 = k==0?vec2(1,0):k==1?vec2(0,1):k==2?vec2(.7,.7):vec2(.7,-.7);
     vec2 a = o1*px*w*1.15; vec4 ga = texture(uG,u+a), gb = texture(uG,u-a);
@@ -107,22 +108,19 @@ void main(){
   }
   if (abs(g.b-.995) < .003 || g.b < .003 || g.a > .91) inn = 0.;   // open sea and sky carry no inner lines
   float tone = t.a, line = max(sil, inn); vec3 ink = vec3(.055,.055,.065);
-  // screentone: 45 degree dots, bigger = darker
-  vec2 c = mat2(.7071,-.7071,.7071,.7071) * (vU*uRes/uPx) / uCell; float dk = 1.-tone, r = length(fract(c)-.5);
-  float aa = .75/uCell/uPx; float R = sqrt(dk*.92/3.1416); float dots = dk < .09 ? 0. : 1.-smoothstep(R-aa, R+aa, r);
-  float v = tone < .13 ? 0. : 1.-dots;
-  // on black, lines turn white so gloves and shoes keep their shape
+  // flat paint inside one even outline; on black, inner lines turn grey so gloves and shoes keep their shape
   float lineV = (tone < .13 && inn > .5 && sil < .5) ? 1. : 0.;
-  vec3 bw = mix(ink, vec3(1.), v); bw = mix(bw, mix(ink, vec3(.93), lineV), line);
-  vec3 cel = t.rgb; float sat = tone < .13 ? 0. : dots*.07; cel = mix(cel - sat, mix(vec3(.10,.08,.12), vec3(.55), lineV), line*(lineV > .5 ? .8 : 1.));
+  vec3 flatC = mix(t.rgb, mix(ink, vec3(.42), lineV), line);
+  // golden hour: once the shout lands, everything blue turns warm
+  float blue = smoothstep(.02,.22, t.b - t.r); vec3 dusk = mix(t.rgb, mix(vec3(1.,.55,.42), vec3(1.,.86,.52), smoothstep(.35,.95,t.g)), blue) * vec3(1.,.97,.92); dusk = mix(dusk, mix(ink, vec3(.42), lineV), line);
   vec2 q = (vU-uWave)*uRes/min(uRes.x,uRes.y); float ring = length(q) + (n2(q*5.+uBoil)-.5)*.10; float on = uColor > 0. ? step(ring, uColor) : 0.;
   float edge = uColor > 0. ? smoothstep(.022,.0,abs(ring-uColor)) : 0.;
-  vec3 res = mix(bw, cel, on); res = mix(res, vec3(1.), edge);
+  vec3 res = mix(flatC, dusk, on); res = mix(res, vec3(1.), edge);
   if (raw) res = t.rgb;
   // focus lines
   if (uLines > 0.) { vec2 s = (vU-uLinesAt)*uRes/min(uRes.x,uRes.y); float a = atan(s.y,s.x)/6.28318*150., len = length(s); float id = floor(a);
     float k = h(vec2(id, floor(uBoil*97.))); float wd = (len - (1.05 - uLines*.75) - k*.55)*.5; if (k > .42 && abs(fract(a)-.5) < wd) res = ink; }
-  if (uImpact > .5) res = vec3(1.) - bw;
+  if (uImpact > .5) res = line > .5 ? vec3(1.) : tone < .13 ? vec3(1.) : ink;
   o = vec4(res,1.);
 }`;
 

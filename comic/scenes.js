@@ -3,7 +3,7 @@
 import { M, box, ball, lathe, cyl, tube, quad, plane, merge, move, TAU } from './geo.js';
 
 const { t: T, s: S, rx: RX, ry: RY, rz: RZ, all } = M;
-const C = { ink: [.09, .09, .10], white: [1, 1, 1], paper: [.99, .97, .93], cream: [1, .92, .78], orange: [.94, .52, .27], red: [.90, .26, .20], yellow: [.99, .80, .20], blue: [.24, .58, .82], teal: [.30, .66, .66], green: [.45, .72, .42], leaf: [.30, .60, .36], wood: [.86, .64, .42], wood2: [.70, .47, .30], grey: [.74, .76, .80], road: [.80, .80, .83], sand: [.96, .88, .72], peach: [1, .84, .70], crust: [.86, .52, .24], steel: [.88, .91, .95] };
+const C = { ink: [.09, .09, .10], hair: [.36, .20, .15], coral: [.96, .42, .30], white: [1, 1, 1], paper: [.99, .97, .93], cream: [1, .92, .78], orange: [.94, .52, .27], red: [.90, .26, .20], yellow: [.99, .80, .20], blue: [.24, .58, .82], teal: [.30, .66, .66], green: [.45, .72, .42], leaf: [.30, .60, .36], wood: [.86, .64, .42], wood2: [.70, .47, .30], grey: [.74, .76, .80], road: [.80, .80, .83], sand: [.96, .88, .72], peach: [1, .84, .70], crust: [.86, .52, .24], steel: [.88, .91, .95] };
 
 /* ---- the guide's meshes, exported from the Blender character ---- */
 export async function loadGuide(ink, base) {
@@ -17,20 +17,25 @@ export async function loadGuide(ink, base) {
   }
   return out;
 }
-/* ---- faces: red = ink, green = blush, blue = white ---- */
+/* ---- faces: red = ink, green = coral (cheeks, tongue), blue = white ---- */
 export const FACES = ['calm', 'huh', 'shock', 'love', 'pout', 'happy', 'talk'];
 export function face(kind) {
-  const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 512, 512); x.lineCap = x.lineJoin = 'round'; x.globalCompositeOperation = 'lighter';
-  const cx = 256, ey = 262, ex = 84, ink = '#f00', eye = (sx, w = 30, h = 50) => { x.fillStyle = ink; x.beginPath(); x.ellipse(cx + sx * ex, ey, w, h, 0, 0, TAU); x.fill(); x.globalCompositeOperation = 'source-over'; x.fillStyle = '#00f'; x.beginPath(); x.ellipse(cx + sx * ex - 9, ey - 20, 10, 13, 0, 0, TAU); x.fill(); x.beginPath(); x.arc(cx + sx * ex + 10, ey + 22, 5, 0, TAU); x.fill(); x.globalCompositeOperation = 'lighter'; };
-  const line = (w, ...p) => { x.strokeStyle = ink; x.lineWidth = w; x.beginPath(); x.moveTo(p[0], p[1]); for (let k = 2; k < p.length; k += 4) x.quadraticCurveTo(p[k], p[k + 1], p[k + 2], p[k + 3]); x.stroke(); };
-  const smile = (s, w = 34, y = 338) => line(11, cx - w, y, cx, y + s, cx + w, y), brow = (sx, a, y = 186) => line(11, cx + sx * (ex + 34), y - a, cx + sx * ex, y - a * .5 - 8, cx + sx * (ex - 30), y + a * .3);
-  const blush = () => { for (const s of [-1, 1]) for (let k = -1; k <= 1; k++) { x.strokeStyle = '#0f0'; x.lineWidth = 12; x.beginPath(); x.moveTo(cx + s * 148 + k * 24 + 8, 318); x.lineTo(cx + s * 148 + k * 24 - 8, 350); x.stroke(); } };
-  if (kind === 'calm') { eye(-1); eye(1); smile(18, 24); }
-  if (kind === 'talk') { eye(-1); eye(1); x.fillStyle = ink; x.beginPath(); x.ellipse(cx, 350, 22, 26, 0, 0, TAU); x.fill(); }
-  if (kind === 'huh') { eye(-1, 26, 44); eye(1, 26, 44); brow(-1, 0, 198); brow(1, 16, 168); line(11, cx - 24, 346, cx - 8, 334, cx, 344, cx + 8, 356, cx + 24, 342); }
-  if (kind === 'shock') { for (const s of [-1, 1]) { x.strokeStyle = ink; x.lineWidth = 13; x.beginPath(); x.ellipse(cx + s * ex, ey, 40, 54, 0, 0, TAU); x.stroke(); x.fillStyle = ink; x.beginPath(); x.arc(cx + s * ex, ey, 11, 0, TAU); x.fill(); } x.beginPath(); x.ellipse(cx, 366, 26, 36, 0, 0, TAU); x.fill(); blush(); }
-  if (kind === 'love' || kind === 'happy') { for (const s of [-1, 1]) line(17, cx + s * ex - 38, ey + 14, cx + s * ex, ey - 48, cx + s * ex + 38, ey + 14); x.fillStyle = ink; x.beginPath(); x.moveTo(cx - 40, 322); x.quadraticCurveTo(cx, 332, cx + 40, 322); x.quadraticCurveTo(cx + 34, 392, cx, 392); x.quadraticCurveTo(cx - 34, 392, cx - 40, 322); x.fill(); if (kind === 'love') blush(); }
-  if (kind === 'pout') { for (const s of [-1, 1]) { line(17, cx + s * (ex + 34), ey - 22, cx + s * ex, ey - 2, cx + s * (ex - 34), ey + 6); line(17, cx + s * (ex + 34), ey + 34, cx + s * ex, ey + 16, cx + s * (ex - 34), ey + 6); } smile(-26, 30, 356); blush(); }
+  const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'), cx = 256, ey = 278, ex = 98, INK = '#f00', CORAL = '#0f0', WHITE = '#00f';
+  x.fillStyle = '#000'; x.fillRect(0, 0, 512, 512); x.lineCap = x.lineJoin = 'round';
+  const oval = (px, py, rx, ry, col, rot = 0) => { x.fillStyle = col; x.beginPath(); x.ellipse(px, py, rx, ry, rot, 0, TAU); x.fill(); };
+  const line = (w, ...p) => { x.strokeStyle = INK; x.lineWidth = w; x.beginPath(); x.moveTo(p[0], p[1]); for (let k = 2; k < p.length; k += 4) x.quadraticCurveTo(p[k], p[k + 1], p[k + 2], p[k + 3]); x.stroke(); };
+  const eye = (s, h = 58) => { oval(cx + s * ex, ey, 39, h, INK); oval(cx + s * ex - 11, ey - h * .38, 14, 17, WHITE); };
+  const brow = (s, lift, tilt) => line(17, cx + s * (ex + 34), 190 - lift + tilt, cx + s * ex, 172 - lift, cx + s * (ex - 28), 190 - lift - tilt);
+  const cheeks = () => { for (const s of [-1, 1]) oval(cx + s * 178, 356, 34, 21, CORAL); };
+  // an open mouth with a tongue; (w, h) is its size, (px, py) the middle of its top edge
+  const open = (px, py, w, h) => { const shape = () => { x.beginPath(); x.moveTo(px - w, py); x.quadraticCurveTo(px, py + 10, px + w, py); x.bezierCurveTo(px + w, py + h * 1.3, px - w, py + h * 1.3, px - w, py); x.closePath(); }; x.save(); shape(); x.fillStyle = INK; x.fill(); x.clip(); oval(px, py + h * 1.02, w * .72, h * .42, CORAL); x.restore(); shape(); x.strokeStyle = INK; x.lineWidth = 9; x.stroke(); };
+  cheeks();
+  if (kind === 'calm') { eye(-1); eye(1); brow(-1, 0, 4); brow(1, 0, 4); line(13, cx - 30, 366, cx, 392, cx + 34, 360); }
+  if (kind === 'talk') { eye(-1); eye(1); brow(-1, 16, 0); brow(1, 16, 0); open(cx, 358, 46, 62); }
+  if (kind === 'huh') { eye(-1, 46); eye(1, 58); brow(-1, -14, -12); brow(1, 26, 6); line(13, cx - 34, 382, cx - 14, 362, cx, 376, cx + 14, 392, cx + 34, 370); }
+  if (kind === 'shock') { for (const s of [-1, 1]) { oval(cx + s * ex, ey, 56, 70, INK); oval(cx + s * ex, ey, 44, 58, WHITE); oval(cx + s * ex, ey, 13, 15, INK); brow(s, 40, 2); } oval(cx, 408, 34, 46, INK); oval(cx, 432, 21, 16, CORAL); }
+  if (kind === 'love' || kind === 'happy') { for (const s of [-1, 1]) { line(21, cx + s * ex - 44, ey + 20, cx + s * ex, ey - 60, cx + s * ex + 44, ey + 20); brow(s, 16, 2); } open(cx, 346, kind === 'love' ? 66 : 56, kind === 'love' ? 92 : 76); }
+  if (kind === 'pout') { for (const s of [-1, 1]) { eye(s, 44); brow(s, -22, -18); } line(14, cx - 34, 388, cx, 352, cx + 34, 388); }
   return x.getImageData(0, 0, 512, 512);
 }
 
@@ -40,22 +45,24 @@ function kit(ink) {
   const put = (g, m, c, t, o = {}) => { let mesh = g.vao ? g : cache.get(g); if (!mesh) cache.set(g, mesh = ink.mesh(g)); const it = { g: mesh, m, m0: m, c, t, id: o.id ?? nextId(), ...o }; items.push(it); return it; };
   return { items, put };
 }
-/* A character: body from Blender, head from the same formula, face from a canvas. pale = the friend, black = the guide. */
-function actor(ink, put, guide, faces, pale = true) {
-  const headG = ink.mesh(ball(1.11, .92, .96, 2.36, 44, d => [d[0] * (1 - .085 * d[1]), d[1], d[2] * (1 - .06 * d[1])]));
-  const head = put(headG, M.id(), pale ? C.peach : C.ink, pale ? 1 : .04, { pat: 1, tex: faces.calm, gloss: pale ? 0 : 1, noShadow: false });
-  const extra = [];
-  if (pale) {   // a star hairpin and a small tuft of hair
-    const pts = []; for (let k = 0; k < 5; k++) pts.push(move(ball(.085, .20, .075, 2, 12), all(RZ(k * TAU / 5), T(0, .15, 0)))); extra.push([put(merge(...pts), M.id(), C.yellow, 1, { id: .61 }), all(T(.66, .66, .52), RY(.55), RX(-.55), RZ(.2))]);
-    for (const [a, l] of [[-.5, .42], [.05, .55], [.6, .36]]) extra.push([put(tube([[0, 0, 0], [a * .22, l * .5, .02], [a * .62, l * .85, .08]], u => .075 * (1 - u * .8), 8), M.id(), C.wood2, .04, { id: .63 }), T(a * .08, .86, 0)]);
-  }
-  const idB = nextId(), idA = nextId(), body = {}, look = { ink: pale ? [C.teal, .55] : [C.ink, .05], acc: pale ? [C.paper, .98] : [C.ink, .04], pipe: pale ? [C.teal, .1] : [C.white, 1] };
-  for (const pose of ['idle', 'up', 'ear', 'shy', 'give']) body[pose] = Object.entries(guide[pose]).map(([k, g]) => put(g, M.id(), look[k][0], look[k][1], { id: k === 'ink' ? idB : idA, gloss: pale ? 0 : 1, off: pose !== 'idle' }));
+/* The friend: a small body from Blender under a very big head, with a swoop of hair and a star clip. */
+const BIG = 1.36;   // head size next to the body
+function actor(ink, put, guide, faces) {
+  const skull = (k = 1, p = 2.36) => ball(1.11 * k, .92 * k, .96 * k, p, 44, d => [d[0] * (1 - .085 * d[1]), d[1], d[2] * (1 - .06 * d[1])]);
+  const head = put(ink.mesh(skull()), M.id(), C.peach, 1, { pat: 1, tex: faces.calm }), extra = [], on = (g, c, m, o) => extra.push([put(g, M.id(), c, 1, o), m]);
+  // hair: a cap that sits up and back so its rim becomes the hairline, a fringe swept to one side, one lock that never lies flat
+  const lock = (pts, w, flat = .6) => tube(pts, u => w * Math.pow(Math.sin(Math.PI * Math.min(.9995, .16 + u * .84)), .75), 14, flat);
+  on(merge(move(skull(1.04, 2.2), T(0, .17, -.21)), move(ball(.25, .22, .22, 2, 18), T(-1.08, .02, -.30)), move(ball(.25, .22, .22, 2, 18), T(1.08, .02, -.30))), C.hair, M.id(), { id: .63, pat: 12 });
+  on(merge(lock([[.62, .84, .42], [.20, .82, .74], [-.30, .66, .90], [-.78, .36, .82]], .23), lock([[.50, .86, .44], [.62, .72, .70], [.86, .46, .70]], .19)), C.hair, M.id(), { id: .63, pat: 12 });
+  on(merge(lock([[-.05, .86, -.1], [.02, 1.22, -.08], [.24, 1.46, -.02], [.62, 1.50, .04]], .17, 1), lock([[-.12, .86, -.1], [-.22, 1.12, -.08], [-.46, 1.24, -.04]], .11, 1)), C.hair, M.id(), { id: .63, pat: 12 });
+  const star = []; for (let k = 0; k < 5; k++) star.push(move(ball(.085, .20, .075, 2, 12), all(RZ(k * TAU / 5), T(0, .15, 0)))); on(merge(...star), C.yellow, all(T(.80, .60, .70), RY(.72), RX(-.42), RZ(.2)), { id: .61, pat: 12 });
+  const idB = nextId(), idA = nextId(), body = {}, look = { ink: C.coral, acc: C.white, pipe: C.coral };
+  for (const pose of ['idle', 'up', 'ear', 'shy', 'land', 'give']) body[pose] = Object.entries(guide[pose]).map(([k, g]) => put(g, M.id(), look[k], 1, { id: k === 'ink' ? idB : idA, off: pose !== 'idle' }));
   const a = { pose: 'idle', face: 'calm', x: 0, y: 0, z: 0, s: 1, yaw: 0, sq: 1, tilt: 0, nod: 0,
     place() {
-      const m = all(T(a.x, a.y, a.z), RY(a.yaw), S(a.s / Math.sqrt(a.sq), a.s * a.sq, a.s / Math.sqrt(a.sq)));
+      const m = all(T(a.x, a.y - (a.pose === 'land' ? .24 * a.s : 0), a.z), RY(a.yaw), S(a.s / Math.sqrt(a.sq), a.s * a.sq, a.s / Math.sqrt(a.sq)));
       for (const p in body) for (const it of body[p]) { it.off = p !== a.pose; it.m = m; }
-      head.m = all(m, T(0, 1.04, 0), RZ(a.tilt), RX(a.nod), T(0, .78, 0)); for (const [it, m] of extra) it.m = M.mul(head.m, m); head.tex = faces[a.face];
+      head.m = all(m, T(0, 1.0, 0), RZ(a.tilt), RX(a.nod), T(0, .80 * BIG - .02, 0), S(BIG)); for (const [it, m] of extra) it.m = M.mul(head.m, m); head.tex = faces[a.face];
     } };
   a.place(); return a;
 }
@@ -109,12 +116,12 @@ export function crossing(ink, guide, faces) {
   put(ball(300, 300, 300, 2, 24), M.id(), C.blue, 1, { pat: 4, flat: true, id: 0 });
   put(plane(600, 300), T(0, -2.2, -168), C.blue, .8, { pat: 3, flat: true, id: .995 });
   // cumulus: piles of white balls, the ink pass draws the billows
-  const cloud = (x, y, z, s, seed, n = 13, tall = 1) => { const g = []; for (let k = 0; k < n; k++) { const a = Math.sin(seed + k * 12.9) * .5 + .5, c = Math.sin(seed * 3 + k * 7.7) * .5 + .5, lev = k / n; const r = (.98 - lev * .34) * (.62 + .55 * c); g.push(move(ball(r, r * .9, r * .8, 2, 18), T((a - .5) * 6.4 * Math.sqrt(1.06 - lev), Math.pow(lev, .8) * 3.3 * tall + r * .2, (c - .5) * 1.6 + lev * .8))); } put(merge(...g), all(T(x, y, z), S(s)), C.white, 1); };
+  const cloud = (x, y, z, s, seed, n = 13, tall = 1) => { const g = []; for (let k = 0; k < n; k++) { const a = Math.sin(seed + k * 12.9) * .5 + .5, c = Math.sin(seed * 3 + k * 7.7) * .5 + .5, lev = k / n; const r = (.98 - lev * .34) * (.62 + .55 * c); g.push(move(ball(r, r * .9, r * .8, 2, 18), T((a - .5) * 6.4 * Math.sqrt(1.06 - lev), Math.pow(lev, .8) * 3.3 * tall + r * .2, (c - .5) * 1.6 + lev * .8))); } g.push(move(ball(3.4, 1.7 * tall, .5, 2.4, 20), T(0, 1.1 * tall, .2))); put(merge(...g), all(T(x, y, z), S(s)), C.white, 1, { pat: 12 }); };
   cloud(-46, -4, -150, 11.5, 1.3, 52, 1.35); cloud(-6, -4, -172, 6, 4.1, 26, .55); cloud(66, -4, -160, 9.5, 2.2, 40, .95); cloud(116, -4, -165, 10, 5.2, 30, .8);
   put(ball(26, 9, 8, 2.2, 28), T(24, -3, -140), C.leaf, .62); put(ball(12, 5, 6, 2, 20), T(44, -3, -136), C.leaf, .62);
   put(lathe([[0, 0], [.9, 0], [.6, 4.6], [.95, 4.7], [.95, 5], [.5, 5.1], [.5, 6.1], [0, 6.9]], 14), T(30, 5.2, -138), C.white, 1);
   // ground, road down to the sea, white lines
-  put(plane(120, 40), T(0, -.02, -1), C.sand, .95, { pat: 9 }); put(plane(4.6, 40), T(0, 0, -1), C.road, .97, { pat: 5 });
+  put(plane(120, 40), T(0, -.02, -1), C.sand, .95); put(plane(4.6, 40), T(0, 0, -1), C.road, .97, { pat: 5 });
   for (const x of [-2.1, 2.1]) put(plane(.13, 40), T(x, .012, -1), C.white, 1); put(plane(120, 3.2), T(0, .006, -18.4), C.road, .97, { pat: 5 });
   for (const z of [-5.0]) put(plane(4, .3), T(0, .014, z), C.white, 1);
   // guard rail and sea wall
@@ -140,7 +147,7 @@ export function crossing(ink, guide, faces) {
   // vending machine, round mirror, bushes
   { const x = 4.5, z = -5.2, m = a => all(T(x, 0, z), RY(-.42), a); put(b(1.5, 2.8, 1, .06), m(T(0, 1.4, 0)), C.red, .34); put(b(1.24, 1.25, .06), m(T(0, 1.95, .5)), C.white, 1); for (let r = 0; r < 3; r++) for (let k = 0; k < 5; k++) put(cyl(.075, .27, 9), m(T(-.46 + k * .23, 1.56 + r * .4, .54)), [C.blue, C.orange, C.green, C.white, C.yellow][(k + r) % 5], [.1, .6, .4, 1, .8][(k * 2 + r) % 5], { id: .3 + ((k + r) % 2) * .05 }); put(b(.9, .3, .05), m(T(0, .5, .5)), C.ink, .04); put(b(.26, .4, .06), m(T(.42, 1.05, .5)), C.white, 1); }
   put(cyl(.06, 3.4, 10), T(5.6, 1.7, -12.2), C.orange, .5); put(cyl(.62, .08, 28), all(T(5.6, 3.5, -12.1), RY(-.4), RX(Math.PI / 2 - .12)), C.orange, .5); put(cyl(.5, .1, 28), all(T(5.6, 3.5, -12.08), RY(-.4), RX(Math.PI / 2 - .12)), C.steel, 1);
-  for (const [x, z, s] of [[-7.6, -4.4, 1.1], [-9.4, -5.6, 1.5], [-6.3, -12.8, .8], [7.4, -6.4, 1.2], [9.2, -5.4, 1.6], [8.6, -12.6, 1.1], [-10.6, -12.4, 1.3]]) { const g = []; for (let k = 0; k < 7; k++) g.push(move(ball(.62, .56, .6, 2, 12), T(Math.cos(k * 2.4) * .7, .35 + (k % 3) * .32, Math.sin(k * 2.4) * .45))); put(merge(...g), all(T(x, 0, z), S(s)), C.leaf, .58, { pat: 9 }); }
+  for (const [x, z, s] of [[-7.6, -4.4, 1.1], [-9.4, -5.6, 1.5], [-6.3, -12.8, .8], [7.4, -6.4, 1.2], [9.2, -5.4, 1.6], [8.6, -12.6, 1.1], [-10.6, -12.4, 1.3]]) { const g = []; for (let k = 0; k < 7; k++) g.push(move(ball(.62, .56, .6, 2, 12), T(Math.cos(k * 2.4) * .7, .35 + (k % 3) * .32, Math.sin(k * 2.4) * .45))); put(merge(...g), all(T(x, 0, z), S(s)), C.leaf, .58, { pat: 12 }); }
   // a street lamp cat? no: just two gulls
   const gulls = [0, 1, 2].map(() => put(merge(tube([[-1, .22, 0], [-.5, .34, 0], [0, 0, 0], [.5, .34, 0], [1, .22, 0]], u => .02 + .07 * Math.sin(u * Math.PI), 6)), M.id(), C.white, .04, { flat: true }));
   // the train: open windows, so the far side flickers through
@@ -150,17 +157,17 @@ export function crossing(ink, guide, faces) {
   const wh = []; for (const x of [-4.9, -3.9, 3.9, 4.9]) for (const z of [-.7, .7]) wh.push(move(cyl(.36, .16, 18), all(T(x, .4, z), RX(Math.PI / 2)))); tr(merge(...wh), M.id(), C.ink, .04);
   for (const o of car) o.g = ink.mesh(o.g);
   const cars = [0, 1, 2].map(() => car.map((o, k) => Object.assign(put(o.g, o.m, o.c, o.t, { id: .70 + k * .008 }), { local: o.m })));
-  const friend = actor(ink, put, guide, faces); Object.assign(friend, { x: .1, z: -12.4, s: .90 }); friend.place();
+  const friend = actor(ink, put, guide, faces); Object.assign(friend, { x: .1, z: -12, s: 1.25 }); friend.place();
   // my hands, cupped round my mouth
   const hands = [-1, 1].map(s => Object.entries(guide.open).map(([k, g]) => put(g, M.id(), k === 'pipe' ? C.white : C.ink, k === 'pipe' ? 1 : .04, { gloss: 1.2, id: s < 0 ? .95 : .97, noShadow: true })));
-  const s = { items, sun: [-.6, 1, .55], focus: [0, 1, -9], reach: 12, cell: 5, friend, handsUp: 0, bar: 0, train: -1, ring: false, mouth: [.1, 1.5, -12.0],
+  const s = { items, sun: [-.6, 1, .55], focus: [0, 1, -9], reach: 12, cell: 5, friend, handsUp: 0, bar: 0, train: -1, ring: false, mouth: [.1, 1.95, -11],
     cam: { eye: [0, 2.15, 0], at: [0, 2.05, -10], fov: .78 },
     step(t) {
       s.time = t;
       for (const a of arms) { const up = s.bar * 1.32; a.it.m = a.at(all(T(0, 1.12, .12), RZ(a.dir * up), T(a.x, 0, 0))); }
       lamps.forEach(l => { const on = s.ring && (Math.floor(t * 3.2) % 2 ? 1 : -1) === l.k; l.t = on ? 1 : .3; l.c = on ? [1, .45, .35] : [.45, .12, .12]; });
       cars.forEach((c, k) => { const x = -58 + s.train * 116 + (k - 1) * (cw + .5); for (const o of c) { o.off = s.train < 0 || s.train > 1; o.m = M.mul(T(x, Math.sin(t * 31 + k) * .02, -8.4), o.local); } });
-      gulls.forEach((g, k) => { const a = t * .16 + k * 2.1; g.m = all(T(10 + Math.sin(a) * 13 + k * 3, 9.5 + k * 1.4 + Math.sin(t + k) * .4, -46 + Math.cos(a) * 6), RY(a), S(.95 + .1 * Math.sin(t * 5 + k), 1 + .8 * Math.sin(t * 5 + k), 1)); });
+      gulls.forEach((g, k) => { const a = t * .16 + k * 2.1; g.m = all(T(10 + Math.sin(a) * 13 + k * 3, 9.5 + k * 1.4 + Math.sin(t + k) * .4, -46 + Math.cos(a) * 6), RY(Math.sin(a) * .6), S(.95 + .1 * Math.sin(t * 5 + k), 1 + .8 * Math.sin(t * 5 + k), 1)); });
       const u = s.handsUp, sway = Math.sin(t * 9) * .006 * u, e = s.cam.eye;
       hands.forEach((ps, k) => { const sd = k ? 1 : -1, wd = s.handSpread || .86; const m = all(T(e[0] + sd * wd, e[1] - 1.5 + u * 1.02 + sway, e[2] - 1.5), RZ(sd * -.30), RY(sd * -.75), RX(.12), S(.40), RX(.25)); ps.forEach(p => { p.m = m; p.off = u < .02; }); });
       friend.place();
@@ -193,7 +200,7 @@ export function bread(ink, guide, faces) {
   put(quad(3.1, 2.9), T(-4.6, 3.15, -7.9), [.60, .84, .95], .74, { flat: true }); for (const [px, py, w, h] of [[-4.6, 4.65, 3.4, .16], [-4.6, 1.66, 3.5, .2], [-6.2, 3.15, .16, 3], [-3.0, 3.15, .16, 3], [-4.6, 3.15, .09, 3], [-4.6, 3.3, 3.1, .09]]) put(b(w, h, .18), T(px, py, -7.84), C.white, 1);
   put(b(3.2, 3.4, 1.4, .08), T(4.6, 2, -7.4), C.grey, .82); put(b(2.4, 1.5, .1, .05), T(4.6, 2.3, -6.68), C.ink, .04, { gloss: 1 }); put(b(2.4, .12, .16, .04), T(4.6, 3.32, -6.62), C.steel, 1); for (let k = 0; k < 4; k++) put(cyl(.13, .14, 14), all(T(3.75 + k * .56, 3.56, -6.68), RX(Math.PI / 2)), C.ink, .04);
   // table and what is on it
-  put(b(16, .3, 5.4, .06), T(0, top - .15, -1.7), C.wood, .98, { pat: 2 });
+  put(b(16, .3, 6.4, .06), T(0, top - .15, -1.2), C.wood, .98, { pat: 2 });
   put(plane(4.9, 2.7), all(T(0, top + .006, -1.72), RY(.04)), C.orange, .7, { pat: 10 });
   put(b(3.7, .16, 1.95, .07), all(T(0, top + .09, -1.72), RY(.02)), [.98, .87, .70], 1, { pat: 0 }); put(cyl(.1, .17, 16), all(T(1.62, top + .1, -2.44)), C.ink, .04);
   const plate = (px, pz, r) => put(lathe([[0, 0], [r * .6, 0], [r, .1], [r * .97, .12], [r * .6, .03], [0, .03]], 40), T(px, top + .02, pz), C.white, 1);
@@ -201,7 +208,7 @@ export function bread(ink, guide, faces) {
   put(lathe([[0, 0], [.3, 0], [.3, .5], [.24, .58], [.24, .62], [0, .62]], 22), T(-2.6, top, -2.9), C.red, .42); put(lathe([[0, 0], [.29, 0], [.29, .16], [0, .16]], 22), T(-2.6, top + .6, -2.9), C.white, 1); put(b(.42, .26, .02), T(-2.6, top + .28, -2.585), C.white, 1);
   put(lathe([[0, 0], [.4, 0], [.44, .06], [0, .06]], 26), T(-3.75, top, -2.5), C.white, 1); put(b(.5, .24, .3, .04), all(T(-3.75, top + .18, -2.5), RY(.4)), C.yellow, 1);
   put(lathe([[0, 0], [.24, 0], [.27, .5], [.2, .5]], 20), T(3.95, top, -1.6), C.blue, 1); put(tube([[.24, .4, 0], [.42, .38, 0], [.42, .16, 0], [.25, .12, 0]], .04, 8), T(3.95, top, -1.6), C.blue, 1);
-  const friend = actor(ink, put, guide, faces); Object.assign(friend, { x: -.1, y: .62, z: -4.9, s: .90, pose: 'give', nod: -.16 }); friend.place();
+  const friend = actor(ink, put, guide, faces); Object.assign(friend, { x: -.1, y: .78, z: -4.9, s: .76, pose: 'give', nod: -.10 }); friend.place();
   // loaves: whole, or drawn twice with the cut plane
   const y0 = top + .17, loaves = LOAVES.map(L => {
     let g; const deco = [];

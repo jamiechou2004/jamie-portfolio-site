@@ -123,7 +123,7 @@ function worldLoop(now) {
   mx += (tx - mx) * Math.min(1, dt * 7); my += (ty - my) * Math.min(1, dt * 7);
   const boil = still.matches ? 1 : Math.floor(clock * 7); S.tick(dt);
   if (!live) return; const s = S.scene; s.cell = w < 700 ? 4.2 : 5;
-  const tex = ink.draw('world', s, Math.round(w * ss), Math.round(h * ss), ss, boil); ink.begin();
+  const tex = ink.draw('world', s, Math.round(w * ss), Math.round(h * ss), ss * (w < 700 ? .72 : 1), boil); ink.begin();
   if (move) {
     move.t += dt / (still.matches ? .25 : move.dir > 0 ? .95 : .7); const u = clamp(move.t), e = move.dir > 0 ? u : 1 - u; for (const j of jellies) tickJelly(j, dt);
     const o = opener, rest = jellies.find(j => j !== o), k = dpr; if (rest.tex && e < .6) ink.show(rest.tex, shapeOf(rest, rest.big, k));
@@ -211,7 +211,7 @@ function crossScene(fromTv) {
         s.impact = false;
       } else {
         const was = win; win += dt; const hit = still.matches ? .1 : 1.0;
-        s.lines = win < .9 && !still.matches ? .7 : 0; f.pose = win < hit ? 'idle' : win < 2 ? 'up' : 'shy'; f.face = win < 2 ? 'shock' : 'love';
+        s.lines = win < .9 && !still.matches ? .7 : 0; f.pose = win < hit ? 'idle' : win < 1.95 ? 'up' : win < 2.75 ? 'land' : 'shy'; f.face = win < 2 ? 'shock' : 'love';
         if (was < hit && win >= hit) kick(5.5); f.y = win > hit && win < 2 && !still.matches ? Math.abs(Math.sin((win - hit) * 9)) * .5 * (2 - win) : 0; f.tilt = win > 2 ? Math.sin(clock * 3) * .06 : 0; f.nod = win > 2 ? .10 : 0;
         const c = on(s, s.mouth); s.wave = [c[0] / w, 1 - c[1] / h]; s.color = win > 1.75 ? (still.matches ? 9 : Math.pow(win - 1.75, 1.7) * 1.3) : 0; s.bar = ease((win - 2.3) / 1.0);
         if (win > 5 && !ended) { ended = true; endCard(L(SAY.dramaEnd), SAY.toBread, SAY.again); }
@@ -221,11 +221,11 @@ function crossScene(fromTv) {
       if (holding && charge > .3 && !still.matches) { const k = charge * .012; s.cam.at = [s.cam.at[0] + (Math.random() - .5) * k * 8, s.cam.at[1] + (Math.random() - .5) * k * 8, s.cam.at[2]]; }
     },
     letters(boil) {
-      const u = unit(), jp = 'CwLetter,sans-serif', m = on(s, [s.mouth[0], s.mouth[1] + f.y, s.mouth[2]]), head = on(s, [.1, 3.0, -12.4]);
+      const u = unit(), jp = 'CwLetter,sans-serif', m = on(s, [s.mouth[0], s.mouth[1] + f.y, s.mouth[2]]), head = on(s, [.1, 3.9, -12]);
       if (phase === 'bell' && win < 0) { const at = on(s, [-3.05, 3.4, -6.2]); [0, 1].forEach(k => { const q = (p * 4 + k * .5) % 1; if (q < .7) sfx('カン', clamp(at[0], u * 14, w) + (k ? 11 : -9) * u, at[1] - (k ? 4 : 12) * u - q * 3 * u, 6 * u, { rot: k ? .14 : -.16, boil, font: jp }); }); }
       if (phase === 'train' && win < 0 && p > .1 && p < .92) { const q = (p - .1) / .82; sfx('ガタン', w * (-.1 + q * 1.1), h * .30, 17 * u, { rot: -.09, boil, font: jp }); sfx('ゴトン', w * (-.35 + q * 1.15), h * .52, 14 * u, { rot: -.05, boil, font: jp, fill: '#fff', edge: '#0e0e10' }); }
-      if (win < 0 && phase === 'clear' && hi < 1.5 && !ask && !holding) bubble(L(SAY.hey), head[0] + 17 * u, head[1] - 9 * u, 4.6 * u, head[0] + 4 * u, head[1] + 4 * u, pop(hi / .3), boil);
-      if (ask) bubble(L(SAY.what), head[0] + 17 * u, head[1] - 9 * u, 4.4 * u, head[0] + 4 * u, head[1] + 4 * u, pop(ask / .25), boil);
+      if (win < 0 && phase === 'clear' && hi < 1.5 && !ask && !holding) bubble(L(SAY.hey), head[0] + 26 * u, head[1] - 5 * u, 4.6 * u, head[0] + 10 * u, head[1] + 6 * u, pop(hi / .3), boil);
+      if (ask) bubble(L(SAY.what), head[0] + 26 * u, head[1] - 5 * u, 4.4 * u, head[0] + 10 * u, head[1] + 6 * u, pop(ask / .25), boil);
       const cy = h * .80, chars = [...full()];
       if (holding && charge > .02) { const n = Math.max(1, Math.ceil(charge * chars.length)), str = chars.slice(0, n).join('').trimEnd(), sz = (5 + charge * 8) * u, sh = charge * u * .8; X2.font = `${sz}px ${FONT()}`; const tw = Math.min(X2.measureText(str).width, w * .72), x = w / 2 + (Math.random() - .5) * sh, y = cy + (Math.random() - .5) * sh; burst(x, y, Math.min(tw / 2 + sz * 1.5, w * .49), sz * 1.45, boil); sfx(str, x, y, sz, { boil, maxW: w * .72, thick: .01 }); }
       if (lost && lost.t < .62) { const q = lost.t / .62, sz = (5 + lost.c * 5) * u * (1 - q * .7); sfx(lost.str, w / 2 + (m[0] - w / 2) * q * .55, cy + (m[1] - cy) * q * .6 + q * q * 14 * u, sz, { boil, rot: q * .5 }); }
@@ -233,8 +233,8 @@ function crossScene(fromTv) {
       if (win >= 0) {
         if (win < .62 && !still.matches) { flash('#0e0e10'); const c = X2; c.fillStyle = '#fff'; for (let i = 0; i < 70; i++) { const a = i / 70 * Math.PI * 2 + rnd(i + boil) * .06, r0 = (.62 + rnd(i * 3 + boil) * .25) * Math.hypot(w, h) / 2, r1 = Math.hypot(w, h), d = .006 + rnd(i) * .018; c.beginPath(); c.moveTo(w / 2 + Math.cos(a) * r0, h / 2 + Math.sin(a) * r0); c.lineTo(w / 2 + Math.cos(a - d) * r1, h / 2 + Math.sin(a - d) * r1); c.lineTo(w / 2 + Math.cos(a + d) * r1, h / 2 + Math.sin(a + d) * r1); c.fill(); } sfx(full(), w / 2, h / 2, 34 * u * pop(win / .16), { rot: -.07, fill: '#fff', edge: '#0e0e10', boil, maxW: w * .86, jit: 1.4 }); }
         else if (win < 1.0 && !still.matches) { const q = ease((win - .62) / .38); sfx(full(), w / 2 + (m[0] - w / 2) * q, h / 2 + (m[1] - h / 2) * q, 34 * u * (1 - q * .94), { rot: -.07 + q * .4, boil, maxW: w * .86 * (1 - q * .94), jit: 1.4 }); }
-        else if (win < 1.9) sfx('!?', head[0] + 10 * u, head[1] - 4 * u, 11 * u * pop((win - 1) / .2), { rot: .14, boil });
-        if (win > 2.9) bubble(L(SAY.reply), head[0] + 19 * u, head[1] - 9 * u, 4.6 * u, head[0] + 4 * u, head[1] + 4 * u, pop((win - 2.9) / .3), boil);
+        else if (win < 1.9) sfx('!?', head[0] + 25 * u, head[1] + 2 * u, 11 * u * pop((win - 1) / .2), { rot: .14, boil });
+        if (win > 2.9) bubble(L(SAY.reply), head[0] + 30 * u, head[1] - 5 * u, 4.6 * u, head[0] + 10 * u, head[1] + 6 * u, pop((win - 2.9) / .3), boil);
       }
       if (white > 0) flash('#fff', white);
     }
@@ -269,7 +269,7 @@ function breadScene() {
       s.impact = phase === 'split' && t < .10 && !still.matches;
       if (phase === 'split') { s.gap = pop(t / .3) * .36; k.y = clamp((t - .1) * 6, 0, 2.6); k.x += dt * clamp((t - .15) * 14, 0, 8); if (t > .5) k.show = 0; f.face = verdict() === 'less' ? 'pout' : verdict() === 'more' ? 'happy' : 'love'; if (verdict() === 'perfect' && t > .35 && !s.color) { s.color = .02; const c = on(s, [0, s.y0 + .4, s.board.z]); s.wave = [c[0] / w, 1 - c[1] / h]; } if (s.color) s.color += dt * 1.6; if (t > 1.25) next('share'); }
       if (phase === 'share') { s.share = ease(t / .6); s.away = s.share; if (t > .6 && !said) { said = 1; sqv += verdict() === 'less' ? -2.5 : 4; } if (t > .75) next('react'); }
-      if (phase === 'react') { const v = verdict(); f.y = .62 + (v === 'less' || still.matches ? 0 : Math.abs(Math.sin(t * 8)) * .16 * clamp(1.3 - t)); f.tilt = v === 'less' ? Math.sin(t * 22) * .05 : Math.sin(t * 6) * .07; if (t > 1.15) { results.push(miss()); said = 0; f.y = .62; if (++round < LOAVES.length) { s.kind = round; Object.assign(s, { cut: null, gap: 0, share: 0, away: 0, drop: 5, color: 0 }); Object.assign(k, { show: 1, y: 2.4, x: 1.6, saw: 0 }); next('drop'); } else { next('end'); s.color = 9; f.face = 'love'; const n = results.reduce((a, b) => a + b) / results.length; endCard(L(SAY.breadEnd)(n < 10 ? n.toFixed(1) : Math.round(n)), SAY.toDrama, SAY.again); } } }
+      if (phase === 'react') { const v = verdict(); f.y = .78 + (v === 'less' || still.matches ? 0 : Math.abs(Math.sin(t * 8)) * .16 * clamp(1.3 - t)); f.tilt = v === 'less' ? Math.sin(t * 22) * .05 : Math.sin(t * 6) * .07; if (t > 1.15) { results.push(miss()); said = 0; f.y = .78; if (++round < LOAVES.length) { s.kind = round; Object.assign(s, { cut: null, gap: 0, share: 0, away: 0, drop: 5, color: 0 }); Object.assign(k, { show: 1, y: 2.4, x: 1.6, saw: 0 }); next('drop'); } else { next('end'); s.color = 9; f.face = 'love'; const n = results.reduce((a, b) => a + b) / results.length; endCard(L(SAY.breadEnd)(n < 10 ? n.toFixed(1) : Math.round(n)), SAY.toDrama, SAY.again); } } }
       sqv += ((1 - f.sq) * 190 - sqv * 9) * dt; f.sq = still.matches ? 1 : clamp(f.sq + sqv * dt, .7, 1.35); s.step(clock);
     },
     letters(boil) {
@@ -293,7 +293,7 @@ function breadScene() {
 async function boot() {
   canvas = document.createElement('canvas'); canvas.className = 'cw-gl'; canvas.setAttribute('aria-hidden', 'true');
   ink = new Ink(canvas); const g = await loadGuide(ink, BASE), faces = {}; for (const k of FACES) faces[k] = ink.texture(face(k));
-  W = { room: room(ink, g), x: crossing(ink, g, faces), bread: bread(ink, g, faces) }; for (const k of ['room', 'x', 'bread']) base[k] = { ...W[k].cam }; W.bread.friend.y0 = .62;
+  W = { room: room(ink, g), x: crossing(ink, g, faces), bread: bread(ink, g, faces) }; for (const k of ['room', 'x', 'bread']) base[k] = { ...W[k].cam }; 
   stage.prepend(canvas); fitStage(); resetX(); resetBread(); paintSmall(0, 1); paintSmall(1, 1); paintPage(); stage.classList.add('is-ready');
   canvas.addEventListener('webglcontextlost', () => { if (live) gone(); stage.classList.remove('is-ready'); ink = null; visible = false; });
   new IntersectionObserver(e => { visible = Boolean(ink) && e[0].isIntersecting; wake(); }, { rootMargin: '60px' }).observe(stage);
