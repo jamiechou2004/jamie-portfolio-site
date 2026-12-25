@@ -9,13 +9,27 @@
     from = card;
     title.textContent = card.querySelector('.gw-name').textContent;
     shots.replaceChildren();
+    // A book opens like the printed piece: cover alone, then facing pages, then the back cover.
+    const book = 'book' in card.dataset;
+    view.classList.toggle('gw-view--book', book);
+    let spread = null;
     if (card.dataset.shots) {
       for (const shot of card.dataset.shots.split(' ')) {
         const [name, w, h] = shot.split(':');
         const img = new Image(+w, +h);
         img.src = `assets/gallery-wall/${name}.webp`;
         img.alt = '';
-        shots.append(img);
+        if (book) {
+          if (!spread || spread.dataset.full) {
+            spread = document.createElement('div');
+            spread.className = 'gw-spread';
+            shots.append(spread);
+          }
+          spread.append(img);
+          if (shots.children.length === 1 || spread.children.length === 2) spread.dataset.full = '1';
+        } else {
+          shots.append(img);
+        }
       }
     } else {
       shots.append(card.querySelector('.gw-pump').cloneNode(true));

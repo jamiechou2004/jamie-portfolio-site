@@ -40,6 +40,13 @@
 .gw-shots { display: grid; gap: 20px; justify-items: center; animation: gw-up 0.5s cubic-bezier(.2,.8,.2,1) both; }
 .gw-shots img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(86vh / var(--z, 1)); border-radius: 20px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 30px 60px -36px rgba(0, 0, 0, 0.35); }
 .gw-shots .gw-pump { width: min(640px, 100%); aspect-ratio: 1; border-radius: 20px; }
+/* Book: facing pages touch, like an open magazine */
+.gw-view--book .gw-sheet { width: min(1200px, 100% - 144px); }
+.gw-view--book .gw-shots { gap: 36px; }
+.gw-spread { display: flex; justify-content: center; width: 100%; }
+.gw-spread img { flex: 0 1 50%; min-width: 0; width: 50%; max-height: none; border-radius: 12px; }
+.gw-spread img:first-child:not(:last-child) { border-radius: 12px 0 0 12px; }
+.gw-spread img:last-child:not(:first-child) { border-radius: 0 12px 12px 0; }
 .gw-close {
   position: fixed; top: 20px; right: 24px; z-index: 1; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
   display: grid; place-items: center; color: #111; background: rgba(255, 255, 255, 0.7); cursor: pointer;
@@ -67,6 +74,10 @@
   .gw-sheet { width: calc(100% - 32px); padding: 76px 0 64px; }
   .gw-shots { gap: 12px; }
   .gw-shots img { border-radius: 14px; }
+  .gw-view--book .gw-sheet { width: calc(100% - 32px); }
+  .gw-view--book .gw-shots { gap: 12px; }
+  .gw-spread { flex-direction: column; gap: 12px; }
+  .gw-spread img, .gw-spread img:first-child:not(:last-child), .gw-spread img:last-child:not(:first-child) { flex: none; width: 100%; border-radius: 14px; }
   .gw-close { top: 14px; right: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
