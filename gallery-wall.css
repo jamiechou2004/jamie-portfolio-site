@@ -1,0 +1,75 @@
+/* Gallery wall: small finished pieces below the project cards.
+   White card, one image, name + kind. Click opens every image of that piece. */
+.gw { margin: 104px 0 40px; }
+.gw-title { margin: 0 0 32px; color: #111; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; }
+.gw-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.gw-col { display: grid; gap: 20px; }
+.gw-card {
+  display: block; width: 100%; margin: 0; padding: 8px; border: 0; border-radius: 24px; background: #fff;
+  color: #111; font: inherit; text-align: left; cursor: pointer; break-inside: avoid;
+  box-shadow: 0 0 0 1px #eceef1, 0 24px 48px -36px rgba(0, 0, 0, 0.25);
+  transition: transform 0.45s cubic-bezier(.2,.8,.2,1), box-shadow 0.45s;
+}
+.gw-pic { display: block; overflow: hidden; border-radius: 16px; background: #fff; }
+.gw-pic img { display: block; width: 100%; height: auto; transition: transform 0.7s cubic-bezier(.2,.8,.2,1); }
+.gw-pic--paper { box-shadow: inset 0 0 0 1px #eceef1; }
+.gw-pic--paper img { mix-blend-mode: multiply; }
+.gw-cap { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 10px 10px; }
+.gw-name { font-size: 17px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+.gw-kind { flex: none; font-size: 14px; line-height: 1.25; color: #6b7078; }
+.gw-card:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+@media (hover: hover) {
+  .gw-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px #e6e8eb, 0 34px 60px -36px rgba(0, 0, 0, 0.34); }
+  .gw-card:hover .gw-pic img { transform: scale(1.03); }
+}
+
+/* Pixel pumpkin: eight drawn frames, 100 ms each */
+.gw-pump { display: grid; place-items: center; aspect-ratio: 16 / 10; background: #100e18; }
+.gw-pump i {
+  display: block; height: 86%; aspect-ratio: 1; image-rendering: pixelated;
+  background: url("assets/gallery-wall/pumpkin-strip.webp") 0 0 / 800% 100%;
+  animation: gw-pump 0.8s steps(8, jump-none) infinite;
+}
+@keyframes gw-pump { to { background-position: 100% 0; } }
+
+/* Viewer */
+.gw-view { position: fixed; inset: 0; z-index: 10000; overflow-y: auto; overscroll-behavior: contain; background: rgba(255, 255, 255, 0.86); -webkit-backdrop-filter: blur(28px) saturate(1.3); backdrop-filter: blur(28px) saturate(1.3); animation: gw-in 0.3s both; }
+.gw-view[hidden] { display: none; }
+.gw-sheet { width: min(1040px, 100% - 144px); margin: 0 auto; padding: 72px 0 96px; }
+.gw-sheet h2 { margin: 0 0 28px; color: #111; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; }
+.gw-shots { display: grid; gap: 20px; justify-items: center; animation: gw-up 0.5s cubic-bezier(.2,.8,.2,1) both; }
+.gw-shots img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(86vh / var(--z, 1)); border-radius: 20px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 30px 60px -36px rgba(0, 0, 0, 0.35); }
+.gw-shots .gw-pump { width: min(640px, 100%); aspect-ratio: 1; border-radius: 20px; }
+.gw-close {
+  position: fixed; top: 20px; right: 24px; z-index: 1; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; color: #111; background: rgba(255, 255, 255, 0.7); cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 8px 24px -8px rgba(0, 0, 0, 0.25);
+}
+.gw-close svg { width: 18px; height: 18px; }
+.gw-close:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+@keyframes gw-in { from { opacity: 0; } }
+@keyframes gw-up { from { transform: translateY(24px); } }
+
+@media (max-width: 1000px) {
+  .gw-cols { display: block; columns: 2; column-gap: 14px; }
+  .gw-col { display: contents; }
+  .gw-card { margin-bottom: 14px; }
+}
+@media (max-width: 640px) {
+  .gw { margin-top: 72px; }
+  .gw-title { margin-bottom: 22px; }
+  .gw-cols { column-gap: 10px; }
+  .gw-card { margin-bottom: 10px; padding: 5px; border-radius: 18px; }
+  .gw-pic { border-radius: 13px; }
+  .gw-cap { display: grid; gap: 2px; padding: 9px 7px 8px; }
+  .gw-name { font-size: 15px; }
+  .gw-kind { font-size: 13px; }
+  .gw-sheet { width: calc(100% - 32px); padding: 76px 0 64px; }
+  .gw-shots { gap: 12px; }
+  .gw-shots img { border-radius: 14px; }
+  .gw-close { top: 14px; right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gw-pump i, .gw-view, .gw-shots { animation: none; }
+  .gw-card, .gw-pic img { transition: none; }
+}
