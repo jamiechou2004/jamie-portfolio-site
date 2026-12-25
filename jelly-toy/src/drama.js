@@ -20,22 +20,22 @@ export class Drama {
   constructor(scene, guide, parts, mats, skin) {
     this.scene = scene; this.g = guide; this.on = false; const P = (c, r, o) => new T.MeshPhysicalMaterial({ color: c, roughness: r, ...o });
     // someone: same toy family, cream with an orange scarf
-    const own = new Map([[mats.ink, P('#f2d3ae', .46, { clearcoat: .3, clearcoatRoughness: .35 })], [mats.acc, P('#f2752a', .24, { clearcoat: 1, clearcoatRoughness: .1 })], [mats.eye, P('#17130f', .3)]]);
-    const f = this.f = new Guide(parts, mats); f.root.traverse(o => { if (o.isMesh && own.has(o.material)) o.material = own.get(o.material); }); { const knit = P('#fbf6ec', .8), jeans = P('#4a5160', .7); f.torso.children[0].traverse(o => { if (o.isMesh) o.material = knit; }); for (const l of f.arm) l.mesh.material = knit; for (const l of f.leg) l.mesh.material = jeans; } this.fr = new T.Group(); this.fr.scale.setScalar(.92); this.fr.add(f.root); this.fr.visible = false; scene.add(this.fr);
+    const own = new Map([[mats.ink, P('#f4d6b2', .46, { emissive: '#f0bf92', emissiveIntensity: .16, clearcoat: .3, clearcoatRoughness: .35 })], [mats.acc, P('#f2752a', .24, { clearcoat: 1, clearcoatRoughness: .1 })], [mats.eye, P('#17130f', .3)]]);
+    const f = this.f = new Guide(parts, mats); f.root.traverse(o => { if (o.isMesh && own.has(o.material)) o.material = own.get(o.material); }); { const knit = P('#fbf6ec', .8, { emissive: '#fff0dc', emissiveIntensity: .10 }), jeans = P('#4a5160', .7); f.torso.children[0].traverse(o => { if (o.isMesh) o.material = knit; }); for (const l of f.arm) l.mesh.material = knit; for (const l of f.leg) l.mesh.material = jeans; } this.fr = new T.Group(); this.fr.scale.setScalar(.92); this.fr.add(f.root); this.fr.visible = false; scene.add(this.fr);
     const pink = new T.MeshBasicMaterial({ color: '#ff7a55', transparent: true, opacity: 0, depthWrite: false }); this.pink = pink; this.cheek = [0, 1].map(() => { const c = new f.mouth.constructor(pink); c.mesh.position.y = .78; f.head.add(c.mesh); return c; });
     this.u = umbrella(skin, mats.pipe, mats.acc); this.u.visible = false; scene.add(this.u);
     this.loaf = parts.baguette.clone(); this.loaf.visible = false; this.loaf.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(this.loaf);
     // rain, the small splashes, and the leaves at the end
     const many = (geo, mat, n) => { const m = new T.InstancedMesh(geo, mat, n); m.frustumCulled = false; m.visible = false; scene.add(m); return m; };
-    this.rm = many(new T.CylinderGeometry(.013, .021, 1, 5), new T.MeshBasicMaterial({ color: '#8fa9bf', transparent: true, opacity: .72 }), 320); this.rain = Array.from({ length: 320 }, () => ({ x: 0, y: -9, z: 0, v: 14 }));
+    this.rm = many(new T.CylinderGeometry(.013, .021, 1, 5), new T.MeshBasicMaterial({ color: '#d3e2f2', transparent: true, opacity: .62 }), 320); this.rain = Array.from({ length: 320 }, () => ({ x: 0, y: -9, z: 0, v: 14 }));
     this.sm = many(new T.SphereGeometry(1, 8, 6), new T.MeshPhysicalMaterial({ color: '#a9c1d4', roughness: .1, transparent: true, opacity: .85 }), 150); this.spl = Array.from({ length: 150 }, () => ({ a: 9 })); this.si = 0;
     const s = new T.Shape(); s.moveTo(0, -.30); s.lineTo(.02, -.02); s.bezierCurveTo(.16, .02, .30, .10, .34, .20); s.bezierCurveTo(.26, .33, .12, .36, .02, .30); s.lineTo(0, .20); s.lineTo(-.02, .30); s.bezierCurveTo(-.12, .36, -.26, .33, -.34, .20); s.bezierCurveTo(-.30, .10, -.16, .02, -.02, -.02); s.lineTo(0, -.30);
     const lg = new T.ShapeGeometry(s, 8), lp = lg.attributes.position; for (let i = 0; i < lp.count; i++) lp.setZ(i, lp.getX(i) ** 2 * .7); lg.computeVertexNormals(); this.lm = many(lg, new T.MeshStandardMaterial({ color: '#ffffff', roughness: .6, side: T.DoubleSide }), 90); this.lm.castShadow = true; this.leaf = Array.from({ length: 90 }, () => ({ y: -9 })); const C = ['#f6b51e', '#fbc940', '#f09a1c', '#f7bd2c'].map(c => new T.Color(c)); for (let i = 0; i < 90; i++) this.lm.setColorAt(i, C[i % 4]);
     this.can = new Spring(1, 260, 9); this.tilt = new Spring(0, 60, 9);
   }
-  start(x, half, reach) {
+  start(x, half, reach, top = 9.6) { this.top = top;
     this.on = true; this.t = 0; this.end = 0; this.good = false; this.dry = 100; this.half = half; this.reach = reach; this.ux = x; this.uv = 0; this.side = x > 0 ? 1 : -1; this.sd = this.side; this.gx = x; this.wind = 0; this.want = .12; this.nextW = 3.4; this.gust = 0; this.fx = -this.side * (half + 1.6); this.to = 0; this.wait = 0; this.fv = 0; this.run = this.frun = 0; this.fy = 0; this.gy = 0; this.wet = 0; this.sneeze = 0; this.told = false; this.gvx = 0;
-    this.fr.visible = this.u.visible = this.rm.visible = this.sm.visible = true; this.lm.visible = this.loaf.visible = false; for (const d of this.rain) { d.y = 9 + Math.random() * 12; d.x = 99; d.on = false; } for (const l of this.leaf) l.y = -9; this.u.scale.setScalar(.01);
+    this.fr.visible = this.u.visible = this.rm.visible = this.sm.visible = true; this.lm.visible = this.loaf.visible = false; for (const d of this.rain) { d.y = top + Math.random() * 12; d.x = 99; d.on = false; } for (const l of this.leaf) l.y = -9; this.u.scale.setScalar(.01);
   }
   stop() { this.on = false; for (const m of [this.fr, this.u, this.rm, this.sm, this.lm, this.loaf]) m.visible = false; this.pink.opacity = 0; }
   drip(x, y, z, n = 2, up = 1.8) { for (let i = 0; i < n; i++) { const s = this.spl[this.si = (this.si + 1) % this.spl.length]; Object.assign(s, { a: 0, x, y, z, vx: (Math.random() - .5) * 2.4 + this.wind * 1.2, vy: up * (.4 + Math.random() * .8), vz: (Math.random() - .3) * 1.2, r: .022 + Math.random() * .03 }); } }
@@ -69,7 +69,7 @@ export class Drama {
       if (this.t > 2.4 && bare > .05) { this.dry = Math.max(0, this.dry - bare * dt * 24); this.wet = Math.min(1, this.wet + dt * 3 * bare); } else this.wet = Math.max(0, this.wet - dt * 1.4);
       if (this.wet > .22) { q.face = 'oops'; q.hands[0].set(-.52, 2.30, .52); q.hands[1].set(.52, 2.30, .52); q.hip = -.10; q.tilt = Math.sin(clock * 30) * .03; } else if (!this.fv || fs < .2) { q.look = [clamp((gx - this.fx) / 3, -1, 1) * .2, .05]; q.turn = q.look[0] * 2; q.face = this.t > 4 ? 'happy' : 'calm'; }
     } else {
-      if (!this.told) { this.told = true; this.good = this.dry >= 60; if (this.good) this.lm.visible = true; }
+      if (!this.told) { this.told = true; this.good = this.dry >= 60; this.done?.(this.good); if (this.good) this.lm.visible = true; }
       const s = -this.sd;
       if (this.good) { // the rain stops, they look at each other, and there is bread
         const a = ease((e - 1.5) / .7), b = ease((e - 2.7) / .5); q.look = [s * .10, .05]; q.turn = s * .25; q.face = e > .7 ? 'happy' : 'calm'; q.tilt = -s * .10 * ease((e - .7) / .8); this.pink.opacity = .55 * ease((e - .8) / 1.2);
@@ -86,7 +86,7 @@ export class Drama {
     this.weather(dt, clock, end, gx, gz, calm);
   }
   weather(dt, clock, end, gx, gz, calm) {
-    const n = Math.min(320, Math.round((this.half * 2 + 6) * 14.5 * (calm ? .5 : 1))), W = this.half + 3.5, top = 9.6, c = Math.cos(this.u.rotation.z), s = Math.sin(this.u.rotation.z); this.rm.count = n; const fade = end ? 1 - ease(this.end / 1.1) : 1; A.set(this.wind, -1, 0).normalize(); Q.setFromUnitVectors(UP, B.copy(A).negate());
+    const top = this.top, n = Math.min(320, Math.round((this.half * 2 + 6) * 12.5 * Math.sqrt(top / 9) * (calm ? .5 : 1))), W = this.half + 3.5, c = Math.cos(this.u.rotation.z), s = Math.sin(this.u.rotation.z); this.rm.count = n; const fade = end ? 1 - ease(this.end / 1.1) : 1; A.set(this.wind, -1, 0).normalize(); Q.setFromUnitVectors(UP, B.copy(A).negate());
     for (let i = 0; i < n; i++) {
       const d = this.rain[i]; d.y -= d.v * dt; d.x += d.v * this.wind * dt; let hit = d.y < 0;
       if (hit) { if (d.on && Math.random() < .5) this.drip(d.x, .02, d.z, 1, 1.5); }
@@ -96,7 +96,7 @@ export class Drama {
     }
     this.rm.instanceMatrix.needsUpdate = true;
     for (let i = 0; i < this.spl.length; i++) { const d = this.spl[i]; d.a += dt; let r = 0; if (d.a < .55) { d.vy -= 13 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.z += d.vz * dt; r = d.r * (1 - d.a / .55) * (d.y > 0 ? 1 : 0); } M.makeScale(r, r, r).setPosition(d.x || 0, d.y || -9, d.z || 0); this.sm.setMatrixAt(i, M); } this.sm.instanceMatrix.needsUpdate = true;
-    if (this.lm.visible) { const e = this.end, m = Math.min(90, Math.round(this.half * 9)); this.lm.count = m; for (let i = 0; i < m; i++) { const l = this.leaf[i]; if (l.y < -5) { if (l.born && e > 60) continue; Object.assign(l, { y: 9 + Math.random() * 9 + (l.born ? 0 : .5), x: (Math.random() * 2 - 1) * (this.half + 1), z: -2.6 + Math.random() * 5.6, v: 1.3 + Math.random() * .9, p: Math.random() * 6.3, w: 1 + Math.random() * 1.3, s: .55 + Math.random() * .45, born: 1, lie: 0 }); if (Math.abs(l.z - PZ) < .9 && Math.abs(l.x - this.fx) < 2.6) l.z = -2 + Math.random() * 1.6; } if (l.y > .05) { l.y -= l.v * dt * (e < 2 ? 1.6 : 1); l.x += Math.cos(e * l.w + l.p) * .9 * dt; E.set(-.5 + Math.sin(e * l.w * 1.3 + l.p) * .9, e * l.w * .7 + l.p, Math.sin(e * l.w + l.p) * .8); } else { l.lie += dt; E.set(-Math.PI / 2 + .12, 0, l.p); if (l.lie > 9) l.y = -9; } const k = l.s * (1 - ease((l.lie - 8) / 1)); M.compose(B.set(l.x, l.y, l.z), Q.setFromEuler(E), _s.setScalar(Math.max(.001, k))); this.lm.setMatrixAt(i, M); } this.lm.instanceMatrix.needsUpdate = true; }
+    if (this.lm.visible) { const e = this.end, m = Math.min(90, Math.round(this.half * 9)); this.lm.count = m; for (let i = 0; i < m; i++) { const l = this.leaf[i]; if (l.y < -5) { if (l.born && e > 60) continue; Object.assign(l, { y: this.top + Math.random() * 9 + (l.born ? 0 : .5), x: (Math.random() * 2 - 1) * (this.half + 1), z: -2.6 + Math.random() * 5.6, v: 1.3 + Math.random() * .9, p: Math.random() * 6.3, w: 1 + Math.random() * 1.3, s: .55 + Math.random() * .45, born: 1, lie: 0 }); if (Math.abs(l.z - PZ) < .9 && Math.abs(l.x - this.fx) < 2.6) l.z = -2 + Math.random() * 1.6; } if (l.y > .05) { l.y -= l.v * dt * (e < 2 ? 1.6 : 1); l.x += Math.cos(e * l.w + l.p) * .9 * dt; E.set(-.5 + Math.sin(e * l.w * 1.3 + l.p) * .9, e * l.w * .7 + l.p, Math.sin(e * l.w + l.p) * .8); } else { l.lie += dt; E.set(-Math.PI / 2 + .12, 0, l.p); if (l.lie > 9) l.y = -9; } const k = l.s * (1 - ease((l.lie - 8) / 1)); M.compose(B.set(l.x, l.y, l.z), Q.setFromEuler(E), _s.setScalar(Math.max(.001, k))); this.lm.setMatrixAt(i, M); } this.lm.instanceMatrix.needsUpdate = true; }
   }
 }
 const _s = vec();

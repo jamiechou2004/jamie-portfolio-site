@@ -3,10 +3,18 @@
 .ab-off .ab-section-heading{margin-bottom:0}
 .jt-stage{position:relative;height:clamp(460px,46vw,680px);margin:12px calc(-1 * clamp(20px,4vw,72px)) 52px;touch-action:pan-y;-webkit-user-select:none;user-select:none;background:center bottom/auto 100% no-repeat url(jelly-toy/poster.webp)}
 .jt-stage.is-ready{background:none}
+.jt-room{position:absolute;inset:0;touch-action:pan-y}
+.jt-room.is-full{position:fixed;inset:0;z-index:2147483000;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:inherit}
+.jt-room::before{content:"";position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .34s ease}
+.jt-room.is-white::before{opacity:1}
+.jt-room.is-full .jt-gl{-webkit-mask-image:none;mask-image:none}
+.jt-room.is-full .jt-hit{touch-action:none}
+.jt-room.is-full .jt-hit:focus-visible{outline:none}
+.jt-lock,.jt-lock body{overflow:hidden}
 .jt-gl,.jt-hit{position:absolute;inset:0;width:100%;height:100%;display:block}
 .jt-gl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .jt-hit{margin:0;padding:0;border:0;background:none;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
-.jt-stage[data-mode=game] .jt-hit{cursor:ew-resize}
+.jt-room[data-mode=game] .jt-hit,.jt-room[data-mode=rain] .jt-hit{cursor:ew-resize}
 .jt-hit:focus{outline:none}
 .jt-hit:focus-visible{outline:2px solid #000;outline-offset:-6px;border-radius:24px}
 .jt-n{position:absolute;top:2%;left:clamp(16px,calc(4vw - 4px),68px);color:#1d1f22;font-size:clamp(56px,7vw,104px);font-weight:600;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .25s ease;pointer-events:none;transform-origin:0 60%}
@@ -24,6 +32,12 @@
 .jt-again[hidden],.jt-other[hidden],.jt-pick[hidden],.jt-back[hidden]{display:none}
 .jt-again:focus-visible,.jt-other:focus-visible,.jt-pick:focus-visible,.jt-back:focus-visible{outline:2px solid #000;outline-offset:3px}
 @media(hover:hover){.jt-again:hover,.jt-other:hover{transform:scale(1.03)}}
+.jt-room.is-full .jt-n{top:max(24px,env(safe-area-inset-top));left:clamp(22px,3vw,44px)}
+.jt-room.is-full .jt-back{top:max(24px,env(safe-area-inset-top));right:clamp(20px,3vw,40px)}
+.jt-room.is-full .jt-hint{bottom:max(30px,env(safe-area-inset-bottom));color:#1d1f22}
+.jt-room.is-full .jt-end{bottom:max(30px,env(safe-area-inset-bottom))}
+.jt-room.is-full .jt-pick{bottom:auto;width:min(40%,420px);height:min(56%,460px);transform:translate(-50%,-42%);font-size:clamp(20px,1.8vw,26px)}
+.jt-room.is-night .jt-n,.jt-room.is-night .jt-hint{color:#fff}
 .jt-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 @media(max-width:820px){.jt-stage{height:min(128vw,560px);background-size:auto 74%}}
 @media(prefers-reduced-motion:reduce){.jt-n.is-pop{animation:none}.jt-again{transition:none}}
