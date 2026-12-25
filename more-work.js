@@ -20,7 +20,7 @@
       title: 'Bringing restaurant orders, priorities, and daily decisions into one workspace.', titleZh: '把餐厅的订单、优先级和日常决策放进一个工作台。',
       say: 'A busy restaurant, run from one screen.', sayZh: '一块屏幕管好一家忙碌的餐厅。' },
     tiktok: { name: 'TikTok Local Dining', short: 'TikTok', href: '/tiktok', logo: '/assets/tiktok-test/web/tt-icon.png', img: '/assets/tiktok-test/cover/poster.jpg?v=2', video: '/assets/tiktok-test/cover/tiktok-cover.mp4?v=2',
-      meta: ['Interview challenge', '4 diners, 16/16 tasks completed'], metaZh: ['面试挑战', '4 位食客，16/16 个任务完成'],
+      meta: ['Interview challenge', 'Passed', '4 diners, 16/16 tasks completed'], metaZh: ['面试挑战', '已通过', '4 位食客，16/16 个任务完成'],
       title: 'A place page that keeps the restaurant decision inside TikTok.', titleZh: '一个让人在 TikTok 里就决定去哪吃的地点页。',
       say: 'From a food video to “let’s go there”.', sayZh: '从一条美食视频到「就去这家」。' },
     honda: { name: 'HondaConnect', href: '/honda', logo: '/assets/logos/honda.png', img: '/assets/honda/cover/poster.jpg?v=2', video: '/assets/honda/cover/honda-cover.mp4?v=2', fit: 'contain',

@@ -3,6 +3,7 @@ window.JAMIE_ZH = {
   "Solo": "独立完成",
   "Designed and built in React": "用 React 设计并实现",
   "Interview challenge": "面试挑战",
+  "Passed": "已通过",
   "4 diners, 16/16 tasks completed": "4 位食客，16/16 个任务完成",
   "How it works": "使用流程",
   "Try it": "试一试",
