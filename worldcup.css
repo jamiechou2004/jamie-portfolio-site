@@ -1,0 +1,48 @@
+/* World Cup fan photo: short case on the Chance shell (chance-preview-v2.css). */
+.wc figure{margin:0}
+.wc img{width:100%;height:auto}
+.wc-pic{overflow:hidden;border-radius:32px;border:1px solid var(--line)}
+.wc .cv-hero h1{max-width:900px;margin-inline:auto;text-wrap:balance}
+.wc-hero-pair{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;gap:28px;margin-top:56px}
+.wc .cv-sec{width:min(1360px,100% - 48px)}
+.wc-time{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.wc-time li{position:relative;padding:0 20px 0 0}
+.wc-time li::before{content:"";position:absolute;top:46px;left:0;width:11px;height:11px;border-radius:50%;background:var(--ink);z-index:1}
+.wc-time li::after{content:"";position:absolute;top:51px;left:0;right:0;height:1px;background:rgba(0,0,0,.22)}
+.wc-time li:last-child::after{display:none}
+.wc-time time{display:block;font-family:"Libre Baskerville",Georgia,serif;font-size:22px;line-height:32px;height:78px}
+.wc-time .wc-pic{border-radius:24px;aspect-ratio:3/4;display:flex;align-items:center;background:#fff}
+.wc-time .wc-pic img{height:100%;object-fit:cover}
+.wc-time h3{margin-top:22px;font-size:18px;font-weight:600;line-height:1.35}
+.wc-time p{margin-top:8px;font-size:16px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.wc-text p:not(.cv-label){font-size:19px;line-height:1.55;text-wrap:pretty}
+.wc-text p+p{margin-top:20px}
+.wc .cv-opener{margin-bottom:56px}
+.wc .cv-opener h2{max-width:860px;text-wrap:balance}
+.wc-find{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}
+.wc-find h3{font-size:clamp(24px,2.4vw,30px);line-height:1.3;margin-bottom:20px}
+.wc-find ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.wc-find li{display:grid;grid-template-columns:28px 1fr;gap:16px;align-items:center;font-size:19px;line-height:1.4}
+.wc-find svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wc-out h2{font-size:clamp(34px,4.4vw,56px);line-height:1.18;margin-bottom:28px}
+.wc-out .wc-text p{max-width:520px}
+.wc-note{margin-top:96px;font-size:13px;line-height:1.5;color:var(--muted);text-align:center}
+:lang(zh) .cv-hero h1{max-width:12em;text-wrap:wrap}
+:lang(zh) .wc-text p,:lang(zh) .wc-time p,:lang(zh) .wc-find li{line-height:1.7}
+@media(max-width:600px){
+  .wc-hero-pair{gap:12px;margin-top:40px}
+  .wc-pic{border-radius:22px}
+  .wc-find{grid-template-columns:1fr;gap:48px}
+  .wc .cv-opener{margin-bottom:36px}
+  .wc-note{margin-top:64px}
+}
+@media(max-width:900px){
+  .wc-time{grid-template-columns:1fr}
+  .wc-time li{padding:0 0 56px 32px;max-width:480px}
+  .wc-time li:last-child{padding-bottom:0}
+  .wc-time li::before{top:11px}
+  .wc-time li::after{top:16px;bottom:-16px;left:5px;right:auto;width:1px;height:auto}
+  .wc-time time{height:auto;margin-bottom:16px}
+  .wc-time .wc-pic{aspect-ratio:auto}
+  .wc-time .wc-pic img{height:auto}
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/hf-arrive.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jamie Zhou’s World Cup fan photo for Chance AI: what an AI portrait needs to keep for you to recognize yourself.">
+<meta name="robots" content="noindex">
+<title>World Cup fan photo | Jamie Zhou</title>
+<link rel="icon" href="/favicon.svg?v=r2-20260911" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/case-dock.css?v=20261216-eyebrow">
+<link rel="stylesheet" href="/chance-preview-v2.css?v=20261221-glass">
+<link rel="stylesheet" href="/site-cursor.css?v=20261221-magnet">
+<link rel="stylesheet" href="/i18n.css?v=20261219-ball">
+<link rel="stylesheet" href="/worldcup.css?v=1">
+<link rel="stylesheet" href="/more-work.css?v=20261223-ink">
+<link rel="stylesheet" href="/site-dock.css?v=20261223-ink"><script src="/site-dock.js?v=20261223-ink"></script><link rel="stylesheet" href="/guide-toy.css?v=20261223-ink"><script src="/guide-live.js?v=20261223-ink" defer></script></head>
+<body class="wc" data-case-dock data-cursor-magnet>
+<nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#process">Process</a><a href="#finding">What I noticed</a><a href="#outcome">Outcome</a></nav>
+
+<main>
+<section class="cv-hero" id="overview" data-part="Overview">
+  <h1 class="serif">What does an AI portrait need to keep for you to recognize yourself?</h1>
+  <p class="cv-hero-sub">At Chance AI, I wrote and tuned the prompts for a World Cup fan photo in two styles: a realistic selfie and a low-poly character.</p>
+  <dl class="cv-meta">
+    <div><dt>My work</dt><dd>Prompt design</dd></div>
+    <div><dt>Status</dt><dd>Shipped in Chance AI</dd></div>
+    <div><dt>Timeline</dt><dd>Summer 2026</dd></div>
+  </dl>
+  <div class="wc-hero-pair"><div class="wc-pic"><img src="/assets/worldcup/0618-realistic.webp" width="768" height="1067" alt="AI-generated stadium selfie of a fan and a player"></div><div class="wc-pic"><img src="/assets/worldcup/0618-stadium.webp" width="768" height="1067" alt="Low-poly duo on a patch of grass under stadium lights"></div></div>
+</section>
+
+<section class="cv-sec" id="process" data-part="Process">
+  <header class="cv-opener"><p class="cv-label">Process</p><h2 class="serif">From a mixed style to two clear ones</h2></header>
+  <ol class="wc-time">
+    <li style="--r:0.800"><time datetime="2026-06-15">Jun 15</time><div class="wc-pic"><img src="/assets/worldcup/0615-first.webp" width="947" height="1184" alt="Low-poly bodies with faces that look like photos"></div><h3>First version</h3><p>The shirts were flat shapes, but the faces still looked like photos.</p></li>
+    <li style="--r:0.750"><time datetime="2026-06-16">Jun 16</time><div class="wc-pic"><img src="/assets/worldcup/0616-simpler.webp" width="828" height="1104" alt="Low-poly duo with dot eyes and simple faces"></div><h3>Simpler faces</h3><p>I reduced the eyes, nose and mouth so the head matched the body.</p></li>
+    <li style="--r:0.720"><time datetime="2026-06-18">Jun 18</time><div class="wc-pic"><img src="/assets/worldcup/0618-stadium.webp" width="768" height="1067" alt="Low-poly duo on a patch of grass under stadium lights"></div><h3>A stadium scene</h3><p>I added lights and a patch of grass, so it felt like match day.</p></li>
+    <li style="--r:0.720"><time datetime="2026-06-18">Jun 18</time><div class="wc-pic"><img src="/assets/worldcup/0618-realistic.webp" width="768" height="1067" alt="AI-generated stadium selfie of a fan and a player"></div><h3>A realistic selfie</h3><p>For the second style, I limited how much the smile, eyes and head angle could change.</p></li>
+    <li style="--r:0.952"><time datetime="2026-07-20">Jul 20</time><div class="wc-pic"><img src="/assets/worldcup/0720-reveal.webp" width="1080" height="1134" alt="Chance AI card that says Who’s your pitch partner? with a Check Connection button"></div><h3>In the app</h3><p>A tap reveals your match, then you see both styles.</p></li>
+  </ol>
+</section>
+
+<section class="cv-sec" id="finding" data-part="What I noticed">
+  <header class="cv-opener"><p class="cv-label">What I noticed</p><h2 class="serif">The two styles keep different details.</h2></header>
+  <div class="wc-find">
+    <div><h3 class="serif">Realistic relies on expression.</h3><ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0M9 9.5v.5M15 9.5v.5"/></svg><span>How much you smile</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>How open your eyes are</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/></svg><span>The angle of your head</span></li>
+    </ul></div>
+    <div><h3 class="serif">Low-poly relies on what stands out.</h3><ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13V10a7 7 0 0 1 14 0v3M5 10.5c3 0 5-1 6.500-3 1.500 2 4 3 7.500 3M7 14c.6 3.500 2.500 6 5 6s4.400-2.500 5-6"/></svg><span>Your hairstyle</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.500" cy="13" r="3.500"/><circle cx="17.500" cy="13" r="3.500"/><path d="M10 12.500c1-1 3-1 4 0M3 12l1.500-4M21 12l-1.500-4"/></svg><span>Your glasses</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.800" r="2.300"/><path d="M12 8v6.500M12 10l-5.500-2.500M12 10l5.500-2.500M12 14.500L8.500 21M12 14.500l3.500 6.500"/></svg><span>Your pose</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="cv-sec" id="outcome" data-part="Outcome">
+  <div class="wc-out">
+    <div class="wc-text"><p class="cv-label">Outcome</p><h2 class="serif">Both styles shipped.</h2>
+      <p>More people chose to download the low-poly version. I don’t have exact figures.</p>
+      <p>Many users told us the photos felt real and fun.</p></div>
+  </div>
+  <p class="wc-note">Images are AI-generated. Not affiliated with or endorsed by any player, team or tournament.</p>
+</section>
+
+<section class="mw" data-more-work="worldcup" aria-label="More work"></section>
+</main>
+
+<script src="/i18n-zh.js?v=20261224-cv" defer></script>
+<script src="/i18n-zh-cases.js?v=20261219" defer></script>
+<script src="/i18n-zh-worldcup.js?v=1" defer></script>
+<script src="/i18n.js?v=20261221-rev" defer></script>
+<script src="/case-dock.js?v=20261221-lang" defer></script>
+<script src="/site-cursor.js?v=20261221-magnet3" defer></script>
+<script src="/more-work.js?v=20261223-ink"></script>
+</body>
+</html>
