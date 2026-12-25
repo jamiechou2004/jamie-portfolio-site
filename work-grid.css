@@ -18,3 +18,5 @@
   .wk-grid{grid-template-columns:1fr;row-gap:44px;padding-top:96px}
   .wk-grid .hp-cover{aspect-ratio:4/3!important}
 }
+.wk-grid .hp-caption li a{color:inherit;text-decoration:none}
+.wk-grid .hp-caption li a:hover{text-decoration:underline}

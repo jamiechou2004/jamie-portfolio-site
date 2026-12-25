@@ -1,4 +1,9 @@
 window.JAMIE_ZH = {
+  "People find restaurants on TikTok, then leave to decide. A place page that keeps the decision in the app.": "人们在 TikTok 上发现餐厅，却要离开才能决定。这个地点页让人在 App 里就能决定。",
+  "Solo": "独立完成",
+  "Designed and built in React": "用 React 设计并实现",
+  "Interview challenge": "面试挑战",
+  "4 diners, 16/16 tasks completed": "4 位食客，16/16 个任务完成",
   "How it works": "使用流程",
   "Try it": "试一试",
   "Role": "角色",

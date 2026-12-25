@@ -12,7 +12,7 @@
       title: 'Making AI answers easier to understand, act on, and continue.', titleZh: '让 AI 的回答更好懂、能行动、能接着用。',
       say: 'AI answers that tell you what to do next.', sayZh: '让 AI 回答直接告诉你下一步做什么。' },
     shopwise: { name: 'Shopwise', href: '/shopwise', logo: '/assets/shopwise/logo.webp', img: '/assets/shopwise/how-it-works-poster.webp?v=2', video: '/assets/shopwise/how-it-works.mp4?v=2',
-      meta: ['Consumer app', 'AI-assisted shopping'], metaZh: ['消费级 App', 'AI 辅助购物'],
+      meta: ['Solo', 'Designed and built in React', 'Try it'], metaZh: ['独立完成', '用 React 设计并实现', '试一试'],
       title: 'Helping people furnish a whole home within budget, from room plan to delivery.', titleZh: '帮人在预算内布置整个家，从房间规划到送货上门。',
       say: 'AI that helps you furnish a home on budget.', sayZh: '用 AI 在预算内布置整个家。' },
     axel: { name: 'Axel', href: '/axel', logo: '/assets/logos/axel-mark.png', img: '/assets/axel/cover/poster.jpg?v=3', video: '/assets/axel/cover/axel-cover.mp4?v=3',
@@ -20,7 +20,7 @@
       title: 'Bringing restaurant orders, priorities, and daily decisions into one workspace.', titleZh: '把餐厅的订单、优先级和日常决策放进一个工作台。',
       say: 'A busy restaurant, run from one screen.', sayZh: '一块屏幕管好一家忙碌的餐厅。' },
     tiktok: { name: 'TikTok Local Dining', short: 'TikTok', href: '/tiktok', logo: '/assets/tiktok-test/web/tt-icon.png', img: '/assets/tiktok-test/cover/poster.jpg?v=2', video: '/assets/tiktok-test/cover/tiktok-cover.mp4?v=2',
-      meta: ['Design challenge', 'Research to validation'], metaZh: ['设计挑战', '从研究到验证'],
+      meta: ['Interview challenge', '4 diners, 16/16 tasks completed'], metaZh: ['面试挑战', '4 位食客，16/16 个任务完成'],
       title: 'A place page that keeps the restaurant decision inside TikTok.', titleZh: '一个让人在 TikTok 里就决定去哪吃的地点页。',
       say: 'From a food video to “let’s go there”.', sayZh: '从一条美食视频到「就去这家」。' },
     honda: { name: 'HondaConnect', href: '/honda', logo: '/assets/logos/honda.png', img: '/assets/honda/cover/poster.jpg?v=2', video: '/assets/honda/cover/honda-cover.mp4?v=2', fit: 'contain',
@@ -43,8 +43,8 @@
     deloitte: `<span class="g g1"><small>v-safe</small><b>Sign up in<br>3 minutes</b><i class="bar" style="--w:70%"></i></span><span class="leaf"></span>`,
   };
   const PLUS = '<span class="mw-plus"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>';
-  const ORDER = ['chance', 'shopwise', 'axel', 'tiktok', 'honda'];
-  const NEXT = { chance: 'shopwise', shopwise: 'axel', axel: 'tiktok', tiktok: 'chance', honda: 'chance', deloitte: 'chance' };
+  const ORDER = ['shopwise', 'chance', 'axel', 'tiktok', 'honda'];
+  const NEXT = { shopwise: 'chance', chance: 'axel', axel: 'tiktok', tiktok: 'shopwise', honda: 'shopwise', deloitte: 'shopwise' };
   const TILT = [-4, 3.5, -2, 5, -3.5];
   const T = {
     eyebrow: ['More work.', '更多作品。'], top: ['Back to top', '回到顶部'], wip: ['Still building', '还在做'],
@@ -63,7 +63,7 @@
   const metaOf = p => (p.wip ? [`<em>${t('wip')}</em>`] : []).concat((zh() ? p.metaZh : p.meta).map(esc)).map(m => `<span>${m}</span>`).join('');
 
   function mount(root) {
-    const here = root.dataset.moreWork, recId = root.dataset.recommend || NEXT[here] || 'chance';
+    const here = root.dataset.moreWork, recId = root.dataset.recommend || NEXT[here] || 'shopwise';
     const ids = [recId, ...ORDER.filter(id => id !== here && id !== recId)];
     root.setAttribute('translate', 'no');
     root.innerHTML = `<div class="mw-in">

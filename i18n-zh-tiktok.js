@@ -47,7 +47,7 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
  "Why it changed": "为什么这样改", "Keep the video.": "留住视频。", "Count only real visits.": "只算真正去过的。",
  "Before": "之前", "After": "之后",
  "Place page · today": "地点页 · 现在", "A full page.": "一个整页。", "The video stops": "视频停了", "Four equal buttons, no next step": "四个一样的按钮，没有下一步",
- "Place page · shipped": "地点页 · 方案", "A half sheet.": "一个半屏。", "The video keeps playing": "视频继续播放", "Same pattern as TikTok Shop": "和 TikTok Shop 同一种模式",
+ "Place page · proposed": "地点页 · 方案", "A half sheet.": "一个半屏。", "The video keeps playing": "视频继续播放", "Same pattern as TikTok Shop": "和 TikTok Shop 同一种模式",
  "How a diner recommends a dish": "食客怎么推荐一道菜",
  "Review": "评价", "50+ characters and a photo": "50 字以上加一张图", "Few people do it · dish buried in text": "很少人写 · 菜名埋在文字里",
  "Film, edit, post": "拍、剪、发", "Fewest people · dish has to be recognised": "最少人做 · 还得认出是哪道菜",
@@ -100,4 +100,5 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
  "Unlimited likes": "无限点赞", "3 dishes per visit": "每次到店 3 道菜", "Picking makes a rec mean something.": "要挑选，推荐才有分量。",
  "Wait for diners to come back": "等食客自己回来", "Ask once after the meal": "饭后问一次", "People rarely return to a dish page. A hypothesis to test.": "人们很少回到菜品页。这是一个待验证的假设。",
  "Proving the bite": "证明吃过这道菜", "Proving the visit": "证明去过这家店", "Across hundreds of likes, the few that miss even out.": "几百个赞里，少数误差会被平均掉。",
+ "Test results": "测试结果", "Show the other 10": "查看另外 10 个", "Show fewer": "收起",
 });

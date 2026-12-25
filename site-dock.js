@@ -25,7 +25,7 @@
   const LINKS = [['work', 'Work', '作品'], ['about', 'About', '关于我'], ['lab', 'Gallery', '探索'], ['resume', 'Resume', '简历']];
   // key, name, still being built
   const PROJECTS = [
-    ['chance', 'Chance AI'], ['shopwise', 'Shopwise'], ['axel', 'Axel SaaS'],
+    ['shopwise', 'Shopwise'], ['chance', 'Chance AI'], ['axel', 'Axel SaaS'],
     ['tiktok', 'TikTok Local Dining'], ['honda', 'HondaConnect'], ['deloitte', 'Deloitte x SCADpro', true],
   ];
   const CONTACT = [

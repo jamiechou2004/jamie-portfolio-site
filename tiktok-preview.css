@@ -348,3 +348,26 @@
 }
 .tk .tk-live>.kp-seg,.tk .tk-live>[data-act="reset"]{display:none!important}
 .tk .cv-hero-stage .f1 img,.tk .cv-hero-stage .f3 img{object-position:50% 0}
+
+/* Results right after What I delivered, and the test's limit beside the numbers in Outcome */
+.tk-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1160px;margin:96px auto 0}
+.tk-results .cs-card{height:300px}
+.tk-limit{max-width:1160px;margin:56px auto 0;text-align:center}
+.tk-limit h3{font-weight:400;font-size:27px;line-height:1.3;margin:0}
+.tk-limit p{max-width:560px;margin:12px auto 0;font-size:16px;line-height:1.5;color:var(--muted)}
+/* Trade-offs: the top three show, the other ten open in place */
+.tk-more summary{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;min-height:44px;margin:64px auto 0;font-size:16px;font-weight:600;cursor:pointer;list-style:none}
+.tk-more summary::-webkit-details-marker{display:none}
+.tk-more summary svg{width:18px;height:18px;transition:transform .25s}
+.tk-more[open] summary svg{transform:rotate(180deg)}
+.tk-more-close,.tk-more[open] .tk-more-open{display:none}
+.tk-more[open] .tk-more-close{display:inline}
+/* Three thoughts: the last one sits in the middle */
+.tk-page .o3{left:calc(50% - 78px);right:auto;top:440px}
+.tk-page .bl3{left:calc(50% + 10px);right:auto;top:500px}
+@media (max-width:700px){
+  .tk-results{grid-template-columns:1fr;margin-top:64px}
+  .tk-results .cs-card{height:auto;min-height:240px}
+  .tk-limit h3{font-size:22px}
+  .tk-page .o3{left:calc(50% - 59px);top:470px}
+}

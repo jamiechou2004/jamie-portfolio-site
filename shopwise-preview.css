@@ -603,3 +603,4 @@
 .tc-opt[hidden]{display:none}
 .tc-opt.is-on{animation:tfIn .5s ease both}
 .tc-seg{margin-bottom:36px}
+#try h2{text-wrap:balance}

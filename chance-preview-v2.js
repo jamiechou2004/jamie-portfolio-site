@@ -169,7 +169,7 @@
     const d = R[+orb.dataset.r]; fromOrb = orb;
     const i = +orb.dataset.r; card.dataset.t = i + 1;
     $('.cv-rtag span', card).textContent = d.k; $('h3', card).textContent = d.t; $('.cv-rbody', card).textContent = d.b;
-    $('.cv-rnum', card).textContent = `0${i + 1} / 04`; $('.cv-rart', card).innerHTML = ART[i];
+    $('.cv-rnum', card).textContent = `0${i + 1} / 0${R.length}`; $('.cv-rart', card).innerHTML = ART[i];
     modal.hidden = false;
     if (!reduce) { flipFrom(orb); card.offsetWidth; }
     card.style.transition = 'transform .75s cubic-bezier(.34,1.3,.64,1), border-radius .6s cubic-bezier(.22,1,.36,1)';
