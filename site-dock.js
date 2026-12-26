@@ -26,7 +26,7 @@
   // key, name, still being built
   const PROJECTS = [
     ['chance', 'Chance AI'], ['shopwise', 'Shopwise'], ['axel', 'Axel SaaS'],
-    ['tiktok', 'TikTok Local Dining'], ['worldcup', 'World Cup photo', true], ['deloitte', 'Deloitte x SCADpro', true],
+    ['tiktok', 'TikTok Local Dining'], ['worldcup', 'Player match', true], ['deloitte', 'Deloitte x SCADpro', true],
   ];
   const CONTACT = [
     ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/jamie-zihan-chou/'],
