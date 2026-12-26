@@ -1,7 +1,7 @@
 /* The Christmas opening (Dec 2026), only on the homepage: Santa drops a present, the guide jumps out and asks what to do first.
    Chat with him, help him put the lights back on the tree, or go straight in; every way ends at his door, and the door opens onto the homepage.
    Loaded in <head> right after xmas.js: it needs html.xmas, so it stops on the same day as the hats.
-   Once per tab session. Not shown when the visitor comes from another page of this site, follows a #link, or prefers reduced motion.
+   Once per tab session. Not shown when the visitor comes from another page of this site, follows a #link, is on a phone, or prefers reduced motion.
    ?door=1 shows it again, ?door=0 never. While it is up <html> has the class "xmas-door"; when it is gone, window gets "xmas-door:done".
    To remove for good: delete this file, xmas-door.css and assets/xmas/door, and the two tags in index.html. */
 (() => {
@@ -10,7 +10,8 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let seen = false; try { seen = !!sessionStorage.getItem(KEY); } catch {}
   let inside = false; try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch {}
-  if (!html.classList.contains('xmas') || calm || ask === '0' || (ask !== '1' && (seen || inside || location.hash))) return;
+  const phone = matchMedia('(max-width: 700px)').matches; // Jamie: computers only, phones go straight to the homepage
+  if (!html.classList.contains('xmas') || calm || phone || ask === '0' || (ask !== '1' && (seen || inside || location.hash))) return;
   try { sessionStorage.setItem(KEY, '1'); } catch {}
 
   /* ---------- words ---------- */
