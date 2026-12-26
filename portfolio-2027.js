@@ -91,8 +91,6 @@
     ["about.html", "About"],
     ["lab.html", "Gallery"],
   ];
-  // Hidden for now (Jamie, 2026-12-26): take a page out of this list to bring its link back.
-  const HIDDEN = ["worldcup.html", "deloitte.html"];
   const projectLinks = [
     ["chance.html", "Chance AI"],
     ["shopwise.html", "Shopwise"],
@@ -100,7 +98,7 @@
     ["tiktok.html", "TikTok Local Dining"],
     ["worldcup.html", "Player match"],
     ["deloitte.html", "Deloitte x SCADpro"],
-  ].filter(([href]) => !HIDDEN.includes(href));
+  ].filter(([href]) => !isHomePreview || href !== "deloitte.html");
   const chapterSourceLinks = Array.from(document.querySelectorAll(".case-chapter-nav a[href^='#']"));
 
   const railLink = ({ href, label, index, current = false, caseSection = "" }) => `
