@@ -96,7 +96,7 @@
     ["shopwise.html", "Shopwise"],
     ["axel.html", "Axel SaaS"],
     ["tiktok.html", "TikTok Local Dining"],
-    ["worldcup.html", "World Cup photo"],
+    ["worldcup.html", "Player match"],
     ["deloitte.html", "Deloitte x SCADpro"],
   ].filter(([href]) => !isHomePreview || href !== "deloitte.html");
   const chapterSourceLinks = Array.from(document.querySelectorAll(".case-chapter-nav a[href^='#']"));
@@ -738,7 +738,7 @@ for(const link of document.querySelectorAll('a[href]')){
  if(/\/(deloitte|worldcup)(\.html)?$/.test(new URL(link.href,location.href).pathname)){
   const label=document.createElement('span');
   for(const attr of link.attributes)if(!['href','target','download','tabindex','role'].includes(attr.name))label.setAttribute(attr.name,attr.value);
-  label.innerHTML=link.innerHTML;label.setAttribute('aria-disabled','true');label.classList.add('portfolio-unavailable');label.removeAttribute('title');label.dataset.workInProgress='';label.setAttribute('aria-label',(/\/worldcup(\.html)?$/.test(new URL(link.href,location.href).pathname)?'World Cup photo':'Deloitte x SCADpro')+' — Still working on it');link.replaceWith(label);
+  label.innerHTML=link.innerHTML;label.setAttribute('aria-disabled','true');label.classList.add('portfolio-unavailable');label.removeAttribute('title');label.dataset.workInProgress='';label.setAttribute('aria-label',(/\/worldcup(\.html)?$/.test(new URL(link.href,location.href).pathname)?'Player match':'Deloitte x SCADpro')+' — Still working on it');link.replaceWith(label);
   const railLabel=label.querySelector('.portfolio-rail__label');if(railLabel&&!railLabel.querySelector('.np-wip'))railLabel.insertAdjacentHTML('beforeend','<svg class="np-wip" width="20" height="20" style="display:inline-block;margin-left:6px;vertical-align:-3px;flex:none" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><g transform="translate(-4.8 -3.2) scale(.31)"><image href="/assets/guide/toy/stand.webp" x="0" y="0" width="160" height="160"/><rect x="59" y="50.5" width="13" height="20" rx="6.5" fill="#fff"/><rect x="88" y="50.5" width="13" height="20" rx="6.5" fill="#fff"/><image href="/assets/guide/toy/hat.webp" x="0" y="0" width="160" height="160"/></g></svg>');
  }
 }

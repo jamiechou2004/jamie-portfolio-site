@@ -1,11 +1,11 @@
 /* Chinese for the World Cup fan photo case. */
 window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
- "World Cup fan photo | Jamie Zhou": "世界杯球迷合影 | Jamie Zhou",
+ "Soccer player match | Jamie Zhou": "球星配对 | Jamie Zhou",
  "Overview": "概览",
  "What I noticed": "我的发现",
  "Outcome": "结果",
  "What does an AI portrait need to keep for you to recognize yourself?": "AI 画的你，要留下什么，你才认得出自己？",
- "At Chance AI, I wrote and tuned the prompts for a World Cup fan photo in two styles: a realistic selfie and a low-poly character.": "在 Chance AI，我为世界杯球迷合影写 prompt 并反复调整，做了写实自拍和 low-poly 角色两种风格。",
+ "Chance AI’s World Cup feature matched you with a soccer player. I wrote and tuned the prompts for your picture together, in two styles: realistic and low-poly.": "Chance AI 的世界杯功能会测出和你最配的球星。我为你们的合影写 prompt 并反复调整，做了写实和 low-poly 两种风格。",
  "My work": "我的工作",
  "Prompt design": "Prompt 设计",
  "Status": "状态",

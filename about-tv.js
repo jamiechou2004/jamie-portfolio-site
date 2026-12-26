@@ -1,7 +1,7 @@
 /* About > Off the clock. A TV with channels, and the guide on the couch who feels every one of them.
    The remote, the left and right arrow keys: change the channel. The TV itself: skip to the next scene.
    Nothing loads until the block is close, nothing moves unless it is on screen, and it is silent until the visitor
-   presses the sound button. The show can be heard in Korean, English or Chinese; the subtitles follow the page.
+   presses the sound key. The shows can be heard in English, Korean or Chinese; the subtitles follow the page.
 
    A channel is one entry in CHANNELS:
      scenes  [[length in seconds, draw(t, u)], ...]   what is on TV (t = seconds into the scene, u = 0..1 through it)
@@ -9,7 +9,7 @@
      couch   [[from, move], ...]                      what the guide does, in seconds from the start of the show
      sofa    the pictures of the guide for this show, and which frames make each move
      pics    every picture the show needs
-     sound   folder in assets/tv/sound/               bed.mp3 (music and street) + voice-ko/en/zh.mp3, each exactly as long as the show
+     sound   folder in assets/tv/sound/               bed.mp3 (music and street) + voice-ko/en/zh.mp3, each exactly as long as the show (18 s)
      still   seconds                                  the one frame shown when the visitor prefers reduced motion */
 (() => {
   const root = document.querySelector('.ab-tv');
@@ -102,9 +102,9 @@
     dot('#5a2f22', 124, 105, 25, 3); dot('#8a5134', 124, 105, 25, 1); for (const x of [99, 172]) { dot('#ffb45a', x, 41 + n % 2, 2, 4 - n % 2); dot('#fff3c0', x, 43, 2, 2); }
   }
   // onto the TV: hard square pixels first, then down to the size of the set. at = [x, y, how many times closer]
-  function show2(t, at = [0, 0, 1]) {
+  function show2(t, at = [0, 0, 1], fire = true) {
     if (!BIG.width || BIG.width !== 1280) { BIG.width = 1280; BIG.height = 800; } bg.imageSmoothingEnabled = false; bg.drawImage(LOW, at[0], at[1], 256 / at[2], 160 / at[2], 0, 0, 1280, 800);
-    ctx.imageSmoothingQuality = 'medium'; ctx.drawImage(BIG, 0, 0, W, H); const s = 2.5 * at[2]; lamp(t * 2.2, (136 - at[0]) * s, (98 - at[1]) * s, 150 * at[2]); if (at[2] === 1) lamp(t, 45 * s, 16 * s, 46);
+    ctx.imageSmoothingQuality = 'medium'; ctx.drawImage(BIG, 0, 0, W, H); if (!fire) return; const s = 2.5 * at[2]; lamp(t * 2.2, (136 - at[0]) * s, (98 - at[1]) * s, 150 * at[2]); if (at[2] === 1) lamp(t, 45 * s, 16 * s, 46);
   }
   const PX = 'xmas-sprites', step = (t, f, a) => a[Math.floor(t * f) % a.length], look = t => t < .5 ? 'hold' : t < 1.2 ? 'left' : t < 1.9 ? 'right' : t < 2.1 ? 'blink' : 'hold';
   const xmas = {
@@ -130,7 +130,104 @@
     pics: ['xmas-room', PX], ink: '#ffe9b0', sound: 'xmas', still: 15.9
   };
 
-  const CHANNELS = [drama, xmas]; // the next ones go here
+  /* ---------- the other pixel shows ----------
+     One sheet for the whole cast: 56 x 60 a pose, feet at (28, 57); under them the things in BOX. Painted by src/pixel/art2.py. */
+  const CAST = 'swing swing2 worry drop hang hang2 a0 a1 a2 a3 b0 b1 b2 b3 c0 c1 c2 c3 d0 d1 d2 d3 small p-talk p-wait p-blink p-lean p-joy q-wait q-blink q-panic q-away q-shy q-say q-joy'.split(' ');
+  const BOX = { 't-angry': [0, 180, 118, 92], 't-full': [119, 180, 118, 92], 't-happy': [238, 180, 118, 92], slice: [357, 180, 62, 58], toast: [420, 180, 62, 58], 'toast-s': [483, 180, 20, 19], 'cat-sleepy': [504, 180, 60, 75], 'cat-wide': [565, 180, 60, 75], 'cat-love': [0, 273, 60, 75], loaf: [61, 273, 37, 13], table: [99, 273, 80, 42], candle: [180, 273, 8, 15], 'b-ask': [189, 273, 48, 36], 'b-bread': [238, 273, 48, 36], 'b-bread2': [287, 273, 48, 36], 'b-heart': [336, 273, 48, 36], 'b-dots': [385, 273, 48, 36], heart: [434, 273, 17, 16], 'heart-s': [452, 273, 9, 8] };
+  function thing(name, x, y) { const [a, b, w, h] = BOX[name]; lo.drawImage(pic('px-cast'), a, b, w, h, Math.round(x), Math.round(y), w, h); }
+  // somebody, by the feet; over = hanging upside down, by the feet as well
+  function who(name, x, y, over) {
+    const i = CAST.indexOf(name), sx = i % 12 * 56, sy = Math.floor(i / 12) * 60; x = Math.round(x) - 28; y = Math.round(y);
+    if (over) { lo.save(); lo.translate(0, y * 2); lo.scale(1, -1); } lo.drawImage(pic('px-cast'), sx, sy, 56, 60, x, y - 57, 56, 60); if (over) lo.restore();
+  }
+  const back = (name, n, x = 0, y = 0) => lo.drawImage(pic(name), n * 256, 0, 256, 160, Math.round(x), Math.round(y), 256, 160);
+  const strip = (name, n, x) => { x = -(((x % 256) + 256) % 256); back(name, n, x); back(name, n, x + 256); };
+  const shake = (t, n = 2) => Math.round((chance(Math.floor(t * 24)) - .5) * 2 * n);
+  function dough(x0, y0, x1, y1, thick) { // a rope of bread dough: it sags a little and gets thinner as it stretches
+    const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)); for (const [c, d] of [['#a8793f', thick + 1], ['#fff0cf', thick - 1]]) for (let i = 0; i <= n; i++) { const k = i / n, bend = Math.sin(k * Math.PI) * 3; dot(c, x0 + (x1 - x0) * k + bend - d / 2, y0 + (y1 - y0) * k - d / 2, d, d); }
+  }
+  const spring = v => v <= 0 ? 0 : 1 - Math.exp(-4.2 * v) * Math.cos(9 * v);
+
+  /* ---------- channel 3: how do you say it ----------
+     Two of ours on a roof, one word nobody dares to translate. */
+  const WIRES = [[-6, 132], [124, 262]];
+  function cafe(t, still) {
+    back('px-love', 0);
+    WIRES.forEach(([a, b], w) => { for (let i = 1; i < 9; i++) { const k = i / 9, x = a + (b - a) * k, y = 9 + 61.2 * k * (1 - k), on = Math.sin(t * 1.3 + i * 2.3 + w) > -.75; if (on) { lo.globalAlpha = .22; dot('#ffb45a', x - 3, y - 1, 7, 7); lo.globalAlpha = 1; } dot(on ? '#ffd27a' : '#9a6a4a', x - 1, y + 1, 3, 3); if (on) dot('#fffaf0', x, y + 2); } });
+    for (let i = 0; i < 9; i++) if (Math.sin(t * 2 + i * 1.9) > .6) dot('#ffffff', 90 + chance(i) * 150, 22 + chance(i, 2) * 50);
+    lo.fillStyle = 'rgba(40,14,30,.35)'; lo.fillRect(60, 123, 36, 3); lo.fillRect(162, 123, 36, 3);
+  }
+  function supper(t) { thing('table', 88, 95); thing('loaf', 104, 90); thing('candle', 146, 87); const n = Math.floor(t * 8); dot('#ffb45a', 149, 88 + n % 2, 2, 4 - n % 2); dot('#fff3c0', 149, 90, 2, 2); }
+  const pop3 = (name, x, y, t) => { if (t > 0) thing(name, x, y + (t < .12 ? 4 : t < .2 ? -1 : 0)); };
+  const love = {
+    name: ['How do you say it', '这句怎么翻'],
+    scenes: [
+      [4.6, t => { cafe(t); who(t > .9 && t < 3.4 && Math.floor(t * 6) % 2 ? 'p-talk' : t > 4 && t < 4.15 ? 'p-blink' : 'p-wait', 78, 125); who(t > 2.2 && t < 2.35 ? 'q-blink' : t > 3.5 ? 'q-panic' : 'q-wait', 178, 125); supper(t); pop3('b-ask', 76, 34, t - .8); show2(t, undefined, false); lamp(t, 375, 215, 150); }],
+      [4.2, t => { cafe(t + 4.6); who('p-wait', 78, 125); who(t < 1.4 ? 'q-panic' : t < 3.9 && Math.floor(t * 6) % 2 ? 'q-away' : 'q-shy', 178 + (t < .5 ? shake(t, 1) : 0), 125); supper(t); pop3(t < 1.4 ? 'b-dots' : 'b-bread', 126, 54, t < 1.4 ? t - .3 : t - 1.4); show2(t, [114, 51, 1.9], false); lamp(t, 170, 185, 220); }],
+      [4, t => { cafe(t + 8.8); who('q-shy', 178, 125); who(t < .7 ? 'p-wait' : t < 3.4 && Math.floor(t * 6) % 2 ? 'p-lean' : 'p-wait', 78 + 3 * ease((t - .5) / .5), 125); supper(t); pop3('b-bread2', 88, 54, t - .9); show2(t, [30, 51, 1.9], false); lamp(t, 560, 185, 220); }],
+      [5.2, t => {
+        cafe(t + 12.8); const yes = t > 3; who(yes ? 'p-joy' : t > 1.6 && t < 1.75 ? 'p-blink' : 'p-wait', 81, 125 - (yes ? Math.floor(t * 4) % 2 : 0)); who(yes ? 'q-joy' : t > 1.1 && t < 2.8 && Math.floor(t * 6) % 2 ? 'q-say' : 'q-shy', 178, 125 - (yes ? Math.floor(t * 4 + 1) % 2 : 0)); supper(t); pop3('b-heart', 130, 34, t - 1);
+        if (yes) for (let i = 0; i < 9; i++) { const k = ((t - 3) * .55 - i * .09); if (k > 0 && k < 1) thing(i % 3 ? 'heart-s' : 'heart', 84 + i * 37 % 92 + Math.sin(t * 3 + i) * 3, 88 - 74 * k); }
+        show2(t, undefined, false); lamp(t, 375, 215, 170); fade(clamp((t - 4.6) / .6));
+      }]
+    ],
+    lines: [[.9, 3.7, 'How do you say “I like you” here?', '“我喜欢你”，用你们的话怎么说？'], [6, 8.5, 'Um… “The bread is nice.”', '呃…“这面包真好吃。”'], [9.7, 12.3, 'Then… the bread is nice.', '那…这面包真好吃。'], [13.9, 15.9, '…I like you too.', '…我也喜欢你。']],
+    couch: [[0, 'watch'], [5, 'lean'], [9.6, 'swoon'], [12.6, 'lean'], [14.2, 'swoon']], pics: ['px-love', 'px-cast'], ink: '#ffe9c4', sound: 'love', still: 14.6
+  };
+
+  /* ---------- channel 4: the bread courier ----------
+     Swings over the city on a rope of dough. Dough stretches. */
+  function town(cam) { back('px-city', 0); strip('px-city', 1, cam * .3); strip('px-city', 2, cam); }
+  const courier = {
+    name: ['The Bread Courier', '面包快递侠'],
+    scenes: [
+      [4.6, t => { const a = Math.sin(t * 2.3 - 1.2), x = 128 + 62 * a, y = 112 - 26 * a * a + 8 * Math.cos(t * 2.3 - 1.2), cam = t * 95 + 30 * a; town(cam); const go = Math.cos(t * 2.3 - 1.2) > 0; dough(128 + 14 * a, -6, x + 18, y - 48, 4); who(go ? 'swing' : 'swing2', x, y); if (go) for (let i = 0; i < 6; i++) dot('#aab8ee', (chance(i) * 256 - t * 420 % 256 + 512) % 256, 20 + chance(i, 4) * 110, 14, 1); show2(t, undefined, false); }],
+      [3.6, t => { const k = ease((t - .3) / 3), a = Math.sin(t * 3.4) * (1 - k), x = 128 + 26 * a, y = 112 + 128 * k ** 1.6 + (t > .4 ? Math.sin(t * 11) * 3 * (1 - k) : 0); town(437 + 60 * out(t / 1.4)); dough(128, -6, x + 18, y - 48, Math.max(2, 4 - 2 * k)); who('worry', x, y); show2(t, undefined, false); }],
+      [2.8, t => { const v = t < 2.1 ? t * 260 : 546 + 90 * out((t - 2.1) / .7), y = 104 + Math.sin(t * 7) * 5; const o = -(v % 160); back('px-city', 3, 0, o); back('px-city', 3, 0, o + 160); dough(128 + Math.sin(t * 5) * 6, -6, 146, y - 46, 2); who('drop', 126 + shake(t, 1), y); if (t < 2.1) for (let i = 0; i < 9; i++) dot('#c9b8e8', 70 + chance(i) * 116, (chance(i, 2) * 200 - t * 520 % 200 + 400) % 200 - 20, 1, 22); show2(t, undefined, false); }],
+      [7, t => {
+        back('px-city', 4); lo.save(); lo.beginPath(); lo.rect(78, 52, 101, 69); lo.clip(); const mood = t < 1 ? 'sleepy' : t < 3.7 ? 'wide' : 'love'; thing('cat-' + mood, 88, 54 + (t < 1 ? Math.round(Math.sin(t * 3)) : t < 1.15 ? -4 : 0)); if (t > 3.5) thing('loaf', 99, 105); lo.restore();
+        const drop = spring((t - .5) / 1.1), sink = Math.max(0, t - 4.7) ** 2 * 26, y = -56 + 92 * drop + sink; dough(160 + Math.sin(t * 2), -6, 160, y + 1, sink > 30 ? 2 : 3); who(t < 3.5 ? 'hang' : 'hang2', 160, y, true);
+        if (t > 3.8) for (let i = 0; i < 6; i++) { const k = (t - 3.8) * .5 - i * .13; if (k > 0 && k < 1) thing('heart-s', 96 + i * 23 % 48 + Math.sin(t * 3 + i) * 3, 66 - 62 * k); }
+        show2(t, undefined, false); fade(clamp((t - 6.4) / .6));
+      }]
+    ],
+    lines: [[1, 3, 'Someone ordered bread?', '谁点的面包？'], [5.1, 7.4, 'Uh-oh. Too stretchy!', '糟了，拉得太长了！'], [12.5, 15.2, 'Your baguette. Still warm.', '您的法棍，还热着呢。'], [16, 17.4, 'Good night!', '晚安！']],
+    couch: [[0, 'watch'], [4.8, 'lean'], [8.2, 'hide'], [12.2, 'lean'], [14.7, 'cheer']], pics: ['px-city', 'px-cast'], ink: '#fff3d6', sound: 'courier', still: 14
+  };
+
+  /* ---------- channel 5: four heroes, one very large toaster ---------- */
+  const SPOT = [44, 98, 158, 212], TEAM = 'abcd';
+  const puff = (x, y, k) => { if (k > 0 && k < 1) for (let i = 0; i < 6; i++) dot('#f0c9a8', x + (i - 2.5) * 9 * k * 1.6, y - 3 - 7 * Math.sin(k * 3) * chance(i), 3 - Math.round(2 * k), 3 - Math.round(2 * k)); };
+  const steam = (x, y, t) => { for (let i = 0; i < 8; i++) { const k = (t * .8 + i / 8) % 1; lo.globalAlpha = .55 * (1 - k); dot('#ffe9dc', x + (i % 4) * 17 + Math.sin(t * 3 + i) * 4, y - 34 * k, 4 + 5 * k, 4 + 5 * k); } lo.globalAlpha = 1; };
+  const heroes = {
+    name: ['The Breakfast Team', '早餐小队'],
+    scenes: [
+      [4.6, t => { const k = ease((t - .3) / 2.6), y = 150 - 108 * k, s = t > .3 && t < 3 ? shake(t, 1) : 0; back('px-team', 0); steam(136, y + 8, t); thing('t-angry', 104 + s, y); back('px-team', 1, s, 5); back('px-team', 2, 0, 16); who('small', 44, 134 + (t > .5 && t < 3 ? Math.floor(t * 12) % 2 : 0)); show2(t, undefined, false); if (k > .5) lamp(t * 3, 470, (y + 12) * 2.5, 190); }],
+      [4.4, t => { const at = [.3, .8, 1.3, 1.8], hit = at.some(a => t > a + .22 && t < a + .38); back('px-team', 0, 0, hit ? 2 : 0); back('px-team', 2, 0, hit ? 2 : 0); at.forEach((a, i) => { const k = (t - a) / .22, c = TEAM[i]; if (k <= 0) return; who(k < 1 ? c + '0' : t > 2.5 ? c + '2' : c + '1', SPOT[i], k < 1 ? 130 - 170 * (1 - k) : 130 - (t > 2.5 ? Math.max(0, Math.sin((t - 2.5) * 9) * 5 * (t < 2.85)) : 0)); puff(SPOT[i], 130, (t - a - .22) / .5); }); show2(t, undefined, false); }],
+      [4, t => {
+        const full = t > 2.5, s = full ? shake(t, 1) : 0; back('px-team', 0); steam(150, 46, t); const fly = ease(t / 1.7), drop = clamp((t - 2) / .45) ** 2, x = -40 + 188 * fly, y = 92 - 98 * fly + 12 * Math.sin(t * 6) * (1 - fly), low = y + 62 * drop;
+        if (t < 2.5) { lo.save(); lo.beginPath(); lo.rect(0, 0, 256, 52); if (t < 1.6) lo.rect(0, 0, 256, 160); lo.clip(); thing('slice', x, low); lo.restore(); }
+        thing(full ? 't-full' : 't-angry', 118 + s, 44); back('px-team', 1, 0, 22);
+        if (t < 2.4) TEAM.split('').forEach((c, i) => who(c + '2', x + [-12, 4, 52, 74][i], y + [52, 82, 84, 48][i] + Math.sin(t * 8 + i) * 2 - 30 * drop * (i % 2 ? 1 : .6)));
+        if (full) { for (let i = 0; i < 3; i++) if (t > 2.7 + i * .35) dot('#fff3cf', 166 + i * 9, 30, 4, 4); } show2(t, undefined, false); if (!full) lamp(t * 3, 440, 135, 150); else lamp(t * 5, 440, 140, 220);
+      }],
+      [5, t => {
+        const up = spring((t - .25) / .7), jump = t > .25 && t < .6 ? shake(t, 2) : 0; back('px-team', 0); lo.save(); lo.beginPath(); lo.rect(0, 0, 256, 46); lo.clip(); if (t > .25) thing('toast', 97, 46 - 36 * up); lo.restore(); thing(t > .25 ? 't-happy' : 't-full', 69 + jump, 36 + (t > .25 ? Math.round(Math.sin(t * 5)) : shake(t, 1))); back('px-team', 2, 0, 16);
+        TEAM.split('').forEach((c, i) => who(t < .25 ? c + '1' : c + '3', [22, 60, 198, 236][i], 139 - (t > .25 ? Math.abs(Math.sin(t * 6 + i * .8)) * 6 : 0)));
+        if (t > .25) for (let i = 0; i < 26; i++) { const k = (t - .25) * (.45 + .4 * chance(i)), a = chance(i, 3) * 6.3; if (k < 1.1) i % 6 ? dot(GLASS[i % 4], 128 + Math.cos(a) * 130 * k, 34 + Math.sin(a) * 50 * k + 70 * k * k, 2, 2) : thing('toast-s', 118 + Math.cos(a) * 120 * k, 20 + Math.sin(a) * 40 * k + 80 * k * k); }
+        show2(t, undefined, false); fade(clamp((t - 4.4) / .6));
+      }]
+    ],
+    lines: [[1.5, 4.1, 'Is that… a giant toaster?', '那是…一台巨大的烤面包机？'], [6.6, 8.8, 'Team! Breakfast positions!', '队员们！早餐阵型！'], [10.6, 11.6, 'Now!', '就是现在！'], [14.4, 16.8, 'Breakfast is saved.', '早餐得救了。']],
+    couch: [[0, 'watch'], [1.4, 'hide'], [6, 'lean'], [9.2, 'hide'], [13.3, 'cheer']], pics: ['px-team', 'px-cast'], ink: '#fff0d2', sound: 'heroes', still: 14.9
+  };
+  // The three of them share one evening on the couch: popcorn, and a pillow to hide behind.
+  love.sofa = courier.sofa = heroes.sofa = { base: 'couch-pop', sheet: 'guide-pop', calm: 0, startled: 29, moves: {
+    watch: [[...run2(0, 11), ...run2(0, 5), 12, ...run2(6, 11)], 8, true], lean: [run2(13, 16), 9, false], cheer: [run2(17, 24), 11, true], jump: [run2(25, 29), 14, false],
+    hide: [[30, 31, 32, 33, 35, 33, 35, 33, 35, 33, 34, 34, 34, 34, 35, 33, 35, 33, 35, 33, 34, 34, 34, 34, 33], 7, false], swoon: [run2(36, 43), 9, true]
+  } };
+
+  const CHANNELS = [drama, xmas, love, courier, heroes]; // the next ones go here
 
   /* ---------- the couch ----------
      sofa.base is the whole couch; every move is a run of frames on one sheet, dropped onto the same spot. */
@@ -166,7 +263,8 @@
     const x = calm.matches ? 0 : Math.random() * 160, y = calm.matches ? 0 : Math.random() * 100; ctx.save(); ctx.imageSmoothingEnabled = false; ctx.scale(2, 2);
     for (const a of [0, 160, 320]) for (const b of [0, 100, 200]) ctx.drawImage(grain, Math.round(a - x), Math.round(b - y)); ctx.restore(); ctx.fillStyle = 'rgba(20,24,34,.42)'; ctx.fillRect(0, 0, W, H);
   }
-  function land() { zap = 0; ch = next; t = 0; act('watch'); tune(); }
+  const ahead = () => [1, -1].forEach(d => needs(CHANNELS[(ch + d + CHANNELS.length) % CHANNELS.length]).forEach(pic)); // the shows next door
+  function land() { zap = 0; ch = next; t = 0; act('watch'); tune(); ahead(); }
   function show(dt) {
     // Snow until the next channel's pictures are here (six seconds at most).
     if (zap) { zap = zap - dt || -.001; if (zap < 0 && (ready(CHANNELS[next]) || zap < -6)) land(); }
@@ -260,7 +358,7 @@
   function go() { if (running() && !frame) frame = requestAnimationFrame(tick); }
   function wake() { last = 0; if (calm.matches) { cancelAnimationFrame(frame); frame = 0; if (!zap) rest(); } else go(); }
   new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); near = true; needs(CHANNELS[ch]).forEach(pic); wake(); if (!running()) paint(0); }, { rootMargin: '700px 0px' }).observe(root);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (e.intersectionRatio > .55) CHANNELS.forEach(c => needs(c).forEach(pic)); inView = e.intersectionRatio > .55; const h = e.intersectionRatio > .3; if (h !== heard) { heard = h; tune(); } wake(); }, { threshold: [0, .1, .31, .56, .8] }).observe($('.tv-room'));
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (e.intersectionRatio > .55) ahead(); inView = e.intersectionRatio > .55; const h = e.intersectionRatio > .3; if (h !== heard) { heard = h; tune(); } wake(); }, { threshold: [0, .1, .31, .56, .8] }).observe($('.tv-room'));
   document.addEventListener('visibilitychange', () => { tune(); wake(); }); calm.addEventListener('change', wake); addEventListener('resize', () => { shown = -1; if (!running()) paint(0); });
   function words() { hey.textContent = say(['Hey, I was watching that!', '喂，我还在看呢！']); labels(); if (!running()) paint(0); }
   new MutationObserver(words).observe(document.documentElement, { attributes: true, attributeFilter: ['data-language'] }); words();
