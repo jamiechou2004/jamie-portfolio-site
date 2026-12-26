@@ -1,5 +1,5 @@
 /* The Christmas opening: see xmas-door.js. Nothing here applies without html.xmas-door. */
-@font-face{font-family:"Fusion Pixel";src:url(/assets/xmas/door/pixel-latin.woff2?v=1) format("woff2");font-display:block;unicode-range:U+0-2AF,U+2000-206F}
+@font-face{font-family:"Fusion Pixel";src:url(/assets/xmas/door/pixel-latin.woff2?v=2) format("woff2");font-display:block;unicode-range:U+0-2AF,U+2000-206F}
 html.xmas-door:not(.xmas-door-leaving){overflow:hidden!important;background:#131a3f}
 html.xmas-door:not(.xmas-door-leaving) body{visibility:hidden}
 .xd{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#131a3f;color:#17152a;font:24px/1.5 "Fusion Pixel",monospace;-webkit-font-smoothing:none;font-smooth:never;touch-action:none;user-select:none;-webkit-user-select:none;zoom:calc(1/var(--z,1));animation:none}
@@ -17,22 +17,27 @@ html.xmas-door:not(.xmas-door-leaving) body{visibility:hidden}
 .xd-menu button[data-at=true]{color:#cf3a34}
 .xd-menu button[data-at=true]::before{opacity:1;animation:xd-nudge .8s steps(2,jump-none) infinite}
 .xd button:focus{outline:none}
-.xd .xd-skip:focus-visible{outline:4px solid #ffd45e;outline-offset:4px}
+.xd .xd-tools button:focus-visible{outline:4px solid #ffd45e;outline-offset:4px}
 @keyframes xd-nudge{50%{transform:translateX(4px)}}
 /* while playing: what to do, and the five lights */
 .xd-score{display:none;gap:12px;padding-right:12px}
-.xd-score span{width:27px;height:36px;background:url(/assets/xmas/door/bits.webp?v=1) no-repeat;image-rendering:pixelated;filter:brightness(0) opacity(.16)}
+.xd-score span{width:27px;height:36px;background:url(/assets/xmas/door/bits.webp?v=2) no-repeat;image-rendering:pixelated;filter:brightness(0) opacity(.16)}
 .xd-score span[data-on=true]{filter:none}
 .xd[data-phase=game] .xd-score{display:flex}
 .xd[data-phase=game] .xd-menu{display:none}
 /* Skip: the same paper as the box he talks in, so it reads as a button on the night sky */
-.xd .xd-skip{position:absolute;right:28px;top:28px;min-height:48px;padding:0 20px;background:#fffdf6;box-shadow:0 -4px #17152a,0 4px #17152a,-4px 0 #17152a,4px 0 #17152a,0 8px rgba(23,21,42,.35)}
-.xd .xd-skip[hidden]{display:none}
-.xd .xd-skip:hover{background:#cf3a34;color:#fffdf6}
-.xd .xd-skip:active{transform:translateY(4px);box-shadow:0 -4px #17152a,0 4px #17152a,-4px 0 #17152a,4px 0 #17152a}
+.xd-tools{position:absolute;right:28px;top:28px;display:flex;gap:20px}
+.xd-tools[hidden]{display:none}
+.xd .xd-tools button{min-height:48px;padding:0 20px;background:#fffdf6;box-shadow:0 -4px #17152a,0 4px #17152a,-4px 0 #17152a,4px 0 #17152a,0 8px rgba(23,21,42,.35)}
+.xd .xd-tools button:hover{background:#cf3a34;color:#fffdf6}
+.xd .xd-tools button:active{transform:translateY(4px);box-shadow:0 -4px #17152a,0 4px #17152a,-4px 0 #17152a,4px 0 #17152a}
+/* the speaker: 13 x 11 art pixels, 2 screen pixels each */
+.xd .xd-tools .xd-sound{display:grid;place-items:center;width:48px;padding:0}
+.xd-sound svg{display:block;width:26px;height:22px}
+.xd-sound[aria-pressed=true] .xd-mute,.xd-sound[aria-pressed=false] .xd-waves{display:none}
 /* the site hides the system pointer and draws its own underneath this scene; here it is a pixel arrow, and a hand in a Santa cuff over what can be pressed */
 html.xmas-door .xd,html.xmas-door .xd *{cursor:url(/assets/xmas/door/arrow.png) 0 0,default!important;cursor:image-set(url(/assets/xmas/door/arrow.png) 1x,url(/assets/xmas/door/arrow@2x.png) 2x) 0 0,default!important}
-html.xmas-door .xd button,html.xmas-door .xd button *{cursor:url(/assets/xmas/door/hand.png) 7 0,pointer!important;cursor:image-set(url(/assets/xmas/door/hand.png) 1x,url(/assets/xmas/door/hand@2x.png) 2x) 7 0,pointer!important}
+html.xmas-door .xd button,html.xmas-door .xd button *,html.xmas-door .xd[data-phase=box] canvas{cursor:url(/assets/xmas/door/hand.png) 7 0,pointer!important;cursor:image-set(url(/assets/xmas/door/hand.png) 1x,url(/assets/xmas/door/hand@2x.png) 2x) 7 0,pointer!important}
 @media(max-width:700px){
 .xd-box{width:calc(100% - 32px);bottom:calc(20px + env(safe-area-inset-bottom));grid-template-columns:1fr;gap:8px;padding:16px 12px 10px 20px;min-height:0}
 .xd-menu{margin-left:-8px}
