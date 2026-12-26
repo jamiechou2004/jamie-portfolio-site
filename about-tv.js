@@ -1,11 +1,13 @@
 /* About > Off the clock. A TV with channels, and the guide on the couch who feels every one of them.
    The remote, the left and right arrow keys: change the channel. The TV itself: skip to the next scene.
-   Nothing loads until the block is close, nothing moves unless it is on screen, and it never makes a sound.
+   Nothing loads until the block is close, nothing moves unless it is on screen, and it is silent until the visitor
+   presses the sound button. The show can be heard in Korean, English or Chinese; the subtitles follow the page.
 
    A channel is one entry in CHANNELS:
      scenes  [[length in seconds, draw(t, u)], ...]   what is on TV (t = seconds into the scene, u = 0..1 through it)
      lines   [[from, to, English, Chinese], ...]      subtitles, in seconds from the start of the show
      couch   [[from, move], ...]                      what the guide does, in seconds from the start of the show
+     sound   folder in assets/tv/sound/               bed.mp3 (music and street) + voice-ko/en/zh.mp3, each exactly as long as the show
      still   seconds                                  the one frame shown when the visitor prefers reduced motion */
 (() => {
   const root = document.querySelector('.ab-tv');
@@ -64,7 +66,7 @@
     ],
     lines: [[1.5, 4.3, 'That’s the last bus.', '末班车来了。'], [5, 7.6, 'So you’re really going.', '你真的要走了。'], [8.2, 10.4, 'I was.', '本来是要走的。'], [12.4, 16.6, 'I’d rather miss the bus than miss you.', '错过车，也不想错过你。']],
     couch: [[0, 'watch'], [2.2, 'bite'], [3.9, 'watch'], [12.7, 'break'], [12.95, 'sob'], [16.9, 'wipe']],
-    still: 14.6
+    sound: 'drama', still: 14.6
   };
   function credit(t) { const a = clamp(t * 3) * clamp((3.2 - t) * 2); if (a > 0) { ctx.save(); ctx.globalAlpha = a; type(say(['The last episode', '大结局']), 26, 42, 17, 'left'); ctx.restore(); } }
   function fade(k) { if (k > 0 && !calm.matches) { ctx.fillStyle = `rgba(8,11,20,${k})`; ctx.fillRect(0, 0, W, H); } }
@@ -110,8 +112,9 @@
   }
   function show(dt) {
     const c = CHANNELS[ch];
-    if (zap > 0) { zap -= dt; if (zap <= 0) { zap = 0; root.classList.remove('is-zapped'); act('watch'); } else { noise(); if (AWAY - zap > STATIC / 2) type(String(1 + (dir > 0 ? 1 : 3)).padStart(2, '0'), 594, 60, 34, 'right'); return; } }
-    t += dt; const all = total(c); if (t >= all) t %= all;
+    if (zap > 0) { zap -= dt; if (zap <= 0) { zap = 0; root.classList.remove('is-zapped'); act('watch'); tune(); } else { noise(); if (AWAY - zap > STATIC / 2) type(String(1 + (dir > 0 ? 1 : 3)).padStart(2, '0'), 594, 60, 34, 'right'); return; } }
+    if (live) t = Math.max(0, ctxA.currentTime - live.from); else t += dt; // the picture follows the sound
+    const all = total(c); if (t >= all) t %= all;
     let at = 0, i = 0; while (t - at >= c.scenes[i][0]) at += c.scenes[i++][0];
     c.scenes[i][1](t - at, (t - at) / c.scenes[i][0]);
     const line = c.lines.find(l => t >= l[0] && t < l[1]);
@@ -132,12 +135,13 @@
   function change(step) {
     near = true; dir = step; zap = AWAY; act('jump'); since = 0; root.classList.add('is-zapped');
     remote.classList.remove('is-prev', 'is-next'); remote.classList.add(step > 0 ? 'is-next' : 'is-prev'); setTimeout(() => remote.classList.remove('is-prev', 'is-next'), 140);
-    clearTimeout(timer); if (calm.matches) { paint(0); timer = setTimeout(() => { zap = 0; root.classList.remove('is-zapped'); rest(); }, AWAY * 1000); }
+    tune(); grumble();
+    clearTimeout(timer); if (calm.matches) { paint(0); timer = setTimeout(() => { zap = 0; root.classList.remove('is-zapped'); rest(); tune(); }, AWAY * 1000); }
   }
   function skip() {
     if (zap > 0) return; const c = CHANNELS[ch]; let at = 0;
-    if (calm.matches) { const cuts = c.lines.map(l => (l[0] + l[1]) / 2), n = cuts.find(v => v > t + .01); t = n ?? cuts[0]; paint(0); return; }
-    for (const [len] of c.scenes) { at += len; if (at > t) break; } t = at % total(c); since = 0;
+    if (calm.matches) { const cuts = c.lines.map(l => (l[0] + l[1]) / 2), n = cuts.find(v => v > t + .01); t = n ?? cuts[0]; paint(0); tune(); return; }
+    for (const [len] of c.scenes) { at += len; if (at > t) break; } t = at % total(c); since = 0; tune();
   }
   function rest() { t = CHANNELS[ch].still; act('sob'); paint(0); }
   keys[0].addEventListener('click', () => change(-1)); keys[1].addEventListener('click', () => change(1)); tv.addEventListener('click', skip);
@@ -147,6 +151,49 @@
     e.preventDefault(); change(e.key === 'ArrowRight' ? 1 : -1);
   });
 
+  /* ---------- sound ----------
+     Off until somebody asks for it, and only while the TV is in view: the files are not even fetched before that. */
+  const VOICES = [['ko', '한', 'Voices: Korean', '配音：韩语'], ['en', 'EN', 'Voices: English', '配音：英语'], ['zh', '中', 'Voices: Chinese', '配音：中文']];
+  const ear = $('.tv-ear'), tongue = $('.tv-tongue'), glyph = tongue.querySelector('span'), clips = {};
+  let ctxA = null, hall = null, live = null, on = false, voice = 0, turn = 0, heard = false, caption = 0;
+  const clip = name => clips[name] ||= fetch(`${DIR}sound/${name}.mp3?v=1`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => ctxA.decodeAudioData(b)).catch(e => { delete clips[name]; throw e; });
+  const audible = () => on && heard && !document.hidden && !root.closest('[inert]'); // inert: the jelly town is open on top
+  function hush() {
+    if (!live) return; const { g, nodes } = live, n = ctxA.currentTime; live = null; clearInterval(caption);
+    g.gain.setTargetAtTime(0, n, .04); for (const s of nodes) s.stop(n + .3);
+  }
+  function spin(buffer, out, from, loop) { const s = ctxA.createBufferSource(); s.buffer = buffer; s.connect(out); if (loop) { s.loop = true; s.loopEnd = loop; } s.start(ctxA.currentTime + .02, from); return s; }
+  // Starts, stops or moves the soundtrack so that it matches what the TV is doing right now.
+  async function tune(from) {
+    const mine = ++turn; hush(); if (!ctxA) return;
+    if (!audible()) { setTimeout(() => { if (mine === turn && !audible()) ctxA.suspend(); }, 400); return; }
+    ctxA.resume(); if (zap > 0) return;
+    const c = CHANNELS[ch], all = total(c);
+    try {
+      const parts = await Promise.all([clip(`${c.sound}/bed`), clip(`${c.sound}/voice-${VOICES[voice][0]}`)]); if (mine !== turn || !audible()) return;
+      if (from !== undefined) t = from; const g = ctxA.createGain(), at = t % all; g.gain.setValueAtTime(0, ctxA.currentTime); g.gain.linearRampToValueAtTime(1, ctxA.currentTime + .12); g.connect(hall);
+      live = { g, nodes: parts.map(b => spin(b, g, at, all)), from: ctxA.currentTime + .02 - at };
+      // Reduced motion: the picture stays still and only changes with the line being spoken.
+      if (calm.matches) caption = setInterval(() => { const p = (ctxA.currentTime - live.from) % all, l = c.lines.findLast(l => p >= l[0]) || c.lines[0], cut = (l[0] + l[1]) / 2; if (cut !== t) { const keep = live; live = null; t = cut; paint(0); live = keep; } }, 200);
+    } catch { if (mine === turn) { on = false; labels(); } }
+  }
+  // The empty channel hisses, and the guide says its line out loud.
+  function grumble() {
+    if (!audible()) return; const n = ctxA.currentTime, b = ctxA.createBuffer(1, ctxA.sampleRate * .5, ctxA.sampleRate), d = b.getChannelData(0), g = ctxA.createGain(); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    g.gain.setValueAtTime(.05, n); g.gain.setValueAtTime(.05, n + .2); g.gain.exponentialRampToValueAtTime(.0001, n + .48); g.connect(hall); spin(b, g, 0);
+    const mine = turn; clip(`hey-${VOICES[voice][0]}`).then(b => { if (mine === turn && audible()) spin(b, hall, 0); }).catch(() => {});
+  }
+  function open() { if (!ctxA) { ctxA = new (window.AudioContext || window.webkitAudioContext)(); hall = ctxA.createGain(); hall.gain.value = .9; hall.connect(ctxA.destination); } ctxA.resume(); }
+  function labels() {
+    const v = VOICES[voice], e = say(on ? ['Turn sound off', '关闭声音'] : ['Turn sound on', '打开声音']), l = say([v[2], v[3]]);
+    ear.classList.toggle('is-off', !on); ear.setAttribute('aria-label', e); glyph.textContent = v[1]; tongue.setAttribute('aria-label', l);
+  }
+  function scene() { let at = 0; for (const [len] of CHANNELS[ch].scenes) { if (at + len > t) break; at += len; } return at; }
+  ear.addEventListener('click', () => { open(); on = !on; heard = true; labels(); tune(on ? 0 : undefined); });
+  // Another language: hear this scene again in it.
+  tongue.addEventListener('click', () => { open(); voice = (voice + 1) % VOICES.length; const was = on; on = true; heard = true; labels(); tune(was ? scene() : 0); });
+  new MutationObserver(() => { if (on) tune(); }).observe(root.closest('main') || root, { attributes: true, attributeFilter: ['inert'] });
+
   /* ---------- loop ---------- */
   let visible = false, inView = false, frame = 0, last = 0;
   const running = () => visible && !document.hidden && !calm.matches;
@@ -155,8 +202,8 @@
   function go() { if (running() && !frame) frame = requestAnimationFrame(tick); }
   function wake() { last = 0; if (calm.matches) { cancelAnimationFrame(frame); frame = 0; if (!zap) rest(); } else go(); }
   new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); near = true; ['couch', SHEET, 'bus-bg', 'bus-far', 'bus-bus', 'bus-apart', 'bus-together', 'bus-a0', 'bus-a2', 'bus-b1', 'bus-b2'].forEach(pic); wake(); if (!running()) paint(0); }, { rootMargin: '700px 0px' }).observe(root);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; inView = e.intersectionRatio > .55; wake(); }, { threshold: [0, .1, .56, .8] }).observe($('.tv-room'));
-  document.addEventListener('visibilitychange', wake); calm.addEventListener('change', wake); addEventListener('resize', () => { shown = -1; if (!running()) paint(0); });
-  function words() { hey.textContent = say(['Hey, I was watching that!', '喂，我还在看呢！']); if (!running()) paint(0); }
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; inView = e.intersectionRatio > .55; const h = e.intersectionRatio > .3; if (h !== heard) { heard = h; tune(); } wake(); }, { threshold: [0, .1, .31, .56, .8] }).observe($('.tv-room'));
+  document.addEventListener('visibilitychange', () => { tune(); wake(); }); calm.addEventListener('change', wake); addEventListener('resize', () => { shown = -1; if (!running()) paint(0); });
+  function words() { hey.textContent = say(['Hey, I was watching that!', '喂，我还在看呢！']); labels(); if (!running()) paint(0); }
   new MutationObserver(words).observe(document.documentElement, { attributes: true, attributeFilter: ['data-language'] }); words();
 })();
