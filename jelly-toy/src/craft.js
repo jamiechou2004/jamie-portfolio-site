@@ -53,7 +53,7 @@ export class Lens {
         float a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832,o=0.,R=.95;float s=R*proj[1][1]/-p.z*.5;for(int i=0;i<14;i++){float f=(float(i)+.5)/14.;float q=a+float(i)*2.39996;vec2 k=vec2(cos(q)/asp,sin(q))*s*f;vec3 w=at(v+k)-p;float e=length(w);o+=max(0.,dot(w/e,n)-.10)*smoothstep(R*1.5,R*.2,e);}
         gl_FragColor=vec4(vec3(mix(clamp(1.-o/14.*2.1,0.,1.),1.,smoothstep(20.,30.,-p.z-foc+18.))),1.);}` });
     this.p2 = new T.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, vertexShader: vs, fragmentShader: head + `
-      float coc(float z){return clamp((abs(-z-foc)-5.5)/26.,0.,1.)*dof;}
+      float coc(float z){return -z>200.?0.: clamp((abs(-z-foc)-5.5)/26.,0.,1.)*dof;}
       void main(){float z=far(v),o=1.,w=0.;if(ao>.01){o=0.;for(int i=-1;i<=2;i++)for(int j=-1;j<=2;j++){vec2 q=v+(vec2(float(i),float(j))-.5)*px*2.;float k=exp(-abs(far(q)-z)*2.5)+.001;o+=texture2D(A,q).x*k;w+=k;}o=mix(1.,o/w,ao);}
         vec3 c=min(texture2D(C,v).rgb,vec3(6.));float r=coc(z);if(r>.02){vec3 s=c;float n=1.;for(int i=0;i<20;i++){float f=sqrt((float(i)+.5)/20.),g=float(i)*2.39996;vec2 q=v+vec2(cos(g),sin(g))*f*r*.0085*vec2(1./asp,1.);float qz=far(q),k=qz>z+1.5?coc(qz)/max(r,.02):1.;s+=min(texture2D(C,q).rgb,vec3(3.))*k;n+=k;}c=s/n;}
         c*=mix(vec3(.55,.42,.50),vec3(1.),o)*mix(.86,1.,o);vec3 hi=.70+.30*tanh((c-.70)/.30);c=mix(c,hi,step(.70,c));vec2 e=v-.5;c*=1.-dot(e,e)*.26*ao;gl_FragColor=vec4(c,1.);
