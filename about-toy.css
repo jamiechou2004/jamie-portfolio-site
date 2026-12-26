@@ -93,3 +93,5 @@
 /* over a round button the drop opens into a ring, so the icon stays readable */
 .jt-cur[data-k=btn] .jt-cur-b{width:54px;height:54px;background:none;box-shadow:inset 0 0 0 3px #f58a2e}
 .jt-cur[data-k=btn] .jt-cur-t{opacity:0}
+.jt-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.jt-film.is-on{opacity:1}
