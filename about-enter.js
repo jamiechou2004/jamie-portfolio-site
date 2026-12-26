@@ -11,8 +11,8 @@
   root.classList.add('ae-wait');
   const FRAMES = 64, BOX = 240, FPS = 26; // the line meets the feet at (120, 26) of a 240 box
   // Four sheets of 4 x 4 frames, sharp on Retina; phones get the lighter set. A frame holds only the part of the box the guide uses.
-  const PER = 16, COLS = 4, CELL = { x: 76 / 440, y: 22 / 440, w: 270 / 440 };
-  const set = Math.min(innerWidth, innerHeight) < 600 ? 'hang-s' : 'hang', base = new URL('assets/guide/toy/', document.currentScript.src).href;
+  const PER = 16, COLS = 4, xmas = root.classList.contains('xmas'), CELL = xmas ? { x: 37.5 / 240, y: 12 / 240, w: 165 / 240 } : { x: 76 / 440, y: 22 / 440, w: 270 / 440 }; // xmas: with a hat, see xmas.js
+  const set = Math.min(innerWidth, innerHeight) < 600 ? 'hang-s' : 'hang', base = new URL(xmas ? 'assets/xmas/' : 'assets/guide/toy/', document.currentScript.src).href;
   const load = n => { const i = new Image(); i.src = `${base}${set}-${n}.webp`; return i.decode().then(() => createImageBitmap(i)); };
   const done = () => { root.classList.remove('ae-wait', 'ae-lift'); };
   const ready = new Promise((ok, no) => { Promise.all([0, 1, 2, 3].map(load)).then(ok, no); setTimeout(no, 2500); });
@@ -48,7 +48,7 @@
       guide.style.cssText = `width:${cell}px;height:${cell}px;transform:translate(${W / 2 - size / 2 + size * CELL.x}px,${foot - 26 * k + size * CELL.y}px) rotate(${sway}deg)`;
       thread.style.transform = `translateX(${W / 2}px) scaleY(${Math.max(0, foot + 3 * k)})`;
       const w = clamp((t - 560) / 380), e = 1 - (1 - w) ** 3;
-      word.style.transform = `translateY(${rest + 130 * k + H * .03 - haul * H * 1.5}px)`; word.firstChild.style.cssText = `opacity:${e};transform:translateY(${(1 - e) * 14}px)`;
+      word.style.transform = `translateY(${rest + (xmas ? 152 : 130) * k + H * .03 - haul * H * 1.5}px)`; word.firstChild.style.cssText = `opacity:${e};transform:translateY(${(1 - e) * 14}px)`;
       // the curtain is gathered from its middle, the sides follow
       const mid = H - inOut(clamp(up * 1.18)) * H * 1.5, side = H - inOut(clamp(up * 1.12 - .12)) * H * 1.12;
       curtain.setAttribute('d', `M0 -10H${W}V${side}Q${W / 2} ${2 * mid - side} 0 ${side}Z`); hem.setAttribute('d', up ? `M${W} ${side}Q${W / 2} ${2 * mid - side} 0 ${side}` : '');
