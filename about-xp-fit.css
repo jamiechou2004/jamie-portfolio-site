@@ -1,0 +1,40 @@
+/* About — experience cards sized from the room they actually have (the left rail changes it), not from the window.
+   Wide: one fan of five. Narrower: three over two. Phones (680px and below) keep the swipe row in about-cards.css. */
+.about-editorial .ab-xp { container: xp / inline-size; }
+
+@media (min-width: 681px) {
+  .about-editorial .xp-deck {
+    /* The fan may hang 52px past the text column on each side. */
+    --room: calc(100cqw + 104px);
+    --gap: clamp(8px, calc((var(--room) - 1070px) / 4), 18px);
+    --card-w: min(214px, calc((var(--room) - 4 * var(--gap)) / 5));
+    /* The back needs about 290px for its tags and button. */
+    --card-h: max(292px, calc(var(--card-w) * 1.45));
+    margin-inline: -52px;
+  }
+  .about-editorial .xp-front { padding: calc(var(--card-w) * .112) calc(var(--card-w) * .1) calc(var(--card-w) * .103) calc(var(--card-w) * .112); }
+  .about-editorial .xp-back p.xf-role { padding-right: 32px; font-size: min(18px, calc(var(--card-w) * .084)) !important; }
+}
+@media (min-width: 681px) and (hover: hover) and (pointer: fine) {
+  .about-editorial .xp-deck:is(:hover, :focus-within) .xp-card:not(:first-child) { margin-left: var(--gap); }
+}
+
+@container xp (max-width: 827px) {
+  @media (min-width: 681px) {
+    .about-editorial .xp-deck {
+      --room: calc(100cqw + 32px);
+      --gap: 14px;
+      --card-w: min(214px, calc((var(--room) - 2 * var(--gap)) / 3));
+      flex-wrap: wrap; gap: 26px var(--gap);
+      width: calc(3 * var(--card-w) + 2 * var(--gap) + 1px);
+      margin-inline: calc((100cqw - 3 * var(--card-w) - 2 * var(--gap) - 1px) / 2);
+    }
+    .about-editorial .xp-deck .xp-card { margin-left: 0 !important; }
+    .about-editorial .xp-card:nth-child(1) { --r: -4deg; --y: 8px; }
+    .about-editorial .xp-card:nth-child(2) { --r: 0deg; --y: 0px; }
+    .about-editorial .xp-card:nth-child(3) { --r: 4deg; --y: 8px; }
+    .about-editorial .xp-card:nth-child(4) { --r: -2.5deg; --y: 0px; }
+    .about-editorial .xp-card:nth-child(5) { --r: 2.5deg; --y: 0px; }
+    .about-editorial .xp-card:is(:hover, .is-flipped) { --r: 0deg; --y: -8px; z-index: 7; }
+  }
+}

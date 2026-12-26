@@ -26,7 +26,7 @@
   // key, name, still being built
   const PROJECTS = [
     ['chance', 'Chance AI'], ['shopwise', 'Shopwise'], ['axel', 'Axel SaaS'],
-    ['tiktok', 'TikTok Local Dining'], ['honda', 'HondaConnect'], ['deloitte', 'Deloitte x SCADpro', true],
+    ['tiktok', 'TikTok Local Dining'], ['worldcup', 'World Cup photo', true], ['deloitte', 'Deloitte x SCADpro', true],
   ];
   const CONTACT = [
     ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/jamie-zihan-chou/'],
@@ -48,7 +48,7 @@
     shopwise: ['A whole home, within budget', '在预算内布置整个家'],
     axel: ['A restaurant’s day in one place', '餐厅的一天，都在一处'],
     tiktok: ['From food video to the place', '从美食视频到店里'],
-    honda: ['For riders, on the bike', '给骑行的人'],
+    worldcup: ['Still tuning the prompts', 'prompt 还在调'],
     deloitte: ['Still building this one', '这个还在做'],
   };
   const GUIDE = `<svg viewBox="4 1 32 36" aria-hidden="true"><g transform="translate(-6.4 -6.2) scale(.33)"><image href="${BASE}assets/guide/toy/stand.webp" x="0" y="0" width="160" height="160"/><g class="sd-eyes"><rect x="59" y="50.5" width="13" height="20" rx="6.5" fill="#fff"/><rect x="88" y="50.5" width="13" height="20" rx="6.5" fill="#fff"/></g><g class="sd-hat"><image href="${BASE}assets/guide/toy/hat.webp" x="0" y="0" width="160" height="160"/></g></g></svg>`;
