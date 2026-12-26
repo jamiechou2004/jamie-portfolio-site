@@ -19,9 +19,13 @@
 
   /* ---------- pictures ---------- */
   const pics = {}; let near = false;
+  // Decoded away from the page's own thread, so scrolling past never waits for a picture.
   function pic(name) {
-    if (!pics[name]) { const i = pics[name] = new Image(); i.decoding = 'async'; i.onload = () => { if (!running()) paint(0); }; i.src = `${DIR}${name}.webp`; }
-    const i = pics[name]; return i.complete && i.naturalWidth ? i : null;
+    if (!(name in pics)) {
+      pics[name] = null;
+      fetch(`${DIR}${name}.webp`).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(b => createImageBitmap(b)).then(b => { pics[name] = b; if (!running()) paint(0); }).catch(() => {});
+    }
+    return pics[name];
   }
   // a layer the size of the screen, zoomed about a point
   function layer(name, { x = 0, y = 0, z = 1, ox = W / 2, oy = H / 2, alpha = 1 } = {}) {
@@ -87,7 +91,7 @@
     sc.setTransform(k, 0, 0, k, 0, 0); if (first) { sc.clearRect(0, 0, COUCH.w, COUCH.h); sc.drawImage(base, 0, 0); }
     // whole device pixels, so the edges of the patch never show
     const X = Math.round(x * k), Y = Math.round(y * k), R = Math.round((x + fw) * k), B = Math.round((y + fh) * k);
-    sc.setTransform(1, 0, 0, 1, 0, 0); sc.clearRect(X, Y, R - X, B - Y); const u = sheet.naturalWidth / cols, v = u * fh / fw; sc.drawImage(sheet, n % cols * u, Math.floor(n / cols) * Math.round(v), u, Math.round(v), X, Y, R - X, B - Y);
+    sc.setTransform(1, 0, 0, 1, 0, 0); sc.clearRect(X, Y, R - X, B - Y); const u = sheet.width / cols, v = u * fh / fw; sc.drawImage(sheet, n % cols * u, Math.floor(n / cols) * Math.round(v), u, Math.round(v), X, Y, R - X, B - Y);
   }
 
   /* ---------- the set ---------- */
@@ -146,7 +150,8 @@
   /* ---------- loop ---------- */
   let visible = false, inView = false, frame = 0, last = 0;
   const running = () => visible && !document.hidden && !calm.matches;
-  function tick(now) { frame = 0; const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; paint(dt); go(); }
+  // 30 pictures a second is plenty for snow, and leaves the page free.
+  function tick(now) { frame = 0; const dt = last ? (now - last) / 1000 : 0; if (last && dt < .030) { go(); return; } last = now; paint(Math.min(.1, dt)); go(); }
   function go() { if (running() && !frame) frame = requestAnimationFrame(tick); }
   function wake() { last = 0; if (calm.matches) { cancelAnimationFrame(frame); frame = 0; if (!zap) rest(); } else go(); }
   new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); near = true; ['couch', SHEET, 'bus-bg', 'bus-far', 'bus-bus', 'bus-apart', 'bus-together', 'bus-a0', 'bus-a2', 'bus-b1', 'bus-b2'].forEach(pic); wake(); if (!running()) paint(0); }, { rootMargin: '700px 0px' }).observe(root);
