@@ -129,6 +129,11 @@ body .gallery-page .gx-card.lc .gallery-heading h2 {
 .lc-quiz:hover .lc-ph-front { transform: rotate(-2deg) translateY(-14px); }
 .lc-quiz:hover .lc-gecko { transform: rotate(-12deg) translate(-12px, -12px); }
 
+/* HondaConnect */
+.lc-honda .lc-ghost { color: #ffe6dc; right: 250px; font-size: 230px; }
+.lc-ride { right: 84px; top: 28px; width: 372px; height: auto; filter: drop-shadow(0 34px 34px rgba(60, 20, 10, 0.3)); }
+.lc-honda:hover .lc-ride { transform: rotate(-2deg) translateY(-12px); }
+
 /* Narrower screens: art on top (stage scaled, centred), copy below */
 @media (max-width: 1100px) {
   .gallery-page .gx-card.lc { height: auto; }
@@ -138,6 +143,7 @@ body .gallery-page .gx-card.lc .gallery-heading h2 {
 }
 @media (max-width: 720px) {
   .lc-quiz .lc-stage .lc-ghost { font-size: 140px; right: 398px; top: 40px; }
+  .lc-honda .lc-stage .lc-ghost { font-size: 170px; right: 300px; top: 40px; }
   .lp-end.lc-quiz .lc-ghost { font-size: 160px; }
   .gallery-page .gx-card.lc { border-radius: 26px; }
   .lc-art { height: 270px; }
