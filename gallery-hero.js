@@ -7,7 +7,7 @@
   if (!root) return;
   const $ = (s) => root.querySelector(s);
   const cap = $('.hf-capsule'), talk = $('.hf-talk'), line = $('.hf-line'), text = $('.hf-text'), fold = $('.hf-fold');
-  const actor = $('.gg-character'), pillsBox = $('.hf-sub'), dock = $('.hf-dock'), pills = [...root.querySelectorAll('.hf-pill')], status = $('.ha-status');
+  const actor = $('.gg-character'), pillsBox = $('.hf-sub'), dock = $('.hf-dock'), pills = [...root.querySelectorAll('.hf-pill:not(.hf-pill-ask)')], askPill = $('.hf-pill-ask'), stage = $('.hf-stage'), status = $('.ha-status');
   const fx = window.GalleryGuideEffects || { set(a, s) { a.dataset.state = s; }, gaze() {}, resetGaze() {}, tap() { return null; } };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const zh = () => document.documentElement.dataset.language === 'zh';
@@ -21,6 +21,9 @@
     impatient: ['A little space?', '给我一点空间？'],
     grumpy: ['Okay, okay.', '好啦，好啦。'],
     fold: ['Fold the guide away', '收起小向导'],
+    ask: ['Ask me', '问问我'],
+    askShort: ['Ask', '提问'],
+    askHello: ['Ask me about the Gallery!', '尽管问我 Gallery 的事！'],
   };
   const items = [
     { verb: ['Play', '玩一玩'], name: ['The Awakening Loop', 'The Awakening Loop'], state: 'Happy', say: ['Let’s play!', '一起玩吧！'], intro: '/awakening', play: 'https://the-awakening-loop.vercel.app/', playLabel: ['Play the game', '直接玩游戏'] },
@@ -29,7 +32,7 @@
     { verb: ['Return', '接着学'], name: ['Quizlet Redesign', 'Quizlet Redesign'], state: 'Happy', say: ['Pick up where you left off.', '从上次停下的地方继续。'], intro: '/quizlet', play: 'https://www.figma.com/deck/mxoFZAEdn9cTjBs0QNjLCL', playLabel: ['Open the deck', '直接看演示稿'] },
   ];
 
-  let step = 'idle', active = -1, current = copy.idle, sayTicket = 0, widthAnim = null, tapAnim = null, taps = 0, lastTap = 0, tapTimer = null;
+  let step = 'idle', active = -1, asking = false, current = copy.idle, sayTicket = 0, widthAnim = null, tapAnim = null, taps = 0, lastTap = 0, tapTimer = null;
 
   const squash = () => { if (!reduce.matches) cap.animate([{ transform: 'scale(1)' }, { transform: 'scale(.95,.9)', offset: .25 }, { transform: 'scale(1.015,1.02)', offset: .65 }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.22,.8,.3,1)' }); };
   const morph = (change) => {
@@ -54,6 +57,7 @@
     return new Promise((res) => setTimeout(() => { if (ticket === sayTicket) write(pair); res(); }, 520));
   };
   const mood = (s) => { if (taps < 5) fx.set(actor, s); };
+  const rest = () => (asking ? 'Curious' : active >= 0 ? items[active].state : 'Waiting');
   const lookAt = (el) => { const r = el.getBoundingClientRect(); fx.gaze(actor, r.left + r.width / 2, r.top + r.height / 2); };
 
   const open = async () => {
@@ -67,10 +71,11 @@
     mood('Waiting');
     morph(() => { pillsBox.classList.remove('is-leaving'); pillsBox.hidden = false; fold.hidden = false; dock.dataset.open = 'true'; });
     talk.setAttribute('aria-expanded', 'true');
-    status.textContent = zh() ? '已展开四个实验。' : 'Four experiments opened.';
+    status.textContent = zh() ? '已展开四个实验和一个提问入口。' : 'Four experiments and a question box opened.';
   };
   const close = async () => {
     active = -1; step = 'idle'; root.dataset.step = step;
+    hideAsk();
     pills.forEach((p) => p.setAttribute('aria-pressed', 'false'));
     resetChoice(); choice.hidden = true;
     talk.setAttribute('aria-expanded', 'false');
@@ -125,6 +130,7 @@
 
   const pick = (i) => {
     if (i === active) return;
+    hideAsk();
     active = i; step = 'pick'; root.dataset.step = step;
     pills.forEach((p, n) => p.setAttribute('aria-pressed', String(n === i)));
     mood(items[i].state);
@@ -134,12 +140,30 @@
     if (choice.hidden) { choice.hidden = false; } else if (!reduce.matches) { choice.animate([{ opacity: .3, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)' }); }
   };
 
+  // "Ask me": the homepage chat, pointed at the Gallery (gallery-ask.js).
+  const hideAsk = () => { asking = false; stage.hidden = true; askPill.setAttribute('aria-expanded', 'false'); askPill.setAttribute('aria-pressed', 'false'); };
+  const chat = window.galleryAsk(stage, {
+    thinking() { sayTicket++; morph(() => cap.classList.add('is-typing')); mood('Curious'); },
+    done(pair, state) { if (asking) { mood(state); say(pair, { typing: false }); } else cap.classList.remove('is-typing'); },
+  });
+  const openAsk = () => {
+    if (asking) return;
+    asking = true; active = -1; step = 'ask'; root.dataset.step = step;
+    pills.forEach((p) => p.setAttribute('aria-pressed', 'false'));
+    askPill.setAttribute('aria-pressed', 'true'); askPill.setAttribute('aria-expanded', 'true');
+    resetChoice(); choice.hidden = true;
+    mood('Curious'); say(copy.askHello);
+    stage.hidden = false; chat.open();
+    status.textContent = L(copy.askHello);
+  };
+  askPill.addEventListener('click', (e) => { if (e.detail) askPill.blur(); openAsk(); });
+
   talk.addEventListener('click', open);
   fold.addEventListener('click', close);
-  pills.forEach((p, i) => {
-    p.addEventListener('click', (e) => { if (e.detail) p.blur(); pick(i); });
-    const preview = () => { lookAt(p); if (active < 0) mood(items[i].state); };
-    const leave = () => { fx.resetGaze(actor); mood(active < 0 ? 'Waiting' : items[active].state); };
+  pills.forEach((p, i) => p.addEventListener('click', (e) => { if (e.detail) p.blur(); pick(i); }));
+  [...pills, askPill].forEach((p, i) => {
+    const preview = () => { lookAt(p); if (active < 0 && !asking) mood(items[i] ? items[i].state : 'Curious'); };
+    const leave = () => { fx.resetGaze(actor); mood(rest()); };
     p.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') preview(); });
     p.addEventListener('pointerleave', leave);
     p.addEventListener('focus', () => { if (p.matches(':focus-visible')) preview(); });
@@ -162,8 +186,8 @@
     clearTimeout(tapTimer);
     tapTimer = setTimeout(() => {
       taps = 0; lastTap = 0;
-      fx.set(actor, active >= 0 ? items[active].state : 'Waiting');
-      say(active >= 0 ? items[active].say : step === 'idle' ? copy.idle : copy.hello, { typing: false });
+      fx.set(actor, rest());
+      say(asking ? copy.askHello : active >= 0 ? items[active].say : step === 'idle' ? copy.idle : copy.hello, { typing: false });
     }, 2400);
   });
   // Eyes follow the pointer anywhere in the hero.
@@ -177,6 +201,8 @@
     $('.gl-hello').innerHTML = zh() ? `一点${curiosity}。<br>从${next}开始<span class="gl-dot">。</span>` : `A little ${curiosity}.<br>Your ${next}<span class="gl-dot">.</span>`;
     $('.gl-sub').textContent = zh() ? '选一个实验，我带你逛逛。' : 'Pick an experiment. I’ll show you around.';
     pills.forEach((p, i) => { p.querySelector('small').textContent = L(items[i].verb); p.querySelector('.hf-pill-label-name').textContent = L(items[i].name); p.querySelector('.hf-pill-short').textContent = L(items[i].verb); });
+    askPill.querySelector('.hf-pill-label').textContent = L(copy.ask); askPill.querySelector('.hf-pill-short').textContent = L(copy.askShort);
+    chat.language();
     fold.setAttribute('aria-label', L(copy.fold));
     actor.setAttribute('aria-label', zh() ? '和小向导打招呼' : 'Say hello to the little guide');
     text.textContent = L(current);

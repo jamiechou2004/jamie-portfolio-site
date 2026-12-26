@@ -7,7 +7,7 @@
   const zh = () => document.documentElement.dataset.language === 'zh';
   const NAMES = { chance: ['Chance AI', 'Chance AI'], shopwise: ['Shopwise', 'Shopwise'], axel: ['Axel', 'Axel'], tiktok: ['TikTok Local Dining', 'TikTok 本地餐饮'],
     honda: ['HondaConnect', 'HondaConnect'], deloitte: ['Deloitte × SCADpro', 'Deloitte × SCADpro'], work: ['Work', '作品'], about: ['About', '关于我'],
-    lab: ['Gallery', 'Gallery'], awakening: ['Awakening', 'Awakening'], moodlog: ['Moodlog', 'Moodlog'] };
+    lab: ['Gallery', 'Gallery'], awakening: ['Awakening', 'Awakening'], moodlog: ['Moodlog', 'Moodlog'], roughly: ['Roughly', 'Roughly'], quizlet: ['Quizlet Redesign', 'Quizlet Redesign'] };
   let going = false;
 
   document.addEventListener('click', (e) => {
