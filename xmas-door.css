@@ -30,9 +30,9 @@ html.xmas-door:not(.xmas-door-leaving) body{visibility:hidden}
 .xd .xd-skip[hidden]{display:none}
 .xd .xd-skip:hover{background:#cf3a34;color:#fffdf6}
 .xd .xd-skip:active{transform:translateY(4px);box-shadow:0 -4px #17152a,0 4px #17152a,-4px 0 #17152a,4px 0 #17152a}
-/* the site hides the system pointer and draws its own underneath this scene, so bring the real one back */
-html.xmas-door .xd,html.xmas-door .xd *{cursor:default!important}
-html.xmas-door .xd button,html.xmas-door .xd button *{cursor:pointer!important}
+/* the site hides the system pointer and draws its own underneath this scene; here it is a pixel arrow, and a hand in a Santa cuff over what can be pressed */
+html.xmas-door .xd,html.xmas-door .xd *{cursor:url(/assets/xmas/door/arrow.png) 0 0,default!important;cursor:image-set(url(/assets/xmas/door/arrow.png) 1x,url(/assets/xmas/door/arrow@2x.png) 2x) 0 0,default!important}
+html.xmas-door .xd button,html.xmas-door .xd button *{cursor:url(/assets/xmas/door/hand.png) 7 0,pointer!important;cursor:image-set(url(/assets/xmas/door/hand.png) 1x,url(/assets/xmas/door/hand@2x.png) 2x) 7 0,pointer!important}
 @media(max-width:700px){
 .xd-box{width:calc(100% - 32px);bottom:calc(20px + env(safe-area-inset-bottom));grid-template-columns:1fr;gap:8px;padding:16px 12px 10px 20px;min-height:0}
 .xd-menu{margin-left:-8px}
