@@ -33,7 +33,7 @@
     oops: ['Hmm, I got stuck.', '呃，我卡住了。'],
     placeholder: ['Ask about Jamie', '问问 Jamie 的事'],
     send: ['Send', '发送'],
-    suggest: [['What did he ship at Chance AI?', '他在 Chance AI 做了什么？'], ['Which project should I see first?', '我应该先看哪个项目？'], ['Is he open to new roles?', '他在找工作吗？']],
+    suggest: [['What did Jamie ship at Chance AI?', 'Jamie 在 Chance AI 做了什么？'], ['Which project should I see first?', '我应该先看哪个项目？'], ['Is Jamie open to new roles?', 'Jamie 在找工作吗？']],
     err: {
       slow: ['That’s a lot of questions at once. Give me a minute, then ask again.', '问得有点快啦，等一分钟再问我吧。'],
       busy: ['I’m out of breath for now. Try again a bit later, or email Jamie at jamiechou0721@outlook.com.', '我今天有点累了，晚点再来问，或者直接发邮件给 Jamie：jamiechou0721@outlook.com。'],
@@ -217,7 +217,7 @@
     }));
   }
   const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PAGES = ['chance', 'shopwise', 'axel', 'tiktok', 'honda', 'deloitte', 'work', 'about', 'lab', 'awakening', 'moodlog'];
+  const PAGES = ['chance', 'shopwise', 'axel', 'tiktok', 'honda', 'work', 'about', 'lab', 'awakening', 'moodlog'];
   const safeHref = (u) => { const m = /^\/([a-z0-9-]+)(?:\.html)?(#[\w-]+)?$/i.exec(u); return m ? PAGES.includes(m[1]) : false; }
   const safeExt = (u) => /^https:\/\/(www\.)?(jamiezihanzhou\.com|linkedin\.com|github\.com)\//i.test(u) || /^mailto:[^\s"]+$/i.test(u);
   // The model writes plain text with optional [label](/page.html) links. Everything else stays text.
@@ -237,8 +237,8 @@
     return el;
   };
   const mockAnswer = (q) => new Promise((res) => setTimeout(() => res({ text: zh()
-    ? '他在 Chance AI 重新设计了 Skin Care 的 AI 回答：先说重点，再解释原因，最后给出今天能做的事，还做了带图片的追问。可以看看 [Chance AI 案例](/chance)。'
-    : 'At Chance AI he redesigned the Skin Care answers: the care priority first, then why, then what to do today, plus follow-up questions with images. Take a look at the [Chance AI case study](/chance).' }), 1100));
+    ? 'Jamie 在 Chance AI 重新设计了 Skin Care 的 AI 回答：先说重点，再解释原因，最后给出今天能做的事，还做了带图片的追问。可以看看 [Chance AI 案例](/chance)。'
+    : 'At Chance AI, Jamie redesigned the Skin Care answers: the care priority first, then why, then what to do today, plus follow-up questions with images. Take a look at the [Chance AI case study](/chance).' }), 1100));
   let busy = false;
   async function ask(q) {
     q = (q || '').trim().slice(0, 500);

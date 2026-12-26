@@ -47,7 +47,7 @@ window.JAMIE_ZH = Object.assign(window.JAMIE_ZH || {}, {
  "Why it changed": "为什么这样改", "Keep the video.": "留住视频。", "Count only real visits.": "只算真正去过的。",
  "Before": "之前", "After": "之后",
  "Place page · today": "地点页 · 现在", "A full page.": "一个整页。", "The video stops": "视频停了", "Four equal buttons, no next step": "四个一样的按钮，没有下一步",
- "Place page · shipped": "地点页 · 方案", "A half sheet.": "一个半屏。", "The video keeps playing": "视频继续播放", "Same pattern as TikTok Shop": "和 TikTok Shop 同一种模式",
+ "Place page · proposed": "地点页 · 方案", "A half sheet.": "一个半屏。", "The video keeps playing": "视频继续播放", "Same pattern as TikTok Shop": "和 TikTok Shop 同一种模式",
  "How a diner recommends a dish": "食客怎么推荐一道菜",
  "Review": "评价", "50+ characters and a photo": "50 字以上加一张图", "Few people do it · dish buried in text": "很少人写 · 菜名埋在文字里",
  "Film, edit, post": "拍、剪、发", "Fewest people · dish has to be recognised": "最少人做 · 还得认出是哪道菜",

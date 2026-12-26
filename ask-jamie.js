@@ -23,7 +23,7 @@
     oops: ['Hmm, I got stuck.', '呃，我卡住了。'],
     placeholder: ['Ask about Jamie', '问问 Jamie 的事'],
     send: ['Send', '发送'], close: ['Close', '收起'], open: ['Ask the guide about Jamie', '问问小向导关于 Jamie 的事'],
-    suggest: [['Which project should I see first?', '我应该先看哪个项目？'], ['What did he ship at Chance AI?', '他在 Chance AI 做了什么？'], ['Is he open to new roles?', '他在找工作吗？']],
+    suggest: [['Which project should I see first?', '我应该先看哪个项目？'], ['What did Jamie ship at Chance AI?', 'Jamie 在 Chance AI 做了什么？'], ['Is Jamie open to new roles?', 'Jamie 在找工作吗？']],
     err: {
       slow: ['That’s a lot of questions at once. Give me a minute, then ask again.', '问得有点快啦，等一分钟再问我吧。'],
       busy: ['I’m out of breath for now. Try again a bit later, or email Jamie at jamiechou0721@outlook.com.', '我今天有点累了，晚点再来问，或者直接发邮件给 Jamie：jamiechou0721@outlook.com。'],
@@ -90,7 +90,7 @@
     }));
   }
   const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PAGES = ['chance', 'shopwise', 'axel', 'tiktok', 'honda', 'deloitte', 'work', 'about', 'resume', 'lab', 'awakening', 'moodlog'];
+  const PAGES = ['chance', 'shopwise', 'axel', 'tiktok', 'honda', 'work', 'about', 'resume', 'lab', 'awakening', 'moodlog'];
   const safeHref = (u) => { const m = /^\/([a-z0-9-]+)(?:\.html)?(#[\w-]+)?$/i.exec(u); return m ? PAGES.includes(m[1]) : false; };
   const safeExt = (u) => /^https:\/\/(www\.)?(jamiezihanzhou\.com|linkedin\.com|github\.com)\//i.test(u) || /^mailto:[^\s"]+$/i.test(u);
   const format = (t) => esc(t.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[([a-z-]+)\.html\](?!\()/gi, '[$1](/$1)'))
@@ -109,8 +109,8 @@
     return el;
   };
   const mockAnswer = () => new Promise((res) => setTimeout(() => res({ text: zh()
-    ? '先看 [Chance AI](/chance)：这是他现在在做的消费级 AI 产品，最能体现他怎么把 AI 回答变得好懂、能行动。想看系统和流程的话，再看 [Axel](/axel)。'
-    : 'Start with [Chance AI](/chance). It’s his current consumer AI work and shows best how he makes AI answers easy to act on. For systems and workflows, see [Axel](/axel) next.' }), 1100));
+    ? '先看 [Chance AI](/chance)：这是 Jamie 做的消费级 AI 产品，最能体现 Jamie 怎么把 AI 回答变得好懂、能行动。想看系统和流程的话，再看 [Axel](/axel)。'
+    : 'Start with [Chance AI](/chance). It’s Jamie’s consumer AI work and shows best how Jamie makes AI answers easy to act on. For systems and workflows, see [Axel](/axel) next.' }), 1100));
 
   async function send(limit) {
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), limit);
