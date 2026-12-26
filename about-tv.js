@@ -11,7 +11,9 @@
      pics    every picture the show needs
      sound   folder in assets/tv/sound/               bed.mp3 (music and street) + voice-ko/en/zh.mp3, each exactly as long as the show (18 s)
      hey     [English, Chinese]                       what the guide says when somebody changes the channel on it; spoken in sound/<sound>/hey-<voice>.mp3
-     still   seconds                                  the one frame shown when the visitor prefers reduced motion */
+     still   seconds                                  the one frame shown when the visitor prefers reduced motion
+     film    name                                     a finished cartoon instead of scenes painted here: assets/tv/<film>.mp4 (and .webm), silent, as long as the
+                                                      scenes add up to; it is a song, so sound/<sound>/ holds only bed.mp3 and the voices key leaves it alone */
 (() => {
   const root = document.querySelector('.ab-tv');
   if (!root) return;
@@ -34,6 +36,22 @@
     }
     return pics[name];
   }
+  // A finished cartoon. Muted, and it follows the clock of the TV: when a browser will not play it by itself, it is moved along instead.
+  let reel = null;
+  function film(name) {
+    if (!(name in pics)) {
+      pics[name] = null; const v = document.createElement('video'), ext = v.canPlayType('video/mp4; codecs="avc1.4d001e"') ? 'mp4' : 'webm'; v.muted = v.playsInline = v.loop = true; v.preload = 'auto';
+      v.addEventListener('loadedmetadata', () => { pics[name] = v; if (!running()) paint(0); }, { once: true }); for (const e of ['seeked', 'loadeddata']) v.addEventListener(e, () => { if (!running()) paint(0); });
+      fetch(`${DIR}${name}.${ext}?v=1`).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(b => { v.src = URL.createObjectURL(b); v.load(); }).catch(() => {});
+    }
+    return pics[name];
+  }
+  function project(name) {
+    const v = film(name); if (!v) return; const off = Math.abs(v.currentTime - t), go = running();
+    if (off > (go ? .25 : .05) && !v.seeking) v.currentTime = t; if (go) { reel = v; if (v.paused) v.play().catch(() => {}); }
+    if (v.readyState < 2) return; if (BIG.width !== 1280) { BIG.width = 1280; BIG.height = 800; } bg.imageSmoothingEnabled = false; bg.drawImage(v, 0, 0, 1280, 800); ctx.imageSmoothingQuality = 'medium'; ctx.drawImage(BIG, 0, 0, W, H);
+  }
+  const halt = () => { if (reel) { reel.pause(); reel = null; } };
   // a layer the size of the screen, zoomed about a point
   function layer(name, { x = 0, y = 0, z = 1, ox = W / 2, oy = H / 2, alpha = 1 } = {}) {
     const p = pic(name); if (!p) return;
@@ -228,7 +246,21 @@
     hide: [[30, 31, 32, 33, 35, 33, 35, 33, 35, 33, 34, 34, 34, 34, 35, 33, 35, 33, 35, 33, 34, 34, 34, 34, 33], 7, false], swoon: [run2(36, 43), 9, true]
   } };
 
-  const CHANNELS = [drama, xmas, love, courier, heroes]; // the next ones go here
+  /* ---------- channels 6 and 7: two Christmas songs ----------
+     Finished pixel cartoons (singing-guide/pixel/ paints them); skipping moves to the next verse. */
+  const song = (film, cuts, rest) => ({ film, scenes: cuts.map(len => [len, () => project(film)]), pics: [], sofa: xmas.sofa, ink: '#fff3d6', ...rest });
+  const hire = song('song-hire', [3.58, 1.92, 1.92, 1.9, 1.96, 3.66, 4.48, 7.08], {
+    name: ['Hire Me', '录用我吧'], sound: 'hire', still: 16.8,
+    lines: [[1.7, 3.58, 'Dear recruiter, look under your tree', '亲爱的招聘官，看看你的圣诞树下'], [3.6, 5.02, 'There’s something small and round,', '有个又小又圆的东西'], [5.02, 5.5, 'it’s me!', '是我！'], [5.52, 6.57, 'I push my pixels,', '我搬像素'], [6.58, 7.42, 'I bake my bread', '我烤面包'], [7.44, 9.32, 'I dream of buttons in my bed', '做梦都在想按钮'], [9.36, 10.26, 'I’m cheap to feed,', '我很好养活'], [10.28, 11.25, 'I’m fun to keep', '留着还好玩'], [11.35, 13.6, 'I only crash when I’m asleep', '只有睡着了才会死机'], [14.96, 16.15, 'So hire me!', '所以，录用我吧！'], [16.17, 17.15, 'Hire me!', '录用我！'], [17.17, 19.42, 'Hire meeeee!', '录——用——我——！'], [22.55, 24.3, '…still open to work.', '……还在找工作。']],
+    couch: [[0, 'watch'], [5, 'cheer'], [7.4, 'watch'], [13.1, 'lean'], [15, 'cheer'], [18.2, 'lean'], [24.6, 'watch']]
+  });
+  const hole = song('song-hole', [2.1, 4.2, 3.07, 3.01, 2.1, 2.04, 5.88], {
+    name: ['Santa Is Stuck', '得个窿'], sound: 'hole', still: 8.1,
+    lines: [[0, 2.05, 'One! Two! Three!', '一！二！三！'], [2.12, 4.22, 'Santa climbed up the chimney', '圣诞老人爬烟囱'], [4.24, 6.28, 'His belly got stuck halfway', '个肚太大塞喺中'], [6.3, 8.5, 'So the two of us pulled his legs', '我哋两个拉佢脚'], [8.52, 10.12, 'And ripped a hole in his pants!', '拉到条裤穿咗窿'], [10.16, 12.36, 'Ding ding dong! Ding ding dong!', '叮叮当！叮叮当！'], [12.38, 13.4, 'No presents…', '礼物冇！'], [13.4, 14.46, '…just a hole!', '得个窿！'], [14.48, 16.5, 'Ding ding dong! Ding ding dong!', '叮叮当！叮叮当！'], [16.52, 17.64, 'Merry Christmas,', '圣诞快乐！'], [17.64, 18.6, 'here’s a hole!', '得个窿！'], [19, 21.6, 'Merry Christmas! Ho, ho, ho!', '圣诞快乐！呵呵呵！']],
+    couch: [[0, 'watch'], [4.3, 'lean'], [9.4, 'cheer'], [12.4, 'lean'], [14.5, 'cheer'], [18.7, 'watch']]
+  });
+
+  const CHANNELS = [drama, xmas, love, courier, heroes, hire, hole]; // the next ones go here
 
   /* ---------- the couch ----------
      sofa.base is the whole couch; every move is a run of frames on one sheet, dropped onto the same spot. */
@@ -251,7 +283,7 @@
 
   /* ---------- the set ---------- */
   const AWAY = 1.2; // seconds of snow between two channels
-  const needs = c => [...c.pics, c.sofa.base, c.sofa.sheet + SMALL], ready = c => needs(c).map(pic).every(Boolean);
+  const needs = c => [...c.pics, c.sofa.base, c.sofa.sheet + SMALL], ready = c => [...needs(c).map(pic), !c.film || film(c.film)].every(Boolean), fetchAll = c => { needs(c).forEach(pic); if (c.film) film(c.film); };
   let ch = 0, next = 0, t = 0, zap = 0;
   const total = c => c.scenes.reduce((a, s) => a + s[0], 0);
   function type(s, x, y, px, align = 'center', ink = '#fff') {
@@ -264,7 +296,7 @@
     const x = calm.matches ? 0 : Math.random() * 160, y = calm.matches ? 0 : Math.random() * 100; ctx.save(); ctx.imageSmoothingEnabled = false; ctx.scale(2, 2);
     for (const a of [0, 160, 320]) for (const b of [0, 100, 200]) ctx.drawImage(grain, Math.round(a - x), Math.round(b - y)); ctx.restore(); ctx.fillStyle = 'rgba(20,24,34,.42)'; ctx.fillRect(0, 0, W, H);
   }
-  const ahead = () => [1, -1].forEach(d => needs(CHANNELS[(ch + d + CHANNELS.length) % CHANNELS.length]).forEach(pic)); // the shows next door
+  const ahead = () => [1, -1].forEach(d => fetchAll(CHANNELS[(ch + d + CHANNELS.length) % CHANNELS.length])); // the shows next door
   function land() { zap = 0; ch = next; t = 0; act('watch'); tune(); ahead(); }
   function show(dt) {
     // Snow until the next channel's pictures are here (six seconds at most).
@@ -291,7 +323,7 @@
   let timer = 0, hush2 = 0;
   const change = step => tuneTo((next + step + CHANNELS.length) % CHANNELS.length, step);
   function tuneTo(n, step) {
-    near = true; next = n; mark(); zap = AWAY; needs(CHANNELS[next]).forEach(pic); act('jump'); since = 0; root.classList.add('is-zapped'); clearTimeout(hush2); hush2 = setTimeout(() => root.classList.remove('is-zapped'), 2100);
+    near = true; next = n; mark(); zap = AWAY; halt(); fetchAll(CHANNELS[next]); act('jump'); since = 0; root.classList.add('is-zapped'); clearTimeout(hush2); hush2 = setTimeout(() => root.classList.remove('is-zapped'), 2100);
     remote.classList.remove('is-prev', 'is-next'); if (step) remote.classList.add(step > 0 ? 'is-next' : 'is-prev'); setTimeout(() => remote.classList.remove('is-prev', 'is-next'), 140);
     words(); tune(); grumble();
     clearTimeout(timer); if (calm.matches) { paint(0); timer = setTimeout(() => { land(); rest(); }, AWAY * 1000); }
@@ -340,7 +372,7 @@
     ctxA.resume(); if (zap) return;
     const c = CHANNELS[ch], all = total(c);
     try {
-      const parts = await Promise.all([clip(`${c.sound}/bed`), clip(`${c.sound}/voice-${VOICES[voice][0]}`)]); if (mine !== turn || !audible()) return;
+      const parts = await Promise.all([clip(`${c.sound}/bed`), ...(c.film ? [] : [clip(`${c.sound}/voice-${VOICES[voice][0]}`)])]); if (mine !== turn || !audible()) return;
       if (from !== undefined) t = from; const g = ctxA.createGain(), at = t % all; g.gain.setValueAtTime(0, ctxA.currentTime); g.gain.linearRampToValueAtTime(1, ctxA.currentTime + .12); g.connect(hall);
       live = { g, nodes: parts.map(b => spin(b, g, at, all)), from: ctxA.currentTime + .02 - at };
       // Reduced motion: the picture stays still and only changes with the line being spoken.
@@ -370,7 +402,7 @@
   // 30 pictures a second is plenty for snow, and leaves the page free.
   function tick(now) { frame = 0; const dt = last ? (now - last) / 1000 : 0; if (last && dt < .030) { go(); return; } last = now; paint(Math.min(.1, dt)); go(); }
   function go() { if (running() && !frame) frame = requestAnimationFrame(tick); }
-  function wake() { last = 0; if (calm.matches) { cancelAnimationFrame(frame); frame = 0; if (!zap) rest(); } else go(); }
+  function wake() { last = 0; if (!running()) halt(); if (calm.matches) { cancelAnimationFrame(frame); frame = 0; if (!zap) rest(); } else go(); }
   new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); near = true; needs(CHANNELS[ch]).forEach(pic); wake(); if (!running()) paint(0); }, { rootMargin: '700px 0px' }).observe(root);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (e.intersectionRatio > .55) ahead(); inView = e.intersectionRatio > .55; const h = e.intersectionRatio > .3; if (h !== heard) { heard = h; tune(); } wake(); }, { threshold: [0, .1, .31, .56, .8] }).observe($('.tv-room'));
   document.addEventListener('visibilitychange', () => { tune(); wake(); }); calm.addEventListener('change', wake); addEventListener('resize', () => { shown = -1; if (!running()) paint(0); });
