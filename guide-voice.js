@@ -46,10 +46,13 @@
     return !!r && r.bottom > 0 && r.top < innerHeight;
   };
 
+  // The Christmas guide on the homepage couch says its own hello (home-xmas.js): one voice at a time.
+  const couchTalking = () => !!document.querySelector('.hx.is-speaking');
+
   // over: this line answers a click, so it may cut off the one being said. Lines that answer a hover wait their turn.
   async function say(name, { over = false, again = false } = {} /* again: may be heard more than once */) {
     if (!on) { nudge(); return; }
-    if (!LINES[name] || (said.has(name) && !again) || document.hidden || tvTalking() || (now && !over)) return;
+    if (!LINES[name] || (said.has(name) && !again) || document.hidden || tvTalking() || couchTalking() || (now && !over)) return;
     if (over) unlock();
     if (!ctx) return;
     const asked = performance.now();
@@ -88,7 +91,7 @@
       try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* lasts for this page only */ }
       ball.classList.remove('is-nudge');
       words();
-      if (on) { said.clear(); say('tickle', { over: true, again: true }); } else if (ctx) hush();
+      if (on) { said.clear(); say('tickle', { over: true, again: true }); } else { if (ctx) hush(); document.querySelector('.hx.is-speaking')?.click(); } // a tap on the couch stops its hello
       document.dispatchEvent(new CustomEvent('guidevoice', { detail: { on } }));
     });
     words();
@@ -110,6 +113,7 @@
   }
 
   addEventListener('pointerdown', unlock, { capture: true, passive: true });
+  addEventListener('click', e => { if (ctx && e.target.closest('.hx')) hush(); }, { capture: true });
   addEventListener('keydown', unlock, { capture: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden && ctx) hush(); });
   // Another tab changed it.
