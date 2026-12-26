@@ -15,7 +15,7 @@
   const root = document.querySelector('.ab-tv');
   if (!root) return;
   const $ = s => root.querySelector(s), tv = $('.tv-set'), screen = $('.tv-screen'), ctx = screen.getContext('2d');
-  const seat = $('.tv-couch'), sc = seat.getContext('2d'), hey = $('.tv-hey'), remote = $('.tv-remote'), keys = [...remote.querySelectorAll('button')];
+  const seat = $('.tv-couch'), sc = seat.getContext('2d'), hey = $('.tv-hey'), remote = $('.tv-remote'), keys = [...remote.querySelectorAll('.tv-key')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), W = 640, H = 400, DIR = 'assets/tv/';
   const zh = () => document.documentElement.dataset.language === 'zh', say = pair => pair[zh() ? 1 : 0];
   const FONT = '"SF Pro Text",Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif';
@@ -211,7 +211,7 @@
 
   /* ---------- sound ----------
      Off until somebody asks for it, and only while the TV is in view: the files are not even fetched before that. */
-  const VOICES = [['ko', '한', 'Voices: Korean', '配音：韩语'], ['en', 'EN', 'Voices: English', '配音：英语'], ['zh', '中', 'Voices: Chinese', '配音：中文']];
+  const VOICES = [['en', 'EN', 'Voices: English', '配音：英语'], ['ko', '한', 'Voices: Korean', '配音：韩语'], ['zh', '中', 'Voices: Chinese', '配音：中文']];
   const ear = $('.tv-ear'), tongue = $('.tv-tongue'), glyph = tongue.querySelector('span'), clips = {};
   let ctxA = null, hall = null, live = null, on = false, voice = 0, turn = 0, heard = false, caption = 0;
   const clip = name => clips[name] ||= fetch(`${DIR}sound/${name}.mp3?v=1`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => ctxA.decodeAudioData(b)).catch(e => { delete clips[name]; throw e; });
