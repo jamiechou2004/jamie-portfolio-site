@@ -23,11 +23,13 @@
   };
   const icon = (name, cls = '') => `<svg class="${cls}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[name]}</svg>`;
   const LINKS = [['work', 'Work', '作品'], ['about', 'About', '关于我'], ['lab', 'Gallery', '探索'], ['resume', 'Resume', '简历']];
+  // Not in the menu while still being built (Jamie, 2026-12-26); their cards stay on Home and Work. Remove an entry here to list it again.
+  const HIDDEN = ['worldcup', 'deloitte'];
   // key, name, still being built
   const PROJECTS = [
     ['chance', 'Chance AI'], ['shopwise', 'Shopwise'], ['axel', 'Axel SaaS'],
     ['tiktok', 'TikTok Local Dining'], ['worldcup', 'Player match', true], ['deloitte', 'Deloitte x SCADpro', true],
-  ];
+  ].filter(([key]) => !HIDDEN.includes(key));
   const CONTACT = [
     ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/jamie-zihan-chou/'],
     ['github', 'GitHub', 'https://github.com/jamiechou2004'],

@@ -91,6 +91,8 @@
     ["about.html", "About"],
     ["lab.html", "Gallery"],
   ];
+  // Not in the menu while still being built (Jamie, 2026-12-26); their cards stay on Home and Work. Remove an entry here to list it again.
+  const HIDDEN = ["worldcup.html", "deloitte.html"];
   const projectLinks = [
     ["chance.html", "Chance AI"],
     ["shopwise.html", "Shopwise"],
@@ -98,7 +100,7 @@
     ["tiktok.html", "TikTok Local Dining"],
     ["worldcup.html", "Player match"],
     ["deloitte.html", "Deloitte x SCADpro"],
-  ].filter(([href]) => !isHomePreview || href !== "deloitte.html");
+  ].filter(([href]) => !HIDDEN.includes(href));
   const chapterSourceLinks = Array.from(document.querySelectorAll(".case-chapter-nav a[href^='#']"));
 
   const railLink = ({ href, label, index, current = false, caseSection = "" }) => `
