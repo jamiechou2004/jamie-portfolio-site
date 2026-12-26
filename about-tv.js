@@ -1,5 +1,5 @@
 /* About > Off the clock. A TV with channels, and the guide on the couch who feels every one of them.
-   The remote, the left and right arrow keys: change the channel. The TV itself: skip to the next scene.
+   The remote, the left and right arrow keys: change the channel. The roll beside it: what is on, pick any show. The TV itself: skip to the next scene.
    Nothing loads until the block is close, nothing moves unless it is on screen, and it is silent until the visitor
    presses the sound key. The shows can be heard in English, Korean or Chinese; the subtitles follow the page.
 
@@ -289,9 +289,10 @@
 
   /* ---------- controls ---------- */
   let timer = 0, hush2 = 0;
-  function change(step) {
-    near = true; next = (next + step + CHANNELS.length) % CHANNELS.length; zap = AWAY; needs(CHANNELS[next]).forEach(pic); act('jump'); since = 0; root.classList.add('is-zapped'); clearTimeout(hush2); hush2 = setTimeout(() => root.classList.remove('is-zapped'), 2100);
-    remote.classList.remove('is-prev', 'is-next'); remote.classList.add(step > 0 ? 'is-next' : 'is-prev'); setTimeout(() => remote.classList.remove('is-prev', 'is-next'), 140);
+  const change = step => tuneTo((next + step + CHANNELS.length) % CHANNELS.length, step);
+  function tuneTo(n, step) {
+    near = true; next = n; mark(); zap = AWAY; needs(CHANNELS[next]).forEach(pic); act('jump'); since = 0; root.classList.add('is-zapped'); clearTimeout(hush2); hush2 = setTimeout(() => root.classList.remove('is-zapped'), 2100);
+    remote.classList.remove('is-prev', 'is-next'); if (step) remote.classList.add(step > 0 ? 'is-next' : 'is-prev'); setTimeout(() => remote.classList.remove('is-prev', 'is-next'), 140);
     words(); tune(); grumble();
     clearTimeout(timer); if (calm.matches) { paint(0); timer = setTimeout(() => { land(); rest(); }, AWAY * 1000); }
   }
@@ -307,6 +308,18 @@
     const f = document.activeElement; if (f && f !== document.body && !root.contains(f)) return; // another control has the keys
     e.preventDefault(); change(e.key === 'ArrowRight' ? 1 : -1);
   });
+
+  /* ---------- what is on ----------
+     The roll puts a small guide over the picture: one still per show (assets/tv/stills.webp, side by side, in channel order). */
+  const more = $('.tv-more'), list = $('.tv-list'), rows = CHANNELS.map((c, i) => {
+    const b = document.createElement('button'), still = document.createElement('i'), name = document.createElement('span'); b.type = 'button'; still.style.backgroundPosition = `${i / (CHANNELS.length - 1) * 100}% 0`; still.style.backgroundSize = `${CHANNELS.length * 100}% 100%`; b.append(still, name);
+    b.addEventListener('click', () => { listing(false); if (i !== next) tuneTo(i, 0); }); list.append(b); return b;
+  });
+  function mark() { rows.forEach((b, i) => b.setAttribute('aria-pressed', i === next)); }
+  function listing(on) { if (list.hidden === !on) return; list.hidden = !on; more.setAttribute('aria-expanded', on); mark(); if (on) rows[next].focus({ preventScroll: true }); else if (list.contains(document.activeElement) || document.activeElement === document.body) more.focus({ preventScroll: true }); }
+  more.addEventListener('click', () => listing(list.hidden));
+  addEventListener('pointerdown', e => { if (!list.hidden && !list.contains(e.target) && !more.contains(e.target)) listing(false); });
+  root.addEventListener('keydown', e => { if (e.key === 'Escape' && !list.hidden) { e.stopPropagation(); listing(false); } });
 
   /* ---------- sound ----------
      Off until somebody asks for it, and only while the TV is in view: the files are not even fetched before that. */
@@ -361,6 +374,6 @@
   new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); near = true; needs(CHANNELS[ch]).forEach(pic); wake(); if (!running()) paint(0); }, { rootMargin: '700px 0px' }).observe(root);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (e.intersectionRatio > .55) ahead(); inView = e.intersectionRatio > .55; const h = e.intersectionRatio > .3; if (h !== heard) { heard = h; tune(); } wake(); }, { threshold: [0, .1, .31, .56, .8] }).observe($('.tv-room'));
   document.addEventListener('visibilitychange', () => { tune(); wake(); }); calm.addEventListener('change', wake); addEventListener('resize', () => { shown = -1; if (!running()) paint(0); });
-  function words() { hey.textContent = say(CHANNELS[ch].hey || ['Hey, I was watching that!', '喂，我还在看呢！']); labels(); if (!running()) paint(0); }
+  function words() { hey.textContent = say(CHANNELS[ch].hey || ['Hey, I was watching that!', '喂，我还在看呢！']); rows.forEach((b, i) => { b.lastChild.textContent = say(CHANNELS[i].name); }); const w = say(['What’s on', '节目单']); more.setAttribute('aria-label', w); list.setAttribute('aria-label', w); labels(); if (!running()) paint(0); }
   new MutationObserver(words).observe(document.documentElement, { attributes: true, attributeFilter: ['data-language'] }); words();
 })();
