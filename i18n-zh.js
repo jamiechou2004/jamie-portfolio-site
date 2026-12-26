@@ -696,6 +696,8 @@ window.JAMIE_ZH = {
   "Exploration": "设计探索",
   "Design decisions": "设计决策",
   "Final interface": "最终界面",
+ "Ride": "骑行",
+ "Ride together. Eyes on the road.": "一起骑，眼睛留在路上。",
   "HondaConnect / HMI + Companion App": "HondaConnect / 人机界面与配套应用",
   "A more connected": "连接更紧密的",
   "way to ride.": "骑行体验。",

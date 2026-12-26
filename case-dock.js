@@ -88,8 +88,10 @@
 
   const back = document.createElement("a");
   back.className = "case-back case-glass";
-  back.href = "/work";
-  back.setAttribute("aria-label", "Back to Work");
+  // HondaConnect lives in the Gallery, every other case on /work.
+  const inGallery = /^\/honda(\.html)?\/?$/.test(location.pathname);
+  back.href = inGallery ? "/lab" : "/work";
+  back.setAttribute("aria-label", inGallery ? "Back to Gallery" : "Back to Work");
   back.innerHTML = chev("M15 5l-7 7 7 7");
 
   const dock = document.createElement("nav");
