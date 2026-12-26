@@ -30,6 +30,7 @@
       if (!text) continue;
       const name = document.createElement('span');
       name.className = 'xmas-name';
+      name.style.setProperty('font-family', 'inherit', 'important'); // the site forces its text font on every span
       const word = text.splitText(text.data.indexOf('Jamie'));
       word.splitText(5); word.replaceWith(name); name.append(word);
     }
