@@ -23,3 +23,8 @@
 @media(prefers-reduced-motion:reduce){.ab-shirt-print{transition:none;transform:none}}
 
 .ab-shirt-print{mix-blend-mode:screen}.ab-portrait-button[aria-pressed=true] .ab-shirt-print{opacity:.86}
+
+/* The words come from data-cursor-label on the button. They are fully there from the first frame: fading them in left dark words on a dark pill while the pointer was moving. */
+.portfolio-cursor[data-portrait=true][data-has-label=true]{overflow:hidden;color:#fff}
+.portfolio-cursor[data-portrait=true][data-has-label=true] span{opacity:1!important;transition:none!important;color:#fff;white-space:nowrap}
+.portfolio-cursor[data-portrait=true]::before{color:#f4ffb8;flex:none}
