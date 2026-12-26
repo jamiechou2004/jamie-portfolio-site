@@ -358,7 +358,7 @@
   const VOICES = [['en', 'EN', 'Voices: English', '配音：英语'], ['ko', '한', 'Voices: Korean', '配音：韩语'], ['zh', '中', 'Voices: Chinese', '配音：中文']];
   const ear = $('.tv-ear'), tongue = $('.tv-tongue'), glyph = tongue.querySelector('span'), clips = {};
   let ctxA = null, hall = null, live = null, on = false, voice = 0, turn = 0, heard = false, caption = 0;
-  const clip = name => clips[name] ||= fetch(`${DIR}sound/${name}.mp3?v=1`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => ctxA.decodeAudioData(b)).catch(e => { delete clips[name]; throw e; });
+  const clip = name => clips[name] ||= fetch(`${DIR}sound/${name}.mp3?v=2`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => ctxA.decodeAudioData(b)).catch(e => { delete clips[name]; throw e; });
   const audible = () => on && heard && !document.hidden && !root.closest('[inert]'); // inert: the jelly town is open on top
   function hush() {
     if (!live) return; const { g, nodes } = live, n = ctxA.currentTime; live = null; clearInterval(caption);
