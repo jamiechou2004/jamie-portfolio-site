@@ -1,4 +1,4 @@
-/* About portrait, Christmas version (Dec 2026). The photo wears a Santa hat and a Christmas jumper (about-xmas.css swaps the picture);
+/* About portrait, Christmas version (Dec 2026). The photo wears a pixel-art Santa hat and Christmas jumper (about-xmas.css swaps the picture);
    a tap turns it into pixels: Jamie in his snowy yard, the guide comes out of the house and stops beside him, he lights up and waves. Another tap brings the photo back.
    Needs html.xmas (xmas.js), so it stops on the same day as the hats and the old doodle portrait returns.
    To remove for good: delete this file, about-xmas.css and assets/xmas/portrait, and the two tags in about.html. */
@@ -14,7 +14,7 @@
   /* ---------- pictures ---------- */
   const DIR = '/assets/xmas/portrait/', load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   let photo, cast, yard, toys, ready = null;
-  const fetchAll = () => ready ||= Promise.all([load(`${DIR}photo.jpg?v=1`), load(`${DIR}jamie.webp?v=1`), load(`${DIR}yard.webp?v=1`), load('/assets/tv/xmas-sprites.webp')]).then(p => { [photo, cast, yard, toys] = p; }).catch(e => { ready = null; throw e; });
+  const fetchAll = () => ready ||= Promise.all([load(`${DIR}photo.jpg?v=2`), load(`${DIR}jamie.webp?v=1`), load(`${DIR}yard.webp?v=1`), load('/assets/tv/xmas-sprites.webp')]).then(p => { [photo, cast, yard, toys] = p; }).catch(e => { ready = null; throw e; });
   button.addEventListener('pointerenter', () => fetchAll().catch(() => {}), { once: true });
 
   /* ---------- the stage: W x H art pixels, each S x S on the canvas; low is a little taller, for the close-up ---------- */
