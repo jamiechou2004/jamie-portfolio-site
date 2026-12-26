@@ -199,6 +199,7 @@ window.JAMIE_ZH = {
   "After work": "下班以后",
   "Off the clock.": "下班了。",
   "On the couch.": "沙发见。",
+  "Out to play.": "出来玩。",
   "Off the clock": "下班了",
 "Big fan of the Avengers and Batman.":"复仇者和蝙蝠侠的铁粉。",  "TV dramas": "电视剧",
   "Bread": "面包",
