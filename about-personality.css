@@ -24,7 +24,11 @@
 
 .ab-shirt-print{mix-blend-mode:screen}.ab-portrait-button[aria-pressed=true] .ab-shirt-print{opacity:.86}
 
-/* The words come from data-cursor-label on the button. They are fully there from the first frame: fading them in left dark words on a dark pill while the pointer was moving. */
-.portfolio-cursor[data-portrait=true][data-has-label=true]{overflow:hidden;color:#fff}
+/* The words come from data-cursor-label on the button. They are fully there from the first frame: fading them in left dark words on a dark pill while the pointer was moving.
+   The hand is a little pixel glove that taps (3 frames, assets/cursor/hand.png; a red one at Christmas, about-xmas.css). */
+.portfolio-cursor[data-portrait=true][data-has-label=true]{width:122px!important;padding:0 16px 0 50px;justify-content:flex-start;color:#fff;overflow:visible;transition:scale .12s!important}
 .portfolio-cursor[data-portrait=true][data-has-label=true] span{opacity:1!important;transition:none!important;color:#fff;white-space:nowrap}
-.portfolio-cursor[data-portrait=true]::before{color:#f4ffb8;flex:none}
+.portfolio-cursor[data-portrait=true]::before{content:'';position:absolute;left:0;top:-14px;width:48px;height:52px;background:url(assets/cursor/hand.png?v=1) 0 0/144px 52px no-repeat;image-rendering:pixelated;transform:none;animation:ab-glove 1.3s step-end infinite}
+.portfolio-cursor[data-portrait=true][data-pressed=true]::before{background-position:-96px 0;animation:none}
+@keyframes ab-glove{0%{background-position:0 0}38%{background-position:-48px 0}46%{background-position:-96px 0}60%{background-position:-48px 0}66%{background-position:0 0}74%{background-position:-48px 0}80%{background-position:-96px 0}94%{background-position:-48px 0}}
+@media(prefers-reduced-motion:reduce){.portfolio-cursor[data-portrait=true]::before{animation:none}}
