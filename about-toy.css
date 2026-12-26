@@ -2,7 +2,15 @@
 .ab-off h2 .off-h2-b{color:#80837d;white-space:nowrap}
 .ab-off .ab-section-heading{margin-bottom:0}
 .jt-stage{position:relative;height:clamp(480px,48vw,720px);margin:32px 0 64px;border-radius:32px;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;background:#28325f center/cover no-repeat url(jelly-toy/poster.webp)}
+/* on the page: a picture; the 3D room only shows while somebody is inside */
+.jt-door{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:none;color:#fff;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.jt-door:focus{outline:none}
+.jt-door:focus-visible{outline:3px solid #fff;outline-offset:-10px}
+.jt-door-hint{position:absolute;left:50%;bottom:26px;font-size:20px;font-weight:600;line-height:1.4;white-space:nowrap;text-shadow:0 0 14px rgba(10,16,48,.8),0 1px 3px rgba(10,16,48,.6);transform:translateX(-50%);transition:opacity .25s ease}
+@media(hover:hover) and (pointer:fine){.jt-door:hover .jt-door-hint{opacity:0}}
 .jt-room{position:absolute;inset:0;touch-action:pan-y}
+.jt-stage .jt-room{opacity:0;visibility:hidden;transition:opacity .16s ease}
+.jt-stage.is-live .jt-room{opacity:1;visibility:visible}
 .jt-room.is-full{position:fixed;inset:0;z-index:2147483000;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:inherit}
 .jt-room.is-moving .jt-gl{transition:clip-path .56s cubic-bezier(.6,0,.2,1)}
 .jt-room.is-full .jt-hit{touch-action:none}

@@ -44,9 +44,9 @@ async function boot() {
   for (const [n, rot, s2] of [['baguette', .85, 1], ['croissant', .2, 1.25]]) { const o = new T.Object3D().add(parts[n].clone()), w = new T.Group(); o.children[0].rotation.set(.2, 0, rot); w.add(o); w.visible = false; scene.add(w); toys.push({ m: w, s: s2, k: 0 }); }
   world = new World(scene, parts, KINDS); wash = flood(); scene.add(wash);
   gate = new Gate(scene, parts); gate.light(sun, scene); blob.material.opacity = .5;
-  buildUi(); room.prepend(R.domElement); R.domElement.className = 'jt-gl'; R.domElement.setAttribute('aria-hidden', 'true'); fit(); toJelly(); for (let i = 0; i < 20; i++) tick(1 / 60); draw(); stage.classList.add('is-ready'); warm();
-  new ResizeObserver(() => { fit(); if (!raf) draw(); }).observe(room); new IntersectionObserver(e => { visible = full || e.at(-1).isIntersecting; wake(); }, { rootMargin: '40px' }).observe(stage); document.addEventListener('visibilitychange', wake);
-  R.domElement.addEventListener('webglcontextlost', () => { visible = false; stage.classList.remove('is-ready'); });
+  buildUi(); room.prepend(R.domElement); R.domElement.className = 'jt-gl'; R.domElement.setAttribute('aria-hidden', 'true'); fit(); toJelly(); for (let i = 0; i < 20; i++) tick(1 / 60); draw(); await warm();
+  new ResizeObserver(() => { if (!visible) return; fit(); if (!raf) draw(); }).observe(room); document.addEventListener('visibilitychange', wake);
+  R.domElement.addEventListener('webglcontextlost', () => { visible = false; stage.classList.remove('is-live'); booted = null; });
 }
 /* a small photo studio for the reflections: soft boxes above, at the sides and behind, nothing straight ahead */
 function studio(k0) {
@@ -55,15 +55,15 @@ function studio(k0) {
 }
 /* compile the town and the flood ahead of time, so the first jump does not stutter */
 async function warm() {
-  const wait = () => new Promise(r => (self.requestIdleCallback || (f => setTimeout(f, 60)))(r, { timeout: 400 })), show = [() => world.root, () => wash, () => tale.fr, () => tale.o.root, () => gate.root];
-  await wait(); if (mode !== 'in') return;
+  const wait = () => new Promise(r => setTimeout(r, 0)), show = [() => world.root, () => wash, () => tale.fr, () => tale.o.root, () => gate.root];
+  await wait();
   const was = show.map(f => f().visible); for (const f of show) f().visible = true; R.setRenderTarget(lens.a); const job = R.compileAsync ? R.compileAsync(scene, cam) : Promise.resolve(); R.setRenderTarget(null); show.forEach((f, i) => { f().visible = was[i]; }); await job.catch(() => {});
   // then draw each part once, small and out of sight, so nothing is left to prepare when he jumps
-  for (const k of [0, 1]) { await wait(); if (mode !== 'in') return; const on = [world.root, tale.fr, tale.o.root, wash, gate.root].map(o => [o, o.visible]); world.root.visible = tale.fr.visible = tale.o.root.visible = true; gate.root.visible = false; wash.visible = !!k; const hid = tale.all().filter(o => !o.visible); if (k) for (const o of hid) o.visible = true; lens.rehearse(scene, cam); for (const o of hid) o.visible = false; for (const [o, v] of on) o.visible = v; }
-  await wait(); if (mode !== 'in') return; if (!gate.ready) gate.photo(R, scene, world, sun); if (!inWorld) world.root.visible = false; if (!raf) draw();
+  for (const k of [0, 1]) { await wait(); const on = [world.root, tale.fr, tale.o.root, wash, gate.root].map(o => [o, o.visible]); world.root.visible = tale.fr.visible = tale.o.root.visible = true; gate.root.visible = false; wash.visible = !!k; const hid = tale.all().filter(o => !o.visible); if (k) for (const o of hid) o.visible = true; lens.rehearse(scene, cam); for (const o of hid) o.visible = false; for (const [o, v] of on) o.visible = v; }
+  await wait(); if (!gate.ready) gate.photo(R, scene, world, sun); if (!inWorld) world.root.visible = false; if (!raf) draw();
 }
 function fit() {
-  W = room.clientWidth; H = room.clientHeight; if (!W || !H) return; const dpr = Math.min(2, devicePixelRatio || 1, Math.sqrt(2.2e6 / (W * H))) * [1, .82, .70, .55][slow]; R.setPixelRatio(dpr); R.setSize(W, H, false);
+  W = room.clientWidth; H = room.clientHeight; if (!W || !H) return; const dpr = Math.min(2, devicePixelRatio || 1, Math.sqrt(1.9e6 / (W * H))) * [1, .82, .70, .55][slow]; R.setPixelRatio(dpr); R.setSize(W, H, false);
   if (!full) { const a = W / H, v = Math.max(8.3, 7.8 / a); page = { asp: a, viewH: v, pad: 1.35 + Math.max(0, v - 9) * .34, reach: Math.min(6.2, v * a / 2 * .90 - 1.35) }; } else { const a = W / H, v = Math.max(8.6, 7.8 / a); wide = { asp: a, viewH: v, pad: 1.45 + Math.max(0, v - 9) * .24, reach: Math.min(6.2, v * a / 2 * .92 - 1.35) }; } frame(inWorld ? wide : page);
 }
 function frame(f) { asp = f.asp; viewH = f.viewH; pad = f.pad; reach = f.reach; }
@@ -72,7 +72,7 @@ function open() {
   if (full) return; before = [...document.body.children].filter(e => !e.inert && !/SCRIPT|STYLE/.test(e.tagName)); full = true; room.classList.add('is-full'); room.setAttribute('role', 'dialog'); room.setAttribute('aria-modal', 'true'); document.body.append(room); document.documentElement.classList.add('jt-lock'); measure(); clip(true); for (const e of before) e.inert = true; fit(); draw(); void room.offsetWidth; room.classList.add('is-moving'); clip(false); ui.hit.focus({ preventScroll: true });
 }
 function measure() { const a = stage.getBoundingClientRect(), f = room.getBoundingClientRect(), k = room.clientWidth / f.width; box = { x: (a.left - f.left) * k, y: (a.top - f.top) * k, w: a.width * k, h: a.height * k }; }
-function shut() { if (!full) return; full = false; room.classList.remove('is-full', 'is-moving'); room.removeAttribute('role'); room.removeAttribute('aria-modal'); R.domElement.style.clipPath = ''; for (const e of before) e.inert = false; stage.append(room); document.documentElement.classList.remove('jt-lock'); blend = 0; camA.clearViewOffset(); fit(); draw(); ui.hit.focus({ preventScroll: true }); }
+function shut() { if (!full) return; full = false; room.classList.remove('is-full', 'is-moving'); room.removeAttribute('role'); room.removeAttribute('aria-modal'); R.domElement.style.clipPath = ''; for (const e of before) e.inert = false; stage.append(room); document.documentElement.classList.remove('jt-lock'); blend = 0; camA.clearViewOffset(); fit(); draw(); visible = false; stage.classList.remove('is-live'); left?.(); }
 function cross(on) { inWorld = on; world.root.visible = on; gate.root.visible = !on; floor0.visible = false; if (on) gate.glow.intensity = 0; else measure(); frame(on ? wide : page); room.classList.toggle('is-world', on); if (!on) gate.light(sun, scene); for (const d of drops) { d.on = false; d.m.visible = false; } }
 function buildUi() {
   stage.append(room); room.insertAdjacentHTML('beforeend', '<button class="jt-hit" type="button"></button><output class="jt-n" aria-live="off"></output><p class="jt-hint"></p><p class="jt-cap"></p><button class="jt-pick" type="button" hidden></button><button class="jt-pick" type="button" hidden></button><div class="jt-end"><button class="jt-again" type="button" hidden></button><button class="jt-other" type="button" hidden></button></div><button class="jt-back" type="button" hidden><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128 50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg></button><p class="jt-live" role="status"></p>');
@@ -224,5 +224,9 @@ let settled = false, first = 0, skip = 0;
 function level(n) { slow = n; const size = n > 1 ? 1024 : 2048; if (sun.shadow.mapSize.x !== size) { sun.shadow.mapSize.set(size, size); sun.shadow.map?.dispose(); sun.shadow.map = null; } lens.plain = n > 1; lens.flat = n > 2; for (const f of tale.o.furs) { f.userData.n ||= f.count; f.count = n > 2 ? Math.ceil(f.userData.n / 2) : f.userData.n; } fit(); }
 function loop(now) { raf = 0; if (!visible || document.hidden) return; const raw = (now - last) / 1000, rest = mode === 'in' && !hover; if (raw < (rest ? .026 : .0095)) { raf = requestAnimationFrame(loop); return; } last = now; if (raw < .5 && (!rest || raw > .045)) { frames.push(raw); if (frames.length > 28) { const a = frames.sort((p, c) => p - c)[14]; frames = []; if (skip) skip--; else if (a > .0225 && slow < 3 && !settled) { if (!slow) first = a; level(slow + 1); skip = 1; } else if (slow === 3 && !settled) { settled = true; if (a > first * .85) level(1); } } } let dt = Math.min(.05, raw || .016); while (dt > 0) { const h = Math.min(dt, 1 / 60); tick(h); dt -= h; if (dt < 1e-4) break; } draw(); raf = requestAnimationFrame(loop); }
 function wake() { if (visible && !document.hidden && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
-export const debug = { level, gl: () => R.getContext(), slow: () => slow, lens: () => lens, sun: () => sun, R: () => R, open, arrive, walk, begin, home, world: () => world, tick, draw, go, get s() { return { mode, t, x, count, theta, n: stack.length, fall, y, d: tale }; }, point(a, b) { px = a; py = b; hover = true; idle = 0; }, reach: () => reach, U: () => wash.material.uniforms, half: () => viewH * zoom * asp / 2, stop() { visible = false; }, tris: () => R.info.render };
-if (stage) { const near = new IntersectionObserver(e => { if (e.some(q => q.isIntersecting)) { near.disconnect(); boot().catch(err => { console.warn('jelly', err); stage.classList.add('is-flat'); }); } }, { rootMargin: '900px' }); near.observe(stage); }
+export const debug = { boot: async () => { await (booted ||= boot()); visible = true; stage.classList.add('is-live'); }, level, gl: () => R.getContext(), slow: () => slow, lens: () => lens, sun: () => sun, R: () => R, open, arrive, walk, begin, home, world: () => world, tick, draw, go, get s() { return { mode, t, x, count, theta, n: stack.length, fall, y, d: tale }; }, point(a, b) { px = a; py = b; hover = true; idle = 0; }, reach: () => reach, U: () => wash.material.uniforms, half: () => viewH * zoom * asp / 2, stop() { visible = false; }, tris: () => R.info.render };
+/* The page itself never runs any of this: door.js shows a picture and calls enter() when the jelly is poked. */
+let booted = null, left = null;
+export async function enter(done) {
+  if (visible) return; left = done; await (booted ||= boot().catch(err => { booted = null; throw err; })); visible = true; fit(); toJelly(); tick(1 / 60); draw(); stage.classList.add('is-live'); wake(); await new Promise(r => setTimeout(r, still.matches ? 0 : 180)); hint(false); open(); go('charge');
+}
