@@ -209,7 +209,7 @@ html[data-language="zh"] .how-line { word-spacing: -0.28em; }
 .about-editorial .ab-close .ab-text-link { gap: 0; }
 
 /* ---------- Narrow screens: a swipeable row instead of a fan ---------- */
-@media (max-width: 900px) {
+@media (max-width: 680px) {
   .xp-deck {
     justify-content: flex-start; gap: 14px; padding: 12px 4px 28px;
     overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
@@ -217,6 +217,8 @@ html[data-language="zh"] .how-line { word-spacing: -0.28em; }
   }
   .xp-deck::-webkit-scrollbar { display: none; }
   .xp-card { margin-left: 0 !important; --r: 0deg !important; --y: 0px !important; scroll-snap-align: start; }
+}
+@media (max-width: 900px) {
   .how-list li { grid-template-columns: minmax(0, 1fr) 140px; gap: 4px 16px; padding: 8px 0; min-height: 0; }
   .how-list .how-word { grid-column: 1; }
   .how-list .how-line { grid-column: 1; grid-row: 2; }
