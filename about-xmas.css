@@ -1,0 +1,5 @@
+/* About portrait, Christmas version: see about-xmas.js. Everything waits for html.xmas, so it goes away with the hats. */
+html.xmas .ab-portrait-button>img{content:url(/assets/xmas/portrait/photo.jpg?v=1)}
+html.xmas .ab-portrait-button>:is(.ab-doodle-aura,.ab-doodle-glasses,.ab-shirt-print){display:none}
+.ax-pixels{position:absolute;inset:0;width:100%;height:100%;border-radius:24px;pointer-events:none;visibility:hidden}
+.ab-portrait-button.is-pixel .ax-pixels{visibility:visible}
