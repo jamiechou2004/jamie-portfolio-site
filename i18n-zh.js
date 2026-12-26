@@ -197,7 +197,6 @@ window.JAMIE_ZH = {
   "Other work. More to explore. ↗": "其他作品，更多探索。↗",
   "Let’s connect": "保持联系",
   "After work": "下班以后",
-  "Lately: a lot of K-dramas, Spider-Man, and Avengers: Doomsday.": "最近在看：很多韩剧、《蜘蛛侠》，还有《复仇者联盟5：毁灭之日》。",
   "Next scene": "下一幕", "On TV lately": "最近在看", "Remote control": "遥控器", "Previous channel": "上一个台", "Next channel": "下一个台",
   "The guide on the couch, wrapped in a blanket, crying at the TV with a box of tissues and a baguette": "小黑人裹着毯子坐在沙发上，抱着纸巾盒、拿着法棍，对着电视哭",
   "Off the clock.": "下班了。",
