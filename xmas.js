@@ -24,6 +24,23 @@
       guide.after(hat);
       svg.style.overflow = 'visible';
     }
+    // The big hello: the name wears one too, on the dot of its "i". The word stays whole, so it is still read as one.
+    for (const title of document.querySelectorAll(':is(.hf-hello, .ah-hello):not(:has(.xmas-name))')) {
+      const text = [...title.childNodes].find(n => n.nodeType === 3 && n.data.includes('Jamie'));
+      if (!text) continue;
+      const name = document.createElement('span');
+      name.className = 'xmas-name';
+      name.style.setProperty('font-family', 'inherit', 'important'); // the site forces its text font on every span
+      const word = text.splitText(text.data.indexOf('Jamie'));
+      word.splitText(5); word.replaceWith(name); name.append(word);
+    }
+    // One string along the top of the page; phones have a frosted header there, so theirs hangs inside it, behind the logo and buttons.
+    for (const top of [document.body, document.querySelector('body > .site-header')]) {
+      if (!top || top.querySelector(':scope > .xmas-lights')) continue;
+      const lights = document.createElement('div');
+      lights.className = 'xmas-lights'; lights.setAttribute('aria-hidden', 'true');
+      top.append(lights);
+    }
     const icon = document.querySelector('link[rel=icon]:not([data-xmas])');
     if (icon) { icon.dataset.xmas = ''; icon.href = '/assets/xmas/favicon.svg?v=1'; }
   };
