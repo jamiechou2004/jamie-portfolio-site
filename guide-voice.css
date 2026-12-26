@@ -1,0 +1,15 @@
+/* The guide's voice: a second round glass button beside the language ball, same size and glass. See guide-voice.js. */
+.language-switch .gv-ball{position:absolute;top:0;right:calc(100% + 8px)}
+.gv-ball svg{width:22px;height:22px;pointer-events:none}
+.gv-ball[aria-pressed=true] .gv-off,.gv-ball[aria-pressed=false] .gv-waves{display:none}
+.gv-ball.is-talking .gv-waves path{animation:gv-wave .5s ease-in-out infinite alternate}
+.gv-ball.is-talking .gv-waves path+path{animation-delay:.16s}
+.gv-ball.is-nudge svg{animation:gv-nudge .7s ease .15s 1}
+@keyframes gv-wave{to{opacity:.25}}
+@keyframes gv-nudge{0%,100%{transform:none}20%{transform:rotate(-14deg) scale(1.12)}45%{transform:rotate(11deg) scale(1.12)}70%{transform:rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.gv-ball svg,.gv-ball .gv-waves path{animation:none!important}}
+/* Case pages: [Work] [sections] [language] [voice], still centred as one group. */
+@media(min-width:821px){
+  body[data-case-dock] .language-switch .gv-ball{right:auto;left:calc(100% + 8px)}
+  html[data-nav=dock] body[data-case-dock]:has(.gv-ball){--mid:calc(50% + (var(--sd-fold,96px) - 50px - 58px)/2)}
+}

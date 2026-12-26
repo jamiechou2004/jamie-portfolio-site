@@ -127,6 +127,7 @@
     mood('Responding');
     await say(copy.hello);
     if (step !== 'choose') return;
+    window.guideVoice?.say('hi', { over: true });
     mood('Waiting');
     showPills();
     status.textContent = zh() ? '已展开三个选项。' : 'Three options opened.';
@@ -342,6 +343,7 @@
     fx.set(actor, s);
     const back = current;
     say(s === 'Grumpy' ? copy.grumpy : s === 'Impatient' ? copy.impatient : copy.tap, { typing: false });
+    window.guideVoice?.say(s === 'Grumpy' ? 'okay' : s === 'Impatient' ? 'space' : 'tickle', { over: s !== 'Responding' });
     current = back;
     clearTimeout(tapTimer);
     tapTimer = setTimeout(() => {
