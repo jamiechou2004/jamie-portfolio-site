@@ -147,7 +147,7 @@
   const clips = new Map(rows.map((r) => [r, { el: r.querySelector('.how-art'), ready: null }]));
   let on = null, raf = 0;
   const load = (clip) => clip.ready ||= new Promise((done) => {
-    const src = `assets/how/${clip.el.dataset.clip}.webp`, img = new Image();
+    const src = `assets/${document.documentElement.classList.contains('xmas') ? 'xmas/how-' : 'how/'}${clip.el.dataset.clip}.webp`, img = new Image();
     img.src = src; img.decode().catch(() => {}).then(() => { clip.el.style.backgroundImage = `url(${src})`; done(); });
   });
   const frame = (el, i) => { el.style.backgroundPosition = `${i % COLS / (COLS - 1) * 100}% ${Math.floor(i / COLS) / (LINES - 1) * 100}%`; };

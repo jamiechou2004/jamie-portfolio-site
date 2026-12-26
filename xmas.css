@@ -29,3 +29,6 @@ html.xmas .site-header>.xmas-lights{display:block;z-index:-1}html.xmas body:not(
 @media(prefers-reduced-motion:no-preference){html.xmas .xmas-lights::before{animation:xmas-glow 3.6s ease-in-out infinite alternate}html.xmas .xmas-lights::after{animation:xmas-glow 3.6s -3.6s ease-in-out infinite alternate}}
 @keyframes xmas-glow{from{opacity:.08}to{opacity:1}}
 @media print{html.xmas .xmas-lights{display:none}}
+/* How I work strips: same width, a taller frame so the hats fit; the extra height goes up, the rows keep their size */
+html.xmas .how-list .how-art{aspect-ratio:560/464;margin-top:-61.8px}
+@media(max-width:900px){html.xmas .how-list .how-art{margin-top:-27.2px}}
