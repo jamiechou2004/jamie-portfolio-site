@@ -2,6 +2,10 @@
    It takes itself off after LAST_DAY; ?xmas=1 / ?xmas=0 forces it on or off for one page view. Styles: xmas.css.
    To remove for good: delete this file, xmas.css and assets/xmas, and the two tags in every page's <head>. */
 (() => {
+  // THE Christmas switch. false turns all of it off at once, on every page: lights, hats, the pixel house before the homepage,
+  // the couch guide on the homepage and the About portrait. Everything waits for html.xmas, which only this file sets.
+  const CHRISTMAS = true;
+  if (!CHRISTMAS) return;
   const LAST_DAY = new Date(2027, 0, 2); // off from January 2, in the visitor's own time zone
   const ask = new URLSearchParams(location.search).get('xmas');
   if (ask === '0' || (ask !== '1' && new Date() >= LAST_DAY)) return;

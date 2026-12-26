@@ -31,7 +31,7 @@ window.galleryAsk = (stage, guide) => {
   let busy = false;
 
   const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PAGES = ['chance', 'shopwise', 'axel', 'tiktok', 'honda', 'deloitte', 'work', 'about', 'resume', 'awakening', 'moodlog', 'roughly', 'quizlet'];
+  const PAGES = ['chance', 'shopwise', 'axel', 'tiktok', 'honda', 'work', 'about', 'resume', 'awakening', 'moodlog', 'roughly', 'quizlet'];
   const safeHref = (u) => { const m = /^\/([a-z0-9-]+)(?:\.html)?(#[\w-]+)?$/i.exec(u); return m ? PAGES.includes(m[1].toLowerCase()) : false; };
   const safeExt = (u) => /^https:\/\/(www\.)?(jamiezihanzhou\.com|linkedin\.com|github\.com)\//i.test(u) || /^mailto:[^\s"]+$/i.test(u);
   // The model writes plain text with optional [label](/page) links. Everything else stays text.
