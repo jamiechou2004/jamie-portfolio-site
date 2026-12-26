@@ -96,7 +96,6 @@
     ["shopwise.html", "Shopwise"],
     ["axel.html", "Axel SaaS"],
     ["tiktok.html", "TikTok Local Dining"],
-    ["honda.html", "HondaConnect"],
     ["deloitte.html", "Deloitte x SCADpro"],
   ].filter(([href]) => !isHomePreview || href !== "deloitte.html");
   const chapterSourceLinks = Array.from(document.querySelectorAll(".case-chapter-nav a[href^='#']"));
@@ -727,8 +726,8 @@ const shapes={
 for(const a of document.querySelectorAll('.portfolio-rail__link')){
  const href=a.getAttribute('href')||'';let key=href.split('#')[0].split('/').pop();if(key&&!key.includes('.'))key+='.html';if(a.dataset.label==='Resume'||/resume/i.test(href))key='resume';if(href.includes('linkedin'))key='linkedin';if(href.includes('github.com'))key='github';if(a.hasAttribute('data-contact-open'))key='email';
  const icon=document.createElement('span');icon.className='np-icon';icon.setAttribute('aria-hidden','true');
- icon.innerHTML=shapes[key]?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${shapes[key]}</svg>`:({ 'chance.html':'01','shopwise.html':'02','axel.html':'03','tiktok.html':'04','honda.html':'05','deloitte.html':'06'}[key]||a.querySelector('.portfolio-rail__index')?.textContent.trim()||'•');a.prepend(icon);
- if(['chance.html','shopwise.html','axel.html','tiktok.html','honda.html','deloitte.html'].includes(key)||href.startsWith('#')){a.classList.add('np-project');icon.classList.add('np-project-number');}
+ icon.innerHTML=shapes[key]?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${shapes[key]}</svg>`:({ 'chance.html':'01','shopwise.html':'02','axel.html':'03','tiktok.html':'04','deloitte.html':'05'}[key]||a.querySelector('.portfolio-rail__index')?.textContent.trim()||'•');a.prepend(icon);
+ if(['chance.html','shopwise.html','axel.html','tiktok.html','deloitte.html'].includes(key)||href.startsWith('#')){a.classList.add('np-project');icon.classList.add('np-project-number');}
  if(!a.hasAttribute('aria-label'))a.setAttribute('aria-label',a.dataset.label||a.textContent.trim());
 
 }

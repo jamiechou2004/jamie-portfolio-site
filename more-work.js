@@ -43,7 +43,7 @@
     deloitte: `<span class="g g1"><small>v-safe</small><b>Sign up in<br>3 minutes</b><i class="bar" style="--w:70%"></i></span><span class="leaf"></span>`,
   };
   const PLUS = '<span class="mw-plus"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>';
-  const ORDER = ['chance', 'shopwise', 'axel', 'tiktok', 'honda'];
+  const ORDER = ['chance', 'shopwise', 'axel', 'tiktok'];
   const NEXT = { chance: 'shopwise', shopwise: 'axel', axel: 'tiktok', tiktok: 'chance', honda: 'chance', deloitte: 'chance' };
   const TILT = [-4, 3.5, -2, 5, -3.5];
   const T = {

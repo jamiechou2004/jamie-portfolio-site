@@ -90,7 +90,7 @@
 .about-editorial .xp-link:hover { background: #33363b; }
 .about-editorial .xp-front:focus-visible, .about-editorial .xp-close:focus-visible, .about-editorial .xp-link:focus-visible { outline: 2px solid #1d1f22; outline-offset: 3px; }
 
-@media (max-width: 900px) {
+@media (max-width: 680px) {
   /* Scroll row clips big shadows: keep hairline + contact shadow only. */
   body .about-editorial .xp-card .xp-face { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(20,20,20,.10), 0 1px 2px rgba(20,20,20,.08), 0 4px 10px -2px rgba(20,20,20,.10) !important; }
   /* Swipe row runs to both screen edges. */
