@@ -211,7 +211,7 @@
 
   /* ---------- sound ----------
      Off until somebody asks for it, and only while the TV is in view: the files are not even fetched before that. */
-  const VOICES = [['ko', '한', 'Voices: Korean', '配音：韩语'], ['en', 'EN', 'Voices: English', '配音：英语'], ['zh', '中', 'Voices: Chinese', '配音：中文']];
+  const VOICES = [['en', 'EN', 'Voices: English', '配音：英语'], ['ko', '한', 'Voices: Korean', '配音：韩语'], ['zh', '中', 'Voices: Chinese', '配音：中文']];
   const ear = $('.tv-ear'), tongue = $('.tv-tongue'), glyph = tongue.querySelector('span'), clips = {};
   let ctxA = null, hall = null, live = null, on = false, voice = 0, turn = 0, heard = false, caption = 0;
   const clip = name => clips[name] ||= fetch(`${DIR}sound/${name}.mp3?v=1`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => ctxA.decodeAudioData(b)).catch(e => { delete clips[name]; throw e; });
