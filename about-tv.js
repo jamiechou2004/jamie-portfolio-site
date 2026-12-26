@@ -10,6 +10,7 @@
      sofa    the pictures of the guide for this show, and which frames make each move
      pics    every picture the show needs
      sound   folder in assets/tv/sound/               bed.mp3 (music and street) + voice-ko/en/zh.mp3, each exactly as long as the show (18 s)
+     hey     [English, Chinese]                       what the guide says when somebody changes the channel on it; spoken in sound/<sound>/hey-<voice>.mp3
      still   seconds                                  the one frame shown when the visitor prefers reduced motion */
 (() => {
   const root = document.querySelector('.ab-tv');
@@ -127,7 +128,7 @@
     lines: [[1.7, 4.4, 'Santa, I baked you some bread!', '圣诞老人，我给你烤了面包！'], [5, 7.5, 'Just one bite… he won’t notice.', '就一口…他不会发现的。'], [10.9, 12.5, 'Uh… oh.', '呃…糟了。'], [14.7, 17.4, 'Whoa! A bigger one!', '哇！更大的一根！']],
     couch: [[0, 'watch'], [5, 'lean'], [7.7, 'watch'], [9.9, 'lean'], [14.3, 'cheer']],
     sofa: { base: 'couch-xmas', sheet: 'guide-xmas', calm: 17, startled: 29, moves: { watch: [[...run2(0, 11), ...run2(0, 5), 12, ...run2(6, 11)], 9, true], lean: [run2(13, 16), 9, false], cheer: [run2(17, 24), 11, true], jump: [run2(25, 29), 14, false] } },
-    pics: ['xmas-room', PX], ink: '#ffe9b0', sound: 'xmas', still: 15.9
+    pics: ['xmas-room', PX], ink: '#ffe9b0', sound: 'xmas', hey: ['Wait! Did Santa notice?', '等等！圣诞老人发现了吗？'], still: 15.9
   };
 
   /* ---------- the other pixel shows ----------
@@ -172,7 +173,7 @@
       }]
     ],
     lines: [[.9, 3.7, 'How do you say “I like you” here?', '“我喜欢你”，用你们的话怎么说？'], [6, 8.5, 'Um… “The bread is nice.”', '呃…“这面包真好吃。”'], [9.7, 12.3, 'Then… the bread is nice.', '那…这面包真好吃。'], [13.9, 15.9, '…I like you too.', '…我也喜欢你。']],
-    couch: [[0, 'watch'], [5, 'lean'], [9.6, 'swoon'], [12.6, 'lean'], [14.2, 'swoon']], pics: ['px-love', 'px-cast'], ink: '#ffe9c4', sound: 'love', still: 14.6
+    couch: [[0, 'watch'], [5, 'lean'], [9.6, 'swoon'], [12.6, 'lean'], [14.2, 'swoon']], pics: ['px-love', 'px-cast'], ink: '#ffe9c4', sound: 'love', hey: ['No, no, no! Say it back!', '别别别！还没回答呢！'], still: 14.6
   };
 
   /* ---------- channel 4: the bread courier ----------
@@ -192,7 +193,7 @@
       }]
     ],
     lines: [[1, 3, 'Someone ordered bread?', '谁点的面包？'], [5.1, 7.4, 'Uh-oh. Too stretchy!', '糟了，拉得太长了！'], [12.5, 15.2, 'Your baguette. Still warm.', '您的法棍，还热着呢。'], [16, 17.4, 'Good night!', '晚安！']],
-    couch: [[0, 'watch'], [4.8, 'lean'], [8.2, 'hide'], [12.2, 'lean'], [14.7, 'cheer']], pics: ['px-city', 'px-cast'], ink: '#fff3d6', sound: 'courier', still: 14
+    couch: [[0, 'watch'], [4.8, 'lean'], [8.2, 'hide'], [12.2, 'lean'], [14.7, 'cheer']], pics: ['px-city', 'px-cast'], ink: '#fff3d6', sound: 'courier', hey: ['The cat! What about the cat?', '猫呢？猫怎么样了？'], still: 14
   };
 
   /* ---------- channel 5: four heroes, one very large toaster ---------- */
@@ -219,7 +220,7 @@
       }]
     ],
     lines: [[1.5, 4.1, 'Is that… a giant toaster?', '那是…一台巨大的烤面包机？'], [6.6, 8.8, 'Team! Breakfast positions!', '队员们！早餐阵型！'], [10.6, 11.6, 'Now!', '就是现在！'], [14.4, 16.8, 'Breakfast is saved.', '早餐得救了。']],
-    couch: [[0, 'watch'], [1.4, 'hide'], [6, 'lean'], [9.2, 'hide'], [13.3, 'cheer']], pics: ['px-team', 'px-cast'], ink: '#fff0d2', sound: 'heroes', still: 14.9
+    couch: [[0, 'watch'], [1.4, 'hide'], [6, 'lean'], [9.2, 'hide'], [13.3, 'cheer']], pics: ['px-team', 'px-cast'], ink: '#fff0d2', sound: 'heroes', hey: ['Okay. Who has the remote?', '好吧，遥控器在谁手里？'], still: 14.9
   };
   // The three of them share one evening on the couch: popcorn, and a pillow to hide behind.
   love.sofa = courier.sofa = heroes.sofa = { base: 'couch-pop', sheet: 'guide-pop', calm: 0, startled: 29, moves: {
@@ -291,7 +292,7 @@
   function change(step) {
     near = true; next = (next + step + CHANNELS.length) % CHANNELS.length; zap = AWAY; needs(CHANNELS[next]).forEach(pic); act('jump'); since = 0; root.classList.add('is-zapped'); clearTimeout(hush2); hush2 = setTimeout(() => root.classList.remove('is-zapped'), 2100);
     remote.classList.remove('is-prev', 'is-next'); remote.classList.add(step > 0 ? 'is-next' : 'is-prev'); setTimeout(() => remote.classList.remove('is-prev', 'is-next'), 140);
-    tune(); grumble();
+    words(); tune(); grumble();
     clearTimeout(timer); if (calm.matches) { paint(0); timer = setTimeout(() => { land(); rest(); }, AWAY * 1000); }
   }
   function skip() {
@@ -337,7 +338,7 @@
   function grumble() {
     if (!audible()) return; const n = ctxA.currentTime, b = ctxA.createBuffer(1, ctxA.sampleRate * .5, ctxA.sampleRate), d = b.getChannelData(0), g = ctxA.createGain(); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     g.gain.setValueAtTime(.05, n); g.gain.setValueAtTime(.05, n + .2); g.gain.exponentialRampToValueAtTime(.0001, n + .48); g.connect(hall); spin(b, g, 0);
-    const mine = turn; clip(`hey-${VOICES[voice][0]}`).then(b => { if (mine === turn && audible()) spin(b, hall, 0); }).catch(() => {});
+    const mine = turn; clip(`${CHANNELS[ch].hey ? CHANNELS[ch].sound + '/' : ''}hey-${VOICES[voice][0]}`).then(b => { if (mine === turn && audible()) spin(b, hall, 0); }).catch(() => {});
   }
   function open() { if (!ctxA) { ctxA = new (window.AudioContext || window.webkitAudioContext)(); hall = ctxA.createGain(); hall.gain.value = .9; hall.connect(ctxA.destination); } ctxA.resume(); }
   function labels() {
@@ -360,6 +361,6 @@
   new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); near = true; needs(CHANNELS[ch]).forEach(pic); wake(); if (!running()) paint(0); }, { rootMargin: '700px 0px' }).observe(root);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (e.intersectionRatio > .55) ahead(); inView = e.intersectionRatio > .55; const h = e.intersectionRatio > .3; if (h !== heard) { heard = h; tune(); } wake(); }, { threshold: [0, .1, .31, .56, .8] }).observe($('.tv-room'));
   document.addEventListener('visibilitychange', () => { tune(); wake(); }); calm.addEventListener('change', wake); addEventListener('resize', () => { shown = -1; if (!running()) paint(0); });
-  function words() { hey.textContent = say(['Hey, I was watching that!', '喂，我还在看呢！']); labels(); if (!running()) paint(0); }
+  function words() { hey.textContent = say(CHANNELS[ch].hey || ['Hey, I was watching that!', '喂，我还在看呢！']); labels(); if (!running()) paint(0); }
   new MutationObserver(words).observe(document.documentElement, { attributes: true, attributeFilter: ['data-language'] }); words();
 })();
