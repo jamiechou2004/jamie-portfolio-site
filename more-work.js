@@ -102,6 +102,7 @@
       guide.style.zIndex = z - 1; hands.style.zIndex = z + 1;
       say.classList.toggle('is-flip', flip);
       lead.hidden = c.dataset.id !== recId;
+      if (!lead.hidden) window.guideVoice?.say('next');
       line.textContent = zh() ? P[c.dataset.id].sayZh : P[c.dataset.id].say;
     };
     // the guide only comes up behind the card you point at, and ducks away when you leave
