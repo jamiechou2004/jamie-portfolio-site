@@ -1,9 +1,8 @@
 /* The Christmas opening: see xmas-door.js. Nothing here applies without html.xmas-door. */
 @font-face{font-family:"Fusion Pixel";src:url(/assets/xmas/door/pixel-latin.woff2?v=1) format("woff2");font-display:block;unicode-range:U+0-2AF,U+2000-206F}
-@font-face{font-family:"Fusion Pixel";src:url(/assets/xmas/door/pixel-zh.woff2?v=1) format("woff2");font-display:block;unicode-range:U+2E80-FFEF}
 html.xmas-door:not(.xmas-door-leaving){overflow:hidden!important;background:#131a3f}
 html.xmas-door:not(.xmas-door-leaving) body{visibility:hidden}
-.xd{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#131a3f;color:#17152a;font:24px/1.5 "Fusion Pixel","PingFang SC",monospace;-webkit-font-smoothing:none;font-smooth:never;touch-action:none;user-select:none;-webkit-user-select:none;zoom:calc(1/var(--z,1));animation:none}
+.xd{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#131a3f;color:#17152a;font:24px/1.5 "Fusion Pixel",monospace;-webkit-font-smoothing:none;font-smooth:never;touch-action:none;user-select:none;-webkit-user-select:none;zoom:calc(1/var(--z,1));animation:none}
 .xd canvas{position:absolute;left:0;bottom:0;display:block;image-rendering:pixelated}
 .xd button{font:inherit;color:inherit;background:none;border:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;letter-spacing:inherit}
 /* the box he talks in */
@@ -18,7 +17,7 @@ html.xmas-door:not(.xmas-door-leaving) body{visibility:hidden}
 .xd-menu button[data-at=true]{color:#cf3a34}
 .xd-menu button[data-at=true]::before{opacity:1;animation:xd-nudge .8s steps(2,jump-none) infinite}
 .xd button:focus{outline:none}
-.xd-tools button:focus-visible{outline:4px solid #ffd45e;outline-offset:0}
+.xd .xd-skip:focus-visible{outline:4px solid #ffd45e;outline-offset:4px}
 @keyframes xd-nudge{50%{transform:translateX(4px)}}
 /* while playing: what to do, and the five lights */
 .xd-score{display:none;gap:12px;padding-right:12px}
@@ -26,14 +25,18 @@ html.xmas-door:not(.xmas-door-leaving) body{visibility:hidden}
 .xd-score span[data-on=true]{filter:none}
 .xd[data-phase=game] .xd-score{display:flex}
 .xd[data-phase=game] .xd-menu{display:none}
-.xd-tools{position:absolute;right:20px;top:16px;display:flex;gap:4px;color:#f3f7ff}
-.xd-tools button{min-width:48px;min-height:48px;padding:0 12px}
-.xd-tools button:hover{color:#ffd45e}
+/* Skip: the same paper as the box he talks in, so it reads as a button on the night sky */
+.xd .xd-skip{position:absolute;right:28px;top:28px;min-height:48px;padding:0 20px;background:#fffdf6;box-shadow:0 -4px #17152a,0 4px #17152a,-4px 0 #17152a,4px 0 #17152a,0 8px rgba(23,21,42,.35)}
+.xd .xd-skip[hidden]{display:none}
+.xd .xd-skip:hover{background:#cf3a34;color:#fffdf6}
+.xd .xd-skip:active{transform:translateY(4px);box-shadow:0 -4px #17152a,0 4px #17152a,-4px 0 #17152a,4px 0 #17152a}
+/* the site hides the system pointer and draws its own underneath this scene, so bring the real one back */
+html.xmas-door .xd,html.xmas-door .xd *{cursor:default!important}
+html.xmas-door .xd button,html.xmas-door .xd button *{cursor:pointer!important}
 @media(max-width:700px){
 .xd-box{width:calc(100% - 32px);bottom:calc(20px + env(safe-area-inset-bottom));grid-template-columns:1fr;gap:8px;padding:16px 12px 10px 20px;min-height:0}
 .xd-menu{margin-left:-8px}
 .xd-menu button{min-height:44px}
-.xd-tools{right:8px;top:calc(8px + env(safe-area-inset-top))}
 .xd[data-phase=game] .xd-score{padding:4px 0 8px}
 }
 @media(max-height:460px){.xd-box{bottom:12px;min-height:0;padding-block:6px}.xd-menu button{min-height:36px}}

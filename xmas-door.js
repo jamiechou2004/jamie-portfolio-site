@@ -15,26 +15,23 @@
   try { sessionStorage.setItem(KEY, '1'); } catch {}
 
   /* ---------- words ---------- */
-  let lang = 'en'; try { lang = localStorage.getItem('jamie-portfolio-language') === 'zh' ? 'zh' : 'en'; } catch {}
-  if (new URLSearchParams(location.search).get('lang')) lang = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
-  const L = pair => pair[lang === 'zh' ? 1 : 0];
+  // English only, whatever language the site is in (Jamie, 2026-12-25)
   const TEXT = {
-    label: ['Christmas opening', '圣诞开场'], skip: ['Skip', '跳过'], other: ['中文', 'EN'],
-    hello: ['Phew, made it! What shall we do first?', '呼，赶上了！先做点什么？'],
-    chat: ['Chat with me', '和我聊聊'], play: ['Light the tree', '点亮圣诞树'], enter: ['Come on in', '进屋看看'],
-    game: ['Santa dropped our lights! Move me left and right to catch 5.', '圣诞老人把彩灯弄掉了！左右移动我，接住 5 个。'],
-    bread: ['Mmm. That one was bread.', '嗯，这个是面包。'],
-    won: ['We did it! Come in, it\'s warm.', '亮了！快进来，屋里暖和。'],
+    hello: 'Phew, made it! What shall we do first?',
+    chat: 'Chat with me', play: 'Light the tree', enter: 'Come on in',
+    game: 'Santa dropped our lights! Move me left and right to catch 5.',
+    bread: 'Mmm. That one was bread.',
+    won: 'We did it! Come in, it\'s warm.',
   };
 
   /* ---------- the page around it ---------- */
   html.classList.add('xmas-door');
   const root = document.createElement('div');
-  root.className = 'xd'; root.dataset.phase = 'story'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('translate', 'no');
-  root.innerHTML = '<canvas aria-hidden="true"></canvas><div class="xd-box" data-on="false"><p class="xd-line" aria-live="polite"></p><div class="xd-menu" data-on="false"></div><div class="xd-score" aria-hidden="true"></div></div><div class="xd-tools"><button type="button" data-do="lang"></button><button type="button" data-do="skip"></button></div>';
+  root.className = 'xd'; root.dataset.phase = 'story'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('translate', 'no'); root.setAttribute('aria-label', 'Christmas opening'); root.lang = 'en';
+  root.innerHTML = '<canvas aria-hidden="true"></canvas><div class="xd-box" data-on="false"><p class="xd-line" aria-live="polite"></p><div class="xd-menu" data-on="false"></div><div class="xd-score" aria-hidden="true"></div></div><button type="button" class="xd-skip" data-do="skip">Skip</button>';
   html.append(root);
   const $ = s => root.querySelector(s), view = $('canvas'), out = view.getContext('2d'), low = document.createElement('canvas'), g = low.getContext('2d');
-  const box = $('.xd-box'), line = $('.xd-line'), menu = $('.xd-menu'), score = $('.xd-score'), skipButton = $('[data-do=skip]'), langButton = $('[data-do=lang]');
+  const box = $('.xd-box'), line = $('.xd-line'), menu = $('.xd-menu'), score = $('.xd-score'), skip = $('.xd-skip');
   score.innerHTML = '<span></span>'.repeat(5);
 
   /* ---------- pictures ---------- */
@@ -55,7 +52,7 @@
     const dpr = devicePixelRatio || 1, w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr), s = Math.max(1, Math.floor(Math.min(w / 166, h / 176)));
     W = Math.ceil(w / s); H = Math.ceil(h / s); px = s / dpr; ox = Math.round(W / 2);
     for (const c of [view, low]) { c.width = W; c.height = H; } view.style.width = `${W * px}px`; view.style.height = `${H * px}px`;
-    if (phase !== 'game') gy = Math.max(118, H - Math.ceil((innerHeight - box.getBoundingClientRect().top) / px) - FEET - 5);
+    if (phase !== 'game') gy = Math.max(104, H - Math.ceil((innerHeight - box.getBoundingClientRect().top) / px) - FEET - 5);
     paintSky();
     flakes = Array.from({ length: Math.min(150, Math.round(W * H / 620)) }, (_, i) => ({ x: chance(i) * W, y: chance(i, 1) * H, v: 9 + 16 * chance(i, 2), w: i % 5 ? 1 : 2, p: i }));
     stars = Array.from({ length: Math.round(W * gy / 900) }, (_, i) => ({ x: Math.floor(chance(i, 5) * W), y: Math.floor(chance(i, 6) ** 1.4 * (gy - 60)), p: i * 1.9 }));
@@ -129,14 +126,14 @@
   }
 
   /* ---------- the box: he types, then the choices appear ---------- */
-  let typing = 0, saying = null, options = [];
-  function say(pair, menuKeys, quick) {
-    saying = pair; options = menuKeys || options; clearInterval(typing);
-    const words = L(pair); let n = quick ? words.length : 0;
+  let typing = 0;
+  function say(text, menuKeys, quick) {
+    clearInterval(typing);
+    const words = text; let n = quick ? words.length : 0;
     const draw = () => { line.textContent = words.slice(0, n); const rest = document.createElement('i'); rest.setAttribute('aria-hidden', 'true'); rest.textContent = words.slice(n); line.append(rest); };
     box.dataset.on = 'true'; line.setAttribute('aria-label', words); draw();
-    if (menuKeys) { menu.replaceChildren(...menuKeys.map(k => { const b = document.createElement('button'); b.type = 'button'; b.dataset.do = k; b.textContent = L(TEXT[k]); return b; })); menu.dataset.on = String(!!quick); if (quick) point(menu.firstChild, false); }
-    if (n < words.length) typing = setInterval(() => { n += lang === 'zh' ? .5 : 1; if (n % 1) return; draw(); if (n >= words.length) { clearInterval(typing); if (menu.dataset.on === 'false' && phase !== 'game') { menu.dataset.on = 'true'; point(menu.firstChild, true); } } }, 26);
+    if (menuKeys) { menu.replaceChildren(...menuKeys.map(k => { const b = document.createElement('button'); b.type = 'button'; b.dataset.do = k; b.textContent = TEXT[k]; return b; })); menu.dataset.on = String(!!quick); if (quick) point(menu.firstChild, false); }
+    if (n < words.length) typing = setInterval(() => { n++; draw(); if (n >= words.length) { clearInterval(typing); if (menu.dataset.on === 'false' && phase !== 'game') { menu.dataset.on = 'true'; point(menu.firstChild, true); } } }, 26);
   }
   function point(b, focus) { if (!b) return; for (const o of menu.children) o.dataset.at = String(o === b); look = b.dataset.do; if (focus) b.focus({ preventScroll: true }); }
   function choose() { set('ask'); who.shown = true; who.x = SPOT; who.y = FEET; who.lift = 0; say(TEXT.hello, ['chat', 'play', 'enter']); }
@@ -177,7 +174,7 @@
 
   /* ---------- in through the door ---------- */
   let goal = 'enter', from = null;
-  function leave(kind) { if (phase === 'enter' || phase === 'out') return; goal = kind; from = { x: who.x, y: who.y }; clearInterval(typing); box.dataset.on = 'false'; menu.dataset.on = 'false'; $('.xd-tools').hidden = true; $('.xd-tools').style.display = 'none'; set('enter'); }
+  function leave(kind) { if (phase === 'enter' || phase === 'out') return; goal = kind; from = { x: who.x, y: who.y }; clearInterval(typing); box.dataset.on = 'false'; menu.dataset.on = 'false'; skip.hidden = true; set('enter'); }
   const WALK = .75, IN = 1.25, ZOOM = 2.05;
   function enter(t) {
     const a = t - since; door = Math.floor(clamp((a - .3) / .35) * 4) / 4;
@@ -191,7 +188,8 @@
     for (let y = 0; y < H; y += C) for (let x = 0; x < W; x += C) { const v = BAYER[(y / C) % 4 * 4 + (x / C) % 4] / 16; if (Math.hypot(x - W / 2, y - H / 2) / far * .6 + v * .4 < k * 1.02) out.clearRect(x, y, C, C); }
   }
   let gone = 0, pale = true;
-  function reveal(white) { if (phase === 'out') return; pale = white; set('out'); root.style.background = 'none'; html.classList.add('xmas-door-leaving'); box.dataset.on = 'false'; $('.xd-tools').style.display = 'none'; root.style.pointerEvents = 'none'; gone = now + .15; if (goal === 'chat') openChat(); }
+  function reveal(white) { if (phase === 'out') return; if (!land) return finish(); // skipped before the pictures arrived
+    pale = white; set('out'); root.style.background = 'none'; html.classList.add('xmas-door-leaving'); box.dataset.on = 'false'; skip.hidden = true; root.style.pointerEvents = 'none'; gone = now + .15; if (goal === 'chat') openChat(); }
   function openChat() { // the same steps a visitor would take: tap the guide's capsule, then "Ask me"
     const start = () => {
       const talk = document.querySelector('.hf-talk'), pill = document.querySelector('.hf-pill-ask'), sub = document.querySelector('.hf-sub'); if (!talk || !pill || pill.hidden) return;
@@ -200,11 +198,12 @@
     };
     if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
   }
-  function finish() { cancelAnimationFrame(raf); clearInterval(typing); root.remove(); removeEventListener('resize', fit); removeEventListener('keydown', key, true); removeEventListener('keyup', keyup, true); html.classList.remove('xmas-door', 'xmas-door-leaving'); window.dispatchEvent(new Event('xmas-door:done')); }
+  let over = false;
+  function finish() { if (over) return; over = true; cancelAnimationFrame(raf); clearInterval(typing); root.remove(); removeEventListener('resize', fit); removeEventListener('keydown', key, true); removeEventListener('keyup', keyup, true); html.classList.remove('xmas-door', 'xmas-door-leaving'); window.dispatchEvent(new Event('xmas-door:done')); }
 
   /* ---------- the clock ---------- */
   let raf = 0, last = 0;
-  function begin() { words(); fit(); addEventListener('resize', fit); last = performance.now(); raf = requestAnimationFrame(frame); document.fonts?.ready.then(() => { if (phase === 'story') fit(); }); }
+  function begin() { if (over) return; words(); fit(); addEventListener('resize', fit); last = performance.now(); raf = requestAnimationFrame(frame); document.fonts?.ready.then(() => { if (phase === 'story') fit(); }); }
   function frame(ms) {
     raf = requestAnimationFrame(frame); const dt = Math.min(.1, (ms - last) / 1000); if (dt < .028) return; last = ms; now += dt; hop = Math.max(0, hop - dt);
     if (phase === 'out') { const k = (now - gone) / .7; if (k >= 1) return finish(); dissolve(Math.max(0, k), pale); return; }
@@ -221,16 +220,12 @@
   }
 
   /* ---------- hands ---------- */
-  function words() {
-    root.setAttribute('aria-label', L(TEXT.label)); root.lang = lang === 'zh' ? 'zh-CN' : 'en'; skipButton.textContent = L(TEXT.skip); langButton.textContent = L(TEXT.other); langButton.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
-    if (saying) say(saying, phase === 'game' ? null : options, true);
-    else { // the box takes its full size, unseen, so the ground can be laid above it
-      say(TEXT.hello, ['chat', 'play', 'enter'], true); saying = null; box.dataset.on = 'false'; menu.dataset.on = 'false'; }
+  function words() { // the box takes its full size, unseen, so the ground can be laid above it
+    say(TEXT.hello, ['chat', 'play', 'enter'], true); box.dataset.on = 'false'; menu.dataset.on = 'false';
   }
   root.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset.do;
     if (d === 'skip') { goal = 'enter'; reveal(false); }
-    else if (d === 'lang') { lang = lang === 'zh' ? 'en' : 'zh'; const ball = document.querySelector('.language-ball'); if (ball && (html.dataset.language === 'zh') !== (lang === 'zh')) ball.click(); else try { localStorage.setItem('jamie-portfolio-language', lang); } catch {} words(); if (phase !== 'game') fit(); }
     else if (d === 'play') play(); else if (d) leave(d);
   });
   menu.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b) point(b, false); });
