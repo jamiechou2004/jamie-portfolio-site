@@ -202,6 +202,7 @@ window.JAMIE_ZH = {
   "The guide on the couch, wrapped in a blanket, crying at the TV with a box of tissues and a baguette": "小黑人裹着毯子坐在沙发上，抱着纸巾盒、拿着法棍，对着电视哭",
   "Off the clock.": "下班了。",
   "On the couch.": "沙发见。",
+  "Out to play.": "出来玩。",
   "Off the clock": "下班了",
 "Big fan of the Avengers and Batman.":"复仇者和蝙蝠侠的铁粉。",  "TV dramas": "电视剧",
   "Bread": "面包",
