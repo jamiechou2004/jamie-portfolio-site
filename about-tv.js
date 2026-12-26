@@ -7,6 +7,8 @@
      scenes  [[length in seconds, draw(t, u)], ...]   what is on TV (t = seconds into the scene, u = 0..1 through it)
      lines   [[from, to, English, Chinese], ...]      subtitles, in seconds from the start of the show
      couch   [[from, move], ...]                      what the guide does, in seconds from the start of the show
+     sofa    the pictures of the guide for this show, and which frames make each move
+     pics    every picture the show needs
      sound   folder in assets/tv/sound/               bed.mp3 (music and street) + voice-ko/en/zh.mp3, each exactly as long as the show
      still   seconds                                  the one frame shown when the visitor prefers reduced motion */
 (() => {
@@ -18,6 +20,8 @@
   const zh = () => document.documentElement.dataset.language === 'zh', say = pair => pair[zh() ? 1 : 0];
   const FONT = '"SF Pro Text",Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif';
   const clamp = v => Math.max(0, Math.min(1, v)), ease = v => { v = clamp(v); return v * v * (3 - 2 * v); }, out = v => 1 - (1 - clamp(v)) ** 3;
+
+  const run2 = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
   /* ---------- pictures ---------- */
   const pics = {}; let near = false;
@@ -66,42 +70,94 @@
     ],
     lines: [[1.5, 4.3, 'That’s the last bus.', '末班车来了。'], [5, 7.6, 'So you’re really going.', '你真的要走了。'], [8.2, 10.4, 'I was.', '本来是要走的。'], [12.4, 16.6, 'I’d rather miss the bus than miss you.', '错过车，也不想错过你。']],
     couch: [[0, 'watch'], [2.2, 'bite'], [3.9, 'watch'], [12.7, 'break'], [12.95, 'sob'], [16.9, 'wipe']],
-    sound: 'drama', still: 14.6
+    sofa: { base: 'couch', sheet: 'guide-drama', calm: 30, startled: 59, moves: { // frames, frames per second, loop?
+      watch: [[...run2(0, 11), ...run2(0, 11), ...run2(0, 5), 12, ...run2(6, 11)], 7, true], bite: [run2(13, 24), 8, false], break: [[25, 26], 9, false], sob: [run2(27, 42), 13, true], wipe: [run2(43, 54), 9, false], jump: [run2(55, 59), 14, false]
+    } },
+    pics: ['bus-bg', 'bus-far', 'bus-bus', 'bus-apart', 'bus-together', 'bus-a0', 'bus-a2', 'bus-b1', 'bus-b2'], sound: 'drama', still: 14.6
   };
   function credit(t) { const a = clamp(t * 3) * clamp((3.2 - t) * 2); if (a > 0) { ctx.save(); ctx.globalAlpha = a; type(say(['The last episode', '大结局']), 26, 42, 17, 'left'); ctx.restore(); } }
   function fade(k) { if (k > 0 && !calm.matches) { ctx.fillStyle = `rgba(8,11,20,${k})`; ctx.fillRect(0, 0, W, H); } }
 
-  const CHANNELS = [drama]; // the next ones go here
+  /* ---------- channel 2: a pixel cartoon, Christmas Eve ----------
+     Painted at 256 x 160 and blown up. The guide bakes a loaf for Santa, and does not manage to leave it alone. */
+  const LOW = document.createElement('canvas'), BIG = document.createElement('canvas'), lo = LOW.getContext('2d'), bg = BIG.getContext('2d'); LOW.width = 256; LOW.height = 160;
+  const POSES = ['walk1', 'walk2', 'stand', 'left', 'right', 'blink', 'eat1', 'eat2', 'shock', 'joy1', 'joy2', 'hold'];
+  const BITS = { loaf0: [0, 48, 37, 13], loaf1: [38, 48, 37, 13], loaf2: [76, 48, 37, 13], crumbs: [114, 48, 25, 6], plate: [140, 48, 44, 11], box: [185, 48, 36, 37], boxopen: [222, 48, 36, 37], lid: [259, 48, 35, 11], sleigh: [295, 48, 25, 10], big: [321, 48, 19, 60], star: [341, 48, 13, 13] };
+  const BULBS = [[42, 34], [50, 39], [36, 46], [47, 52], [58, 54], [30, 58], [41, 64], [54, 68], [66, 72], [25, 74], [36, 79], [48, 82], [62, 85], [18, 90], [31, 94], [44, 97], [57, 99], [71, 96], [14, 105], [26, 109], [40, 111], [54, 112], [68, 110], [79, 108]], GLASS = ['#ff6b57', '#ffd45e', '#7fd0ff', '#fff0cf'];
+  const chance = (a, b = 0) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const dot = (c, x, y, w = 1, h = 1) => { lo.fillStyle = c; lo.fillRect(Math.round(x), Math.round(y), w, h); };
+  function bit(name, x, y) { const p = pic('xmas-sprites'), [a, b, w, h] = BITS[name]; lo.drawImage(p, a, b, w, h, Math.round(x), Math.round(y), w, h); }
+  function guide(pose, x, y) { lo.fillStyle = 'rgba(20,6,8,.45)'; lo.fillRect(Math.round(x) - 10, y - 1, 21, 2); lo.fillRect(Math.round(x) - 7, y + 1, 15, 1); lo.drawImage(pic('xmas-sprites'), POSES.indexOf(pose) * 40, 0, 40, 48, Math.round(x) - 20, Math.round(y) - 46, 40, 48); }
+  // The room and everything in it that never stops: fire, candles, tree lights, snow behind the glass.
+  function room(t, sleigh = -1) {
+    const n = Math.floor(t * 9); lo.drawImage(pic('xmas-room'), 0, 0); bit('star', 39, 9);
+    lo.save(); lo.beginPath(); for (const [x, y] of [[204, 30], [225, 30], [204, 56], [225, 56]]) lo.rect(x, y, 18, y < 50 ? 23 : 24); lo.clip();
+    if (sleigh > 0) bit('sleigh', 246 - 72 * sleigh, 44 - 12 * Math.sin(sleigh * 2.6));
+    for (let i = 0; i < 22; i++) dot(i % 3 ? '#dfe8ff' : '#8fa6d8', 204 + (chance(i) * 39 + Math.sin(t + i) * 2 + 39) % 39, 30 + (chance(i, 1) * 50 + t * (6 + 7 * chance(i, 2))) % 50); lo.restore();
+    BULBS.forEach(([x, y], i) => { const on = Math.sin(t * 1.7 + i * 2.1) > -.35, c = GLASS[i % 4]; dot(on ? c : '#7a4630', x, y, 2, 2); if (on) dot('#fffaf0', x, y); });
+    for (let x = 119; x < 154; x++) { // each column of the fire burns to its own height
+      const mid = 1 - Math.abs(x - 136) / 19, h = Math.max(1, mid * 20 + 9 * (chance(x >> 1, n) - .4) + 4 * Math.sin(x * .6 + t * 5)); dot('#c8402a', x, 107 - h, 1, h); if (h > 6) dot('#f0813a', x, 107 - h * .72, 1, h * .72); if (h > 11) dot('#ffd06a', x, 107 - h * .42, 1, h * .42);
+    }
+    for (let i = 0; i < 5; i++) { const k = (t * .6 + chance(i)) % 1; dot('#ffb45a', 124 + chance(i, Math.floor(t * .6 + chance(i))) * 26, 92 - k * 17); }
+    dot('#5a2f22', 124, 105, 25, 3); dot('#8a5134', 124, 105, 25, 1); for (const x of [99, 172]) { dot('#ffb45a', x, 41 + n % 2, 2, 4 - n % 2); dot('#fff3c0', x, 43, 2, 2); }
+  }
+  // onto the TV: hard square pixels first, then down to the size of the set. at = [x, y, how many times closer]
+  function show2(t, at = [0, 0, 1]) {
+    if (!BIG.width || BIG.width !== 1280) { BIG.width = 1280; BIG.height = 800; } bg.imageSmoothingEnabled = false; bg.drawImage(LOW, at[0], at[1], 256 / at[2], 160 / at[2], 0, 0, 1280, 800);
+    ctx.imageSmoothingQuality = 'medium'; ctx.drawImage(BIG, 0, 0, W, H); const s = 2.5 * at[2]; lamp(t * 2.2, (136 - at[0]) * s, (98 - at[1]) * s, 150 * at[2]); if (at[2] === 1) lamp(t, 45 * s, 16 * s, 46);
+  }
+  const PX = 'xmas-sprites', step = (t, f, a) => a[Math.floor(t * f) % a.length], look = t => t < .5 ? 'hold' : t < 1.2 ? 'left' : t < 1.9 ? 'right' : t < 2.1 ? 'blink' : 'hold';
+  const xmas = {
+    name: ['Christmas Eve', '圣诞夜'],
+    scenes: [
+      [4.6, t => { room(t); const k = Math.min(1, t / 1.5), x = 240 - 72 * k; if (k === 1) { bit('plate', 106, 131); bit('loaf0', 109, 124); } guide(k < 1 ? step(t, 7, ['walk1', 'walk2']) : t > 3.9 && t < 4.05 ? 'blink' : 'hold', x, 146); if (k < 1) { bit('plate', x - 52, 125); bit('loaf0', x - 49, 118); } show2(t); }],
+      [5, t => { // up close: one bite, and another, and another
+        room(t + 4.6); const n = t < 3 ? 0 : t < 3.7 ? 1 : t < 4.35 ? 2 : 3, held = t > 2.6 && n < 3; bit('plate', 106, 131); if (!held) n < 3 ? bit('loaf0', 109, 124) : bit('crumbs', 115, 130);
+        guide(t < 2.6 ? look(t) : t < 3 ? 'eat1' : step(t, 6, ['eat2', 'blink']), 168, 146); if (held) bit(`loaf${n}`, [128, 137, 147][n], 122 + (t > 3 ? Math.floor(t * 6) % 2 : 0)); show2(t, [88, 72, 1.9]);
+      }],
+      [3, t => { room(t + 9.6, t / 2.2); bit('plate', 106, 131); bit('crumbs', 115, 130); guide(t < .5 ? 'blink' : t < 1.1 ? 'right' : 'shock', 168 + (t > 1.1 && t < 1.6 ? Math.floor(t * 20) % 2 : 0), 146); show2(t); }],
+      [5.4, (t, u) => { // something comes down the chimney
+        room(t + 12.6); const fall = t < .75 ? (t / .75) ** 2 : 1, hop = t > .75 && t < 1.05 ? Math.sin((t - .75) / .3 * Math.PI) * 5 : 0, y = -40 + 144 * fall - hop, open = clamp((t - 1.65) / .5);
+        if (t < .75) { bit('plate', 106, 131); bit('crumbs', 115, 130); bit('box', 110, y); } else if (!open) { bit('box', 110 + (t > 1.35 ? Math.floor(t * 18) % 2 : 0), y); }
+        else { lo.save(); lo.beginPath(); lo.rect(0, 0, 256, 118); lo.clip(); bit('big', 118, 104 - 43 * out(open * 1.1) + (open === 1 ? Math.round(Math.sin(t * 5)) : 0)); lo.restore(); bit('boxopen', 110, 104); if (open < 1) bit('lid', 104 - 60 * open, 98 - 90 * open + 120 * open * open);
+          for (let i = 0; i < 14; i++) { const k = (t - 1.65) * (.7 + chance(i)) % 1.5, a = chance(i, 3) * 6.3; if (k < 1) dot(GLASS[i % 4], 128 + Math.cos(a) * 46 * k, 84 + Math.sin(a) * 40 * k + 14 * k * k, 2 - Math.round(k), 2 - Math.round(k)); } }
+        guide(t < .8 ? 'shock' : t < 1.7 ? 'left' : step(t, 4, ['joy1', 'joy2']), 180, 146); show2(t); fade(clamp((t - 4.8) / .6));
+      }]
+    ],
+    lines: [[1.7, 4.4, 'Santa, I baked you some bread!', '圣诞老人，我给你烤了面包！'], [5, 7.5, 'Just one bite… he won’t notice.', '就一口…他不会发现的。'], [10.9, 12.5, 'Uh… oh.', '呃…糟了。'], [14.7, 17.4, 'Whoa! A bigger one!', '哇！更大的一根！']],
+    couch: [[0, 'watch'], [5, 'lean'], [7.7, 'watch'], [9.9, 'lean'], [14.3, 'cheer']],
+    sofa: { base: 'couch-xmas', sheet: 'guide-xmas', calm: 17, startled: 29, moves: { watch: [[...run2(0, 11), ...run2(0, 5), 12, ...run2(6, 11)], 9, true], lean: [run2(13, 16), 9, false], cheer: [run2(17, 24), 11, true], jump: [run2(25, 29), 14, false] } },
+    pics: ['xmas-room', PX], ink: '#ffe9b0', sound: 'xmas', still: 15.9
+  };
+
+  const CHANNELS = [drama, xmas]; // the next ones go here
 
   /* ---------- the couch ----------
-     couch.webp is the empty-handed background; every move is a run of frames on one sheet, dropped onto the same spot. */
-  const COUCH = { w: 1075, h: 725, x: 405, y: -50, fw: 439, fh: 519, cols: 8 };
-  const run2 = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-  const MOVES = { // frames, frames per second, loop?
-    watch: [[...run2(0, 11), ...run2(0, 11), ...run2(0, 5), 12, ...run2(6, 11)], 7, true], bite: [run2(13, 24), 8, false], break: [[25, 26], 9, false], sob: [run2(27, 42), 13, true],
-    wipe: [run2(43, 54), 9, false], jump: [[55, 56, 57, 58, 59], 14, false]
-  };
-  const SHEET = matchMedia('(max-width: 820px)').matches ? 'guide-drama-s' : 'guide-drama';
-  let move = 'watch', since = 0, shown = -1;
+     sofa.base is the whole couch; every move is a run of frames on one sheet, dropped onto the same spot. */
+  const COUCH = { w: 1075, h: 753, x: 405, y: -22, fw: 439, fh: 519, cols: 8 };
+  const SMALL = matchMedia('(max-width: 820px)').matches ? '-s' : '';
+  let move = 'watch', since = 0, shown = -1, sat = null;
   function act(name) { if (move !== name) { move = name; since = 0; } }
   function couch(dt) {
-    since += dt; const [frames, fps, loop] = MOVES[move], i = Math.floor(since * fps), n = calm.matches ? (move === 'jump' ? 59 : 30) : loop ? frames[i % frames.length] : frames[Math.min(i, frames.length - 1)];
-    const base = pic('couch'), sheet = pic(SHEET); if (!base || !sheet) return;
+    const s = CHANNELS[ch].sofa; if (sat !== s) { sat = s; shown = -1; }
+    since += dt; const [frames, fps, loop] = s.moves[move], i = Math.floor(since * fps), n = calm.matches ? (move === 'jump' ? s.startled : s.calm) : loop ? frames[i % frames.length] : frames[Math.min(i, frames.length - 1)];
+    const base = pic(s.base), sheet = pic(s.sheet + SMALL); if (!base || !sheet) return;
     const w = Math.round(Math.min(COUCH.w, seat.clientWidth * Math.min(2, devicePixelRatio || 1) * zoom())); if (!w) return;
     if (seat.width !== w) { seat.width = w; seat.height = Math.round(w * COUCH.h / COUCH.w); shown = -1; }
     if (shown === n) return; const first = shown < 0; shown = n; const k = w / COUCH.w, { x, y, fw, fh, cols } = COUCH;
-    sc.setTransform(k, 0, 0, k, 0, 0); if (first) { sc.clearRect(0, 0, COUCH.w, COUCH.h); sc.drawImage(base, 0, 0); }
+    sc.setTransform(k, 0, 0, k, 0, 0); if (first) { sc.clearRect(0, 0, COUCH.w, COUCH.h); sc.drawImage(base, 0, COUCH.h - base.height); }
     // whole device pixels, so the edges of the patch never show
     const X = Math.round(x * k), Y = Math.round(y * k), R = Math.round((x + fw) * k), B = Math.round((y + fh) * k);
     sc.setTransform(1, 0, 0, 1, 0, 0); sc.clearRect(X, Y, R - X, B - Y); const u = sheet.width / cols, v = u * fh / fw; sc.drawImage(sheet, n % cols * u, Math.floor(n / cols) * Math.round(v), u, Math.round(v), X, Y, R - X, B - Y);
   }
 
   /* ---------- the set ---------- */
-  const STATIC = .34, AWAY = 1.9; // seconds of snow, seconds until the guide has its show back
-  let ch = 0, t = 0, zap = 0, dir = 1;
+  const AWAY = 1.2; // seconds of snow between two channels
+  const needs = c => [...c.pics, c.sofa.base, c.sofa.sheet + SMALL], ready = c => needs(c).map(pic).every(Boolean);
+  let ch = 0, next = 0, t = 0, zap = 0;
   const total = c => c.scenes.reduce((a, s) => a + s[0], 0);
-  function type(s, x, y, px, align = 'center') {
-    ctx.save(); ctx.font = `600 ${px}px ${FONT}`; ctx.textAlign = align; ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8 * screen.width / W; ctx.fillStyle = '#fff'; ctx.fillText(s, x, y); ctx.restore();
+  function type(s, x, y, px, align = 'center', ink = '#fff') {
+    ctx.save(); ctx.font = `600 ${px}px ${FONT}`; ctx.textAlign = align; ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8 * screen.width / W; ctx.fillStyle = ink; ctx.fillText(s, x, y); ctx.restore();
   }
   // Snow on an empty channel: a small tile of noise, thrown somewhere new every frame.
   const grain = document.createElement('canvas'); grain.width = 160; grain.height = 100;
@@ -110,15 +166,18 @@
     const x = calm.matches ? 0 : Math.random() * 160, y = calm.matches ? 0 : Math.random() * 100; ctx.save(); ctx.imageSmoothingEnabled = false; ctx.scale(2, 2);
     for (const a of [0, 160, 320]) for (const b of [0, 100, 200]) ctx.drawImage(grain, Math.round(a - x), Math.round(b - y)); ctx.restore(); ctx.fillStyle = 'rgba(20,24,34,.42)'; ctx.fillRect(0, 0, W, H);
   }
+  function land() { zap = 0; ch = next; t = 0; act('watch'); tune(); }
   function show(dt) {
-    const c = CHANNELS[ch];
-    if (zap > 0) { zap -= dt; if (zap <= 0) { zap = 0; root.classList.remove('is-zapped'); act('watch'); tune(); } else { noise(); if (AWAY - zap > STATIC / 2) type(String(1 + (dir > 0 ? 1 : 3)).padStart(2, '0'), 594, 60, 34, 'right'); return; } }
+    // Snow until the next channel's pictures are here (six seconds at most).
+    if (zap) { zap = zap - dt || -.001; if (zap < 0 && (ready(CHANNELS[next]) || zap < -6)) land(); }
+    if (zap) { noise(); if (AWAY - zap > .17) type(String(next + 1).padStart(2, '0'), 594, 60, 34, 'right'); return; }
+    if (!ready(CHANNELS[ch]) && ch) { noise(); return; }
     if (live) t = Math.max(0, ctxA.currentTime - live.from); else t += dt; // the picture follows the sound
-    const all = total(c); if (t >= all) t %= all;
+    const c = CHANNELS[ch], all = total(c); if (t >= all) t %= all;
     let at = 0, i = 0; while (t - at >= c.scenes[i][0]) at += c.scenes[i++][0];
     c.scenes[i][1](t - at, (t - at) / c.scenes[i][0]);
     const line = c.lines.find(l => t >= l[0] && t < l[1]);
-    if (line) { const small = screen.clientWidth < 420 ? 1.3 : 1, g = ctx.createLinearGradient(0, 300, 0, H); g.addColorStop(0, 'rgba(8,11,20,0)'); g.addColorStop(1, 'rgba(8,11,20,.62)'); ctx.fillStyle = g; ctx.fillRect(0, 300, W, 100); type(line[zh() ? 3 : 2], W / 2, 372, 24 * small); }
+    if (line) { const small = screen.clientWidth < 420 ? 1.3 : 1, g = ctx.createLinearGradient(0, 300, 0, H); g.addColorStop(0, 'rgba(8,11,20,0)'); g.addColorStop(1, 'rgba(8,11,20,.62)'); ctx.fillStyle = g; ctx.fillRect(0, 300, W, 100); type(line[zh() ? 3 : 2], W / 2, 372, 24 * small, 'center', c.ink); }
     act(c.couch.filter(m => t >= m[0]).pop()[1]);
   }
   const zoom = () => +getComputedStyle(document.documentElement).zoom || 1;
@@ -130,20 +189,19 @@
   }
 
   /* ---------- controls ---------- */
-  // One channel for now: the remote lands on an empty one, and the guide takes its show back.
-  let timer = 0;
+  let timer = 0, hush2 = 0;
   function change(step) {
-    near = true; dir = step; zap = AWAY; act('jump'); since = 0; root.classList.add('is-zapped');
+    near = true; next = (next + step + CHANNELS.length) % CHANNELS.length; zap = AWAY; needs(CHANNELS[next]).forEach(pic); act('jump'); since = 0; root.classList.add('is-zapped'); clearTimeout(hush2); hush2 = setTimeout(() => root.classList.remove('is-zapped'), 2100);
     remote.classList.remove('is-prev', 'is-next'); remote.classList.add(step > 0 ? 'is-next' : 'is-prev'); setTimeout(() => remote.classList.remove('is-prev', 'is-next'), 140);
     tune(); grumble();
-    clearTimeout(timer); if (calm.matches) { paint(0); timer = setTimeout(() => { zap = 0; root.classList.remove('is-zapped'); rest(); tune(); }, AWAY * 1000); }
+    clearTimeout(timer); if (calm.matches) { paint(0); timer = setTimeout(() => { land(); rest(); }, AWAY * 1000); }
   }
   function skip() {
-    if (zap > 0) return; const c = CHANNELS[ch]; let at = 0;
+    if (zap) return; const c = CHANNELS[ch]; let at = 0;
     if (calm.matches) { const cuts = c.lines.map(l => (l[0] + l[1]) / 2), n = cuts.find(v => v > t + .01); t = n ?? cuts[0]; paint(0); tune(); return; }
     for (const [len] of c.scenes) { at += len; if (at > t) break; } t = at % total(c); since = 0; tune();
   }
-  function rest() { t = CHANNELS[ch].still; act('sob'); paint(0); }
+  function rest() { t = CHANNELS[ch].still; act('watch'); paint(0); }
   keys[0].addEventListener('click', () => change(-1)); keys[1].addEventListener('click', () => change(1)); tv.addEventListener('click', skip);
   addEventListener('keydown', e => {
     if (!inView || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
@@ -167,7 +225,7 @@
   async function tune(from) {
     const mine = ++turn; hush(); if (!ctxA) return;
     if (!audible()) { setTimeout(() => { if (mine === turn && !audible()) ctxA.suspend(); }, 400); return; }
-    ctxA.resume(); if (zap > 0) return;
+    ctxA.resume(); if (zap) return;
     const c = CHANNELS[ch], all = total(c);
     try {
       const parts = await Promise.all([clip(`${c.sound}/bed`), clip(`${c.sound}/voice-${VOICES[voice][0]}`)]); if (mine !== turn || !audible()) return;
@@ -201,8 +259,8 @@
   function tick(now) { frame = 0; const dt = last ? (now - last) / 1000 : 0; if (last && dt < .030) { go(); return; } last = now; paint(Math.min(.1, dt)); go(); }
   function go() { if (running() && !frame) frame = requestAnimationFrame(tick); }
   function wake() { last = 0; if (calm.matches) { cancelAnimationFrame(frame); frame = 0; if (!zap) rest(); } else go(); }
-  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); near = true; ['couch', SHEET, 'bus-bg', 'bus-far', 'bus-bus', 'bus-apart', 'bus-together', 'bus-a0', 'bus-a2', 'bus-b1', 'bus-b2'].forEach(pic); wake(); if (!running()) paint(0); }, { rootMargin: '700px 0px' }).observe(root);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; inView = e.intersectionRatio > .55; const h = e.intersectionRatio > .3; if (h !== heard) { heard = h; tune(); } wake(); }, { threshold: [0, .1, .31, .56, .8] }).observe($('.tv-room'));
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); near = true; needs(CHANNELS[ch]).forEach(pic); wake(); if (!running()) paint(0); }, { rootMargin: '700px 0px' }).observe(root);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (e.intersectionRatio > .55) CHANNELS.forEach(c => needs(c).forEach(pic)); inView = e.intersectionRatio > .55; const h = e.intersectionRatio > .3; if (h !== heard) { heard = h; tune(); } wake(); }, { threshold: [0, .1, .31, .56, .8] }).observe($('.tv-room'));
   document.addEventListener('visibilitychange', () => { tune(); wake(); }); calm.addEventListener('change', wake); addEventListener('resize', () => { shown = -1; if (!running()) paint(0); });
   function words() { hey.textContent = say(['Hey, I was watching that!', '喂，我还在看呢！']); labels(); if (!running()) paint(0); }
   new MutationObserver(words).observe(document.documentElement, { attributes: true, attributeFilter: ['data-language'] }); words();
