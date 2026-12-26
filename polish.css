@@ -187,3 +187,13 @@ html body .about-editorial .ab-close a.ab-text-link:active{background:#000!impor
 @media (min-width:1760px){
   body .portfolio-rail{height:calc(100dvh / var(--z) - 20px)!important}
 }
+
+/* Short windows: the rail's header must never shrink (the open/close button used to slide over the Work icon);
+   the links get a little lower instead, so everything down to the mail icon stays inside the rail. */
+@media (min-width:821px){
+  body .portfolio-rail__header{flex-shrink:0}
+  body .portfolio-rail:not(.portfolio-rail--case) .portfolio-rail__link{
+    height:clamp(26px,calc((100dvh / var(--z,1) - 228px) / 13),var(--rail-link,42px));min-height:0;
+  }
+  body .portfolio-rail.is-collapsed:not(.portfolio-rail--case){--rail-link:44px}
+}
