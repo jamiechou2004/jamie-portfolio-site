@@ -44,6 +44,10 @@
     if (text.includes(MAIL)) addMail();
     Object.keys(PAGES).filter((p) => PAGES[p][2]).map((p) => [p, text.search(PAGES[p][2])]).filter(([, at]) => at >= 0).sort((a, b) => a[1] - b[1])
       .forEach(([p]) => { if (buttons.size < ENOUGH) addPage(p); });
+    // Nothing to point at: every answer still ends with a next step. Job questions get the resume and mail.
+    if (!buttons.size) {
+      if (/\broles?\b|\bhir(?:e|ing)\b|\bfull-time\b|全职|岗位|求职|招聘/i.test(text)) { addPage('resume'); addMail(); } else { addPage('about'); addPage('work'); }
+    }
 
     const html = esc(text).replace(/^\s*[-*]\s+/gm, '• ').replace(/\n/g, '<br>');
     const row = [...buttons.values()].slice(0, MAX)
