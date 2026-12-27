@@ -32,10 +32,10 @@
 }
 @keyframes gw-pump { to { background-position: 100% 0; } }
 
-/* Film: one wide card above the columns. The cover is a slow loop; the film itself cuts fast, so it only plays on click. */
-.gw-card--film { margin-bottom: 20px; }
-.gw-card--film .gw-pic { aspect-ratio: 11 / 4; }
-.gw-card--film video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: transform 0.7s cubic-bezier(.2,.8,.2,1); }
+/* Films: two cards side by side above the columns. The covers are slow loops; the films cut fast, so they only play on click. */
+.gw-films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
+.gw-card--film .gw-pic { aspect-ratio: 16 / 9; }
+.gw-card--film video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(.2,.8,.2,1); }
 @media (hover: hover) { .gw-card--film:hover video { transform: scale(1.03); } }
 
 /* Viewer */
@@ -67,15 +67,18 @@
 @media (max-width: 1000px) {
   .gw-cols { display: block; columns: 2; column-gap: 14px; }
   .gw-col { display: contents; }
+  .gw-films { gap: 14px; margin-bottom: 14px; }
   .gw-card { margin-bottom: 14px; }
+  .gw-card--film { margin-bottom: 0; }
 }
 @media (max-width: 640px) {
   .gw { margin-top: 72px; }
   .gw-title { margin-bottom: 22px; }
   .gw-cols { column-gap: 10px; }
-  .gw-card--film .gw-pic { aspect-ratio: 16 / 9; }
+  .gw-films { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 10px; }
   .gw-shots video { border-radius: 14px; }
-  .gw-card { margin-bottom: 10px; padding: 5px; border-radius: 18px; }
+  .gw-card:not(.gw-card--film) { margin-bottom: 10px; }
+  .gw-card { padding: 5px; border-radius: 18px; }
   .gw-pic { border-radius: 13px; }
   .gw-cap { display: grid; gap: 2px; padding: 9px 7px 8px; }
   .gw-name { font-size: 15px; }
