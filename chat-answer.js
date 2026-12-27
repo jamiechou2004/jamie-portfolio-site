@@ -13,7 +13,8 @@
   const MAIL = 'jamiechou0721@outlook.com';
   const PLAIN = { work: ['the Work page', '作品页'], about: ['the About page', '关于页'] }; // for replies that print a file name
   const MAX = 3, ENOUGH = 2;
-  const ARROW = '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>';
+  // Apple-style chevron, drawn here: SF Symbols themselves may not be used on websites.
+  const ARROW = '<svg aria-hidden="true" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1.3 1.5 6.7 7l-5.4 5.5"/></svg>';
   const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   window.chatAnswer = (reply) => {
