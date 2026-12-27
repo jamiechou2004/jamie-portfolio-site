@@ -1,4 +1,4 @@
-/* Guide chat links travel (Dec 2026): a page link inside an "Ask" chat answer plays the homepage "Let's go"
+/* Guide chat links travel (Dec 2026): a page button under an "Ask" chat answer plays the homepage "Let's go"
    transition — the chat card lifts and grows into the next page while the guide hops on and rides along.
    Used by the homepage "Ask me" chat and the /work "Ask about Jamie" chat. hf-arrive.js plays the arrival. */
 (() => {
@@ -11,7 +11,7 @@
   let going = false;
 
   document.addEventListener('click', (e) => {
-    const a = e.target instanceof Element && e.target.closest('.hf-chat .hf-msg-bot a[href^="/"]');
+    const a = e.target instanceof Element && e.target.closest('.hf-chat-link[href^="/"]');
     if (!a || going || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduce.matches) return;
     const m = /^\/([a-z0-9-]+)/i.exec(a.getAttribute('href'));
     const name = m && NAMES[m[1].toLowerCase()];

@@ -31,19 +31,6 @@ window.galleryAsk = (stage, guide) => {
   let busy = false;
 
   const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PAGES = ['chance', 'shopwise', 'axel', 'tiktok', 'honda', 'work', 'about', 'resume', 'awakening', 'moodlog', 'roughly', 'quizlet'];
-  const safeHref = (u) => { const m = /^\/([a-z0-9-]+)(?:\.html)?(#[\w-]+)?$/i.exec(u); return m ? PAGES.includes(m[1].toLowerCase()) : false; };
-  const safeExt = (u) => /^https:\/\/(www\.)?(jamiezihanzhou\.com|linkedin\.com|github\.com)\//i.test(u) || /^mailto:[^\s"]+$/i.test(u);
-  // The model writes plain text with optional [label](/page) links. Everything else stays text.
-  const format = (t) => esc(t.replace(/\*\*(.+?)\*\*/g, '$1'))
-    .replace(/\[([^\]]{1,80})\]\(([^)\s]{1,200})\)/g, (m, label, href) => {
-      const raw = href.replace(/&amp;/g, '&');
-      if (!safeHref(raw) && !safeExt(raw)) return label;
-      const ext = /^https?:/i.test(raw);
-      return `<a href="${ext ? raw : raw.replace(/\.html(?=#|$)/i, '')}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
-    })
-    .replace(/^\s*[-*]\s+/gm, '• ')
-    .replace(/\n/g, '<br>');
   const addMsg = (role, html) => {
     const el = document.createElement('div');
     el.className = `hf-msg hf-msg-${role}`; el.innerHTML = html;
@@ -82,7 +69,7 @@ window.galleryAsk = (stage, guide) => {
     busy = false;
     if (out.text) {
       history.push({ role: 'model', text: out.text });
-      addMsg('bot', format(out.text));
+      addMsg('bot', window.chatAnswer(out.text));
       guide.done(copy.answered[(history.length / 2) % copy.answered.length], 'Happy');
     } else {
       history.pop();

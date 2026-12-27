@@ -210,8 +210,12 @@ html body .hf #home-title.hf-hello,html#sf-rounded-site body .hf #home-title.hf-
 @keyframes hf-msg-in{from{opacity:0;transform:translateY(8px)}}
 .hf-msg-user{align-self:flex-end;background:#000;color:#fff;padding:10px 18px;border-radius:22px 22px 6px 22px;font-weight:500}
 .hf-msg-bot{align-self:flex-start;color:var(--text-strong);padding:2px 4px}
-.hf-msg-bot a{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
-.hf-msg-bot a:hover{text-decoration-color:var(--link-blue,#2f6fde)}
+.hf-chat-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;margin-right:-12%}
+.hf-chat-link{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 20px;border-radius:999px;background:#000;color:#fff!important;font-size:16px;line-height:20px;font-weight:600;white-space:nowrap;text-decoration:none!important;
+  animation:hf-chip-in .4s .15s cubic-bezier(.22,1,.36,1) both;transition:background .2s}
+.hf-chat-link:nth-child(2){animation-delay:.23s}.hf-chat-link:nth-child(3){animation-delay:.31s}
+.hf-chat .hf-chat-link svg{flex:none;width:17px;height:17px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+@media(hover:hover){.hf-chat-link:hover{background:#26262a}.hf-chat .hf-chat-link:hover svg{transform:translateX(4px)}}
 .hf-msg-error{align-self:flex-start;color:var(--text-muted);padding:2px 4px}
 .hf-msg-wait{display:flex;gap:5px;padding:12px 4px}
 .hf-msg-wait i{width:7px;height:7px;border-radius:50%;background:#000;opacity:.3;animation:hf-dot 1s infinite ease-in-out}
@@ -236,8 +240,9 @@ html body .hf #home-title.hf-hello,html#sf-rounded-site body .hf #home-title.hf-
   .hf-chat-input{height:48px;font-size:16px;padding:0 16px}
   .hf-chat-send{width:48px;height:48px;padding:14px}
   .hf-chat-chip{font-size:14px;height:36px;padding:0 14px}
+  .hf-chat-link{font-size:15px;padding:0 13px 0 17px}
 }
-@media(prefers-reduced-motion:reduce){.hf-chat.is-in,.hf-msg,.hf-chat-chip{animation:none}}
+@media(prefers-reduced-motion:reduce){.hf-chat.is-in,.hf-msg,.hf-chat-chip,.hf-chat-link{animation:none}}
 /* The pill row always fits its black tray: hf-fit.js picks the step, and anything still moving is clipped while the tray grows. */
 .hf-pills{overflow:hidden;border-radius:20px}
 .hf-dock:is([data-fit="1"],[data-fit="2"],[data-fit="3"],[data-fit="4"]) .hf-pill small{display:none}
