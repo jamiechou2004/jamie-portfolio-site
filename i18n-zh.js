@@ -872,6 +872,8 @@ window.JAMIE_ZH = {
   "Type": "字体",
   "Typeface": "字体设计",
   "Print": "平面",
+  "Video": "视频",
+  "Watch": "看视频",
   "Print, team": "平面，团队",
   "Web": "网页",
   "Web, team": "网页，团队",
