@@ -58,16 +58,15 @@
 .ca-toast em{width:22px;height:22px;border-radius:50%;background:#111;display:grid;place-items:center}
 .ca-toast em::after{content:"";width:8px;height:5px;border:solid #fff;border-width:0 0 2px 2px;rotate:-45deg;translate:0 -1px}
 
-/* 3 cold start: persona accounts drifting by, the count in front */
+/* 3 cold start: persona accounts drifting by */
 .ca-crowd{display:block}
 .ca-lane{position:absolute;left:0;display:flex;gap:10px;width:max-content;animation:ca-lane 26s linear infinite}
-.ca-lane.l1{top:22px}.ca-lane.l2{top:88px;animation-direction:reverse;animation-duration:32s}.ca-lane.l3{display:none}
+.ca-lane.l1{top:22px}.ca-lane.l2{top:88px;animation-direction:reverse;animation-duration:32s}.ca-lane.l3{top:154px;animation-duration:29s}
 @keyframes ca-lane{to{translate:-50% 0}}
 .ca-p{display:flex;align-items:center;gap:8px;padding:8px 13px 8px 8px;border-radius:16px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 16px rgba(40,70,40,.07);white-space:nowrap}
 .ca-p i{width:36px;height:36px;border-radius:50%;flex:none}
 .ca-p span{display:grid;gap:2px;font-size:12.5px;color:#111;line-height:1.2}
 .ca-p small{all:unset;font-size:11px;color:#6e6e73}
-.ca-fifty{position:absolute;left:22px;bottom:14px;font-weight:400;font-size:76px;line-height:1;color:#111;letter-spacing:-.03em}
 
 /* 4 Speak with Art: a poster set + the video */
 .ca-po{position:absolute;left:50%;top:26px;width:106px;height:146px;margin-left:-53px;border-radius:12px;overflow:hidden;box-shadow:0 14px 28px rgba(70,50,20,.16);transition:transform .6s var(--spring)}
@@ -164,7 +163,7 @@
 .ph-sky{background:radial-gradient(40% 30% at 70% 70%,#fff 0,transparent 70%),linear-gradient(#2f6fd8,#7fb0ee);animation-delay:-4s}
 .ph-sky::after{opacity:.18}
 .ph-leaf{background:radial-gradient(circle at 34% 70%,#e2672f 0 4px,transparent 5px),radial-gradient(circle at 72% 56%,#e2672f 0 3.5px,transparent 4.5px),radial-gradient(circle at 18% 66%,#7fa83a 0 30%,transparent 31%),radial-gradient(circle at 52% 58%,#9bbd45 0 32%,transparent 33%),radial-gradient(circle at 86% 70%,#6f9a33 0 30%,transparent 31%),linear-gradient(transparent 70%,#5f8a2b 70%),linear-gradient(#2f6fd8,#6fa6ec);animation-delay:-1s}
-.ca-ask,.ca-tiles,.ca-rc,.ca-lane,.ca-fifty,.ca-po,.ca-win{z-index:1}
+.ca-ask,.ca-tiles,.ca-rc,.ca-lane,.ca-po,.ca-win{z-index:1}
 .ca-ask b,.ca-ring{background:#573ba7;stroke:#573ba7}
 .ca-ring{background:none}
 .ca-rc svg circle:first-child{stroke:#f1e8ec}

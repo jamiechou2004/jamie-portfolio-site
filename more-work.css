@@ -48,6 +48,9 @@ html[data-language=zh] .mw-title{font-family:-apple-system,BlinkMacSystemFont,"P
 .art-chance .chip svg,.art-axel .chip svg{width:1em;height:1em}
 .art-chance .orb{position:absolute;right:2.2em;top:2em;width:3.4em;height:3.4em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#f3c6e9 35%,#b89af2 100%);box-shadow:0 .8em 1.6em -.6em rgba(120,80,200,.5)}
 /* shopwise: sand */
+.art-worldcup{background:radial-gradient(70% 80% at 10% 0,#cfe6fb 0,transparent 70%),radial-gradient(60% 70% at 100% 100%,#d5ecd2 0,transparent 70%),#eef4f7}
+.art-worldcup img{position:absolute;top:2.2em;width:7.6em;height:10.1em;object-fit:cover;border-radius:1em;box-shadow:0 1em 2em -.8em rgba(20,50,80,.45)}
+.art-worldcup .wc1{left:2.6em;rotate:-4deg}.art-worldcup .wc2{left:11.4em;rotate:4deg}
 .art-shopwise{background:radial-gradient(70% 80% at 90% 10%,#ffe0c4 0,transparent 70%),radial-gradient(60% 70% at 0 100%,#f1e2cf 0,transparent 70%),#faf3ea}
 .art-shopwise .g1{left:2.4em;top:2.4em;width:14.5em}
 .art-shopwise .track{display:block;height:.6em;border-radius:1em;background:rgba(29,29,31,.1);overflow:hidden}

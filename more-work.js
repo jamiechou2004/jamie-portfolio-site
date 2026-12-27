@@ -11,6 +11,10 @@
       meta: ['Consumer AI', 'Interaction design'], metaZh: ['消费级 AI', '交互设计'],
       title: 'Making AI answers easier to understand, act on, and continue.', titleZh: '让 AI 的回答更好懂、能行动、能接着用。',
       say: 'AI answers that tell you what to do next.', sayZh: '让 AI 回答直接告诉你下一步做什么。' },
+    worldcup: { name: 'World Cup photos', short: 'World Cup', href: '/worldcup', logo: '/assets/logos/chance.png', img: '/assets/nav/worldcup.webp?v=2',
+      meta: ['Prompt design', 'Consumer AI'], metaZh: ['Prompt 设计', '消费级 AI'],
+      title: 'How do you make an AI photo still look like you?', titleZh: '怎么让 AI 照片还像你自己？',
+      say: 'An AI photo that still looks like you.', sayZh: '还像你自己的 AI 照片。' },
     shopwise: { name: 'Shopwise', href: '/shopwise', logo: '/assets/shopwise/logo.webp', img: '/assets/shopwise/how-it-works-poster.webp?v=2', video: '/assets/shopwise/how-it-works.mp4?v=2',
       meta: ['Consumer app', 'AI-assisted shopping'], metaZh: ['消费级 App', 'AI 辅助购物'],
       title: 'Helping people furnish a whole home within budget, from room plan to delivery.', titleZh: '帮人在预算内布置整个家，从房间规划到送货上门。',
@@ -36,6 +40,7 @@
   const PIN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
   const ART = {
     chance: `<span class="g g1"><b>Your skin today</b><i class="bar" style="--w:78%"></i><i class="bar" style="--w:54%"></i><span class="chip">${SPARK}Next step</span></span><span class="orb"></span>`,
+    worldcup: `<img class="wc1" src="/assets/worldcup/fan-0618.webp" alt=""><img class="wc2" src="/assets/worldcup/fan-real-0618.webp" alt="">`,
     shopwise: `<span class="g g1"><small>Living room</small><b>$2,180 <em>of $3,000</em></b><i class="track"><i style="--w:72%"></i></i></span><span class="g g2"><i class="sw"></i><i class="sw"></i><i class="sw"></i></span>`,
     axel: `<span class="g g1"><span class="row"><i class="dot o"></i><b>1 delivery at risk</b></span><span class="row dim"><i class="dot k"></i><i class="bar" style="--w:70%"></i></span><span class="row dim"><i class="dot k"></i><i class="bar" style="--w:52%"></i></span></span><span class="chip">${SPARK}Ask for help</span>`,
     tiktok: `<span class="g g1"><span class="row"><span class="pin">${PIN}</span><b>Good Harvest</b></span><i class="bar" style="--w:62%"></i><span class="cta">Guide me there</span></span>`,
@@ -43,8 +48,8 @@
     deloitte: `<span class="g g1"><small>v-safe</small><b>Sign up in<br>3 minutes</b><i class="bar" style="--w:70%"></i></span><span class="leaf"></span>`,
   };
   const PLUS = '<span class="mw-plus"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>';
-  const ORDER = ['chance', 'shopwise', 'axel', 'tiktok'];
-  const NEXT = { chance: 'shopwise', shopwise: 'axel', axel: 'tiktok', tiktok: 'chance', honda: 'chance', deloitte: 'chance' };
+  const ORDER = ['chance', 'worldcup', 'shopwise', 'axel', 'tiktok'];
+  const NEXT = { chance: 'worldcup', worldcup: 'shopwise', shopwise: 'axel', axel: 'tiktok', tiktok: 'chance', honda: 'chance', deloitte: 'chance' };
   const TILT = [-4, 3.5, -2, 5, -3.5];
   const T = {
     eyebrow: ['More work.', '更多作品。'], top: ['Back to top', '回到顶部'], wip: ['Still building', '还在做'],

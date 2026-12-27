@@ -148,8 +148,8 @@
     `<svg viewBox="0 0 320 360" preserveAspectRatio="xMaxYMid slice">${G('gd', '#e9f1e4', '#3f7a5c')}<g fill="url(#gd)"><rect x="200" y="-30" width="220" height="150" rx="28"/><rect x="140" y="110" width="280" height="130" rx="28" opacity=".85"/><rect x="80" y="230" width="340" height="160" rx="28" opacity=".7"/></g></svg>`,
   ];
   const R = window.CHANCE_REFLECTION || [
-  { k: 'Ownership', t: 'An intern can own the whole thing.', b: 'On Skin Care I went from the first data signal to the shipped loop: analysis, Today\u2019s Care, Skin Diary. I shaped the loop with our PM, then kept changing it as the check-in and screen-time numbers came in.' },
-  { k: 'Data', t: 'Start from the number, not the screen.', b: 'Skin Care was the most-used feature in Chance, so it became the bet, with daily use and retention as the goal. Every change then had one test: does this bring people back tomorrow?' },
+  { k: 'Ownership', t: 'I can say which part is mine.', b: 'On Skin Care I did the information structure, the prototypes, follow-up with multiple images, and the error states. The team did the final polish and development.' },
+  { k: 'Data', t: 'Start from the goal, not the screen.', b: 'The goal was daily use, so I kept asking one thing: does this give people a reason to come back tomorrow? We did not track this feature on its own, so I cannot say how much it helped.' },
   { k: 'Harness', t: 'Put reins on the AI.', b: 'Raw AI answers were long and unordered, so I fixed the order: care priority, then why, then the next action. I built my prototypes with AI in Codex the same way: the more precisely I wrote down the goal, the order and the spacing, the more the output looked designed.' },
   { k: 'Taste', t: 'Craft is the floor, not the job.', b: 'Chance already had a design system, so layout and spacing were the easy part. The real work was choosing what to build, like turning the last screen into a daily loop, and making it feel worth coming back to.' },
 ];

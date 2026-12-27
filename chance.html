@@ -13,11 +13,11 @@
 <link rel="stylesheet" href="/chance-preview-v2.css?v=20261221-glass">
 <link rel="stylesheet" href="/site-cursor.css?v=20261221-magnet">
 <link rel="stylesheet" href="/i18n.css?v=20261219-ball"><link rel="stylesheet" href="/guide-voice.css?v=20261225-voice">
-<link rel="stylesheet" href="/chance-story-preview.css?v=15">
-<link rel="stylesheet" href="/chance-also.css?v=11">
-<link rel="stylesheet" href="/more-work.css?v=20261223-ink">
+<link rel="stylesheet" href="/chance-story-preview.css?v=16">
+<link rel="stylesheet" href="/chance-also.css?v=12">
+<link rel="stylesheet" href="/more-work.css?v=20261227-wc">
 <link rel="stylesheet" href="/ai-blocks.css?v=3">
-<link rel="stylesheet" href="/site-dock.css?v=20261226-tidy"><script src="/site-dock.js?v=20261226-menu"></script><link rel="stylesheet" href="guide-toy.css?v=20261223-ink"><script src="guide-live.js?v=20261223-ink" defer></script></head>
+<link rel="stylesheet" href="/site-dock.css?v=20261226-tidy"><script src="/site-dock.js?v=20261227-wc"></script><link rel="stylesheet" href="guide-toy.css?v=20261223-ink"><script src="guide-live.js?v=20261223-ink" defer></script></head>
 <body data-case-dock data-cursor-magnet>
 <nav aria-label="Case study chapters" class="case-chapter-nav" hidden><a href="#overview">Overview</a><a href="#background">Background</a><a href="#loop">The loop</a><a href="#approach">Approach</a><a href="#s31">Response structure</a><a href="#s32">Follow-up</a><a href="#s33">Input &amp; recovery</a><a href="#s34">Response cards</a><a href="#outcome">Outcome</a><a href="#reflection">Reflection</a><a href="#also">Also at Chance</a></nav>
 
@@ -26,12 +26,15 @@
 <!-- ============ HERO ============ -->
 <section class="cv-hero" id="overview" data-part="Overview">
   <h1 class="serif">Understand the result.<br>Know what to do next.</h1>
-  <p class="cv-hero-sub">Chance AI · Skin care. I redesigned how the analysis explains itself and what to do next.</p>
+  <p class="cv-hero-sub">Chance AI · Skin care. First make the result clear and easy to trust. Then say what to do today. Products come last.</p>
   <dl class="cv-meta">
     <div><dt>Role</dt><dd>Product Designer</dd></div>
     <div><dt>Status</dt><dd>Shipped in Chance AI</dd></div>
     <div><dt>Timeline</dt><dd>Jun–Sep 2026</dd></div>
-    <div><dt>Team</dt><dd>Product &amp; engineering</dd></div>
+  </dl>
+  <dl class="cv-meta cs-split">
+    <div><dt>What I did</dt><dd>Information structure, prototypes, follow-up with multiple images, and error states</dd></div>
+    <div><dt>What the team did</dt><dd>Final polish and development</dd></div>
   </dl>
   <div class="cv-hero-stage">
     <figure class="cv-float f1"><img src="/assets/chance/v2/crop-skin.webp" alt="Skin snapshot rows"><figcaption><b class="serif">Know my skin</b><span>at a glance</span></figcaption></figure>
@@ -71,19 +74,19 @@
 <section class="cv-sec" id="background" data-part="Background">
   <header class="cv-opener">
     <p class="cv-label">Background</p>
-    <h2 class="serif">Our most-used feature<br>ended at the result.</h2>
+    <h2 class="serif">The analysis<br>ended at the result.</h2>
   </header>
   <div class="cs-why">
-    <article class="cs-tab" style="--c:#c4692f;--bg:#fbefe6"><span class="cs-tab-head">Signal</span><div class="cs-tab-body"><strong>#1</strong><p>Skin Care was the most-used feature in Chance AI.</p></div></article>
+    <article class="cs-tab" style="--c:#c4692f;--bg:#fbefe6"><span class="cs-tab-head">Result</span><div class="cs-tab-body"><strong>Flat</strong><p>Score, concerns and products sat side by side. Nothing came first.</p></div></article>
     <article class="cs-tab" style="--c:#7c5cc4;--bg:#f0ebf9"><span class="cs-tab-head">Gap</span><div class="cs-tab-body"><strong>0</strong><p>Next steps after the result. It was the last screen.</p></div></article>
     <article class="cs-tab" style="--c:#3f7a5c;--bg:#e6f1ea"><span class="cs-tab-head">Goal</span><div class="cs-tab-body"><strong>Daily</strong><p>Turn one analysis into a daily habit.</p></div></article>
   </div>
   <div class="cs-goal">
     <div class="cs-goal-big"><small>What we wanted</small><strong>DAU</strong><p>People coming back <em>every day</em>, not just once.</p></div>
-    <div class="cs-goal-list"><h4>What we watched</h4>
-      <div class="cs-row"><div><span>Check-in completion</span><small>Did people finish today’s routine?</small></div><em class="cs-chip">Up</em></div>
-      <div class="cs-row"><div><span>Screen time</span><small>Did they stay with the result?</small></div><em class="cs-chip">Up</em></div>
-      <div class="cs-row is-north"><div><span>DAU &amp; retention</span><small>If both go up, people come back</small></div><em class="cs-chip">The goal</em></div>
+    <div class="cs-goal-list"><h4>What we aimed at</h4>
+      <div class="cs-row"><div><span>Check-in completion</span><small>Did people finish today’s routine?</small></div></div>
+      <div class="cs-row"><div><span>Screen time</span><small>Did they stay with the result?</small></div></div>
+      <div class="cs-row is-north"><div><span>DAU &amp; retention</span><small>Do people come back?</small></div><em class="cs-chip">The goal</em></div>
     </div>
   </div>
 </section>
@@ -151,9 +154,9 @@
       <div class="cs-prob"><b>03</b><p>Questions had nowhere to go.</p></div>
     </div>
     <div class="cs-pg-row">
-      <a class="cs-goalc" href="#s31"><div class="cs-goalc-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><h4>Understand</h4><p>Response structure</p><small>We watched <b>Screen time</b></small></div><figure class="cs-goalc-img"><img src="/assets/chance/v2/card-structure.webp" alt="Care summary card" loading="lazy"></figure></a>
-      <a class="cs-goalc" href="#s34"><div class="cs-goalc-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><h4>Act daily</h4><p>Today’s care and routine</p><small>We watched <b>Check-in completion</b></small></div><figure class="cs-goalc-img"><img src="/assets/chance/preview/s34-routine.webp" alt="Daily routine checklist" loading="lazy"></figure></a>
-      <a class="cs-goalc" href="#s32"><div class="cs-goalc-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5V7a3 3 0 013-3h10a3 3 0 013 3v7a3 3 0 01-3 3H8z"/><path d="M8.5 9.5h7M8.5 13h4.5"/></svg><h4>Keep asking</h4><p>Follow-up and recovery</p><small>We watched <b>Screen time</b></small></div><figure class="cs-goalc-img"><img src="/assets/chance/v2/card-followup.webp" alt="Suggested follow-up questions" loading="lazy"></figure></a>
+      <a class="cs-goalc" href="#s31"><div class="cs-goalc-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><h4>Understand</h4><p>Response structure</p><small>Aims at <b>Screen time</b></small></div><figure class="cs-goalc-img"><img src="/assets/chance/v2/card-structure.webp" alt="Care summary card" loading="lazy"></figure></a>
+      <a class="cs-goalc" href="#s34"><div class="cs-goalc-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg><h4>Act daily</h4><p>Today’s care and routine</p><small>Aims at <b>Check-in completion</b></small></div><figure class="cs-goalc-img"><img src="/assets/chance/preview/s34-routine.webp" alt="Daily routine checklist" loading="lazy"></figure></a>
+      <a class="cs-goalc" href="#s32"><div class="cs-goalc-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5V7a3 3 0 013-3h10a3 3 0 013 3v7a3 3 0 01-3 3H8z"/><path d="M8.5 9.5h7M8.5 13h4.5"/></svg><h4>Keep asking</h4><p>Follow-up and recovery</p><small>Aims at <b>Screen time</b></small></div><figure class="cs-goalc-img"><img src="/assets/chance/v2/card-followup.webp" alt="Suggested follow-up questions" loading="lazy"></figure></a>
     </div>
   </div>
 
@@ -188,6 +191,18 @@
         </div>
       </div>
     </div>
+    <div class="cs-trade">
+      <div>
+        <p class="cv-label">The trade-off</p>
+        <h3 class="serif">I put the products last.</h3>
+        <ol class="cs-order" aria-label="Order of the result"><li>Problem</li><li>Reason</li><li>Today</li><li>Products</li></ol>
+      </div>
+      <dl>
+        <div><dt>What I chose</dt><dd>The problem and the reason come first. Then what to do today. Products come after that.</dd></div>
+        <div><dt>Why</dt><dd>If people don’t understand the result or trust it yet, showing them products doesn’t help.</dd></div>
+        <div><dt>The cost</dt><dd>People see the products later, so fewer may tap them. This is my own judgment. I haven’t tested it.</dd></div>
+      </dl>
+    </div>
   </div>
 
   <!-- 3.2 -->
@@ -216,6 +231,17 @@
           <p class="cv-info-sub">Tap ↺ on the screen to go back to the draft.</p>
         </div>
       </div>
+    </div>
+    <div class="cs-trade">
+      <div>
+        <p class="cv-label">The trade-off</p>
+        <h3 class="serif">Suggestions step aside when you type.</h3>
+      </div>
+      <dl>
+        <div><dt>What I chose</dt><dd>Suggested questions show up first. Once you start typing, they fold away.</dd></div>
+        <div><dt>Why</dt><dd>They help you start. After that, they only take up space.</dd></div>
+        <div><dt>The cost</dt><dd>While you type, you can’t see the suggestions.</dd></div>
+      </dl>
     </div>
   </div>
 
@@ -288,23 +314,20 @@
 
 <!-- ============ OUTCOME ============ -->
 <section class="cv-sec" id="outcome" data-part="Outcome">
-  <header class="cv-opener cs-out-head"><p class="cv-label">Outcome</p><h2 class="serif">The loop shipped.</h2></header>
+  <header class="cv-opener cs-out-head"><p class="cv-label">Outcome</p><h2 class="serif">What’s live,<br>and what I don’t know yet.</h2></header>
   <div class="cs-out">
-    <article class="cs-card cs-art" aria-label="Shipped in Chance AI">
-      <div class="cs-art-stage" aria-hidden="true"><div class="cs-week"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i></div></div>
-      <div class="cs-art-t"><small>Live in the app</small><h4>Shipped in Chance AI</h4></div>
+    <article class="cs-card is-img">
+      <img src="/assets/chance/v2/card-states.webp" width="600" height="385" alt="Several photos selected for one follow-up question" loading="lazy">
+      <div><small>Live</small><p class="cs-q">Follow-up questions with multiple images are live in the app.</p></div>
     </article>
-    <article class="cs-card cs-ba2">
-      <small>Internal team test</small>
-      <div class="cs-ba2-row"><span>Before</span><p>Few could say what to do after an analysis.</p></div>
-      <div class="cs-ba2-row is-after"><span>After</span><p>Most understood their skin and the next step.</p></div>
+    <article class="cs-card">
+      <small>Not proven yet</small>
+      <p class="cs-q">We did not track this feature on its own, so I cannot say how much it helped.</p>
     </article>
-    <article class="cs-card cs-flow">
-      <small>What we watched</small>
-      <div class="cs-flow-in"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.5 12.2l2.4 2.4L15.5 10"/></svg></i><span>Check-in<br>completion</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.8V12l2.8 1.8"/></svg></i><span>Screen<br>time</span></div></div>
-      <svg class="cs-flow-lines" viewBox="0 0 280 56" preserveAspectRatio="none" aria-hidden="true"><path d="M70 0C70 30 140 22 140 54M210 0C210 30 140 22 140 54" fill="none" stroke="#c7c7cc" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
-      <p class="cs-flow-out">DAU &amp; retention</p>
-      <p class="cs-foot">Both went up. Directional only: hard to attribute to this change alone.</p>
+    <article class="cs-card">
+      <small>What I would test next</small>
+      <p class="cs-q">After seeing the result, how many people finish the first care step today?</p>
+      <p class="cs-q">Do they come back a few days later?</p>
     </article>
   </div>
 </section>
@@ -376,10 +399,9 @@
         <div class="ca-lane l1"></div>
         <div class="ca-lane l2"></div>
         <div class="ca-lane l3"></div>
-        <b class="ca-fifty serif">50</b>
       </div>
       <small>Feed cold start</small>
-      <p class="serif">50 AI persona accounts. I wrote every persona, bio and look.</p>
+      <p class="serif">AI persona accounts. I wrote every persona, bio and look.</p>
     </article>
     <article class="ca-card">
       <div class="ca-art ca-event t-one" aria-hidden="true">
@@ -424,18 +446,18 @@
 </div>
 
 
-<script src="/i18n-zh.js?v=20261226-tidy" defer></script>
+<script src="/i18n-zh.js?v=20261227-wc" defer></script>
 <script src="/i18n-zh-cases.js?v=20261219" defer></script>
-<script src="/i18n-zh-chance-story.js?v=3" defer></script>
+<script src="/i18n-zh-chance-story.js?v=4" defer></script>
 <script src="/chance-also.js?v=5"></script>
-<script src="/i18n-zh-chance-also.js?v=6" defer></script>
+<script src="/i18n-zh-chance-also.js?v=7" defer></script>
 <script src="/i18n-zh-ai-blocks.js?v=1" defer></script>
 <script src="/ai-blocks.js?v=1" defer></script>
 <script src="/i18n.js?v=20261221-rev" defer></script><script src="/guide-voice.js?v=20261225-voice2" defer></script>
 <script src="/case-dock.js?v=20261225-honda" defer></script>
 <script src="/site-cursor.js?v=20261221-magnet3" defer></script>
-<script src="/chance-preview-v2.js?v=11" defer></script>
+<script src="/chance-preview-v2.js?v=20261227-facts" defer></script>
 <script src="/chance-story-preview.js?v=9" defer></script>
-<script src="/more-work.js?v=20261225-voice"></script>
+<script src="/more-work.js?v=20261227-wc"></script>
 </body>
 </html>

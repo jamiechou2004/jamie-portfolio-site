@@ -92,13 +92,13 @@
     ["lab.html", "Gallery"],
   ];
   // Not in the menu while still being built (Jamie, 2026-12-26); their cards stay on Home and Work. Remove an entry here to list it again.
-  const HIDDEN = ["worldcup.html", "deloitte.html"];
+  const HIDDEN = ["deloitte.html"];
   const projectLinks = [
     ["chance.html", "Chance AI"],
+    ["worldcup.html", "World Cup photos"],
     ["shopwise.html", "Shopwise"],
     ["axel.html", "Axel SaaS"],
     ["tiktok.html", "TikTok Local Dining"],
-    ["worldcup.html", "Player match"],
     ["deloitte.html", "Deloitte x SCADpro"],
   ].filter(([href]) => !HIDDEN.includes(href));
   const chapterSourceLinks = Array.from(document.querySelectorAll(".case-chapter-nav a[href^='#']"));
@@ -729,7 +729,7 @@ const shapes={
 for(const a of document.querySelectorAll('.portfolio-rail__link')){
  const href=a.getAttribute('href')||'';let key=href.split('#')[0].split('/').pop();if(key&&!key.includes('.'))key+='.html';if(a.dataset.label==='Resume'||/resume/i.test(href))key='resume';if(href.includes('linkedin'))key='linkedin';if(href.includes('github.com'))key='github';if(a.hasAttribute('data-contact-open'))key='email';
  const icon=document.createElement('span');icon.className='np-icon';icon.setAttribute('aria-hidden','true');
- icon.innerHTML=shapes[key]?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${shapes[key]}</svg>`:({ 'chance.html':'01','shopwise.html':'02','axel.html':'03','tiktok.html':'04','worldcup.html':'05','deloitte.html':'06'}[key]||a.querySelector('.portfolio-rail__index')?.textContent.trim()||'•');a.prepend(icon);
+ icon.innerHTML=shapes[key]?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${shapes[key]}</svg>`:({ 'chance.html':'01','worldcup.html':'02','shopwise.html':'03','axel.html':'04','tiktok.html':'05','deloitte.html':'06'}[key]||a.querySelector('.portfolio-rail__index')?.textContent.trim()||'•');a.prepend(icon);
  if(['chance.html','shopwise.html','axel.html','tiktok.html','worldcup.html','deloitte.html'].includes(key)||href.startsWith('#')){a.classList.add('np-project');icon.classList.add('np-project-number');}
  if(!a.hasAttribute('aria-label'))a.setAttribute('aria-label',a.dataset.label||a.textContent.trim());
 
@@ -737,10 +737,10 @@ for(const a of document.querySelectorAll('.portfolio-rail__link')){
 // Unavailable work remains visible without offering a navigation action.
 for(const link of document.querySelectorAll('a[href]')){
  if((link.getAttribute('href')||'').startsWith('#'))continue;
- if(/\/(deloitte|worldcup)(\.html)?$/.test(new URL(link.href,location.href).pathname)){
+ if(/\/deloitte(\.html)?$/.test(new URL(link.href,location.href).pathname)){
   const label=document.createElement('span');
   for(const attr of link.attributes)if(!['href','target','download','tabindex','role'].includes(attr.name))label.setAttribute(attr.name,attr.value);
-  label.innerHTML=link.innerHTML;label.setAttribute('aria-disabled','true');label.classList.add('portfolio-unavailable');label.removeAttribute('title');label.dataset.workInProgress='';label.setAttribute('aria-label',(/\/worldcup(\.html)?$/.test(new URL(link.href,location.href).pathname)?'Player match':'Deloitte x SCADpro')+' — Still working on it');link.replaceWith(label);
+  label.innerHTML=link.innerHTML;label.setAttribute('aria-disabled','true');label.classList.add('portfolio-unavailable');label.removeAttribute('title');label.dataset.workInProgress='';label.setAttribute('aria-label','Deloitte x SCADpro — Still working on it');link.replaceWith(label);
   const railLabel=label.querySelector('.portfolio-rail__label');if(railLabel&&!railLabel.querySelector('.np-wip'))railLabel.insertAdjacentHTML('beforeend','<svg class="np-wip" width="20" height="20" style="display:inline-block;margin-left:6px;vertical-align:-3px;flex:none" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><g transform="translate(-4.8 -3.2) scale(.31)"><image href="/assets/guide/toy/stand.webp" x="0" y="0" width="160" height="160"/><rect x="59" y="50.5" width="13" height="20" rx="6.5" fill="#fff"/><rect x="88" y="50.5" width="13" height="20" rx="6.5" fill="#fff"/><image href="/assets/guide/toy/hat.webp" x="0" y="0" width="160" height="160"/></g></svg>');
  }
 }

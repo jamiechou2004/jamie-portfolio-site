@@ -1,6 +1,6 @@
 /* Also at Chance: persona lanes, typed prompt, row arrows. (Reflection uses the internship set in chance-preview-v2.js.) */
 document.addEventListener('DOMContentLoaded', () => {
-  // persona accounts drifting by (illustrative handles, 50 in total)
+  // persona accounts drifting by (illustrative handles)
   const names = ['glowwithlena','mira.skin','dewydays','noah.routine','skinbysol','ivy.morning','calm.cleanse','spf.everyday','tess.glow','juno.care','barefaced.kai','rin.rituals','oat.and.honey','lumi.notes','sage.skin','aria.daily','kiki.dew','milo.mask','nora.serum','pia.selfcare'];
   const bios = ['oily · T-zone','dry winters','acne journey','minimal routine','SPF nerd','sensitive skin','night owl','10-step fan'];
   const tones = [['#f6c9a6','#e7925f'],['#d6c6f0','#9a7fd1'],['#c8e0bd','#4f8a69'],['#f1e3c5','#c9a46b'],['#cbdcf2','#6f93c9'],['#2b2b2b','#111']];

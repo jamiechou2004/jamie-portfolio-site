@@ -24,11 +24,11 @@
   const icon = (name, cls = '') => `<svg class="${cls}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[name]}</svg>`;
   const LINKS = [['work', 'Work', '作品'], ['about', 'About', '关于我'], ['lab', 'Gallery', '探索'], ['resume', 'Resume', '简历']];
   // Not in the menu while still being built (Jamie, 2026-12-26); their cards stay on Home and Work. Remove an entry here to list it again.
-  const HIDDEN = ['worldcup', 'deloitte'];
+  const HIDDEN = ['deloitte'];
   // key, name, still being built
   const PROJECTS = [
-    ['chance', 'Chance AI'], ['shopwise', 'Shopwise'], ['axel', 'Axel SaaS'],
-    ['tiktok', 'TikTok Local Dining'], ['worldcup', 'Player match', true], ['deloitte', 'Deloitte x SCADpro', true],
+    ['chance', 'Chance AI'], ['worldcup', 'World Cup photos'], ['shopwise', 'Shopwise'], ['axel', 'Axel SaaS'],
+    ['tiktok', 'TikTok Local Dining'], ['deloitte', 'Deloitte x SCADpro', true],
   ].filter(([key]) => !HIDDEN.includes(key));
   const CONTACT = [
     ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/jamie-zihan-chou/'],
@@ -50,7 +50,7 @@
     shopwise: ['A whole home, within budget', '在预算内布置整个家'],
     axel: ['A restaurant’s day in one place', '餐厅的一天，都在一处'],
     tiktok: ['From food video to the place', '从美食视频到店里'],
-    worldcup: ['Still tuning the prompts', 'prompt 还在调'],
+    worldcup: ['An AI photo that still looks like you', '还像你自己的 AI 照片'],
     deloitte: ['Still building this one', '这个还在做'],
   };
   const GUIDE = `<svg viewBox="4 1 32 36" aria-hidden="true"><g transform="translate(-6.4 -6.2) scale(.33)"><image href="${BASE}assets/guide/toy/stand.webp" x="0" y="0" width="160" height="160"/><g class="sd-eyes"><rect x="59" y="50.5" width="13" height="20" rx="6.5" fill="#fff"/><rect x="88" y="50.5" width="13" height="20" rx="6.5" fill="#fff"/></g><g class="sd-hat"><image href="${BASE}assets/guide/toy/hat.webp" x="0" y="0" width="160" height="160"/></g></g></svg>`;
@@ -63,7 +63,7 @@
       <a class="sd-link" data-say="${key}" href="/${key}"${key === here ? ' aria-current="page"' : ''}${key === 'work' ? ' data-panel="work"' : ''}>
         <span class="sd-grow"><span data-key="${key}">${en}</span>${key === 'work' ? icon('caret', 'sd-caret') : ''}</span></a>`;
     const card = ([key, name, soon]) => {
-      const inner = `<img src="${BASE}assets/nav/${key}.webp" alt="" width="560" height="350" decoding="async">${name}`;
+      const inner = `<img src="${BASE}assets/nav/${key}.webp${key === 'worldcup' ? '?v=2' : ''}" alt="" width="560" height="350" decoding="async">${name}`;
       return soon ? `<span class="sd-card" data-say="${key}" aria-disabled="true">${inner}</span>` : `<a class="sd-card" data-say="${key}" href="/${key}"${key === here ? ' aria-current="page"' : ''}>${inner}</a>`;
     };
 
