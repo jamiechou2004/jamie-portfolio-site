@@ -1,11 +1,4 @@
-/* Project covers: one big device plays the real flow, the small pixel guide stands beside it and watches.
-   Work = pale light shaped by what each product does (unfinished ones are being built by the guide), Gallery = white stage. Films in assets/covers/, made by one canvas script. */
-.wk-grid .hp-cover.cv{position:relative;display:block;overflow:hidden;background:#ece9e4!important}
-.wk-grid .hp-cover.cv.cv-w{background:#fff!important}
+/* "Still building" covers: the small pixel guide, in a hard hat, puts a blank screen together block by block. Films in assets/covers/. */
+.wk-grid .hp-cover.cv{position:relative;display:block;overflow:hidden;background:#eef4f2!important}
 .wk-grid .hp-cover.cv>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:visible;pointer-events:none}
 .wk-grid .hp-cover.cv .wip-pill{z-index:1}
-
-/* Gallery page: the film sits on the right of the white card and melts into it */
-.lc-film{position:absolute;right:-24px;top:0;height:100%!important;width:auto!important;max-width:none!important;aspect-ratio:16/10;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 33%);mask-image:linear-gradient(90deg,transparent 6%,#000 33%)}
-@media(max-width:1100px){.lc-film{left:50%;right:auto;transform:translateX(-50%);-webkit-mask-image:none;mask-image:none}}
-@media(max-width:1100px){.lc-art:has(.lc-film)~.lc-copy{padding-top:20px}}
