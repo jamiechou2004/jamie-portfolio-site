@@ -3,7 +3,7 @@
    To remove for good: delete this file, xmas.css and assets/xmas, and the two tags in every page's <head>. */
 (() => {
   // THE Christmas switch. false turns all of it off at once, on every page: lights, hats, the pixel house before the homepage,
-  // the couch guide on the homepage and the About portrait. Everything waits for html.xmas, which only this file sets.
+  // the couch guide on the homepage, the About portrait, and the TV and the jelly game on About (about.html takes those two out). Everything waits for html.xmas, which only this file sets.
   const CHRISTMAS = true;
   if (!CHRISTMAS) return;
   const LAST_DAY = new Date(2027, 0, 2); // off from January 2, in the visitor's own time zone
