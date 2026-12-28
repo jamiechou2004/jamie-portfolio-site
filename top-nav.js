@@ -1,7 +1,7 @@
 /* Top nav (Dec 2026): one glass capsule at the top centre. Replaces the left rail on Home, Work, About, Gallery and Resume,
    so the page itself sits in the middle of the screen.
    Pointing at a word opens the capsule downwards and answers it: the projects, who Jamie is, the résumé facts, how to reach him.
-   Scrolling down folds it to logo + where you are + contact; scrolling up or pointing at it unfolds it.
+   Scrolling down folds it to the guide's face + where you are + contact; scrolling up or pointing at it unfolds it.
    Loaded in <head> so the old rail never flashes. Phones keep the site header. Styles: top-nav.css. */
 (() => {
   const root = document.documentElement;
@@ -35,7 +35,7 @@
   const img = (src, w, h) => `<img src="${BASE}assets/nav/${src}.webp" alt="" width="${w}" height="${h}" decoding="async">`;
   const PANES = {
     work: `<div class="tn-cards">${PROJECTS.map(([k, name, en, zh]) => `<a href="/${k}">${img(k, 560, 350)}<b>${name}</b>${t(en, zh)}</a>`).join('')}</div>`,
-    about: `<a class="tn-who" href="/about">${img('peek/jamie', 400, 400)}<span class="tn-words"><b>${t('I’m a product designer who makes complex systems feel simple.', '我是产品设计师，擅长把复杂的系统变得简单好用。')}</b>${t('UX Design at SCAD, graduating 2027', 'SCAD 用户体验设计，2027 年毕业')}</span></a>`,
+    about: `<a class="tn-who" href="/about">${img(root.classList.contains('xmas') ? 'peek/jamie-xmas' : 'peek/jamie', 400, 400)}<span class="tn-words"><b>${t('I’m a product designer who makes complex systems feel simple.', '我是产品设计师，擅长把复杂的系统变得简单好用。')}</b>${t('UX Design at SCAD, graduating 2027', 'SCAD 用户体验设计，2027 年毕业')}</span></a>`,
     lab: `<div class="tn-cards">${GALLERY.map(([k, name]) => `<a href="/${k}">${img(`peek/${k}`, 400, 400)}<b>${name}</b></a>`).join('')}</div>`,
     resume: `<a class="tn-cv" href="/resume"><span class="tn-paper">${img('peek/resume-en', 420, 594)}${img('peek/resume-zh', 420, 594)}</span><span class="tn-words"><b>${t('Available June 2027', '2027 年 6 月可入职')}</b>${JOBS.map(([name, en, zh]) => `<span class="tn-job"><i>${name}</i>${t(en, zh)}</span>`).join('')}</span></a>`,
     mail: `<div class="tn-mailpane">${CONTACT.map(([k, name, href]) => (href
@@ -53,7 +53,7 @@
     nav.setAttribute('translate', 'no'); // switches language below, not through i18n.js
     nav.innerHTML = `
       <div class="tn-row">
-        <a class="tn-home" href="/" aria-label="Home"${here === 'home' ? ' aria-current="page"' : ''}><img src="${BASE}assets/identity/r2-ribbon.svg" alt="" width="29" height="30"></a>
+        <a class="tn-home" href="/" aria-label="Home"${here === 'home' ? ' aria-current="page"' : ''}>${window.guideFace()}</a>
         ${LINKS.map(([k, en, zh]) => `<a class="tn-link" data-pane="${k}" href="/${k}"${k === here ? ' aria-current="page"' : ''}>${t(en, zh)}</a>`).join('')}
         <button class="tn-mail" data-pane="mail" type="button" aria-expanded="false" aria-label="Contact">${icon(ICON.mail)}</button>
       </div>
