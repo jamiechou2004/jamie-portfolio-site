@@ -1,5 +1,5 @@
 /* Project covers: one big device plays the real flow, the small pixel guide stands beside it and watches.
-   Work = pale mesh gradient with a tinted ink fold, one hue per project, Gallery = white stage. Films in assets/covers/, made by one canvas script. */
+   Work = pale light shaped by what each product does, Gallery = white stage. Films in assets/covers/, made by one canvas script. */
 .wk-grid .hp-cover.cv{position:relative;display:block;overflow:hidden;background:#ece9e4!important}
 .wk-grid .hp-cover.cv.cv-w{background:#fff!important}
 .wk-grid .hp-cover.cv>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:visible;pointer-events:none}
