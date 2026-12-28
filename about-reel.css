@@ -16,7 +16,8 @@
 @media(max-width:820px){
   .ab-reel{padding-bottom:44px}
   .reel{border-radius:20px}
-  .reel-key{left:14px;bottom:14px;gap:10px;font-size:15px}
+  .reel-key{left:14px;bottom:14px}
+  .reel-ball + span{display:none} /* it would sit on the guide */
   .reel-ball{width:48px;height:48px}
   .reel-ball svg{width:20px;height:20px}
 }
