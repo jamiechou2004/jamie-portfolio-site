@@ -56,7 +56,10 @@
 @media(hover:hover){.tn-cards a:hover img{transform:scale(1.03)}}
 
 .tn :is(.tn-who,.tn-cv){display:flex;align-items:center;gap:24px;padding-right:10px}
-.tn-who img{width:148px;border-radius:18px}
+/* pixel Jamie with the guide on his shoulder: 4 frames of 74 x 74, shown at 2x. They blink, then the guide says hi. */
+.tn-me{display:block;flex:none;width:148px;height:148px;border-radius:18px;background:url(assets/me/nav.webp?v=1) 0 0/592px 148px no-repeat;image-rendering:pixelated}
+.is-open #tn-about:not([inert]) .tn-me{animation:tn-me 3.6s step-end infinite}
+@keyframes tn-me{0%,24%{background-position:0 0}20%{background-position:-148px 0}42%,54%,66%{background-position:-444px 0}48%,60%,72%{background-position:-296px 0}80%{background-position:0 0}}
 .tn-words{display:block;width:252px;font-size:14px}
 .tn-words>b{margin-bottom:10px;font-size:19px;line-height:1.28;letter-spacing:-.02em}
 .tn-paper{display:block;flex:none;width:148px;height:172px;overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 0 0 .5px rgba(20,22,26,.14)}
