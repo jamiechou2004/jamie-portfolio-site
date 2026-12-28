@@ -75,7 +75,7 @@
       <div class="sd-peek" aria-hidden="true"><div class="sd-peek__at"><div class="sd-peek__up">${GUIDE}</div><div class="sd-say"></div></div></div>
       <div class="site-dock">
         <div class="sd-row">
-          <a class="sd-home" data-say="home" href="/" aria-label="Home"${here === 'home' ? ' aria-current="page"' : ''}>${window.guideFace()}</a>
+          <a class="sd-home" data-say="home" href="/" aria-label="Home"${here === 'home' ? ' aria-current="page"' : ''}><img src="${BASE}assets/identity/r2-ribbon.svg" alt="" width="29" height="30"></a>
           ${LINKS.map(link).join('')}
           <button class="sd-mail" data-say="mail" type="button" data-panel="mail" aria-expanded="false" aria-label="Contact">${icon('mail')}</button>
         </div>

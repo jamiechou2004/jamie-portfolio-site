@@ -1,6 +1,6 @@
-/* About portrait, Christmas version (Dec 2026). The 3D Jamie and the guide on his shoulder wear Santa hats (about-xmas.css swaps the picture);
+/* About portrait, Christmas version (Dec 2026). The photo wears a pixel-art Santa hat and Christmas jumper (about-xmas.css swaps the picture);
    a tap turns it into pixels: Jamie in his snowy yard, the guide comes out of the house and stops beside him, he lights up and waves. Another tap brings the photo back.
-   Needs html.xmas (xmas.js), so it stops on the same day as the hats and the plain portrait returns.
+   Needs html.xmas (xmas.js), so it stops on the same day as the hats and the old doodle portrait returns.
    To remove for good: delete this file, about-xmas.css and assets/xmas/portrait, and the two tags in about.html. */
 (() => {
   'use strict';
@@ -8,13 +8,13 @@
   if (!button || !html.classList.contains('xmas')) return;
   const status = document.querySelector('.ab-portrait-status'), calm = matchMedia('(prefers-reduced-motion: reduce)');
   const L = pair => pair[html.dataset.language === 'zh' ? 1 : 0];
-  const TEXT = { off: ['Turn the portrait into a pixel Christmas', '把头像变成像素圣诞'], on: ['Back to the portrait', '变回头像'], said: ['Pixel Jamie is waving at you, with the guide beside him.', '像素 Jamie 正在向你招手，小向导站在他旁边。'] };
+  const TEXT = { off: ['Turn the photo into a pixel Christmas', '把照片变成像素圣诞'], on: ['Back to the photo', '变回照片'], said: ['Pixel Jamie is waving at you, with the guide beside him.', '像素 Jamie 正在向你招手，小向导站在他旁边。'] };
   const label = () => button.setAttribute('aria-label', L(on ? TEXT.on : TEXT.off));
 
   /* ---------- pictures ---------- */
   const DIR = '/assets/xmas/portrait/', load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   let photo, cast, yard, toys, ready = null;
-  const fetchAll = () => ready ||= Promise.all([load('/assets/me/jamie-xmas-small.webp?v=1'), load(`${DIR}jamie.webp?v=2`), load(`${DIR}yard.webp?v=1`), load('/assets/tv/xmas-sprites.webp')]).then(p => { [photo, cast, yard, toys] = p; }).catch(e => { ready = null; throw e; });
+  const fetchAll = () => ready ||= Promise.all([load(`${DIR}photo.jpg?v=3`), load(`${DIR}jamie.webp?v=2`), load(`${DIR}yard.webp?v=1`), load('/assets/tv/xmas-sprites.webp')]).then(p => { [photo, cast, yard, toys] = p; }).catch(e => { ready = null; throw e; });
   button.addEventListener('pointerenter', () => fetchAll().catch(() => {}), { once: true });
 
   /* ---------- the stage: W x H art pixels, each S x S on the canvas; low is a little taller, for the close-up ---------- */
@@ -80,8 +80,8 @@
     if (lit > .3) for (let i = 0; i < 9; i++) { const c = t * .8 + i * .37, q = c % 1, m = Math.floor(c), a = chance(i, m) * Math.PI * 2, x = ME.x + Math.cos(a) * (34 + 16 * chance(i, m + 3)), y = 132 + Math.sin(a) * (58 + 12 * chance(i, m + 7)), b = q < .2 || q > .8 ? 0 : q < .35 || q > .65 ? 1 : 2; dot('#fff6cf', x, y); if (b) { dot('#ffe08a', x - b, y, b * 2 + 1); dot('#ffe08a', x, y - b, 1, b * 2 + 1); dot('#ffffff', x, y); } }
     for (const f of flakes) dot(f.w > 1 ? '#fff' : '#cfdcfa', Math.floor((f.x + Math.sin(t * .8 + f.p) * 5 - t * 3 + W * 99) % W), Math.floor((f.y + t * f.v) % (DEEP + 4) - 2), f.w, f.w);
   }
-  // he starts where his face is in the portrait, then the picture steps back to show the yard
-  function camera(t) { const k = ease((t - PULL[0]) / (PULL[1] - PULL[0])), z = 1.48 ** (1 - k), x = (ME.x - 66.5 / 1.48) * (1 - k), y = (ME.y - 59.5 - 93 / 1.48) * (1 - k); out.drawImage(low, x, y, W / z, H / z, 0, 0, W * S, H * S); }
+  // he starts exactly where his face is in the photo, then the picture steps back to show the yard
+  function camera(t) { const k = ease((t - PULL[0]) / (PULL[1] - PULL[0])), z = 1.48 ** (1 - k), x = (ME.x - 79.7 / 1.48) * (1 - k), y = (ME.y - 59.5 - 69.9 / 1.48) * (1 - k); out.drawImage(low, x, y, W / z, H / z, 0, 0, W * S, H * S); }
   const order = (x, y) => Math.hypot(x - 78, y - 80) / 151 * .6 + BAYER[(y / 4) % 4 * 4 + (x / 4) % 4] / 16 * .4; // which cell goes when, from his face outwards
   function draw(t) {
     out.imageSmoothingEnabled = false;

@@ -1,6 +1,7 @@
 /* Christmas dress-up: see xmas.js. Everything here waits for html.xmas, so it goes away with the class. */
 /* logo: the hat sits above the old 100 x 104 drawing, so the picture grows upwards and nothing moves */
-html.xmas :is(.brand-mark,.portfolio-rail__mark) img[src*="r2-ribbon"]{content:url(/assets/xmas/logo.svg?v=1);height:41.2px;margin-top:-9.2px;max-width:none;object-fit:contain;overflow:visible}
+html.xmas :is(.brand-mark,.portfolio-rail__mark,.sd-home,.tn-home) img[src*="r2-ribbon"]{content:url(/assets/xmas/logo.svg?v=1);height:41.2px;margin-top:-9.2px;max-width:none;object-fit:contain;overflow:visible}
+html.xmas .sd-home img[src*="r2-ribbon"]{height:38.9px;margin-top:-8.9px}
 /* the page guide: a hat rendered for each frame of its idle strip, riding on the body so it squashes and hops along */
 html.xmas .gg-character .gg-body{overflow:visible}
 html.xmas .gg-character .gg-body::after{content:"";position:absolute;left:43px;top:-25px;width:99px;height:76px;background:url(/assets/xmas/hat.webp?v=1) 0 0/100% 100% no-repeat;pointer-events:none}
