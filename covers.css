@@ -1,4 +1,4 @@
-/* Project covers: the app's real screens in a row, the pixel guide hops along their tops.
+/* Project covers: one big device plays the real flow, the small pixel guide stands beside it and watches.
    Work = black stage, Gallery = white stage. Films in assets/covers/, made by one canvas script. */
 .wk-grid .hp-cover.cv{position:relative;display:block;overflow:hidden;background:#08080a!important}
 .wk-grid .hp-cover.cv.cv-w{background:#fff!important}
