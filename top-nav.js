@@ -1,12 +1,20 @@
 /* Top nav (Dec 2026): one glass capsule at the top centre. Replaces the left rail on Home, Work, About, Gallery and Resume,
    so the page itself sits in the middle of the screen.
-   One black shape is the whole feedback: it rests on the page you are on (on Home, on Contact), glides to whatever you point at,
+   One black shape is the whole feedback: it rests on the page you are on (on Home there is none), glides to whatever you point at,
    and turns the words white exactly where it passes. It is a second, white-on-black copy of the row (.tn-ink), clipped to that shape.
    Pointing at a word also opens the capsule downwards and answers it: the projects, who Jamie is, the résumé facts, how to reach him.
-   Scrolling down folds it to logo + where you are + contact; scrolling up or pointing at it unfolds it.
+   Scrolling down folds it to logo + where you are; scrolling up or pointing at it unfolds it.
    Loaded in <head> so the old rail never flashes. Phones keep the site header. Styles: top-nav.css. */
 (() => {
   const root = document.documentElement;
+  // The left rail is kept (Jamie, 2026-12-29): open any main page with ?nav=rail to use it for this tab, ?nav=top to come back.
+  const ask = new URLSearchParams(location.search).get('nav');
+  let old = ask === 'rail';
+  try {
+    if (ask) sessionStorage.setItem('nav', ask);
+    old = sessionStorage.getItem('nav') === 'rail';
+  } catch (_) { /* works without storage, one page at a time */ }
+  if (old) return;
   root.dataset.nav = 'top';
   const BASE = new URL('.', document.currentScript.src).href;
 
@@ -57,7 +65,7 @@
       <div class="tn-row">
         <a class="tn-home" href="/" aria-label="Home"${here === 'home' ? ' aria-current="page"' : ''}><img src="${BASE}assets/identity/r2-ribbon.svg" alt="" width="29" height="30"></a>
         ${LINKS.map(([k, en, zh]) => `<a class="tn-link" data-pane="${k}" href="/${k}"${k === here ? ' aria-current="page"' : ''}>${t(en, zh)}</a>`).join('')}
-        <button class="tn-mail" data-pane="mail" type="button" aria-expanded="false" aria-label="Contact">${icon(ICON.mail)}</button>
+        <button class="tn-link tn-mail" data-pane="mail" type="button" aria-expanded="false">${t('Contact', '联系')}</button>
       </div>
       <div class="tn-ink" aria-hidden="true"></div>
       <div class="tn-panes">${ORDER.map((k) => `<div class="tn-pane" id="tn-${k}" inert>${PANES[k]}</div>`).join('')}</div>`;
@@ -87,7 +95,7 @@
     // Where the black shape goes. The row's final widths are known, so it moves with the fold instead of after it.
     const slide = () => {
       const spot = links.find((a) => a.matches('.is-spot'))?.dataset.pane;
-      const rest = links.some((a) => a.dataset.pane === here) ? here : folded && spot ? spot : 'mail';
+      const rest = links.some((a) => a.dataset.pane === here) ? here : folded && spot ? spot : '';
       const to = aim || open || rest;
       let x = parseFloat(getComputedStyle(row).paddingLeft) + row.firstElementChild.offsetWidth;
       let w = 0;
@@ -96,8 +104,12 @@
         if (a.dataset.pane === to && wide) { w = wide; break; }
         x += wide;
       }
-      if (!w) { x += 6; w = 44; }
+      ink.classList.toggle('is-away', !w);
+      if (!w) { nav.dataset.shape = ''; return; } // Home: it fades out where it was
+      // Coming from nowhere it appears in place; only between words does it glide.
+      if (nav.dataset.shape !== 'on') { ink.style.transition = 'opacity .16s'; requestAnimationFrame(() => requestAnimationFrame(() => { ink.style.transition = ''; })); }
       const total = folded ? full - links.reduce((sum, a) => sum + (a.matches('.is-spot') ? 0 : a.wide), 0) : full;
+      nav.dataset.shape = 'on';
       ink.style.clipPath = `inset(6px ${total - x - w}px 6px ${x}px round 22px)`;
     };
     const size = () => {
@@ -152,23 +164,39 @@
       last = y;
       if (open && down) show('');
       spy();
-      fold(y > 140 && down && !nav.matches(':hover, :focus-within') || folded && down);
+      fold(y > 140 && down && !nav.matches(':hover') && !nav.querySelector(':focus-visible') || folded && down);
       size();
     }, { passive: true });
 
-    nav.addEventListener('pointerover', (event) => {
+    // Unfolding slides other words under a pointer that hasn't moved. Until it settles nothing opens and nothing can be clicked;
+    // after that the first real move counts.
+    let still = 0;
+    const point = (event) => {
       if (event.pointerType === 'touch' || !canHover.matches) return;
+      if (folded) {
+        still = performance.now() + 450;
+        aim = '';
+        fold(false);
+        size();
+        return;
+      }
+      if (performance.now() < still) return;
+      if (event.type === 'pointermove') {
+        if (!still) return;
+        still = 0;
+      } else if (still) return;
       clearTimeout(timer);
-      const over = event.target.closest('.tn-row [data-pane]');
-      aim = over ? over.dataset.pane : event.target.closest('.tn-panes') ? open : '';
+      const trigger = event.target.closest('.tn-row [data-pane]');
+      aim = trigger ? trigger.dataset.pane : event.target.closest('.tn-panes') ? open : '';
       slide();
-      if (folded) { fold(false); size(); after(260, () => { const k = nav.querySelector('.tn-row [data-pane]:hover')?.dataset.pane; if (k) show(k); }); return; }
-      const trigger = event.target.closest('[data-pane]');
       // A short wait before the first opening, so crossing the capsule doesn't set it off; then words swap at once.
       if (trigger) after(open ? 40 : 90, () => show(trigger.dataset.pane));
       else if (event.target.closest('.tn-home')) after(140, () => show(''));
-    });
-    nav.addEventListener('pointerleave', (event) => { if (event.pointerType === 'touch') return; aim = ''; after(200, () => { show(''); slide(); }); });
+    };
+    nav.addEventListener('pointerover', point);
+    nav.addEventListener('pointermove', point);
+    nav.addEventListener('click', (event) => { if (event.detail && performance.now() < still) { event.preventDefault(); event.stopPropagation(); } }, true);
+    nav.addEventListener('pointerleave', (event) => { if (event.pointerType === 'touch') return; aim = ''; still = 0; after(200, () => { show(''); slide(); }); });
     // A mouse click on Contact follows a hover that already opened it; touch and keyboard toggle.
     mail.addEventListener('click', (event) => show(open === 'mail' && !(event.detail && canHover.matches) ? '' : 'mail'));
     nav.addEventListener('click', (event) => { if (event.target.closest('[data-contact-open]')) show(''); });

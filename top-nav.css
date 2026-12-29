@@ -19,8 +19,8 @@
   /* the two glass balls in the corner sit on the capsule's centre line */
   html[data-nav=top] body .language-switch{top:20px}
 
-  /* the black shape is the pointer while you are on the words */
-  html:has(.tn-row [data-pane]:hover) .portfolio-cursor{opacity:0}
+  /* the pointer dot inverts on the row, so it shows on the black shape, on its white words and on the glass */
+  html:has(.tn-row:hover) .portfolio-cursor{width:11px!important;height:11px!important;background:#fff;border:0;box-shadow:none;mix-blend-mode:difference}
 }
 .tn *{box-sizing:border-box}
 .tn :is(a,button){font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;background:none;border:0;margin:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -30,16 +30,14 @@
 .tn .tn-home{position:relative;display:grid;place-items:center;flex:none;width:54px;height:44px}
 .tn-home img{display:block;width:29px;height:30px}
 .tn .tn-link{position:relative;display:flex;justify-content:center;align-items:center;flex:none;width:var(--w,auto);height:44px;padding:0 17px;color:#33353a;font-weight:550;overflow:hidden;transition:color .2s,width .42s var(--ease),padding .42s var(--ease),opacity .2s}
-.tn .tn-mail{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-left:6px;border-radius:50%;color:#33353a}
-.tn .tn-mail:focus-visible{outline-offset:2px;border-radius:50%}
-.tn-mail svg{width:20px;height:20px}
 
 /* the black shape: the same row again, white on black, cut to where it is */
-.tn-ink{background:#111;pointer-events:none;clip-path:inset(6px 6px 6px calc(100% - 50px) round 22px);transition:clip-path .36s var(--ease)}
-.tn .tn-ink :is(.tn-link,.tn-mail){color:#fff}
+.tn-ink{background:#111;pointer-events:none;clip-path:inset(6px 6px 6px calc(100% - 50px) round 22px);transition:clip-path .36s var(--ease),opacity .16s}
+.tn-ink.is-away{opacity:0}
+.tn .tn-ink .tn-link{color:#fff}
 .tn-row:active+.tn-ink{background:#2b2d31}
 
-/* folded: logo, where you are, contact */
+/* folded: logo, where you are */
 .is-folded .tn-link:not(.is-spot){width:0;padding:0;opacity:0;visibility:hidden}
 .tn.is-measuring,.tn.is-measuring *{transition:none!important}
 .tn.is-measuring .tn-link{width:auto!important;padding:0 17px!important}
