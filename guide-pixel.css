@@ -1,0 +1,47 @@
+/* The pixel guide: the same character as the "Don't click him" film and the Still building covers. Black, orange scarf, no smoothing.
+   One square is 160/54 of the .gg-character box. The body is a picture (assets/guide/pixel, drawn by code); the face is HTML,
+   so every expression, the gaze and the tap squash keep working, and it moves in whole squares. Loaded after every other guide stylesheet. */
+.gg-character.gg-character .gg-body{left:0;top:0;width:160px;height:160px;border-radius:0;background:url(assets/guide/pixel/stand.webp) 0 0/160px 160px no-repeat;box-shadow:none;transform-origin:50% 84%}
+.gg-character.gg-character :is(.gg-foot,.gg-hand,.gg-curious){display:none!important}
+.gg-character.gg-character .gg-shadow{left:50.37px;top:133.33px;width:62.22px;height:2.96px;border-radius:0;background:#0000001a}
+.gg-character.gg-character .gg-eye{box-sizing:border-box;width:17.78px;height:26.67px;top:47.41px;border:0;border-radius:0;background:#fffaf0;box-shadow:none;clip-path:polygon(33.33% 0%,66.67% 0%,66.67% 11.11%,83.33% 11.11%,83.33% 22.22%,100% 22.22%,100% 77.78%,83.33% 77.78%,83.33% 88.89%,66.67% 88.89%,66.67% 100%,33.33% 100%,33.33% 88.89%,16.67% 88.89%,16.67% 77.78%,0% 77.78%,0% 22.22%,16.67% 22.22%,16.67% 11.11%,33.33% 11.11%);transition:none}
+.gg-character.gg-character .gg-left{left:53.33px}.gg-character.gg-character .gg-right{left:91.85px}
+.gg-character.gg-character .gg-smile{left:71.11px;top:80.00px;width:17.78px;height:5.93px;border-radius:0;background:#fffaf0;clip-path:polygon(0% 0%,16.67% 0%,16.67% 50%,83.33% 50%,83.33% 0%,100% 0%,100% 50%,83.33% 50%,83.33% 100%,16.67% 100%,16.67% 50%,0% 50%)}
+.gg-character.gg-character[data-state] .gg-body{opacity:1}
+.gg-character.gg-character[data-state=Happy] .gg-eye{width:17.78px;height:11.85px;top:56.30px;margin-left:0;border:0;border-radius:0;background:#fffaf0;clip-path:polygon(33.33% 0%,66.67% 0%,66.67% 25%,83.33% 25%,83.33% 50%,100% 50%,100% 100%,83.33% 100%,83.33% 75%,66.67% 75%,66.67% 50%,33.33% 50%,33.33% 75%,16.67% 75%,16.67% 100%,0% 100%,0% 50%,16.67% 50%,16.67% 25%,33.33% 25%)}
+.gg-character.gg-character.gg-character:is([data-state=Happy],[data-state=Celebrating]) .gg-smile{opacity:1;left:71.11px;top:80.00px;width:17.78px;height:5.93px}
+.gg-character.gg-character.gg-character[data-state=Curious] :is(.gg-eye,.gg-shadow,.gg-smile){opacity:1!important}
+.gg-character.gg-character.gg-character[data-state=Curious] .gg-left{left:53.33px;top:44.44px;width:17.78px;height:29.63px}
+.gg-character.gg-character.gg-character[data-state=Curious] .gg-right{left:91.85px;top:56.30px;width:17.78px;height:17.78px}
+.gg-character.gg-character.gg-character[data-state=Curious] .gg-smile{left:77.04px;top:80.00px;width:5.93px;height:5.93px;border-radius:0;clip-path:none}
+.gg-character.gg-character:is([data-state=Impatient],[data-state=Grumpy]) .gg-eye{height:5.93px;top:59.26px;clip-path:none}
+.gg-character.gg-character .gg-brows{top:43px}
+@media(prefers-reduced-motion:no-preference){.gg-character.gg-character[data-state=Grumpy] .gg-body{animation:gt-stomp .3s steps(2,jump-none) 2}}
+@keyframes gt-stomp{50%{transform:translateY(-2.96px)}}
+/* in the round avatars one square is exactly one CSS pixel, so it stays sharp */
+.hf-avatar .gg-character.gg-character,.ah-avatar .gg-character.gg-character{scale:.3375}
+/* on the black résumé transition it gets a one-square light outline */
+.ah-travel .gg-character.gg-character .gg-body{background:url(assets/guide/pixel/light.webp) 0 0/160px 160px no-repeat!important;animation:none!important}
+
+/* It is alive: breathing one square, a look left and right, one hop and a wave every 13 s. The face rides along. */
+@property --jx{syntax:"<length>";inherits:false;initial-value:0px}
+@property --jy{syntax:"<length>";inherits:false;initial-value:0px}
+.gg-character.gg-character .gg-eye{translate:calc(round(var(--gaze-x,0px),2.96px) + var(--jx)) calc(round(var(--gaze-y,0px),2.96px) + var(--jy))}
+.gg-character.gg-character .gg-smile{translate:var(--jx) var(--jy)}
+@media(prefers-reduced-motion:no-preference){
+.gg-character.gg-character:not([data-state=Grumpy],[data-state=Impatient]) .gg-body{background:url(assets/guide/pixel/idle.webp) 0 0/960px 160px no-repeat;animation:gp-body 12.88s step-end infinite}
+.gg-character.gg-character .gg-eye{animation:gt-blink 4.7s step-end infinite}
+.gg-character.gg-character:not([data-state=Grumpy],[data-state=Impatient]) .gg-eye{animation:gp-face 12.88s step-end infinite,gt-blink 4.7s step-end infinite}
+.gg-character.gg-character:not([data-state=Grumpy],[data-state=Impatient]) .gg-smile{animation:gp-face 12.88s step-end infinite}
+.toy-live{transform-box:fill-box;animation:toy-breathe 1.6s step-end infinite var(--d,0s)}
+.toy-live.is-poked{animation:toy-hop .5s step-end}
+}
+@keyframes gt-blink{0%{scale:1 1}96%{scale:1 .2}99%{scale:1 1}}
+@keyframes toy-breathe{0%{transform:none}50%{transform:translateY(2.96px)}}
+@keyframes toy-hop{0%{transform:translateY(2.96px)}16%{transform:translateY(-8.89px)}32%{transform:translateY(-14.81px)}56%{transform:translateY(-8.89px)}72%{transform:translateY(2.96px)}88%{transform:none}}
+/* case pages, "Tap a thought": whole-square moves, no tilting */
+.cv-guide .g-body{animation:gp-lean 8s step-end infinite}.cv-guide .g-eyes{animation-timing-function:steps(3)}
+@media(prefers-reduced-motion:reduce){.cv-guide .g-body{animation:none}}
+@keyframes gp-lean{0%,40%,48%{transform:none}13%,18%{transform:translateY(2.96px)}20%{transform:translateY(-5.93px)}24%{transform:none}34%{transform:translateY(-8.89px)}42%{transform:translateY(-5.93px)}}
+@keyframes gp-body{0.00%{background-position:0px 0}6.21%{background-position:-160px 0}12.42%{background-position:0px 0}18.63%{background-position:-160px 0}24.84%{background-position:0px 0}31.06%{background-position:-160px 0}37.27%{background-position:0px 0}43.48%{background-position:-160px 0}49.69%{background-position:0px 0}55.90%{background-position:-160px 0}62.11%{background-position:-320px 0}63.35%{background-position:-480px 0}64.91%{background-position:-320px 0}65.84%{background-position:-640px 0}67.39%{background-position:-800px 0}68.94%{background-position:-640px 0}70.50%{background-position:-800px 0}72.05%{background-position:-640px 0}73.60%{background-position:-800px 0}75.16%{background-position:0px 0}81.37%{background-position:-160px 0}87.58%{background-position:0px 0}93.79%{background-position:-160px 0}}
+@keyframes gp-face{0.00%{--jx:0.00px;--jy:0.00px}6.21%{--jx:0.00px;--jy:2.96px}12.42%{--jx:0.00px;--jy:0.00px}18.63%{--jx:0.00px;--jy:2.96px}24.84%{--jx:-11.85px;--jy:0.00px}31.06%{--jx:11.85px;--jy:2.96px}37.27%{--jx:0.00px;--jy:0.00px}43.48%{--jx:0.00px;--jy:2.96px}49.69%{--jx:0.00px;--jy:0.00px}55.90%{--jx:0.00px;--jy:2.96px}62.11%{--jx:0.00px;--jy:8.89px}63.35%{--jx:0.00px;--jy:-14.81px}64.91%{--jx:0.00px;--jy:8.89px}65.84%{--jx:0.00px;--jy:0.00px}81.37%{--jx:0.00px;--jy:2.96px}87.58%{--jx:0.00px;--jy:0.00px}93.79%{--jx:0.00px;--jy:2.96px}}

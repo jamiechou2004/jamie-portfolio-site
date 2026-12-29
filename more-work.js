@@ -57,9 +57,7 @@
   const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const UP = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12.5v-9M4.25 7.25 8 3.5l3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  const GUIDE = `<svg viewBox="0 0 82 66" aria-hidden="true"><rect x="0" y="0" width="82" height="82" rx="21" fill="#25282C"/>
-    <g class="mw-eyes"><rect x="23" y="20" width="9" height="15" rx="4.5" fill="#fff"/><rect x="50" y="20" width="9" height="15" rx="4.5" fill="#fff"/></g>
-    <path d="M36 46c2.6 3 7.4 3 10 0" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>`;
+  const GUIDE = `<svg viewBox="0 0 82 66" aria-hidden="true"><g transform="translate(-36.2 -29) scale(.965)"><image href="/assets/guide/pixel/stand.webp" width="160" height="160"/><g class="mw-eyes"><path d="M59.26 47.41h5.926v2.963h2.963v2.963h2.963v14.81h-2.963v2.963h-2.963v2.963h-5.926v-2.963h-2.963v-2.963h-2.963v-14.81h2.963v-2.963h2.963z" fill="#fffaf0"/><path d="M97.78 47.41h5.926v2.963h2.963v2.963h2.963v14.81h-2.963v2.963h-2.963v2.963h-5.926v-2.963h-2.963v-2.963h-2.963v-14.81h2.963v-2.963h2.963z" fill="#fffaf0"/></g><path d="M71.11 80h2.963v2.963h11.85v-2.963h2.963v2.963h-2.963v2.963h-11.85v-2.963h-2.963z" fill="#fffaf0"/></g></svg>`;
   const metaOf = p => (p.wip ? [`<em>${t('wip')}</em>`] : []).concat((zh() ? p.metaZh : p.meta).map(esc)).map(m => `<span>${m}</span>`).join('');
 
   function mount(root) {
