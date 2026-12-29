@@ -139,7 +139,7 @@
 })();
 
 /* How I work: one active row at a time. Pointer hover / keyboard focus on desktop; the row nearest the middle of the screen on touch.
-   The guide acts each line out once in a rendered film strip (assets/how/*.webp, 40 frames, 8 per row) and holds the last pose. */
+   The guide acts each line out once in a rendered film strip (assets/guide/pixel/how-*.webp, 40 frames, 8 per row) and holds the last pose. */
 (() => {
   const list = document.querySelector('.how-list'), rows = [...document.querySelectorAll('.how-list li')];
   if (!rows.length) return;
@@ -147,7 +147,7 @@
   const clips = new Map(rows.map((r) => [r, { el: r.querySelector('.how-art'), ready: null }]));
   let on = null, raf = 0;
   const load = (clip) => clip.ready ||= new Promise((done) => {
-    const src = `assets/${document.documentElement.classList.contains('xmas') ? 'xmas/how-' : 'how/'}${clip.el.dataset.clip}.webp`, img = new Image();
+    const src = `assets/${document.documentElement.classList.contains('xmas') ? 'xmas/how-' : 'guide/pixel/how-'}${clip.el.dataset.clip}.webp`, img = new Image();
     img.src = src; img.decode().catch(() => {}).then(() => { clip.el.style.backgroundImage = `url(${src})`; done(); });
   });
   const frame = (el, i) => { el.style.backgroundPosition = `${i % COLS / (COLS - 1) * 100}% ${Math.floor(i / COLS) / (LINES - 1) * 100}%`; };
