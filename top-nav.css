@@ -11,37 +11,49 @@
 
   .tn{--ease:cubic-bezier(.2,.9,.25,1);position:fixed;top:14px;left:50%;z-index:130;display:block;overflow:hidden;transform:translateX(-50%);border-radius:28px;color:#111;
     font:500 15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",system-ui,sans-serif;letter-spacing:-.01em;
-    background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
-    box-shadow:0 0 0 .5px rgba(20,22,26,.10),0 10px 30px -8px rgba(20,22,26,.22),inset 0 1px 0 rgba(255,255,255,.7);
-    transition:width .42s var(--ease),height .42s var(--ease),background-color .25s}
-  .tn.is-open{background:rgba(255,255,255,.95)}
+    background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:0 0 0 .5px rgba(20,22,26,.12),0 1px 2px rgba(20,22,26,.05),0 14px 36px -14px rgba(20,22,26,.24),inset 0 1px 0 #fff;
+    transition:width .42s var(--ease),height .42s var(--ease),background-color .25s,box-shadow .25s}
+  .tn.is-open{background:#fff;box-shadow:0 0 0 .5px rgba(20,22,26,.12),0 2px 4px rgba(20,22,26,.04),0 28px 64px -20px rgba(20,22,26,.30),inset 0 1px 0 #fff}
+
+  /* the two glass balls in the corner sit on the capsule's centre line */
+  html[data-nav=top] body .language-switch{top:20px}
+
+  /* the black shape is the pointer while you are on the words */
+  html:has(.tn-row [data-pane]:hover) .portfolio-cursor{opacity:0}
 }
 .tn *{box-sizing:border-box}
 .tn :is(a,button){font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;background:none;border:0;margin:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tn :focus-visible{outline:2px solid #111;outline-offset:-3px;border-radius:12px}
 
-.tn-row{position:absolute;top:0;left:50%;display:flex;align-items:center;height:56px;padding:0 6px;white-space:nowrap;transform:translateX(-50%)}
-.tn .tn-home{position:relative;display:grid;place-items:center;flex:none;width:46px;height:44px}
+:is(.tn-row,.tn-ink){position:absolute;top:0;left:50%;display:flex;align-items:center;height:56px;padding:0 6px;white-space:nowrap;transform:translateX(-50%)}
+.tn .tn-home{position:relative;display:grid;place-items:center;flex:none;width:54px;height:44px}
 .tn-home img{display:block;width:29px;height:30px}
-.tn .tn-link{position:relative;display:flex;justify-content:center;align-items:center;flex:none;width:var(--w,auto);height:44px;padding:0 17px;color:#5f6167;font-weight:550;overflow:hidden;transition:color .2s,width .42s var(--ease),padding .42s var(--ease),opacity .2s}
-.tn .tn-link:is(:hover,.is-on,[aria-current]){color:#111}
-.tn.is-open .tn-link:not(.is-on){color:#8b8d93}
-:is(.tn-link,.tn-home)[aria-current]::after{content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#111}
-.tn .tn-mail{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-left:6px;border-radius:50%;background:#111;color:#fff;transition:transform .15s}
-.tn .tn-mail:active{transform:scale(.95)}
+.tn .tn-link{position:relative;display:flex;justify-content:center;align-items:center;flex:none;width:var(--w,auto);height:44px;padding:0 17px;color:#33353a;font-weight:550;overflow:hidden;transition:color .2s,width .42s var(--ease),padding .42s var(--ease),opacity .2s}
+.tn .tn-mail{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-left:6px;border-radius:50%;color:#33353a}
 .tn .tn-mail:focus-visible{outline-offset:2px;border-radius:50%}
 .tn-mail svg{width:20px;height:20px}
 
+/* the black shape: the same row again, white on black, cut to where it is */
+.tn-ink{background:#111;pointer-events:none;clip-path:inset(6px 6px 6px calc(100% - 50px) round 22px);transition:clip-path .36s var(--ease)}
+.tn .tn-ink :is(.tn-link,.tn-mail){color:#fff}
+.tn-row:active+.tn-ink{background:#2b2d31}
+
 /* folded: logo, where you are, contact */
 .is-folded .tn-link:not(.is-spot){width:0;padding:0;opacity:0;visibility:hidden}
-.tn.is-folded .tn-link.is-spot{color:#111}
 .tn.is-measuring,.tn.is-measuring *{transition:none!important}
 .tn.is-measuring .tn-link{width:auto!important;padding:0 17px!important}
 
 /* panes: the capsule grows to the size of the one in use */
 .tn-panes{position:absolute;top:56px;left:0;right:0}
-.tn-pane{position:absolute;top:0;left:50%;width:max-content;padding:8px 18px 18px;opacity:0;visibility:hidden;transform:translateX(-50%);transition:opacity .14s,visibility 0s .14s}
+.tn-pane{position:absolute;top:0;left:50%;width:max-content;padding:12px 18px 18px;opacity:0;visibility:hidden;transform:translateX(-50%);transition:opacity .14s,visibility 0s .14s}
 .is-open .tn-pane:not([inert]){opacity:1;visibility:visible;transition:opacity .26s .06s,visibility 0s;animation:tn-in .42s var(--ease)}
+/* what is inside arrives in a short wave, left to right */
+.is-open .tn-pane:not([inert]) :is(.tn-cards>a,.tn-who>*,.tn-cv>*,.tn-mailpane>*){animation:tn-item .4s calc(var(--i,0)*35ms + 40ms) var(--ease) backwards}
+:is(.tn-cards,.tn-who,.tn-cv,.tn-mailpane)>:nth-child(2){--i:1}
+:is(.tn-cards,.tn-who,.tn-cv,.tn-mailpane)>:nth-child(3){--i:2}
+:is(.tn-cards,.tn-who,.tn-cv,.tn-mailpane)>:nth-child(4){--i:3}
+@keyframes tn-item{from{opacity:0;transform:translateY(10px)}}
 @keyframes tn-in{from{transform:translate(calc(-50% + var(--from,0px)),0)}}
 .tn-pane img{display:block;height:auto;object-fit:cover}
 .tn-pane b{display:block;font-weight:650;color:#111}
@@ -53,7 +65,9 @@
 .tn-cards a{display:block;font-size:13px}
 .tn-cards img{width:100%;margin-bottom:10px;border-radius:14px;transition:transform .3s var(--ease)}
 .tn-cards b{font-size:14px;line-height:20px}
-@media(hover:hover){.tn-cards a:hover img{transform:scale(1.03)}}
+/* pointing at one project steps the others back */
+.tn-cards a{transition:opacity .2s}
+@media(hover:hover){.tn-cards:has(a:hover) a:not(:hover){opacity:.42}.tn-cards a:hover img{transform:translateY(-3px)}}
 
 .tn :is(.tn-who,.tn-cv){display:flex;align-items:center;gap:24px;padding-right:10px}
 /* pixel Jamie with the guide on his shoulder: 4 frames of 74 x 74, shown at 2x. They blink, then the guide says hi. */

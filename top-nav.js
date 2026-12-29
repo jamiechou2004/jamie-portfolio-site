@@ -1,6 +1,8 @@
 /* Top nav (Dec 2026): one glass capsule at the top centre. Replaces the left rail on Home, Work, About, Gallery and Resume,
    so the page itself sits in the middle of the screen.
-   Pointing at a word opens the capsule downwards and answers it: the projects, who Jamie is, the résumé facts, how to reach him.
+   One black shape is the whole feedback: it rests on the page you are on (on Home, on Contact), glides to whatever you point at,
+   and turns the words white exactly where it passes. It is a second, white-on-black copy of the row (.tn-ink), clipped to that shape.
+   Pointing at a word also opens the capsule downwards and answers it: the projects, who Jamie is, the résumé facts, how to reach him.
    Scrolling down folds it to logo + where you are + contact; scrolling up or pointing at it unfolds it.
    Loaded in <head> so the old rail never flashes. Phones keep the site header. Styles: top-nav.css. */
 (() => {
@@ -57,11 +59,21 @@
         ${LINKS.map(([k, en, zh]) => `<a class="tn-link" data-pane="${k}" href="/${k}"${k === here ? ' aria-current="page"' : ''}>${t(en, zh)}</a>`).join('')}
         <button class="tn-mail" data-pane="mail" type="button" aria-expanded="false" aria-label="Contact">${icon(ICON.mail)}</button>
       </div>
+      <div class="tn-ink" aria-hidden="true"></div>
       <div class="tn-panes">${ORDER.map((k) => `<div class="tn-pane" id="tn-${k}" inert>${PANES[k]}</div>`).join('')}</div>`;
     (document.querySelector('.skip-link') || document.body.firstElementChild).after(nav);
 
     const row = nav.querySelector('.tn-row');
-    const links = [...nav.querySelectorAll('.tn-link')];
+    // The copy only shows; it takes no pointer, no focus, and no hooks.
+    const ink = nav.querySelector('.tn-ink');
+    ink.append(...[...row.children].map((el) => {
+      const copy = document.createElement('span');
+      copy.className = el.className;
+      if (!el.matches('.tn-home')) copy.innerHTML = el.innerHTML;
+      return copy;
+    }));
+    const inkLinks = [...ink.querySelectorAll('.tn-link')];
+    const links = [...row.querySelectorAll('.tn-link')];
     const mail = nav.querySelector('.tn-mail');
     const canHover = matchMedia('(hover: hover) and (min-width: 821px)');
     const pane = (k) => nav.querySelector(`#tn-${k}`);
@@ -69,20 +81,38 @@
     let folded = false;
     let timer = 0;
     let full = 0;
+    let aim = ''; // the trigger under the pointer or the keyboard focus
 
     // Offsets, not client rects: they ignore the page zoom used on large screens.
+    // Where the black shape goes. The row's final widths are known, so it moves with the fold instead of after it.
+    const slide = () => {
+      const spot = links.find((a) => a.matches('.is-spot'))?.dataset.pane;
+      const rest = links.some((a) => a.dataset.pane === here) ? here : folded && spot ? spot : 'mail';
+      const to = aim || open || rest;
+      let x = parseFloat(getComputedStyle(row).paddingLeft) + row.firstElementChild.offsetWidth;
+      let w = 0;
+      for (const a of links) {
+        const wide = folded && !a.matches('.is-spot') ? 0 : a.wide;
+        if (a.dataset.pane === to && wide) { w = wide; break; }
+        x += wide;
+      }
+      if (!w) { x += 6; w = 44; }
+      const total = folded ? full - links.reduce((sum, a) => sum + (a.matches('.is-spot') ? 0 : a.wide), 0) : full;
+      ink.style.clipPath = `inset(6px ${total - x - w}px 6px ${x}px round 22px)`;
+    };
     const size = () => {
       const spot = links.find((a) => a.matches('.is-spot'));
       const small = spot ? full - links.reduce((sum, a) => sum + (a === spot ? 0 : a.wide), 0) : full;
       const box = open && pane(open);
       nav.style.width = `${box ? Math.max(box.offsetWidth, full) : folded ? small : full}px`;
       nav.style.height = `${row.offsetHeight + (box ? box.offsetHeight : 0)}px`;
+      slide();
     };
     const measure = () => {
       nav.classList.add('is-measuring');
       links.forEach((a) => { a.wide = a.offsetWidth; });
       full = Math.ceil([...row.children].reduce((sum, el) => sum + el.offsetWidth + parseFloat(getComputedStyle(el).marginLeft), 0) + 2 * parseFloat(getComputedStyle(row).paddingLeft));
-      links.forEach((a) => a.style.setProperty('--w', `${a.wide}px`));
+      [...links, ...inkLinks].forEach((a, i) => a.style.setProperty('--w', `${links[i % links.length].wide}px`));
       size();
       void nav.offsetWidth;
       nav.classList.remove('is-measuring');
@@ -108,7 +138,7 @@
     const spy = () => {
       let key = here;
       if (blocks.length) key = (blocks.filter(([, el]) => el.getBoundingClientRect().top < innerHeight * 0.45).pop() || blocks[0])[0];
-      links.forEach((a) => a.classList.toggle('is-spot', a.dataset.pane === key));
+      links.forEach((a, i) => [a, inkLinks[i]].forEach((el) => el.classList.toggle('is-spot', a.dataset.pane === key)));
     };
     const fold = (yes) => {
       folded = yes && links.some((a) => a.matches('.is-spot'));
@@ -129,18 +159,26 @@
     nav.addEventListener('pointerover', (event) => {
       if (event.pointerType === 'touch' || !canHover.matches) return;
       clearTimeout(timer);
+      const over = event.target.closest('.tn-row [data-pane]');
+      aim = over ? over.dataset.pane : event.target.closest('.tn-panes') ? open : '';
+      slide();
       if (folded) { fold(false); size(); after(260, () => { const k = nav.querySelector('.tn-row [data-pane]:hover')?.dataset.pane; if (k) show(k); }); return; }
       const trigger = event.target.closest('[data-pane]');
       // A short wait before the first opening, so crossing the capsule doesn't set it off; then words swap at once.
       if (trigger) after(open ? 40 : 90, () => show(trigger.dataset.pane));
       else if (event.target.closest('.tn-home')) after(140, () => show(''));
     });
-    nav.addEventListener('pointerleave', (event) => { if (event.pointerType !== 'touch') after(200, () => show('')); });
+    nav.addEventListener('pointerleave', (event) => { if (event.pointerType === 'touch') return; aim = ''; after(200, () => { show(''); slide(); }); });
     // A mouse click on Contact follows a hover that already opened it; touch and keyboard toggle.
     mail.addEventListener('click', (event) => show(open === 'mail' && !(event.detail && canHover.matches) ? '' : 'mail'));
     nav.addEventListener('click', (event) => { if (event.target.closest('[data-contact-open]')) show(''); });
-    nav.addEventListener('focusin', (event) => { if (event.target.matches(':focus-visible') && folded) { fold(false); size(); } });
-    nav.addEventListener('focusout', (event) => { if (event.relatedTarget && !nav.contains(event.relatedTarget)) show(''); });
+    nav.addEventListener('focusin', (event) => {
+      if (!event.target.matches(':focus-visible')) return;
+      if (folded) fold(false);
+      aim = event.target.closest('.tn-row [data-pane]')?.dataset.pane || open;
+      size();
+    });
+    nav.addEventListener('focusout', (event) => { if (nav.contains(event.relatedTarget)) return; aim = ''; if (event.relatedTarget) show(''); slide(); });
     nav.addEventListener('keydown', (event) => {
       const trigger = event.target.closest('.tn-row [data-pane]');
       if (event.key === 'ArrowDown' && trigger) {
