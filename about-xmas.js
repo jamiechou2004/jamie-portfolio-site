@@ -1,20 +1,20 @@
 /* About portrait, Christmas version (Dec 2026). The photo wears a pixel-art Santa hat and Christmas jumper (about-xmas.css swaps the picture);
    a tap turns it into pixels: Jamie in his snowy yard, the guide comes out of the house and stops beside him, he lights up and waves. Another tap brings the photo back.
-   Without html.xmas (from 2 January, see xmas.js) the plain photo turns into the everyday version instead: Jamie in the clothes of the photo, the guide on his shoulder (assets/me/plain.webp). */
+   Needs html.xmas (xmas.js), so it stops on the same day as the hats and the old doodle portrait returns.
+   To remove for good: delete this file, about-xmas.css and assets/xmas/portrait, and the two tags in about.html. */
 (() => {
   'use strict';
   const html = document.documentElement, button = document.querySelector('.ab-portrait-button');
-  if (!button) return;
-  const xmas = html.classList.contains('xmas');
+  if (!button || !html.classList.contains('xmas')) return;
   const status = document.querySelector('.ab-portrait-status'), calm = matchMedia('(prefers-reduced-motion: reduce)');
   const L = pair => pair[html.dataset.language === 'zh' ? 1 : 0];
-  const TEXT = { off: xmas ? ['Turn the photo into a pixel Christmas', '把照片变成像素圣诞'] : ['Turn the photo into pixels', '把照片变成像素'], on: ['Back to the photo', '变回照片'], said: ['Pixel Jamie is waving at you, with the guide.', '像素 Jamie 正在向你招手，小向导也在。'] };
+  const TEXT = { off: ['Turn the photo into a pixel Christmas', '把照片变成像素圣诞'], on: ['Back to the photo', '变回照片'], said: ['Pixel Jamie is waving at you, with the guide beside him.', '像素 Jamie 正在向你招手，小向导站在他旁边。'] };
   const label = () => button.setAttribute('aria-label', L(on ? TEXT.on : TEXT.off));
 
   /* ---------- pictures ---------- */
   const DIR = '/assets/xmas/portrait/', load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   let photo, cast, yard, toys, ready = null;
-  const fetchAll = () => ready ||= Promise.all((xmas ? [`${DIR}photo.jpg?v=3`, `${DIR}jamie.webp?v=2`, `${DIR}yard.webp?v=1`, '/assets/tv/xmas-sprites.webp'] : ['/assets/jamie-portrait-hd.jpg', '/assets/me/plain.webp?v=1']).map(load)).then(p => { [photo, cast, yard, toys] = p; }).catch(e => { ready = null; throw e; });
+  const fetchAll = () => ready ||= Promise.all([load(`${DIR}photo.jpg?v=3`), load(`${DIR}jamie.webp?v=2`), load(`${DIR}yard.webp?v=1`), load('/assets/tv/xmas-sprites.webp')]).then(p => { [photo, cast, yard, toys] = p; }).catch(e => { ready = null; throw e; });
   button.addEventListener('pointerenter', () => fetchAll().catch(() => {}), { once: true });
 
   /* ---------- the stage: W x H art pixels, each S x S on the canvas; low is a little taller, for the close-up ---------- */
@@ -38,7 +38,7 @@
   const light = [62, 70].map(r => paint(W, DEEP, (x, y, d) => { const q = 1 - Math.hypot(x - ME.x, (y - 138) * .86) / r; return q > d * .55 ? [255, 190, 96, q > .3 + d * .4 ? 92 : 48] : null; }));
 
   function bulb(x, y, i, lit) { x += OX; y += G; if (!lit) return dot('#51608c', x, y, 2, 2); g.globalAlpha = .28; dot(GLASS[i % 5], x - 2, y - 1, 6, 4); dot(GLASS[i % 5], x - 1, y - 2, 4, 6); g.globalAlpha = 1; dot(GLASS[i % 5], x - 1, y - 1, 3, 3); dot('#fffaf0', x - 1, y - 1); }
-  const shadeOn = (c, x, y, w) => { dot(c, x - w, y - 1, w * 2 + 1, 2); dot(c, x - w + 3, y + 1, w * 2 - 5); }, shade = (x, y, w) => shadeOn('#8fa6dc', x, y, w);
+  const shade = (x, y, w) => { dot('#8fa6dc', x - w, y - 1, w * 2 + 1, 2); dot('#8fa6dc', x - w + 3, y + 1, w * 2 - 5); };
   function guide(pose, x, y, lift = 0) { shade(x, y, Math.max(4, 10 - Math.floor(lift / 3))); g.drawImage(toys, POSES.indexOf(pose) * 40, 0, 40, 48, Math.round(x) - 20, Math.round(y - lift) - 46, 40, 48); }
   // frames of assets/xmas/portrait/jamie.webp: 0 stands, 1 blinks, 2 arm on its way, 3 4 5 waves, 6 waves with smiling eyes
   function jamie(f, glow, t) {
@@ -80,20 +80,12 @@
     if (lit > .3) for (let i = 0; i < 9; i++) { const c = t * .8 + i * .37, q = c % 1, m = Math.floor(c), a = chance(i, m) * Math.PI * 2, x = ME.x + Math.cos(a) * (34 + 16 * chance(i, m + 3)), y = 132 + Math.sin(a) * (58 + 12 * chance(i, m + 7)), b = q < .2 || q > .8 ? 0 : q < .35 || q > .65 ? 1 : 2; dot('#fff6cf', x, y); if (b) { dot('#ffe08a', x - b, y, b * 2 + 1); dot('#ffe08a', x, y - b, 1, b * 2 + 1); dot('#ffffff', x, y); } }
     for (const f of flakes) dot(f.w > 1 ? '#fff' : '#cfdcfa', Math.floor((f.x + Math.sin(t * .8 + f.p) * 5 - t * 3 + W * 99) % W), Math.floor((f.y + t * f.v) % (DEEP + 4) - 2), f.w, f.w);
   }
-  // the everyday version: the grey of the photo's own backdrop, Jamie waving, the guide sitting on his shoulder. Frames as above, then 4 guides of 26 x 32: open, blink, happy, happy with a hand up.
-  const wall = xmas ? null : paint(W, DEEP, (x, y, d) => { const v = 134 + 20 * Math.min(4, Math.floor(clamp((y - 84) / 140) * 4 + d * .9)); return [v, v, v + 3, 255]; });
-  function plain(t) {
-    const loop = t < 1.05 ? -1 : (t - 1.05) % 5.2, waving = loop >= .16 && loop < 2.6, n = Math.floor(loop * 7.5), wink = loop > 3.9 && loop < 4.04 || t > .9 && t < 1;
-    g.drawImage(wall, 0, 0); shadeOn('#a3a3a8', ME.x, ME.y, 19);
-    g.drawImage(cast, (waving ? n % 4 === 1 && loop > 1.2 ? 6 : [3, 4, 5, 4][n % 4] : loop >= 0 && loop < .16 || loop >= 2.6 && loop < 2.75 ? 2 : wink ? 1 : 0) * 80, 0, 80, 112, ME.x - 40, ME.y - 110, 80, 112);
-    g.drawImage(cast, 560 + (waving ? 2 + n % 2 : wink ? 1 : 0) * 26, 0, 26, 32, ME.x + 14, ME.y - 64, 26, 32);
-  }
   // he starts exactly where his face is in the photo, then the picture steps back to show the yard
-  function camera(t) { const k = xmas ? ease((t - PULL[0]) / (PULL[1] - PULL[0])) : 0, z = 1.48 ** (1 - k), x = (ME.x - 79.7 / 1.48) * (1 - k), y = (ME.y - 59.5 - 69.9 / 1.48) * (1 - k); out.drawImage(low, x, y, W / z, H / z, 0, 0, W * S, H * S); }
+  function camera(t) { const k = ease((t - PULL[0]) / (PULL[1] - PULL[0])), z = 1.48 ** (1 - k), x = (ME.x - 79.7 / 1.48) * (1 - k), y = (ME.y - 59.5 - 69.9 / 1.48) * (1 - k); out.drawImage(low, x, y, W / z, H / z, 0, 0, W * S, H * S); }
   const order = (x, y) => Math.hypot(x - 78, y - 80) / 151 * .6 + BAYER[(y / 4) % 4 * 4 + (x / 4) % 4] / 16 * .4; // which cell goes when, from his face outwards
   function draw(t) {
     out.imageSmoothingEnabled = false;
-    if (t >= MELT[0]) { (xmas ? scene : plain)(t); camera(t); }
+    if (t >= MELT[0]) { scene(t); camera(t); }
     if (t < MELT[1]) {
       const wide = MOSAIC.findLast(m => t >= m[0])[1], high = Math.round(wide * H / W); if (tiny.width !== wide) { tiny.width = wide; tiny.height = high; tg.imageSmoothingQuality = 'high'; tg.drawImage(photo, 0, 0, wide, high); }
       const k = (t - MELT[0]) / (MELT[1] - MELT[0]);

@@ -1,0 +1,4 @@
+/* "Still building" covers: the small pixel guide, in a hard hat, puts a blank screen together block by block. Films in assets/covers/. */
+.wk-grid .hp-cover.cv{position:relative;display:block;overflow:hidden;background:#eef4f2!important}
+.wk-grid .hp-cover.cv>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:visible;pointer-events:none}
+.wk-grid .hp-cover.cv .wip-pill{z-index:1}
