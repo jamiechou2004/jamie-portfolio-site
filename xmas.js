@@ -4,7 +4,7 @@
 (() => {
   // THE Christmas switch. false turns all of it off at once, on every page: lights, hats, the pixel house before the homepage,
   // the couch guide on the homepage, the About portrait, and the TV and the jelly game on About (about.html takes those two out). Everything waits for html.xmas, which only this file sets.
-  const CHRISTMAS = true;
+  const CHRISTMAS = false; // taken down December 29, 2026
   if (!CHRISTMAS) return;
   const LAST_DAY = new Date(2027, 0, 2); // off from January 2, in the visitor's own time zone
   const ask = new URLSearchParams(location.search).get('xmas');
