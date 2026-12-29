@@ -1,0 +1,25 @@
+/* Homepage line in the pixel guide's hand: same ink, same orange scarf, whole squares only.
+   Picked by data-pixel on .hf-subline (type | i | both | peek). */
+.hf-subline[data-pixel]{color:#6e7178;text-wrap:balance}
+.hf-subline[data-pixel] *{letter-spacing:inherit}
+.lp-word{position:relative;display:inline-block;white-space:nowrap;color:#0c0b0f;font-weight:600}
+.lp-nb{white-space:nowrap}
+.lp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lp-g{display:inline-block!important;max-width:none;vertical-align:baseline;overflow:visible;shape-rendering:crispEdges;fill:currentColor}
+.lp-word .lp-g{margin-right:var(--gap)}
+.lp-word .lp-g:last-child{margin-right:0}
+.lp-g.is-low{transform:translateY(calc(var(--s)*var(--n)));opacity:0}
+.lp-g{transform:translateY(calc(var(--s)*var(--hop,0)*-1))}
+.lp-zh{vertical-align:-.13em}
+html[data-language=zh] .lp-guide{vertical-align:-.06em}
+.lp-g.lp-guide{width:calc(var(--g)*13)!important;height:calc(var(--g)*19)!important}
+/* the window he looks out of ends where the letters begin; a white edge keeps black on black apart */
+.lp-peek{position:absolute;left:calc(50% - 27*var(--u));bottom:calc(100% - var(--top));width:calc(54*var(--u));height:calc(28*var(--u));overflow:hidden;z-index:-1;--u:1px;--top:.3em}
+.lp-him{position:absolute;left:0;top:0;width:100%;height:calc(54*var(--u));background:url(assets/guide/pixel/stand.webp) 0 0/100% 100% no-repeat;image-rendering:pixelated;transform:translateY(calc(var(--y,28)*var(--u)))}
+[data-pixel=peek] .lp-word{z-index:1;isolation:isolate;cursor:default;-webkit-text-stroke:4px #fff;paint-order:stroke fill}
+.lp-him::before,.lp-him::after{content:"";position:absolute;top:calc(16*var(--u));width:calc(6*var(--u));height:calc(9*var(--u));background:#fffaf0;clip-path:polygon(33.33% 0%,66.67% 0%,66.67% 11.11%,83.33% 11.11%,83.33% 22.22%,100% 22.22%,100% 77.78%,83.33% 77.78%,83.33% 88.89%,66.67% 88.89%,66.67% 100%,33.33% 100%,33.33% 88.89%,16.67% 88.89%,16.67% 77.78%,0% 77.78%,0% 22.22%,16.67% 22.22%,16.67% 11.11%,33.33% 11.11%)}
+.lp-him::before{left:calc(18*var(--u))}.lp-him::after{left:calc(31*var(--u))}
+.lp-him.is-shut::before,.lp-him.is-shut::after{clip-path:inset(44% 0)}
+@media(max-width:600px){[data-pixel=peek]{margin-top:26px!important}}
+[data-pixel] .lp-plain{color:inherit;font-weight:inherit}
+.lp-zh{stroke:currentColor;stroke-width:.24}
