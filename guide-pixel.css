@@ -22,6 +22,8 @@
 .hf-avatar .gg-character.gg-character,.ah-avatar .gg-character.gg-character{scale:.3375}
 /* on the black résumé transition it gets a one-square light outline */
 .ah-travel .gg-character.gg-character .gg-body{background:url(assets/guide/pixel/light.webp) 0 0/160px 160px no-repeat!important;animation:none!important}
+.ah-travel .gg-character.gg-character .gg-eye{background:#fffaf0!important}
+.ah-travel .gg-character.gg-character.gg-character.gg-character :is(.gg-eye,.gg-smile){animation:none}
 
 /* It is alive: breathing one square, a look left and right, one hop and a wave every 13 s. The face rides along. */
 @property --jx{syntax:"<length>";inherits:false;initial-value:0px}
