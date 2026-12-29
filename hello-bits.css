@@ -1,0 +1,10 @@
+/* "Hi, I'm Jamie" out of small squares. data-hello on the h1: head | shift | drift */
+html body .hf #home-title[data-hello]{white-space:nowrap}
+html#sf-rounded-site body .hf #home-title[data-hello] .hf-dot{color:transparent!important;-webkit-text-fill-color:transparent;transform:none!important}
+html#sf-rounded-site body .hf #home-title[data-hello].is-bits{color:transparent!important;-webkit-text-fill-color:transparent}
+.hb-canvas{position:absolute;pointer-events:none;max-width:none!important;z-index:1}
+.hb-stop{position:absolute;left:0;top:0;z-index:2;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* a finger-sized target around a small picture */
+.hb-stop::after{content:"";position:absolute;inset:-10px}
+.hb-stop:focus-visible{outline:2px solid #202124;outline-offset:6px}
+.hb-stop canvas{display:block;max-width:none!important}
