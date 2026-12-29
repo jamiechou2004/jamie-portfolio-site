@@ -270,53 +270,8 @@
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduce.matches) return;
     e.preventDefault();
     const href = confirm.href;
-    mood('Celebrating'); say(copy.go, { typing: false }); squash();
-    setTimeout(() => travel(href, active), 420);
+    window.guideEyes.go(href, actor); // guide-eyes.js, both halves of the transition
   });
-
-  /* ---- "Let's go": the card lifts and grows into the next page; the guide hops onto it and rides along ---- */
-  const DEST = [['Axel', 'Axel'], ['Gallery', 'Gallery'], ['Chance AI · details', 'Chance AI · 细节']];
-  const travelCard = (href, i) => {
-    const W = innerWidth, H = innerHeight, r = card.getBoundingClientRect(), av = actor.getBoundingClientRect();
-    const ov = document.createElement('div');
-    ov.className = 'hf-travel hf-travel-d';
-    ov.innerHTML = `<div class="hf-travel-veil"></div><div class="hf-sheet"></div><div class="hf-travel-label"><span>${zh() ? '小向导带你去' : 'Taking you to'}</span><strong>${L(DEST[i] || DEST[0])}</strong><span class="hf-travel-dots"><i></i><i></i><i></i></span></div>`;
-    const sheet = ov.querySelector('.hf-sheet'), label = ov.querySelector('.hf-travel-label');
-    Object.assign(sheet.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
-    sheet.append(card.cloneNode(true));
-    const g = actor.cloneNode(true); g.tabIndex = -1; g.setAttribute('aria-hidden', 'true'); g.dataset.state = 'Happy'; g.className = 'gg-character hf-travel-guide';
-    ov.append(g); document.body.append(ov); actor.style.visibility = 'hidden'; card.style.visibility = 'hidden';
-    ov.querySelector('.hf-travel-veil').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: 'forwards' });
-    const size = 160, s0 = av.width / size, s1 = .7;
-    const pos = (x, y, sc, extra = '') => `translate(${x - size / 2}px, ${y - size / 2}px) scale(${sc}) ${extra}`;
-    const sx = av.left + av.width / 2, sy = av.top + av.height / 2;
-    const perch = { x: r.right - 90, y: r.top - 40 };
-    // guide hops onto the card's top edge
-    g.animate([
-      { transform: pos(sx, sy, s0) },
-      { transform: pos((sx + perch.x) / 2, Math.min(sy, perch.y) - 110, s1 * .8, 'rotate(8deg)'), offset: .5 },
-      { transform: pos(perch.x, perch.y, s1, 'scale(1.12,.86)'), offset: .85 },
-      { transform: pos(perch.x, perch.y, s1) },
-    ], { duration: 700, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards' }).finished.then(() => {
-      sheet.animate([{ transform: 'none' }, { transform: 'translateY(6px) scale(.99)' }, { transform: 'none' }], { duration: 260 });
-      setTimeout(() => {
-        // card grows into the next page; the guide rides up and out
-        const sc = Math.max(W / r.width, H / r.height) * 1.05;
-        sheet.animate([{ transform: 'none', borderRadius: '28px' }, { transform: `translate(${W / 2 - r.left - r.width / 2}px, ${H / 2 - r.top - r.height / 2}px) scale(${sc})`, borderRadius: '0px' }],
-          { duration: 750, easing: 'cubic-bezier(.7,0,.25,1)', fill: 'forwards' });
-        sheet.firstChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
-        g.animate([{ transform: pos(perch.x, perch.y, s1) }, { transform: pos(W / 2, H / 2 - 120, 1, 'rotate(-6deg)'), offset: .6 }, { transform: pos(W / 2, H / 2 - 90, 1) }],
-          { duration: 750, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards' });
-        setTimeout(() => { label.style.top = `${H / 2 - 10}px`; label.classList.add('is-on'); g.dataset.state = 'Guiding'; }, 650);
-        try { sessionStorage.setItem('hf-arrive', String(Date.now())); } catch {}
-        setTimeout(() => { location.href = href; }, 1700);
-      }, 260);
-    }).catch(() => { location.href = href; });
-    addEventListener('pageshow', (ev) => { if (ev.persisted) { ov.remove(); actor.style.visibility = ''; card.style.visibility = ''; } }, { once: true });
-  };
-
-  const travel = travelCard;
-
 
   // Tapping the guide itself: the old escalation (tickled → needs space → grumpy), said in the capsule.
   actor.addEventListener('click', (e) => {
