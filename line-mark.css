@@ -1,0 +1,39 @@
+/* Homepage line: five ways to stress "clear, intuitive" without drawn marks.
+   Picked by data-mark on .hf-subline (tone | type | focus | weight | dot). */
+.hf-subline[data-mark]{color:#6e7178;text-wrap:balance}
+.hf-subline[data-mark] *{letter-spacing:inherit}
+.lm-nb{white-space:nowrap}
+.lm-key{color:var(--text-strong,#1d1d1f);font-weight:600;white-space:nowrap}
+.lm-w{display:inline-block;white-space:pre}
+.lm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* tone: the promise in ink, the context in grey */
+html#sf-rounded-site body .hf-subline[data-mark=tone]{font-weight:500}
+[data-mark=tone] .lm-ink{color:var(--text-strong,#1d1d1f)}
+[data-mark=tone] .lm-key{font-weight:inherit}
+
+/* type: the two words borrow the face of the hello above */
+html#sf-rounded-site body[data-page-view] .hf-subline[data-mark=type] .lm-key.lm-key{font-family:"Bricolage Grotesque","SF Pro Rounded",ui-rounded,system-ui,sans-serif!important;
+  font-variation-settings:"opsz" 40;font-weight:750;letter-spacing:-.025em!important;font-size:1.06em;line-height:1}
+
+/* focus: the line comes into focus, the two words last; point at one and the rest softens */
+[data-mark=focus] .lm-w{transition:filter .35s cubic-bezier(.23,1,.32,1),opacity .35s cubic-bezier(.23,1,.32,1)}
+[data-mark=focus].is-in .lm-w{animation:lm-focus .8s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--o)*70ms)}
+@keyframes lm-focus{from{filter:blur(9px);opacity:0}}
+@media(hover:hover){
+  [data-mark=focus]:has(.lm-key:hover) .lm-w:not(:hover){filter:blur(2.5px);opacity:.55}
+}
+
+/* weight: letters gain weight around the pointer; cells keep their width so nothing moves */
+[data-mark=weight] .lm-c{display:inline-block;text-align:center;white-space:pre}
+
+/* dot: the full stop of "Jamie." sends a small dot down to be the dot of the i */
+[data-mark=dot] .lm-key{position:relative}
+[data-mark=dot] .lm-i{position:relative;display:inline-block}
+.lm-dot{position:absolute;z-index:4;left:0;top:0;border-radius:50%;background:#ee9a5d;pointer-events:none}
+[data-mark=dot].is-wait .lm-key{color:inherit}
+[data-mark=dot] .lm-key{transition:color .25s cubic-bezier(.23,1,.32,1)}
+[data-mark=dot] .lm-stop{color:transparent}
+@media(prefers-reduced-motion:reduce){
+  [data-mark] .lm-w,[data-mark].is-in .lm-w{animation:none;transition:none}
+}
