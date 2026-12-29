@@ -1,0 +1,4 @@
+/* About portrait: a click turns the photo into a pixel group picture (about-pixel.js). It takes the place of the old doodle glasses. */
+.ab-portrait-button.has-pixels>:is(.ab-doodle-aura,.ab-doodle-glasses,.ab-shirt-print){display:none}
+.ap-pixels{position:absolute;inset:0;width:100%;height:100%;border-radius:24px;pointer-events:none;visibility:hidden}
+.ab-portrait-button.is-pixel .ap-pixels{visibility:visible}
