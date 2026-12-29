@@ -43,13 +43,13 @@
   const themes = [
     { state: 'Curious', say: ['First, I find the structure.', '先找到结构，再动手。'], num: ['01 / HOW I THINK', '01 / 我的思考方式'], title: ['I untangle things.', '理清复杂的事。'],
       text: ['Orders, priorities, and daily decisions. Finding a clearer structure is where I start.', '订单、优先级和日常决策。我从梳理清晰的结构开始。'],
-      cta: ['See it in Axel', '看看 Axel'], href: '/axel', art: 'illustration-exploration/guide-ship.webp' },
+      cta: ['See it in Axel', '看看 Axel'], href: '/axel', art: 'illustration-exploration/thread-guide-transparent-v2.png' },
     { state: 'Celebrating', say: ['I learn by building it.', '我在动手中思考。'], num: ['02 / HOW I EXPLORE', '02 / 我的探索方式'], title: ['I think by making.', '在动手中思考。'],
       text: ['Sometimes a working experiment says more than another page of ideas.', '有时，一个能动手玩的实验比一页想法更有说服力。'],
-      cta: ['Open the Gallery', '探索 Gallery'], href: '/lab', art: 'illustration-exploration/guide-fort.webp' },
+      cta: ['Open the Gallery', '探索 Gallery'], href: '/lab', art: 'illustration-exploration/making-guide-transparent-v2.png' },
     { state: 'Happy', say: ['The small states count too.', '小小的状态也很重要。'], num: ['03 / WHAT I NOTICE', '03 / 我注意到的事'], title: ['The little things matter.', '小小的细节也很重要。'],
       text: ['Selection, waiting, and failure states deserve the same care as the main flow.', '选择、等待和失败状态，值得与主流程同样的关注。'],
-      cta: ['Explore the details', '看看细节'], href: '/chance#followup', art: 'illustration-exploration/guide-rocket.webp' },
+      cta: ['Explore the details', '看看细节'], href: '/chance#followup', art: 'illustration-exploration/detail-guide-transparent-v2.png' },
   ];
 
   const ASK = 3, chat = $('.hf-chat'), log = $('.hf-chat-log'), suggestBox = $('.hf-chat-suggest'), form = $('.hf-chat-form'), input = $('.hf-chat-input'), sendBtn = $('.hf-chat-send');
