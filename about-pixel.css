@@ -2,3 +2,15 @@
 .ab-portrait-button.has-pixels>:is(.ab-doodle-aura,.ab-doodle-glasses,.ab-shirt-print){display:none}
 .ap-pixels{position:absolute;inset:0;width:100%;height:100%;border-radius:24px;pointer-events:none;visibility:hidden}
 .ab-portrait-button.is-pixel .ap-pixels{visibility:visible}
+
+/* Over the portrait the pointer is the film's white pixel arrow, its tip exactly where you point (assets/me/arrow.png, 3 frames x 3 rows).
+   Before the click it taps by itself and says "Click it"; once the picture is up it is only the arrow, so no face is covered. */
+html:not(.xmas) .portfolio-cursor[data-portrait=true]{width:0!important;height:0!important;padding:0!important;border:0;background:none;box-shadow:none;overflow:visible;scale:1!important;transition:none!important}
+html:not(.xmas) .portfolio-cursor[data-portrait=true] span{display:none}
+html:not(.xmas) .portfolio-cursor[data-portrait=true]::before{left:-32px;top:-32px;width:216px;height:120px;background:url(assets/me/arrow.png?v=1) 0 var(--words,-120px)/648px 360px no-repeat;animation:ap-arrow 1.4s step-end infinite}
+html[data-language=zh]:not(.xmas) .portfolio-cursor[data-portrait=true]{--words:-240px}
+html:not(.xmas):has(.ab-portrait-button[aria-pressed=true]) .portfolio-cursor[data-portrait=true],html:not(.xmas) .portfolio-cursor[data-portrait=true][data-tight]{--words:0px!important}
+html:has(.ab-portrait-button[aria-pressed=true]):not(.xmas) .portfolio-cursor[data-portrait=true]::before{animation:none}
+html:not(.xmas) .portfolio-cursor[data-portrait=true]:is([data-pressed=true],[data-tap])::before{background-position-x:-432px!important;animation:none!important}
+@keyframes ap-arrow{0%{background-position-x:0}60%{background-position-x:-216px}68%{background-position-x:-432px}88%{background-position-x:-216px}94%{background-position-x:0}}
+@media(prefers-reduced-motion:reduce){html:not(.xmas) .portfolio-cursor[data-portrait=true]::before{animation:none}}

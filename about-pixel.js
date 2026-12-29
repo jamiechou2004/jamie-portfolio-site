@@ -10,12 +10,7 @@
   const L = pair => pair[html.dataset.language === 'zh' ? 1 : 0];
   const TEXT = { off: ['Turn the photo into a pixel group picture', '把照片变成像素合影'], on: ['Back to the photo', '变回照片'], said: ['Pixel Jamie and his little guide pose together, with the whole crew behind them.', '像素 Jamie 和小向导正在合影，一群小伙伴站在后面。'] };
   let on = false;
-  const label = () => { // for screen readers, and the words beside the pixel glove
-    button.setAttribute('aria-label', L(on ? TEXT.on : TEXT.off));
-    button.dataset.cursorLabel = on ? 'Back' : 'Click it'; button.dataset.cursorLabelZh = on ? '变回来' : '点一下';
-    const words = document.querySelector('.portfolio-cursor[data-portrait=true] [data-portfolio-cursor-label]'); // already showing: change them now, not at the next move
-    if (words) words.textContent = L([button.dataset.cursorLabel, button.dataset.cursorLabelZh]);
-  };
+  const label = () => button.setAttribute('aria-label', L(on ? TEXT.on : TEXT.off));
 
   const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   let photo, cast, ready = null;
@@ -108,6 +103,11 @@
     if (!on) return; // clicked again while it was loading
     t = calm.matches ? STILL : 0; back = -1; tiny.width = 0; draw(t); button.classList.add('is-pixel'); run();
   }, true);
+  // the pixel arrow (about-pixel.css) shows its sparks long enough to be seen, however quick the click
+  let sparks = 0;
+  button.addEventListener('pointerdown', () => { const c = document.querySelector('[data-portfolio-cursor]'); if (!c) return; c.dataset.tap = ''; clearTimeout(sparks); sparks = setTimeout(() => delete c.dataset.tap, 280); });
+  // no room for the words at the right edge of the window: the arrow alone, never half a word
+  button.addEventListener('pointermove', e => { const c = document.querySelector('[data-portfolio-cursor]'); if (c) c.toggleAttribute('data-tight', innerWidth - e.clientX < 190 * (html.currentCSSZoom || 1)); });
   new MutationObserver(label).observe(html, { attributes: true, attributeFilter: ['data-language'] });
   label();
 })();
