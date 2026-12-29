@@ -53,7 +53,7 @@
     worldcup: ['Still tuning the prompts', 'prompt 还在调'],
     deloitte: ['Still building this one', '这个还在做'],
   };
-  const GUIDE = `<svg viewBox="4 1 32 36" aria-hidden="true"><g transform="translate(-6.4 -6.2) scale(.33)"><image href="${BASE}assets/guide/toy/stand.webp" x="0" y="0" width="160" height="160"/><g class="sd-eyes"><rect x="59" y="50.5" width="13" height="20" rx="6.5" fill="#fff"/><rect x="88" y="50.5" width="13" height="20" rx="6.5" fill="#fff"/></g><g class="sd-hat"><image href="${BASE}assets/guide/toy/hat.webp" x="0" y="0" width="160" height="160"/></g></g></svg>`;
+  const GUIDE = `<svg viewBox="4 1 32 36" aria-hidden="true"><g transform="translate(-6.4 -6.2) scale(.33)"><image href="${BASE}assets/guide/pixel/stand.webp" width="160" height="160"/><g class="sd-eyes"><path d="M59.26 47.41h5.926v2.963h2.963v2.963h2.963v14.81h-2.963v2.963h-2.963v2.963h-5.926v-2.963h-2.963v-2.963h-2.963v-14.81h2.963v-2.963h2.963z" fill="#fffaf0"/><path d="M97.78 47.41h5.926v2.963h2.963v2.963h2.963v14.81h-2.963v2.963h-2.963v2.963h-5.926v-2.963h-2.963v-2.963h-2.963v-14.81h2.963v-2.963h2.963z" fill="#fffaf0"/></g><g class="sd-hat"><image href="${BASE}assets/guide/pixel/hat.webp" width="160" height="160"/></g></g></svg>`;
   const build = () => {
     const body = document.body;
     const file = root.dataset.page || location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';

@@ -1,5 +1,5 @@
-/* About opening (Dec 2026), black on white: the guide drops in upside down on a line, turns to face you, waves, then
-   takes the line in both hands and hauls the sheet up; the page is underneath. Plays once per visit; any click, key or scroll skips ahead.
+/* About opening (Dec 2026), black on white: the guide drops in upside down on a line, looks left and right, waves, then
+   shuts its eyes and hauls the sheet up; the page is underneath. Plays once per visit; any click, key or scroll skips ahead.
    Loaded in <head> so the page never flashes first. ?enter=1 replays it. Styles: about-enter.css. */
 (() => {
   const root = document.documentElement, KEY = 'jamie-about-enter';
@@ -9,24 +9,20 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash || (!force && (seen || arriving || root.classList.contains('hf-arriving')))) return;
   try { sessionStorage.setItem(KEY, '1'); } catch {}
   root.classList.add('ae-wait');
-  const FRAMES = 64, BOX = 240, FPS = 26; // the line meets the feet at (120, 26) of a 240 box
-  // Four sheets of 4 x 4 frames, sharp on Retina; phones get the lighter set. A frame holds only the part of the box the guide uses.
-  const PER = 16, COLS = 4, xmas = root.classList.contains('xmas'), CELL = xmas ? { x: 37.5 / 240, y: 12 / 240, w: 165 / 240 } : { x: 76 / 440, y: 22 / 440, w: 270 / 440 }; // xmas: with a hat, see xmas.js
-  const set = Math.min(innerWidth, innerHeight) < 600 ? 'hang-s' : 'hang', base = new URL(xmas ? 'assets/xmas/' : 'assets/guide/toy/', document.currentScript.src).href;
-  const load = n => { const i = new Image(); i.src = `${base}${set}-${n}.webp`; return i.decode().then(() => createImageBitmap(i)); };
+  const BOX = 240; // the line meets the feet at (120, 26) of a 240 box
+  // The pixel guide hanging upside down, 7 poses of 54 x 54 squares side by side; one square = 2.9 of the 240 box
+  const POSES = 7, SIDE = 54 * 2.9, src = new URL('assets/guide/pixel/hang.webp', document.currentScript.src).href, sheet = new Image(); sheet.src = src;
   const done = () => { root.classList.remove('ae-wait', 'ae-lift'); };
-  const ready = new Promise((ok, no) => { Promise.all([0, 1, 2, 3].map(load)).then(ok, no); setTimeout(no, 2500); });
   const dom = new Promise(ok => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', ok, { once: true }) : ok());
-  Promise.all([ready, dom]).then(([sheets]) => play(sheets), done);
+  Promise.all([dom, Promise.race([sheet.decode(), new Promise((_, no) => setTimeout(no, 2500))])]).then(play).catch(done);
 
-  function play(sheets) {
+  function play() {
     const zh = (() => { try { return localStorage.getItem('jamie-portfolio-language') === 'zh'; } catch { return false; } })();
     const el = document.createElement('div'); el.className = 'ae'; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<svg class="ae-curtain"><path/><path class="ae-hem"/></svg><i class="ae-thread"></i><canvas class="ae-guide"></canvas><p class="ae-word"><span></span></p>';
+    el.innerHTML = '<svg class="ae-curtain"><path/><path class="ae-hem"/></svg><i class="ae-thread"></i><div class="ae-guide"></div><p class="ae-word"><span></span></p>';
     const [curtain, hem, thread, guide, word] = [el.querySelector('path'), el.querySelector('.ae-hem'), el.querySelector('.ae-thread'), el.querySelector('.ae-guide'), el.querySelector('.ae-word')];
     word.firstChild.textContent = zh ? '关于我' : 'About me';
-    const pen = guide.getContext('2d'), tile = sheets[0].width / COLS;
-    let shown = -1;
+    guide.style.background = `url(${src}) 0 0/${POSES * 100}% 100% no-repeat`; guide.style.imageRendering = 'pixelated';
     document.body.append(el); root.classList.remove('ae-wait');
     const HOLD = 1880, PULL = 2080, END = 2860;
     let start = 0, skip = 0;
@@ -40,21 +36,20 @@
       const s = t / 1000, fall = t < 0 ? 0 : 1 - Math.exp(-7.5 * s) * Math.cos(8 * s); // a quick drop, one small bounce
       const dip = clamp((t - HOLD) / (PULL - HOLD)), up = clamp((t - PULL) / (END - PULL)), haul = inOut(up);
       const foot = -size + (rest + size) * fall + Math.sin(dip * Math.PI / 2) * H * .03 * (1 - up) - haul * (H * .62 + size * 1.7);
-      const f = Math.max(0, Math.min(FRAMES - 1, Math.floor(s * FPS)));
-      const sway = Math.sin(s * 3.4) * 2.6 * Math.exp(-s * .9);
-      const cell = size * CELL.w, px = Math.min(tile, Math.round(cell * (devicePixelRatio || 1) * (+getComputedStyle(root).zoom || 1)));
-      if (guide.width !== px) { guide.width = guide.height = px; pen.imageSmoothingQuality = 'high'; shown = -1; }
-      if (shown !== f) { const n = f % PER; pen.clearRect(0, 0, px, px); pen.drawImage(sheets[Math.floor(f / PER)], n % COLS * tile, Math.floor(n / COLS) * tile, tile, tile, 0, 0, px, px); shown = f; }
-      guide.style.cssText = `width:${cell}px;height:${cell}px;transform:translate(${W / 2 - size / 2 + size * CELL.x}px,${foot - 26 * k + size * CELL.y}px) rotate(${sway}deg)`;
-      thread.style.transform = `translateX(${W / 2}px) scaleY(${Math.max(0, foot + 3 * k)})`;
+      // falling, a look left and right, two waves, then eyes shut for the pull
+      const pose = t < 420 ? 0 : t < 640 ? 1 : t < 900 ? 2 : t < 1160 ? 3 : up > 0 || dip > 0 ? 6 : Math.floor((t - 1160) / 140) % 2 ? 5 : 4;
+      const box = SIDE * k, dot = box / 54; // the feet touch the line at square 9 of the picture
+      guide.style.width = guide.style.height = `${box}px`; guide.style.backgroundPosition = `${pose / (POSES - 1) * 100}% 0`;
+      guide.style.transform = `translate(${W / 2 - box / 2}px,${foot - 9 * dot}px)`;
+      thread.style.transform = `translateX(${W / 2}px) scaleY(${Math.max(0, foot + 2 * k)})`;
       const w = clamp((t - 560) / 380), e = 1 - (1 - w) ** 3;
-      word.style.transform = `translateY(${rest + (xmas ? 152 : 130) * k + H * .03 - haul * H * 1.5}px)`; word.firstChild.style.cssText = `opacity:${e};transform:translateY(${(1 - e) * 14}px)`;
+      word.style.transform = `translateY(${rest + 140 * k + H * .03 - haul * H * 1.5}px)`; word.firstChild.style.cssText = `opacity:${e};transform:translateY(${(1 - e) * 14}px)`;
       // the curtain is gathered from its middle, the sides follow
       const mid = H - inOut(clamp(up * 1.18)) * H * 1.5, side = H - inOut(clamp(up * 1.12 - .12)) * H * 1.12;
       curtain.setAttribute('d', `M0 -10H${W}V${side}Q${W / 2} ${2 * mid - side} 0 ${side}Z`); hem.setAttribute('d', up ? `M${W} ${side}Q${W / 2} ${2 * mid - side} 0 ${side}` : '');
       if (up > 0) root.classList.add('ae-lift');
       if (t < END + 60) requestAnimationFrame(frame);
-      else { el.remove(); sheets.forEach(b => b.close()); ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(e2 => removeEventListener(e2, jump)); setTimeout(done, 400); }
+      else { el.remove(); ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(e2 => removeEventListener(e2, jump)); setTimeout(done, 400); }
     };
     requestAnimationFrame(frame);
   }

@@ -1,8 +1,8 @@
 /* Drawn guides (pictures inside an SVG) breathe too, and hop when you point at or tap them.
-   Each one gets a wrapper of its own, so the drawing's placement is never touched. Styles: guide-toy.css. */
+   Each one gets a wrapper of its own, so the drawing's placement is never touched. Styles: guide-pixel.css. */
 (() => {
   const wrap = scope => {
-    for (const image of scope.querySelectorAll('svg image[href*="guide/toy/"]')) {
+    for (const image of scope.querySelectorAll('svg image[href*="guide/pixel/"]')) {
       const g = image.parentNode;
       if (image.closest('.toy-live, .off-couch, .sd-guide') || g.localName !== 'g') continue;
       const live = document.createElementNS('http://www.w3.org/2000/svg', 'g');
