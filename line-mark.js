@@ -73,7 +73,7 @@
         k.v += (near - k.v) * .22;
         if (Math.abs(near - k.v) > .004) moving = true; else k.v = near;
         const base = k.key ? 600 : 400;
-        k.c.style.fontWeight = Math.round(base + (860 - base) * k.v);
+        k.c.style.fontWeight = Math.round(base + (740 - base) * k.v);
         k.c.style.color = k.key ? '' : `color-mix(in srgb,#1d1d1f ${Math.round(k.v * 100)}%,#6e7178)`;
       });
       if (moving) raf = requestAnimationFrame(paint);
