@@ -1,9 +1,9 @@
 /* Top nav (Dec 2026): one glass capsule at the top centre. Replaces the left rail on Home, Work, About, Gallery and Resume,
    so the page itself sits in the middle of the screen.
-   One black shape is the whole feedback: it rests on the page you are on (on Home there is none), glides to whatever you point at,
+   One black shape is the whole feedback: it rests on the page you are on (on Home, on the envelope), glides to whatever you point at,
    and turns the words white exactly where it passes. It is a second, white-on-black copy of the row (.tn-ink), clipped to that shape.
    Pointing at a word also opens the capsule downwards and answers it: the projects, who Jamie is, the résumé facts, how to reach him.
-   Scrolling down folds it to logo + where you are; scrolling up or pointing at it unfolds it.
+   Scrolling down folds it to a small circle with the logo; scrolling up or pointing at it unfolds it.
    Loaded in <head> so the old rail never flashes. Phones keep the site header. Styles: top-nav.css. */
 (() => {
   const root = document.documentElement;
@@ -65,7 +65,7 @@
       <div class="tn-row">
         <a class="tn-home" href="/" aria-label="Home"${here === 'home' ? ' aria-current="page"' : ''}><img src="${BASE}assets/identity/r2-ribbon.svg" alt="" width="29" height="30"></a>
         ${LINKS.map(([k, en, zh]) => `<a class="tn-link" data-pane="${k}" href="/${k}"${k === here ? ' aria-current="page"' : ''}>${t(en, zh)}</a>`).join('')}
-        <button class="tn-link tn-mail" data-pane="mail" type="button" aria-expanded="false">${t('Contact', '联系')}</button>
+        <button class="tn-mail" data-pane="mail" type="button" aria-expanded="false" aria-label="Contact">${icon(ICON.mail)}</button>
       </div>
       <div class="tn-ink" aria-hidden="true"></div>
       <div class="tn-panes">${ORDER.map((k) => `<div class="tn-pane" id="tn-${k}" inert>${PANES[k]}</div>`).join('')}</div>`;
@@ -94,37 +94,31 @@
     // Offsets, not client rects: they ignore the page zoom used on large screens.
     // Where the black shape goes. The row's final widths are known, so it moves with the fold instead of after it.
     const slide = () => {
-      const spot = links.find((a) => a.matches('.is-spot'))?.dataset.pane;
-      const rest = links.some((a) => a.dataset.pane === here) ? here : folded && spot ? spot : '';
-      const to = aim || open || rest;
-      let x = parseFloat(getComputedStyle(row).paddingLeft) + row.firstElementChild.offsetWidth;
+      ink.classList.toggle('is-away', folded);
+      if (folded) return; // the circle is only the logo
+      const to = aim || open || (links.some((a) => a.dataset.pane === here) ? here : 'mail');
+      let x = 6 + row.firstElementChild.offsetWidth; // the row's 6px side padding; it is still growing right after an unfold
       let w = 0;
       for (const a of links) {
-        const wide = folded && !a.matches('.is-spot') ? 0 : a.wide;
-        if (a.dataset.pane === to && wide) { w = wide; break; }
-        x += wide;
+        if (a.dataset.pane === to) { w = a.wide; break; }
+        x += a.wide;
       }
-      ink.classList.toggle('is-away', !w);
-      if (!w) { nav.dataset.shape = ''; return; } // Home: it fades out where it was
-      // Coming from nowhere it appears in place; only between words does it glide.
-      if (nav.dataset.shape !== 'on') { ink.style.transition = 'opacity .16s'; requestAnimationFrame(() => requestAnimationFrame(() => { ink.style.transition = ''; })); }
-      const total = folded ? full - links.reduce((sum, a) => sum + (a.matches('.is-spot') ? 0 : a.wide), 0) : full;
-      nav.dataset.shape = 'on';
-      ink.style.clipPath = `inset(6px ${total - x - w}px 6px ${x}px round 22px)`;
+      if (!w) { x += 6; w = 44; }
+      ink.style.clipPath = `inset(6px ${full - x - w}px 6px ${x}px round 22px)`;
     };
     const size = () => {
-      const spot = links.find((a) => a.matches('.is-spot'));
-      const small = spot ? full - links.reduce((sum, a) => sum + (a === spot ? 0 : a.wide), 0) : full;
       const box = open && pane(open);
-      nav.style.width = `${box ? Math.max(box.offsetWidth, full) : folded ? small : full}px`;
+      nav.style.width = `${box ? Math.max(box.offsetWidth, full) : folded ? row.offsetHeight : full}px`;
       nav.style.height = `${row.offsetHeight + (box ? box.offsetHeight : 0)}px`;
       slide();
     };
     const measure = () => {
       nav.classList.add('is-measuring');
+      nav.classList.remove('is-folded'); // the full row is what counts, also while it is a circle
       links.forEach((a) => { a.wide = a.offsetWidth; });
       full = Math.ceil([...row.children].reduce((sum, el) => sum + el.offsetWidth + parseFloat(getComputedStyle(el).marginLeft), 0) + 2 * parseFloat(getComputedStyle(row).paddingLeft));
       [...links, ...inkLinks].forEach((a, i) => a.style.setProperty('--w', `${links[i % links.length].wide}px`));
+      nav.classList.toggle('is-folded', folded);
       size();
       void nav.offsetWidth;
       nav.classList.remove('is-measuring');
@@ -145,15 +139,8 @@
     };
     const after = (ms, fn) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
 
-    // Folding. On Home nothing is "current", so the fold names the block you are looking at.
-    const blocks = here === 'home' ? [['work', document.querySelector('.hr-work')], ['lab', document.querySelector('.hr-gallery')]].filter(([, el]) => el) : [];
-    const spy = () => {
-      let key = here;
-      if (blocks.length) key = (blocks.filter(([, el]) => el.getBoundingClientRect().top < innerHeight * 0.45).pop() || blocks[0])[0];
-      links.forEach((a, i) => [a, inkLinks[i]].forEach((el) => el.classList.toggle('is-spot', a.dataset.pane === key)));
-    };
     const fold = (yes) => {
-      folded = yes && links.some((a) => a.matches('.is-spot'));
+      folded = yes;
       nav.classList.toggle('is-folded', folded);
     };
     let last = scrollY;
@@ -163,7 +150,6 @@
       const down = y > last;
       last = y;
       if (open && down) show('');
-      spy();
       fold(y > 140 && down && !nav.matches(':hover') && !nav.querySelector(':focus-visible') || folded && down);
       size();
     }, { passive: true });
@@ -190,12 +176,12 @@
       aim = trigger ? trigger.dataset.pane : event.target.closest('.tn-panes') ? open : '';
       slide();
       // A short wait before the first opening, so crossing the capsule doesn't set it off; then words swap at once.
-      if (trigger) after(open ? 40 : 90, () => show(trigger.dataset.pane));
+      if (trigger) after(open ? 80 : 200, () => show(trigger.dataset.pane));
       else if (event.target.closest('.tn-home')) after(140, () => show(''));
     };
     nav.addEventListener('pointerover', point);
     nav.addEventListener('pointermove', point);
-    nav.addEventListener('click', (event) => { if (event.detail && performance.now() < still) { event.preventDefault(); event.stopPropagation(); } }, true);
+    nav.addEventListener('click', (event) => { if (folded) { still = performance.now() + 450; fold(false); size(); } if (event.detail && performance.now() < still) { event.preventDefault(); event.stopPropagation(); } }, true);
     nav.addEventListener('pointerleave', (event) => { if (event.pointerType === 'touch') return; aim = ''; still = 0; after(200, () => { show(''); slide(); }); });
     // A mouse click on Contact follows a hover that already opened it; touch and keyboard toggle.
     mail.addEventListener('click', (event) => show(open === 'mail' && !(event.detail && canHover.matches) ? '' : 'mail'));
@@ -228,7 +214,6 @@
       nav.querySelectorAll('[data-en]').forEach((el) => { el.textContent = el.dataset[lang]; });
       measure();
     };
-    spy();
     speak();
     new MutationObserver(speak).observe(root, { attributes: true, attributeFilter: ['lang'] });
     addEventListener('resize', measure);

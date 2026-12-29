@@ -19,26 +19,33 @@
   /* the two glass balls in the corner sit on the capsule's centre line */
   html[data-nav=top] body .language-switch{top:20px}
 
-  /* the pointer dot inverts on the row, so it shows on the black shape, on its white words and on the glass */
-  html:has(.tn-row:hover) .portfolio-cursor{width:11px!important;height:11px!important;background:#fff;border:0;box-shadow:none;mix-blend-mode:difference}
+  /* on the nav the site's black dot steps aside for the computer's own arrow and hand: black on black got lost (Jamie, 2026-12-29) */
+  html:has(.tn:hover) .portfolio-cursor{opacity:0!important}
+  html .tn.tn,html .tn.tn *{cursor:default!important}
+  html .tn.tn :is(a,button),html .tn.tn :is(a,button) *{cursor:pointer!important}
 }
 .tn *{box-sizing:border-box}
 .tn :is(a,button){font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;background:none;border:0;margin:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tn :focus-visible{outline:2px solid #111;outline-offset:-3px;border-radius:12px}
 
-:is(.tn-row,.tn-ink){position:absolute;top:0;left:50%;display:flex;align-items:center;height:56px;padding:0 6px;white-space:nowrap;transform:translateX(-50%)}
+:is(.tn-row,.tn-ink){transition:padding .42s var(--ease);position:absolute;top:0;left:50%;display:flex;align-items:center;height:56px;padding:0 6px;white-space:nowrap;transform:translateX(-50%)}
 .tn .tn-home{position:relative;display:grid;place-items:center;flex:none;width:54px;height:44px}
 .tn-home img{display:block;width:29px;height:30px}
 .tn .tn-link{position:relative;display:flex;justify-content:center;align-items:center;flex:none;width:var(--w,auto);height:44px;padding:0 17px;color:#33353a;font-weight:550;overflow:hidden;transition:color .2s,width .42s var(--ease),padding .42s var(--ease),opacity .2s}
+.tn .tn-mail{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-left:6px;border-radius:50%;color:#33353a;transition:width .42s var(--ease),margin .42s var(--ease),opacity .2s}
+.tn .tn-mail:focus-visible{outline-offset:2px;border-radius:50%}
+.tn-mail svg{width:20px;height:20px}
 
 /* the black shape: the same row again, white on black, cut to where it is */
 .tn-ink{background:#111;pointer-events:none;clip-path:inset(6px 6px 6px calc(100% - 50px) round 22px);transition:clip-path .36s var(--ease),opacity .16s}
 .tn-ink.is-away{opacity:0}
-.tn .tn-ink .tn-link{color:#fff}
+.tn .tn-ink :is(.tn-link,.tn-mail){color:#fff}
 .tn-row:active+.tn-ink{background:#2b2d31}
 
-/* folded: logo, where you are */
-.is-folded .tn-link:not(.is-spot){width:0;padding:0;opacity:0;visibility:hidden}
+/* folded: a small circle with the logo */
+.is-folded .tn-link{width:0;padding:0;opacity:0;visibility:hidden}
+.is-folded .tn-mail{width:0;margin:0;opacity:0;visibility:hidden}
+.is-folded :is(.tn-row,.tn-ink){padding:0 1px}
 .tn.is-measuring,.tn.is-measuring *{transition:none!important}
 .tn.is-measuring .tn-link{width:auto!important;padding:0 17px!important}
 
