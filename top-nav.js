@@ -3,7 +3,7 @@
    One black shape is the whole feedback: it rests on the page you are on (on Home, on the envelope), glides to whatever you point at,
    and turns the words white exactly where it passes. It is a second, white-on-black copy of the row (.tn-ink), clipped to that shape.
    Pointing at a word also opens the capsule downwards and answers it: the projects, who Jamie is, the résumé facts, how to reach him.
-   Scrolling down folds it to a small circle with the logo; scrolling up or pointing at it unfolds it.
+   Scrolling down folds it to a small circle with the logo, parked top left so it covers no text (pointing at it unfolds it there); scrolling up or pointing at it unfolds it.
    Loaded in <head> so the old rail never flashes. Phones keep the site header. Styles: top-nav.css. */
 (() => {
   const root = document.documentElement;
@@ -143,15 +143,26 @@
       folded = yes;
       nav.classList.toggle('is-folded', folded);
     };
+    // Reading on parks it at the left, turning back brings it to the middle. It never moves while someone is on it: that waits until they leave.
+    let side = false;
+    const park = () => {
+      const busy = nav.matches(':hover') || nav.querySelector(':focus-visible');
+      if (busy) return;
+      nav.classList.toggle('is-side', side);
+      fold(side);
+      size();
+    };
     let last = scrollY;
+    let turn = scrollY; // the lowest point since the last turn, so a trackpad bounce doesn't call it back
     addEventListener('scroll', () => {
       const y = scrollY;
       if (Math.abs(y - last) < 6) return;
       const down = y > last;
       last = y;
+      if (y > turn || down && !side) turn = y;
       if (open && down) show('');
-      fold(y > 140 && down && !nav.matches(':hover') && !nav.querySelector(':focus-visible') || folded && down);
-      size();
+      if (y <= 140 || turn - y > 40) { side = false; turn = y; } else if (down) side = true;
+      park();
     }, { passive: true });
 
     // Unfolding slides other words under a pointer that hasn't moved. Until it settles nothing opens and nothing can be clicked;
@@ -182,7 +193,7 @@
     nav.addEventListener('pointerover', point);
     nav.addEventListener('pointermove', point);
     nav.addEventListener('click', (event) => { if (folded) { still = performance.now() + 450; fold(false); size(); } if (event.detail && performance.now() < still) { event.preventDefault(); event.stopPropagation(); } }, true);
-    nav.addEventListener('pointerleave', (event) => { if (event.pointerType === 'touch') return; aim = ''; still = 0; after(200, () => { show(''); slide(); }); });
+    nav.addEventListener('pointerleave', (event) => { if (event.pointerType === 'touch') return; aim = ''; still = 0; after(200, () => { show(''); slide(); park(); }); });
     // A mouse click on Contact follows a hover that already opened it; touch and keyboard toggle.
     mail.addEventListener('click', (event) => show(open === 'mail' && !(event.detail && canHover.matches) ? '' : 'mail'));
     nav.addEventListener('click', (event) => { if (event.target.closest('[data-contact-open]')) show(''); });
@@ -192,7 +203,7 @@
       aim = event.target.closest('.tn-row [data-pane]')?.dataset.pane || open;
       size();
     });
-    nav.addEventListener('focusout', (event) => { if (nav.contains(event.relatedTarget)) return; aim = ''; if (event.relatedTarget) show(''); slide(); });
+    nav.addEventListener('focusout', (event) => { if (nav.contains(event.relatedTarget)) return; aim = ''; if (event.relatedTarget) show(''); slide(); park(); });
     nav.addEventListener('keydown', (event) => {
       const trigger = event.target.closest('.tn-row [data-pane]');
       if (event.key === 'ArrowDown' && trigger) {
@@ -206,7 +217,7 @@
         if (inside) nav.querySelector(`.tn-row [data-pane="${k}"]`).focus();
       }
     });
-    document.addEventListener('pointerdown', (event) => { if (open && !nav.contains(event.target)) show(''); });
+    document.addEventListener('pointerdown', (event) => { if (nav.contains(event.target)) return; if (open) show(''); park(); });
 
     const speak = () => {
       const lang = root.lang.startsWith('zh') ? 'zh' : 'en';

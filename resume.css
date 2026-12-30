@@ -68,3 +68,6 @@ html:not([data-language=zh]) .rs-zh,html[data-language=zh] .rs-en{display:none}
 }
 @media (max-width:560px){.resume-page{gap:14px}}
 @media (prefers-reduced-motion:reduce){.rs-actions,.rs-stage,.rs-guide,.rs-guide .aj-talk,.rs-guide .aj-avatar{transition:none!important}.rs-guide.is-playing .aj-avatar .gg-character{animation:none}}
+
+/* The guide changes spots while you read; without this the browser scrolled the page along with him. */
+.rs-guide{overflow-anchor:none}
